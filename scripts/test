@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+# Tests: CI runs it in the `test` job, `scripts/check` locally.
+# JUnit XML reports go to reports/: CI turns them into the job summary and annotations, and
+# keeps them as an artifact.
+set -eu
+cd "$(dirname "$0")/.."
+
+mkdir -p reports
+bun run test -- --reporter=default --reporter=junit --outputFile.junit=reports/vitest.xml
