@@ -1,5 +1,5 @@
 # Changes here are overwritten by `copier update`: never edit this file by hand.
-_commit: v0.6.0
+_commit: v0.6.1
 _src_path: gh:forgeronsh/template
 description: The interface components, icons, fonts and shaders of Forgeron products
 license: Apache-2.0

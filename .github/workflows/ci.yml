@@ -129,13 +129,17 @@ jobs:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
+      # The merge commit of a pull request and its first parent: moon compares a pull request
+      # with its base branch, which a shallow checkout lacks, so MOON_BASE names the parent.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/run
         env:
           CHECK_TIER: ${{ needs.changes.outputs.tier }}
+          MOON_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
         with:
           script: lint
 
@@ -193,11 +197,15 @@ jobs:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
+      # As in lint: moon needs the base of a pull request (MOON_BASE).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/run
+        env:
+          MOON_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
         with:
           script: build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
