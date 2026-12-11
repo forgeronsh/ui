@@ -2,11 +2,15 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["scripts/shaders/*.ts"]
+      "entry": ["scripts/shaders/*.ts"],
+      "ignore": ["assets/design-system/**"]
     },
     "packages/*": {},
     "packages/shaders": {
       "entry": ["test/browser/agreement.page.ts"]
+    },
+    "packages/ui": {
+      "entry": ["src/architecture/index.ts"]
     }
   }
 }
