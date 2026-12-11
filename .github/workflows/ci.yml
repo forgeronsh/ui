@@ -1,10 +1,18 @@
 # The checks of every pull request, push to main and merge queue entry. Jobs run in parallel;
 # `ci-ok` waits for all of them and is the one check to require in the branch protection.
 # A project changes its scripts (scripts/lint, test, build) and .prototools, rarely this file.
+#
+# Two tiers. The light tier runs on a pull request into any other branch than the default one
+# (a delivery branch, delivery/*) and on a draft: the fast checks, and those whose failure later
+# work would build on (hooks, secrets, dependencies, lint, the tests of what changed). The heavy
+# tier adds the rest (the whole test suite, the build, CodeQL): on a pull request into the
+# default branch that is not a draft, on a push to it, in the merge queue. Taking a pull request
+# out of draft starts the heavy tier. The scripts read the tier from CHECK_TIER.
 name: CI
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
   merge_group:
@@ -32,6 +40,7 @@ jobs:
       pull-requests: read
     outputs:
       code: ${{ steps.diff.outputs.code }}
+      tier: ${{ steps.tier.outputs.tier }}
     steps:
       # Watches the runner's network, processes and files. Audit mode: a project lists the
       # endpoints its jobs need (see the run's report) and then sets egress-policy: block.
@@ -55,6 +64,19 @@ jobs:
             echo "code=false" >> "$GITHUB_OUTPUT"
             echo "Documentation only: lint, test and build are skipped." >> "$GITHUB_STEP_SUMMARY"
           fi
+      - id: tier
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+        run: |
+          tier=heavy
+          if [ "$EVENT" = "pull_request" ] && { [ "$BASE" != "$DEFAULT" ] || [ "$DRAFT" = "true" ]; }; then
+            tier=light
+          fi
+          echo "tier=$tier" >> "$GITHUB_OUTPUT"
+          echo "Tier: $tier" >> "$GITHUB_STEP_SUMMARY"
 
   hooks:
     name: hooks
@@ -112,6 +134,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/run
+        env:
+          CHECK_TIER: ${{ needs.changes.outputs.tier }}
         with:
           script: lint
 
@@ -133,11 +157,17 @@ jobs:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
+      # The merge commit of a pull request and its first parent, the base branch: the light
+      # tier tests what changed between them.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: ./.github/actions/setup
       - uses: ./.github/actions/run
+        env:
+          CHECK_TIER: ${{ needs.changes.outputs.tier }}
+          CHECK_BASE: HEAD^1
         with:
           script: test
       - name: Report
@@ -154,7 +184,7 @@ jobs:
   build:
     name: build
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && needs.changes.outputs.tier == 'heavy'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

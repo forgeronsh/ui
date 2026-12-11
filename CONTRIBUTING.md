@@ -22,7 +22,9 @@ before a push. The CI runs the same hooks: skipping them locally only delays the
 1. Create a branch from `main` (`feat/<subject>`, `fix/<subject>`).
 2. Make the change, with its tests.
 3. Run `./scripts/check`: it runs `scripts/lint`, `scripts/test` and `scripts/build`, the
-   steps the CI runs in parallel.
+   steps the CI runs in parallel. A pull request into a delivery branch (`delivery/*`) or a
+   draft runs only the light tier (hooks, secrets, dependencies, lint and the tests of what
+   changed); a pull request into `main` that is not a draft runs everything, CodeQL included.
 4. Commit with a Conventional Commit message (`feat(scope): subject`, `fix: subject`).
 5. Open a pull request whose title is a Conventional Commit: it is squash-merged, and its
    title becomes the commit on `main`. Pick the template of the change by adding
