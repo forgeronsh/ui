@@ -17,7 +17,7 @@ export const glowGlsl: GlslPass<GlowParams> = {
         .map((k, i) => {
           const d = glslFloat(i - r);
           const at = axis === "x" ? `vec2(${d},0.)` : `vec2(0.,${d})`;
-          return `${glslFloat(k)}*${read.replace("$", `prevAt(cell+${at})`)}`;
+          return `${glslFloat(k)}*${read.replaceAll("$", `prevAt(cell+${at})`)}`;
         })
         .join("+");
     const n = p.matrix;
