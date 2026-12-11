@@ -21,6 +21,7 @@ if [ "$tier" = "light" ]; then
     --reporter=default --reporter=junit --outputFile.junit=reports/vitest.xml
 else
   bun run test -- --reporter=default --reporter=junit --outputFile.junit=reports/vitest.xml
-  # CPU and GLSL passes of the shaders in headless Chrome (CHROME overrides the lookup).
-  bunx moon run shaders:agreement
+  # CPU and GLSL passes of the shaders in headless Chrome (CHROME overrides the lookup). Run
+  # directly: `moon run shaders:agreement` needs a deep git history that CI does not fetch.
+  bun scripts/shaders/check-agreement.ts
 fi
