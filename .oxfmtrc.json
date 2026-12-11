@@ -11,6 +11,8 @@
     "**/.wrangler/**",
     "**/generated/**",
     ".copier-answers.yml",
-    "**/*.md"
+    "**/*.md",
+    "packages/ui/tokens/tokens.css",
+    "assets/design-system/**"
   ]
 }
