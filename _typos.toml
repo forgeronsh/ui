@@ -2,5 +2,6 @@
 [default.extend-identifiers]
 iy = "iy"
 
+# The icon names, aliases and their generated catalog keep the spellings of the public names (advertisiment, potrait).
 [files]
-extend-exclude = ["LICENSE", "bun.lock", "Cargo.lock"]
+extend-exclude = ["LICENSE", "bun.lock", "Cargo.lock", "packages/icons/src"]

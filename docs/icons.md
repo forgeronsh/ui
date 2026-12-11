@@ -215,29 +215,29 @@ Searched on November 16, 2026, in skills.sh, Tessl and a few skill directories. 
 
 All read on November 16, 2026, unless stated. "Listing" means only a directory entry or a search snippet was seen.
 
-1. Lucide, Icon design guide: https://lucide.dev/guide/design/icon-design-guide (read).
-2. IBM Design Language, UI icons: Design (Carbon's base): https://www.ibm.com/design/language/iconography/ui-icons/design/ (read; integer coordinates, one stroke weight, 45° angles for even anti-aliasing).
-3. Carbon, icon contribution pages: https://v10.carbondesignsystem.com/guidelines/icons/contribute (search snippet only; the current design page returned 404).
-4. Material Design 1, Icons: https://m1.material.io/style/icons.html (read; older version, no longer maintained; m2 and m3 pages could not be read without JavaScript).
-5. Material Symbols developer guide: https://developers.google.com/fonts/docs/material_symbols (read; optical size changes the stroke with display size).
-6. Phosphor, homepage repository: https://github.com/phosphor-icons/homepage (README read; designed at 16 × 16 to stay legible small).
-7. Streamline, Grids and key shapes: https://blog.streamlinehq.com/grids-and-keyshapes (read; undated blog post); 16 × 16 icons page: https://design.streamlinehq.com/16x16-icons (read; mostly a product page).
-8. Apple Human Interface Guidelines, Icons: https://developer.apple.com/design/human-interface-guidelines/icons (read through its JSON data; simplicity, consistent weight, optical centering of bottom-heavy icons).
-9. Microsoft Fluent 2, Iconography: https://fluent2.microsoft.design/iconography (read; dedicated sizes rather than scaling down).
-10. pixelarticons: https://github.com/halfmage/pixelarticons and its CONTRIBUTING: https://raw.githubusercontent.com/halfmage/pixelarticons/master/CONTRIBUTING.md (read; 24 × 24 viewBox, paths only, no anti-aliasing or sub-pixel coordinates, avoid diagonal edges, display at multiples of 24).
-11. Pixel Icon Library (HackerNoon): https://github.com/hackernoon/pixel-icon-library (README and LICENSE read; licence statements disagree).
-12. Kenney, Game Icons: https://kenney.nl/assets/game-icons (read; CC0).
-13. Derek Yu, Pixel Art Tutorial: https://www.derekyu.com/makegames/pixelart.html (read; updated 2020-01-28; jaggies, clean-up to one-pixel lines, no anti-aliasing on an outer edge over an unknown background).
-14. cure, The Pixel Art Tutorial, Pixel Joint: https://pixeljoint.com/forum/forum_posts.asp?TID=11299 (read; 2010; jaggies, clusters, banding, pillow shading).
-15. Lospec, Pixel Art Outlines Tutorial (skeddles, 2016): https://lospec.com/articles/pixel-art-outlines (read; equal segment lengths on a diagonal, steady shortening on a curve).
-16. Tsugumo, So You Want To Be A Pixel Artist?, WPI copy: https://web.cs.wpi.edu/~claypool/courses/frontiers-06/samples/pixel-artist/faq.htm (read; about tiles and sprites, little for icons).
-17. Slynyrd, Pixelblog 47, Tiny Pixels: https://www.slynyrd.com/blog/2023/11/26/pixelblog-47-tiny-pixels (read; keep only the traits that identify, stop early).
-18. Pedro Medeiros, tutorials index: https://saint11.art/blog/pixel-art-tutorials/ (read, but the tutorials are images; his Medium articles returned 403).
-19. Line slopes 1:1, 1:2, 2:1: https://community.aseprite.org/t/how-do-i-make-straight-curved-lines-properly/10246 and https://pixeljoint.com/Forum/forum_posts.asp?TID=20478 (search snippets only; sources 15 and 16 say the equivalent in full).
-20. Cloudflare, Our Trademark Guidelines: https://www.cloudflare.com/trademark/ (read).
-21. Simple Icons, DISCLAIMER: https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md (read).
-22. Iconify API previews used as references: `https://api.iconify.design/logos/cloudflare-icon.svg`, `https://api.iconify.design/simple-icons/cloudflare.svg`, and the pixelarticons and `pixel` SVGs whose coordinates were counted (fetched).
-23. Agent skills: https://skills.sh/jezweb/claude-skills/icon-set-generator, https://skills.sh/tryopendata/skills/svg-design, https://skills.sh/omer-metin/skills-for-antigravity/pixel-art, https://tessl.io/registry/skills/github/wanshuiyin/Auto-claude-code-research-in-sleep/pixel-art (SKILL files or references read); the others listed above are listings.
+1. Lucide, Icon design guide: <https://lucide.dev/guide/design/icon-design-guide> (read).
+2. IBM Design Language, UI icons: Design (Carbon's base): <https://www.ibm.com/design/language/iconography/ui-icons/design/> (read; integer coordinates, one stroke weight, 45° angles for even anti-aliasing).
+3. Carbon, icon contribution pages: <https://v10.carbondesignsystem.com/guidelines/icons/contribute> (search snippet only; the current design page returned 404).
+4. Material Design 1, Icons: <https://m1.material.io/style/icons.html> (read; older version, no longer maintained; m2 and m3 pages could not be read without JavaScript).
+5. Material Symbols developer guide: <https://developers.google.com/fonts/docs/material_symbols> (read; optical size changes the stroke with display size).
+6. Phosphor, homepage repository: <https://github.com/phosphor-icons/homepage> (README read; designed at 16 × 16 to stay legible small).
+7. Streamline, Grids and key shapes: <https://blog.streamlinehq.com/grids-and-keyshapes> (read; undated blog post); 16 × 16 icons page: <https://design.streamlinehq.com/16x16-icons> (read; mostly a product page).
+8. Apple Human Interface Guidelines, Icons: <https://developer.apple.com/design/human-interface-guidelines/icons> (read through its JSON data; simplicity, consistent weight, optical centering of bottom-heavy icons).
+9. Microsoft Fluent 2, Iconography: <https://fluent2.microsoft.design/iconography> (read; dedicated sizes rather than scaling down).
+10. pixelarticons: <https://github.com/halfmage/pixelarticons> and its CONTRIBUTING: <https://raw.githubusercontent.com/halfmage/pixelarticons/master/CONTRIBUTING.md> (read; 24 × 24 viewBox, paths only, no anti-aliasing or sub-pixel coordinates, avoid diagonal edges, display at multiples of 24).
+11. Pixel Icon Library (HackerNoon): <https://github.com/hackernoon/pixel-icon-library> (README and LICENSE read; licence statements disagree).
+12. Kenney, Game Icons: <https://kenney.nl/assets/game-icons> (read; CC0).
+13. Derek Yu, Pixel Art Tutorial: <https://www.derekyu.com/makegames/pixelart.html> (read; updated 2020-01-28; jaggies, clean-up to one-pixel lines, no anti-aliasing on an outer edge over an unknown background).
+14. cure, The Pixel Art Tutorial, Pixel Joint: <https://pixeljoint.com/forum/forum_posts.asp?TID=11299> (read; 2010; jaggies, clusters, banding, pillow shading).
+15. Lospec, Pixel Art Outlines Tutorial (skeddles, 2016): <https://lospec.com/articles/pixel-art-outlines> (read; equal segment lengths on a diagonal, steady shortening on a curve).
+16. Tsugumo, So You Want To Be A Pixel Artist?, WPI copy: <https://web.cs.wpi.edu/~claypool/courses/frontiers-06/samples/pixel-artist/faq.htm> (read; about tiles and sprites, little for icons).
+17. Slynyrd, Pixelblog 47, Tiny Pixels: <https://www.slynyrd.com/blog/2023/11/26/pixelblog-47-tiny-pixels> (read; keep only the traits that identify, stop early).
+18. Pedro Medeiros, tutorials index: <https://saint11.art/blog/pixel-art-tutorials/> (read, but the tutorials are images; his Medium articles returned 403).
+19. Line slopes 1:1, 1:2, 2:1: <https://community.aseprite.org/t/how-do-i-make-straight-curved-lines-properly/10246> and <https://pixeljoint.com/Forum/forum_posts.asp?TID=20478> (search snippets only; sources 15 and 16 say the equivalent in full).
+20. Cloudflare, Our Trademark Guidelines: <https://www.cloudflare.com/trademark/> (read).
+21. Simple Icons, DISCLAIMER: <https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md> (read).
+22. Iconify API previews used as references: `<https://api.iconify.design/logos/cloudflare-icon.svg`>, `<https://api.iconify.design/simple-icons/cloudflare.svg`>, and the pixelarticons and `pixel` SVGs whose coordinates were counted (fetched).
+23. Agent skills: <https://skills.sh/jezweb/claude-skills/icon-set-generator>, <https://skills.sh/tryopendata/skills/svg-design>, <https://skills.sh/omer-metin/skills-for-antigravity/pixel-art>, <https://tessl.io/registry/skills/github/wanshuiyin/Auto-claude-code-research-in-sleep/pixel-art> (SKILL files or references read); the others listed above are listings.
 
 ## Changes of November 16, 2026
 
