@@ -51,6 +51,13 @@ const cases: Case[] = [
       [`packages/ui/src/blocks/${F}_target.ts`]: STUB,
     },
   },
+  {
+    rule: "recipes-use-the-public-api",
+    files: {
+      [`apps/ui-gallery/src/examples/${F}.ts`]: `import "../../../../packages/ui/src/${F}_target.ts";\n`,
+      [`packages/ui/src/${F}_target.ts`]: STUB,
+    },
+  },
 ];
 
 // Every declared rule must have a case, and vice versa.

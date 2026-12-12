@@ -29,6 +29,14 @@ module.exports = {
       },
       to: { path: "^packages/ui/src/blocks/" },
     },
+    {
+      // A recipe (a gallery example, StackForge-style "at most about 150 lines, not an API") is built
+      // on the kit's public entry like any product: never on a deep path into the package (UI-37).
+      name: "recipes-use-the-public-api",
+      severity: "error",
+      from: { path: "^apps/ui-gallery/src/(examples|recipes)/" },
+      to: { path: "^packages/ui/src/", pathNot: "^packages/ui/src/index\\.ts$" },
+    },
   ],
   options: {
     doNotFollow: { path: "(^|/)(node_modules|dist)/" },
