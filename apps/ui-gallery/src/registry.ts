@@ -1110,11 +1110,12 @@ const allBlocks: ReadonlyArray<Atom> = [
   ...editorBlocks,
   ...adminBlocks,
   ...structureBlocks,
+  ...approvalBlocks,
 ];
 
 /** The 15 merged entries leave the lists, their parent carries them as presets (merges.ts). */
-/** Blocks that are specific to one use (UI-38 revised): served, but outside the stable list. */
-const INCUBATING: ReadonlySet<string> = new Set(["org-chart", "cover-picker", "metric-picker"]);
+/** Blocks that are specific to one use (UI-38 revised): served, but outside the stable list. None today: the five were stabilised. */
+const INCUBATING: ReadonlySet<string> = new Set<string>();
 
 const pool = [...allAtoms, ...allBlocks];
 export const atoms: ReadonlyArray<Atom> = foldMerges(allAtoms, pool);
@@ -1135,10 +1136,7 @@ export const charts: ReadonlyArray<Atom> = chartEntries;
  * Served under `/r/incubating/`; one leaves when a product imports it (then it is a pattern) or at its
  * review date (then it is archived).
  */
-export const incubating: ReadonlyArray<Atom> = [
-  ...approvalBlocks,
-  ...allBlocks.filter((b) => INCUBATING.has(b.slug)),
-];
+export const incubating: ReadonlyArray<Atom> = allBlocks.filter((b) => INCUBATING.has(b.slug));
 
 export const groupOf = (slug: string): "Atoms" | "Blocks" | "Incubating" | "Hooks" | "Charts" =>
   incubating.some((b) => b.slug === slug)
