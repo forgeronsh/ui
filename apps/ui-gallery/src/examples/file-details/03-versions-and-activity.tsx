@@ -1,14 +1,5 @@
 // The Versions tab restores an older version as a new one; the Activity tab takes any timeline.
-import {
-  Feed,
-  FeedContent,
-  FeedIndicator,
-  FeedItem,
-  FeedTime,
-  FeedTitle,
-  FileDetails,
-  type FileVersion,
-} from "@forgeron/ui";
+import { AuditLog, FileDetails, type FileVersion } from "@forgeron/ui";
 import { useState } from "react";
 
 export default function VersionsAndActivity() {
@@ -59,22 +50,25 @@ export default function VersionsAndActivity() {
         onUploadVersion={() => {}}
         onClose={() => {}}
         activity={
-          <Feed>
-            <FeedItem>
-              <FeedIndicator />
-              <FeedContent>
-                <FeedTitle>Léa Martin uploaded v3</FeedTitle>
-                <FeedTime dateTime="2026-11-18T09:12">Nov 18, 09:12</FeedTime>
-              </FeedContent>
-            </FeedItem>
-            <FeedItem>
-              <FeedIndicator />
-              <FeedContent>
-                <FeedTitle>Tom Garnier shared it with Operations</FeedTitle>
-                <FeedTime dateTime="2026-11-09T17:30">Nov 9, 17:30</FeedTime>
-              </FeedContent>
-            </FeedItem>
-          </Feed>
+          <AuditLog
+            today="2026-11-18"
+            events={[
+              {
+                id: "e2",
+                at: "2026-11-18 09:12",
+                actor: "Léa Martin",
+                action: "uploaded",
+                target: "v3",
+              },
+              {
+                id: "e1",
+                at: "2026-11-09 17:30",
+                actor: "Tom Garnier",
+                action: "shared with",
+                target: "Operations",
+              },
+            ]}
+          />
         }
       />
     </div>
