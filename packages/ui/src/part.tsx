@@ -2,6 +2,7 @@
 // is an element with its `data-slot`, the caller's `className` and `...rest`, and `asChild` to hand
 // all of it to its one child element. One module, so every part does it the same way.
 
+import { useRender } from "@base-ui/react/use-render";
 import {
   Children,
   cloneElement,
@@ -11,6 +12,7 @@ import {
   type ElementType,
   type ReactElement,
   type ReactNode,
+  type Ref,
 } from "react";
 import { cx } from "./cx";
 
@@ -87,4 +89,34 @@ export function hasPart(children: ReactNode, parts: ReadonlyArray<unknown>): boo
   return Children.toArray(children).some(
     (child) => isValidElement(child) && parts.includes(child.type),
   );
+}
+
+export interface PartElementProps {
+  /** The tag drawn when neither `asChild` nor `render` is given. Default `div`. */
+  as?: string;
+  /** The one child element is the part: it gets its props and its behaviour. */
+  asChild?: boolean;
+  /** Another element in place of the tag (Base UI's `render`). */
+  render?: ReactElement;
+  ref?: Ref<HTMLElement>;
+  children?: ReactNode;
+  [prop: string]: unknown;
+}
+
+/** A part as a component: the tag, its one child (`asChild`), or the `render` element. */
+export function PartElement({
+  as = "div",
+  asChild,
+  render,
+  ref,
+  children,
+  ...rest
+}: PartElementProps) {
+  const child = asChild && isValidElement(children) ? (children as ReactElement) : undefined;
+  return useRender({
+    defaultTagName: as as "div",
+    render: child ?? render,
+    ref,
+    props: child ? rest : { ...rest, children },
+  });
 }

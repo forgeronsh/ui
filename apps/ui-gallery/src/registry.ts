@@ -1,3 +1,4 @@
+import { entries as adminBlocks } from "./entries/admin";
 import { entries as approvalBlocks } from "./entries/approval";
 import { entries as conversationBlocks } from "./entries/conversation";
 import { entries as dashboardBlocks } from "./entries/dashboard";
@@ -13,6 +14,7 @@ import { entries as listBlocks } from "./entries/lists";
 import { entries as navigationBlocks } from "./entries/navigation";
 import { entries as recordBlocks } from "./entries/record";
 import { entries as recordsBlocks } from "./entries/records";
+import { entries as structureBlocks } from "./entries/structure";
 import { entries as movedMenus } from "./entries/primitives-menus";
 import { entries as movedFields } from "./entries/primitives-fields";
 import { entries as primitivesStatus } from "./entries/primitives-status";
@@ -1106,19 +1108,14 @@ const allBlocks: ReadonlyArray<Atom> = [
   ...conversationBlocks,
   ...dashboardBlocks,
   ...editorBlocks,
+  ...adminBlocks,
+  ...structureBlocks,
 ];
 
-/** Blocks no product imports yet, but a prototype shows the need (UI-37, UI-49). */
-const INCUBATING: ReadonlySet<string> = new Set([
-  "message-list",
-  "thread-panel",
-  "attachment-list",
-  "inline-comments",
-  "widget-grid",
-  "widget-frame",
-]);
+/** The 15 merged entries leave the lists, their parent carries them as presets (merges.ts). */
+/** Blocks that are specific to one use (UI-38 revised): served, but outside the stable list. */
+const INCUBATING: ReadonlySet<string> = new Set(["org-chart", "cover-picker", "metric-picker"]);
 
-/** The merged entries leave the lists, their parent carries them as presets (merges.ts). */
 const pool = [...allAtoms, ...allBlocks];
 export const atoms: ReadonlyArray<Atom> = foldMerges(allAtoms, pool);
 export const blocks: ReadonlyArray<Atom> = foldMerges(
