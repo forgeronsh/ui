@@ -33,6 +33,7 @@ import { entries as shadcnOverlays } from "./entries/shadcn-overlays";
 import { entries as shadcnData } from "./entries/shadcn-data";
 import { entries as timeBlocks } from "./entries/time";
 import { entries as viewBlocks } from "./entries/views";
+import { foldMerges } from "./merges";
 import type { Atom, PropRow } from "./types";
 
 // What the gallery shows: identity, atoms, charts and blocks. Each one has a page, its examples in
@@ -1088,7 +1089,7 @@ const SELECTION_BAR = "selection-bar";
  * stat, table, data-grid, pager, detail-list, board, tool-card, settings-group, drawer, app-shell and
  * the selection bar.
  */
-export const atoms: ReadonlyArray<Atom> = [
+const allAtoms: ReadonlyArray<Atom> = [
   ...coreAtoms,
   ...layoutEntries,
   ...dataBlocks,
@@ -1096,7 +1097,7 @@ export const atoms: ReadonlyArray<Atom> = [
 ];
 
 /** Composites of atoms, ready: the pickers, then the groups built after Tasks. */
-export const blocks: ReadonlyArray<Atom> = [
+const allBlocks: ReadonlyArray<Atom> = [
   ...pickers,
   ...listBlocks,
   ...viewBlocks,
@@ -1115,6 +1116,11 @@ export const blocks: ReadonlyArray<Atom> = [
   ...adminBlocks,
   ...structureBlocks,
 ];
+
+/** The 15 merged entries leave the lists, their parent carries them as presets (merges.ts). */
+const pool = [...allAtoms, ...allBlocks];
+export const atoms: ReadonlyArray<Atom> = foldMerges(allAtoms, pool);
+export const blocks: ReadonlyArray<Atom> = foldMerges(allBlocks, pool);
 
 /** The hooks: the state the components share, the keyboard, the actions of a screen. */
 export const hooks: ReadonlyArray<Atom> = hookEntries;
