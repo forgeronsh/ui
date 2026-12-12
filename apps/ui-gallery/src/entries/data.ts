@@ -1,9 +1,9 @@
-/* Blocks of the "data and shell" group. */
+/* The generic "data and shell" items, filed as primitives since UI-39. */
 import type { Atom, PropRow } from "../types";
 
 const className: PropRow = { name: "className", type: "string", description: "Extra classes." };
 
-/** Gallery pages of the "data and shell" blocks, in order. */
+/** Gallery pages of the "data and shell" primitives, in order. */
 export const entries: ReadonlyArray<Atom> = [
   {
     slug: "stat",

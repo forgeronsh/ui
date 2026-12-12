@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BASE_ITEM, THEME_ITEM } from "./build";
+import { groupOf } from "../../registry";
 import { buildFor, entries, fonts, registryFor, sources } from "./registry";
 
 // Vitest hands `?raw` CSS and `?inline` fonts over empty: read them from the disk here.
@@ -64,6 +65,25 @@ describe("the shadcn registry of the gallery", () => {
   it("keeps every stable item at the root of the registry", () => {
     for (const e of entries.filter((e) => e.status !== "incubating")) {
       expect(registry.items.get(e.slug)?.meta).toBeUndefined();
+    }
+  });
+
+  it("files the generic items as primitives, not blocks (UI-39)", () => {
+    for (const slug of [
+      "stat",
+      "table",
+      "board",
+      "data-grid",
+      "drawer",
+      "app-shell",
+      "pager",
+      "detail-list",
+      "settings-group",
+      "tool-card",
+      "selection-bar",
+    ]) {
+      expect([slug, groupOf(slug)]).toEqual([slug, "Atoms"]);
+      expect([slug, registry.items.get(slug)?.type]).toEqual([slug, "registry:ui"]);
     }
   });
 });

@@ -39,7 +39,7 @@ import type { Atom, PropRow } from "./types";
 
 const className: PropRow = { name: "className", type: "string", description: "Extra classes." };
 
-export const atoms: ReadonlyArray<Atom> = [
+const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "button",
     name: "Button",
@@ -1078,6 +1078,20 @@ const pickers: ReadonlyArray<Atom> = [
   },
 ];
 
+/** The selection bar is generic (any selection), filed with the primitives (UI-39). */
+const SELECTION_BAR = "selection-bar";
+
+/**
+ * The primitives: the atoms above, then the generic items that used to be filed as blocks (UI-39):
+ * stat, table, data-grid, pager, detail-list, board, tool-card, settings-group, drawer, app-shell and
+ * the selection bar.
+ */
+export const atoms: ReadonlyArray<Atom> = [
+  ...coreAtoms,
+  ...dataBlocks,
+  ...driveBlocks.filter((b) => b.slug === SELECTION_BAR),
+];
+
 /** Composites of atoms, ready: the pickers, then the groups built after Tasks. */
 export const blocks: ReadonlyArray<Atom> = [
   ...pickers,
@@ -1087,8 +1101,7 @@ export const blocks: ReadonlyArray<Atom> = [
   ...recordBlocks,
   ...recordsBlocks,
   ...navigationBlocks,
-  ...dataBlocks,
-  ...driveBlocks,
+  ...driveBlocks.filter((b) => b.slug !== SELECTION_BAR),
   ...automationBlocks,
   ...timeBlocks,
   ...conversationBlocks,
