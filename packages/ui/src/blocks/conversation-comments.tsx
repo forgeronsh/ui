@@ -31,6 +31,7 @@ import {
   useState,
   type KeyboardEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { Avatar } from "../avatar";
 import { Button } from "../button";
@@ -44,7 +45,6 @@ import type { MentionOption, ParsedMention } from "./conversation-model";
 import { ConversationText } from "./conversation-message";
 import { part, type PartProps } from "../part";
 import { structureLayoutThreads, type StructureAnchor } from "./structure-model";
-import type { OutlineTarget } from "./structure-outline";
 
 export interface InlineComment {
   id: string;
@@ -72,7 +72,7 @@ export interface InlineCommentsProps extends Omit<PartProps<"section">, "childre
    * The element of the document whose `[data-block-id]` children are the blocks the anchors name.
    * A selector, a ref or the element. With it, the cards sit beside their anchors.
    */
-  anchorsIn?: OutlineTarget;
+  anchorsIn?: ElementTarget;
   /** Where an anchor is, px from the top of the margin; a number or `null` when it is gone. Replaces `anchorsIn`. */
   measure?: (anchor: StructureAnchor) => number | null;
   /** `margin` (default): beside the anchors. `stack`: one under the other, for a narrow screen. */
@@ -143,7 +143,10 @@ export function inlineCommentAnchorTop(
   return block.getBoundingClientRect().top - base;
 }
 
-const resolveRoot = (target: OutlineTarget | undefined): HTMLElement | null => {
+/** An element, a ref to one, or a selector for it. */
+type ElementTarget = string | RefObject<HTMLElement | null> | HTMLElement | null;
+
+const resolveRoot = (target: ElementTarget | undefined): HTMLElement | null => {
   if (typeof document === "undefined" || !target) return null;
   if (typeof target === "string") return document.querySelector<HTMLElement>(target);
   return "current" in target ? target.current : target;
@@ -162,7 +165,7 @@ interface CommentsContext {
   replying: string | null;
   setReplying: (id: string | null) => void;
   margin: boolean;
-  anchorsIn: OutlineTarget | undefined;
+  anchorsIn: ElementTarget | undefined;
   tops: ReadonlyMap<string, number | null>;
   laid: ReadonlyMap<string, number>;
   laneHeight: number | undefined;

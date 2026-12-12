@@ -1,22 +1,15 @@
 // @vitest-environment jsdom
-import { act, createElement as h, useState } from "react";
+import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   DASHBOARD_COLUMNS,
-  DateRangeCompare,
-  DateRangeComparePeriod,
-  DateRangeCompareSummary,
   DeltaBadge,
   Donut,
   Funnel,
   Gauge,
   Heatmap,
-  MetricPicker,
-  MetricPickerMeasure,
-  MetricPickerSteps,
-  MetricPickerSummary,
   StackedBar,
   WidgetFrame,
   WidgetFrameBody,
@@ -32,15 +25,11 @@ import {
   WidgetGridGrab,
   WidgetGridItem,
   WidgetGridStatus,
-  dashboardBucketUnit,
-  dashboardBuckets,
   dashboardCalendarCells,
   dashboardCollides,
   dashboardCompact,
-  dashboardCompareRanges,
   dashboardDeltaWay,
   dashboardDragBox,
-  dashboardEmptyQuery,
   dashboardFormatPercent,
   dashboardFunnel,
   dashboardGaugeState,
@@ -49,14 +38,10 @@ import {
   dashboardNextSlot,
   dashboardPatternOn,
   dashboardPlace,
-  dashboardQueryText,
   dashboardRatio,
   dashboardRing,
   dashboardStack,
   dashboardSync,
-  type DashboardPeriod,
-  type DashboardQuery,
-  type DashboardRanges,
   type WidgetLayout,
 } from "../index";
 
@@ -186,40 +171,6 @@ describe("dashboard grid model", () => {
 });
 
 describe("dashboard arithmetic", () => {
-  it("buckets a series by day, week and month, keeping empty slices", () => {
-    const points = [
-      { date: "2026-11-02", value: 3 },
-      { date: "2026-11-03", value: 4 },
-      { date: "2026-11-10", value: 5 },
-      { date: "2026-12-30", value: 99 },
-    ];
-    const days = dashboardBuckets(points, "2026-11-01", "2026-11-07", "day");
-    expect(days).toHaveLength(7);
-    expect(days.map((d) => d.value)).toEqual([0, 3, 4, 0, 0, 0, 0]);
-    const weeks = dashboardBuckets(points, "2026-11-01", "2026-11-30", "week");
-    expect(weeks.map((w) => [w.start, w.end])).toEqual([
-      ["2026-11-01", "2026-11-01"],
-      ["2026-11-02", "2026-11-08"],
-      ["2026-11-09", "2026-11-15"],
-      ["2026-11-16", "2026-11-22"],
-      ["2026-11-23", "2026-11-29"],
-      ["2026-11-30", "2026-11-30"],
-    ]);
-    expect(weeks.map((w) => w.value)).toEqual([0, 7, 5, 0, 0, 0]);
-    const months = dashboardBuckets(points, "2026-11-01", "2026-12-31", "month");
-    expect(months.map((m) => [m.label, m.value])).toEqual([
-      ["Nov", 12],
-      ["Dec", 99],
-    ]);
-    expect(dashboardBuckets(points, "2026-11-09", "2026-11-01")).toEqual([]);
-  });
-
-  it("picks the unit that suits a period", () => {
-    expect(dashboardBucketUnit("2026-11-01", "2026-11-30")).toBe("day");
-    expect(dashboardBucketUnit("2026-09-01", "2026-11-30")).toBe("week");
-    expect(dashboardBucketUnit("2026-01-01", "2026-11-30")).toBe("month");
-  });
-
   it("works out ratios and percents", () => {
     expect(dashboardRatio(112, 100)).toBeCloseTo(0.12);
     expect(dashboardRatio(80, 100)).toBeCloseTo(-0.2);
@@ -332,70 +283,6 @@ describe("dashboard arithmetic", () => {
       ],
     });
     expect(custom.label).toBe("Slow");
-  });
-});
-
-describe("comparing periods", () => {
-  const range = { from: "2026-11-01", to: "2026-11-30" };
-  it("takes the same number of days just before", () => {
-    const r = dashboardCompareRanges({ range, compare: "previous-period" });
-    expect(r.days).toBe(30);
-    expect(r.previous).toEqual({ from: "2026-10-02", to: "2026-10-31" });
-  });
-  it("shifts a year back, keeping Feb 29 inside February", () => {
-    expect(dashboardCompareRanges({ range, compare: "previous-year" }).previous).toEqual({
-      from: "2025-11-01",
-      to: "2025-11-30",
-    });
-    expect(
-      dashboardCompareRanges({
-        range: { from: "2028-02-29", to: "2028-03-05" },
-        compare: "previous-year",
-      }).previous,
-    ).toEqual({ from: "2027-02-28", to: "2027-03-05" });
-  });
-  it("uses the custom range, or none", () => {
-    const custom = { from: "2026-01-01", to: "2026-01-31" };
-    expect(dashboardCompareRanges({ range, compare: "custom", custom }).previous).toEqual(custom);
-    expect(dashboardCompareRanges({ range, compare: "custom" }).previous).toBeNull();
-    expect(dashboardCompareRanges({ range, compare: "none" }).previous).toBeNull();
-    expect(
-      dashboardCompareRanges({
-        range: { from: "2026-11-01", to: null },
-        compare: "previous-period",
-      }),
-    ).toEqual({ current: null, previous: null, days: 0 });
-  });
-});
-
-describe("query description", () => {
-  const catalog = {
-    measures: [{ id: "revenue", label: "Revenue" }],
-    groupings: [
-      { id: "created", label: "Created", kind: "time" as const },
-      { id: "stage", label: "Stage" },
-    ],
-    fields: [
-      {
-        id: "stage",
-        label: "Stage",
-        icon: {} as never,
-        options: [{ value: "won", label: "Won" }],
-      },
-    ],
-  };
-  it("writes a query as a sentence", () => {
-    expect(dashboardQueryText(dashboardEmptyQuery, catalog)).toBe("Pick a measure");
-    const query: DashboardQuery = {
-      measure: "revenue",
-      aggregation: "sum",
-      groupBy: "created",
-      interval: "week",
-      filters: [{ field: "stage", operator: "is", values: ["won"] }],
-    };
-    expect(dashboardQueryText(query, catalog)).toBe(
-      "Sum of Revenue, by Created per week, where Stage is Won",
-    );
   });
 });
 
@@ -676,101 +563,6 @@ describe("WidgetGrid", () => {
   });
 });
 
-describe("DateRangeCompare", () => {
-  it("offers the comparisons and hears the two ranges", async () => {
-    const onChange = vi.fn<(period: DashboardPeriod, ranges: DashboardRanges) => void>();
-    const el = await mount(
-      h(DateRangeCompare, {
-        today: "2026-11-18",
-        defaultValue: {
-          range: { from: "2026-11-01", to: "2026-11-30" },
-          compare: "none",
-        },
-        onChange,
-      }),
-    );
-    const select = el.querySelector<HTMLSelectElement>("select")!;
-    expect([...select.options].map((o) => o.value)).toEqual([
-      "none",
-      "previous-period",
-      "previous-year",
-      "custom",
-    ]);
-    await act(async () => {
-      select.value = "previous-year";
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    const [period, ranges] = onChange.mock.calls.at(-1)!;
-    expect(period.compare).toBe("previous-year");
-    expect(ranges.previous).toEqual({ from: "2025-11-01", to: "2025-11-30" });
-    expect(el.querySelector(".fg-dash-compare-sum")!.textContent).toContain("vs Nov 1, 2025");
-    await act(async () => {
-      select.value = "custom";
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    expect(el.querySelectorAll(".fg-range-trigger")).toHaveLength(2);
-  });
-});
-
-describe("MetricPicker", () => {
-  const measures = [
-    { id: "revenue", label: "Revenue", aggregations: ["sum", "avg"] as const },
-    { id: "tickets", label: "Tickets", aggregations: ["count"] as const },
-  ];
-  const groupings = [
-    { id: "created", label: "Created", kind: "time" as const },
-    { id: "owner", label: "Owner" },
-  ];
-
-  it("shows the sentence of its value and the slice of time for a time grouping", async () => {
-    const seen: DashboardQuery[] = [];
-    function Host() {
-      const [query, setQuery] = useState<DashboardQuery>({
-        ...dashboardEmptyQuery,
-        measure: "revenue",
-        aggregation: "sum",
-        groupBy: "created",
-      });
-      return h(MetricPicker, {
-        measures: measures.map((m) => ({ ...m, aggregations: [...m.aggregations] })),
-        groupings,
-        value: query,
-        onChange: (next: DashboardQuery) => {
-          seen.push(next);
-          setQuery(next);
-        },
-      });
-    }
-    const el = await mount(h(Host));
-    expect(el.querySelector(".fg-dash-mp-sum")!.textContent).toBe(
-      "Sum of Revenue, by Created per month",
-    );
-    const week = [...el.querySelectorAll<HTMLButtonElement>(".fg-seg-item")].find(
-      (b) => b.textContent === "week",
-    )!;
-    await act(async () => week.click());
-    expect(seen.at(-1)!.interval).toBe("week");
-    expect(el.querySelector(".fg-dash-mp-sum")!.textContent).toContain("per week");
-    const select = el.querySelector<HTMLSelectElement>("select")!;
-    await act(async () => {
-      select.value = "avg";
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    expect(seen.at(-1)!.aggregation).toBe("avg");
-  });
-
-  it("starts without a measure and says so", async () => {
-    const el = await mount(
-      h(MetricPicker, {
-        measures: measures.map((m) => ({ ...m, aggregations: [...m.aggregations] })),
-        groupings,
-      }),
-    );
-    expect(el.querySelector(".fg-dash-mp-sum")!.textContent).toBe("Pick a measure");
-    expect(el.querySelector("select")).toBeNull();
-  });
-});
-
 describe("parts of the dashboard blocks", () => {
   it("WidgetFrame: a layout of parts, with the rest and the states of the root", async () => {
     const el = await mount(
@@ -838,45 +630,5 @@ describe("parts of the dashboard blocks", () => {
     const grab = el.querySelector<HTMLElement>(".fg-dash-grab")!;
     await key(grab, "ArrowRight");
     expect(el.querySelector('[role="status"]')!.textContent).toContain("Revenue");
-  });
-
-  it("DateRangeCompare: the period and its summary as parts", async () => {
-    const el = await mount(
-      h(
-        DateRangeCompare,
-        {
-          today: "2026-11-20",
-          defaultValue: {
-            range: { from: "2026-11-01", to: "2026-11-30" },
-            compare: "previous-period",
-          },
-          "data-x": "1",
-        } as never,
-        h(DateRangeComparePeriod),
-        h(DateRangeCompareSummary),
-      ),
-    );
-    expect(el.querySelector('[data-slot="date-range-compare"]')!.getAttribute("data-x")).toBe("1");
-    expect(el.querySelector(".fg-dash-compare-vs")).toBeNull();
-    expect(el.querySelector(".fg-dash-compare-sum")!.textContent).toContain("vs");
-  });
-
-  it("MetricPicker: parts and the sentence", async () => {
-    const el = await mount(
-      h(
-        MetricPicker,
-        {
-          measures: [{ id: "deals", label: "Deals" }],
-          groupings: [{ id: "owner", label: "Owner" }],
-          defaultValue: { ...dashboardEmptyQuery, measure: "deals" },
-          "data-x": "1",
-        } as never,
-        h(MetricPickerSteps, null, h(MetricPickerMeasure)),
-        h(MetricPickerSummary),
-      ),
-    );
-    expect(el.querySelector('[data-slot="metric-picker"]')!.getAttribute("data-x")).toBe("1");
-    expect(el.querySelectorAll(".fg-dash-mp-step")).toHaveLength(1);
-    expect(el.querySelector(".fg-dash-mp-sum")!.textContent).toContain("Deals");
   });
 });
