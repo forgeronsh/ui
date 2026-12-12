@@ -80,3 +80,10 @@ export type {
   ViewHeaderTabProps,
   ViewTab,
 } from "./filtering-view-header";
+export {
+  CollectionView,
+  CollectionViewDisplayMenu,
+  CollectionViewFilters,
+  CollectionViewHeader,
+  CollectionViewList,
+} from "./collection-view";

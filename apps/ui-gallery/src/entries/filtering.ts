@@ -5,6 +5,49 @@ const className = { name: "className", type: "string", description: "Extra class
 /** Gallery pages of the "filtering" blocks, in order. */
 export const entries: ReadonlyArray<Atom> = [
   {
+    slug: "collection-view",
+    name: "Collection view",
+    summary:
+      "The frame of a screen that shows a collection: a header, the filters and the display menu on one row, then the list. It lays out the view header, the filter bar, the display menu and a list, which stay exported.",
+    imports: [
+      "CollectionView",
+      "CollectionViewHeader",
+      "CollectionViewFilters",
+      "CollectionViewDisplayMenu",
+      "CollectionViewList",
+    ],
+    props: [
+      {
+        name: "CollectionViewHeader",
+        type: "div",
+        description: "The top: a `ViewHeader`.",
+      },
+      {
+        name: "CollectionViewFilters",
+        type: "div",
+        description: "Left of the row under the header: a `FilterBar`.",
+      },
+      {
+        name: "CollectionViewDisplayMenu",
+        type: "div",
+        description: "Right of the same row: a `DisplayMenu` and a `LayoutSwitch`.",
+      },
+      {
+        name: "CollectionViewList",
+        type: "div",
+        description:
+          "The rest of the height, scrolling: a `RecordList`, a `RecordBoard`, an `IssueList`.",
+      },
+      {
+        name: "asChild",
+        type: "boolean",
+        default: "false",
+        description: "Each part gives its element, slot and class to its one child.",
+      },
+      className,
+    ],
+  },
+  {
     slug: "list-view",
     name: "List view",
     summary:
