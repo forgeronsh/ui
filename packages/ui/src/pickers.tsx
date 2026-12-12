@@ -71,6 +71,68 @@ const pass = <T,>(
   onChange: (v: string | null) => onChange?.(parse(v)),
 });
 
+/* ---------------------------------------------------------------- option picker */
+
+/** One option of an `OptionPicker`: a typed value, its name, a mark and a hint. */
+export interface OptionPickerOption<T extends string | number | null> {
+  value: T;
+  label: string;
+  /** The mark drawn before the name, in the chip and in the list. */
+  glyph?: ReactNode;
+  /** A quiet note after the name in the list. */
+  hint?: string;
+}
+
+export interface OptionPickerProps<T extends string | number | null> extends PickerBase<T> {
+  /** What the picker is called, for assistive technology and the list. */
+  label: string;
+  options: ReadonlyArray<OptionPickerOption<T>>;
+  /** Drawn in the chip while no option matches the value. */
+  placeholder?: string;
+  /** Shows 1, 2, 3... before the options: the digits choose them. */
+  numbered?: boolean;
+  /** What `onChange` reports when the list reports no option. Default: the first option. */
+  fallback?: T;
+}
+
+/** The value of an option as the list holds it: a string, `_` for null. */
+const optionKey = (value: string | number | null) => (value === null ? "_" : String(value));
+
+/**
+ * A value with a mark, chosen in a list of options: the base of `PriorityPicker`, `SizePicker` and
+ * `QuarterPicker`, which are its presets. Values may be strings, numbers or `null`.
+ */
+export function OptionPicker<T extends string | number | null>({
+  label,
+  options,
+  placeholder,
+  numbered,
+  fallback,
+  ...props
+}: OptionPickerProps<T>) {
+  return (
+    <SelectMenu
+      label={label}
+      {...(placeholder ? { placeholder } : {})}
+      {...(numbered ? { numbered: true } : {})}
+      options={options.map((o) => ({
+        value: optionKey(o.value),
+        label: o.label,
+        ...(o.glyph !== undefined ? { glyph: o.glyph } : {}),
+        ...(o.hint !== undefined ? { hint: o.hint } : {}),
+      }))}
+      data-slot="option-picker"
+      {...pass(
+        props,
+        (v) =>
+          options.find((o) => optionKey(o.value) === v)?.value ??
+          (fallback !== undefined ? fallback : options[0]!.value),
+        optionKey,
+      )}
+    />
+  );
+}
+
 /* ---------------------------------------------------------------- status */
 
 export const STATUS_NAMES: Record<StatusKind, string> = {
@@ -137,23 +199,25 @@ export const PRIORITY_NAMES: Record<PriorityLevel, string> = {
 
 export type PriorityPickerProps = PickerBase<PriorityLevel>;
 
-/** No priority to Low with their bars; `value` is the level as a string. */
-export const priorityOptions: ReadonlyArray<SelectMenuOption> = ([0, 1, 2, 3, 4] as const).map(
-  (p) => ({ value: String(p), label: PRIORITY_NAMES[p], glyph: <PriorityGlyph level={p} /> }),
-);
+const PRIORITY_OPTIONS: ReadonlyArray<OptionPickerOption<PriorityLevel>> = (
+  [0, 1, 2, 3, 4] as const
+).map((p) => ({ value: p, label: PRIORITY_NAMES[p], glyph: <PriorityGlyph level={p} /> }));
 
-/** No priority, Urgent, High, Medium, Low: bars, and an ember square for urgent. */
+/** No priority to Low with their bars; `value` is the level as a string. */
+export const priorityOptions: ReadonlyArray<SelectMenuOption> = PRIORITY_OPTIONS.map((o) => ({
+  ...o,
+  value: String(o.value),
+}));
+
+/** No priority, Urgent, High, Medium, Low: bars, and an ember square for urgent. A preset of `OptionPicker`. */
 export function PriorityPicker(props: PriorityPickerProps) {
   return (
-    <SelectMenu
+    <OptionPicker
       label="Priority"
-      options={priorityOptions}
+      options={PRIORITY_OPTIONS}
+      fallback={0}
       data-slot="priority-picker"
-      {...pass(
-        props,
-        (v) => Number(v ?? 0) as PriorityLevel,
-        (v) => String(v),
-      )}
+      {...props}
     />
   );
 }
@@ -174,30 +238,30 @@ export interface SizePickerProps extends PickerBase<SizeLevel> {
   points?: ReadonlyArray<number>;
 }
 
-/** XS to XL (and no estimate) with their square; `points` adds “n pt” hints. */
-export const sizeOptions = (points?: ReadonlyArray<number>): SelectMenuOption[] =>
+const sizePickerOptions = (points?: ReadonlyArray<number>): OptionPickerOption<SizeLevel>[] =>
   ([0, 1, 2, 3, 4, 5] as const).map((l) => {
     const pts = points?.[l];
     return {
-      value: String(l),
+      value: l,
       label: SIZE_NAMES[l],
       glyph: <SizeGlyph level={l} />,
       ...(pts !== undefined && l > 0 ? { hint: `${pts} pt` } : {}),
     };
   });
 
-/** The size of a piece of work, XS to XL: a square that grows. */
+/** XS to XL (and no estimate) with their square; `points` adds “n pt” hints. */
+export const sizeOptions = (points?: ReadonlyArray<number>): SelectMenuOption[] =>
+  sizePickerOptions(points).map((o) => ({ ...o, value: String(o.value) }));
+
+/** The size of a piece of work, XS to XL: a square that grows. A preset of `OptionPicker`. */
 export function SizePicker({ points, ...props }: SizePickerProps) {
   return (
-    <SelectMenu
+    <OptionPicker
       label="Size"
-      options={sizeOptions(points)}
+      options={sizePickerOptions(points)}
+      fallback={0}
       data-slot="size-picker"
-      {...pass(
-        props,
-        (v) => Number(v ?? 0) as SizeLevel,
-        (v) => String(v),
-      )}
+      {...props}
     />
   );
 }
@@ -213,8 +277,7 @@ export interface QuarterPickerProps extends PickerBase<string | null> {
   clearable?: boolean;
 }
 
-/** The four quarters of each year, `2026-Q4`, with the months as hint. */
-export const quarterOptions = (years: ReadonlyArray<number>): SelectMenuOption[] =>
+const quarterPickerOptions = (years: ReadonlyArray<number>): OptionPickerOption<string | null>[] =>
   years.flatMap((y) =>
     ([1, 2, 3, 4] as const).map((q) => ({
       value: `${y}-Q${q}`,
@@ -224,20 +287,21 @@ export const quarterOptions = (years: ReadonlyArray<number>): SelectMenuOption[]
     })),
   );
 
-/** A quarter of a year, `2026-Q4`: the four cells mark which one. */
+/** The four quarters of each year, `2026-Q4`, with the months as hint. */
+export const quarterOptions = (years: ReadonlyArray<number>): SelectMenuOption[] =>
+  quarterPickerOptions(years).map((o) => ({ ...o, value: optionKey(o.value) }));
+
+/** A quarter of a year, `2026-Q4`: the four cells mark which one. A preset of `OptionPicker`. */
 export function QuarterPicker({ years, clearable, ...props }: QuarterPickerProps) {
-  const options = quarterOptions(years);
+  const options = quarterPickerOptions(years);
   return (
-    <SelectMenu
+    <OptionPicker
       label="Quarter"
       placeholder="Quarter"
-      options={clearable ? [{ value: "_", label: "No quarter" }, ...options] : options}
+      options={clearable ? [{ value: null, label: "No quarter" }, ...options] : options}
+      fallback={null}
       data-slot="quarter-picker"
-      {...pass(
-        props,
-        (v) => (v === "_" ? null : v),
-        (v) => v ?? "_",
-      )}
+      {...props}
     />
   );
 }

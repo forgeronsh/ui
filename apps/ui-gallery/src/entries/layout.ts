@@ -1,4 +1,4 @@
-/* The layout primitives (UI-39): Stack, Inline, Grid, Panel, Section, ListRow and Text. */
+/* The layout primitives (UI-39): Stack, Inline, Grid, Panel, Section, ListRow, Text and OptionPicker. */
 import type { Atom, PropRow } from "../types";
 
 const className: PropRow = { name: "className", type: "string", description: "Extra classes." };
@@ -145,6 +145,43 @@ export const entries: ReadonlyArray<Atom> = [
         description: "The tag drawn.",
       },
       asChild,
+      className,
+    ],
+  },
+  {
+    slug: "option-picker",
+    name: "Option picker",
+    summary:
+      "A value with a mark, chosen in a list: the base of the priority, size and quarter pickers, which are its presets.",
+    imports: ["OptionPicker", "type OptionPickerOption", "type OptionPickerProps"],
+    props: [
+      { name: "label", type: "string", description: "What the picker is called." },
+      {
+        name: "options",
+        type: "{ value, label, glyph?, hint? }[]",
+        description: "The options. `value` is a string, a number or `null`.",
+      },
+      { name: "value / defaultValue", type: "T", description: "Controlled or not." },
+      { name: "onChange", type: "(value: T) => void", description: "On each choice." },
+      {
+        name: "variant",
+        type: '"chip" | "field"',
+        default: '"chip"',
+        description: "A record's property, or a form control.",
+      },
+      {
+        name: "markOnly",
+        type: "boolean",
+        description: "The mark alone in the chip, for dense rows.",
+      },
+      { name: "numbered", type: "boolean", description: "Digits before the options choose them." },
+      { name: "placeholder", type: "string", description: "Drawn while no option matches." },
+      {
+        name: "fallback",
+        type: "T",
+        description:
+          "What onChange reports when the list reports nothing. Default: the first option.",
+      },
       className,
     ],
   },

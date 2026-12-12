@@ -166,6 +166,7 @@ export { PriorityGlyph, QuarterGlyph, SizeGlyph, StatusGlyph } from "./glyphs";
 export type { GlyphProps, PriorityLevel, SizeLevel, StatusKind } from "./glyphs";
 export {
   LabelPicker,
+  OptionPicker,
   PersonPicker,
   PRIORITY_NAMES,
   PriorityPicker,
@@ -178,6 +179,8 @@ export {
 export type {
   LabelOption,
   LabelPickerProps,
+  OptionPickerOption,
+  OptionPickerProps,
   Person,
   PersonPickerProps,
   PriorityPickerProps,
