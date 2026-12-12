@@ -11,6 +11,7 @@ import { entries as filteringBlocks } from "./entries/filtering";
 import { entries as formsBlocks } from "./entries/forms";
 import { entries as hookEntries } from "./entries/hooks";
 import { entries as iconPickerEntries } from "./entries/icon-picker";
+import { entries as layoutEntries } from "./entries/layout";
 import { entries as listBlocks } from "./entries/lists";
 import { entries as navigationBlocks } from "./entries/navigation";
 import { entries as recordBlocks } from "./entries/record";
@@ -1088,6 +1089,7 @@ const SELECTION_BAR = "selection-bar";
  */
 export const atoms: ReadonlyArray<Atom> = [
   ...coreAtoms,
+  ...layoutEntries,
   ...dataBlocks,
   ...driveBlocks.filter((b) => b.slug === SELECTION_BAR),
 ];
