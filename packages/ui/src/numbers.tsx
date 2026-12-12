@@ -46,7 +46,7 @@ export function parseNumber(input: string, locale?: string): number | null {
   if (decimal !== "." && group !== "." && !text.includes(decimal))
     text = text.replace(".", decimal);
   text = text.split(group).join("").replace(decimal, ".").replace(/−/g, "-");
-  if (!/^-?\d*\.?\d*$/.test(text) || !/\d/.test(text)) return null;
+  if (!/^-?\d*(?:\.\d*)?$/.test(text) || !/\d/.test(text)) return null;
   const n = Number(text);
   return Number.isFinite(n) ? n : null;
 }

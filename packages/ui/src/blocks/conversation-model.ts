@@ -239,7 +239,7 @@ export type ConversationInline =
   | { kind: "mention"; char: string; label: string; id: string };
 
 const INLINE =
-  /(?<mention>([@#])\[(?<mlabel>[^\]]+)\]\((?<mid>[^)\s]+)\))|(?<code>`(?<ctext>[^`\n]+)`)|(?<bold>\*\*(?<btext>[^*\n]+?)\*\*)|(?<italic>(?<![*\w])\*(?<itext>[^*\n]+?)\*(?![*\w]))|(?<link>https?:\/\/[^\s<>]+)/g;
+  /(?<mention>([@#])\[(?<mlabel>[^\]]{1,256})\]\((?<mid>[^)\s]{1,256})\))|(?<code>`(?<ctext>[^`\n]+)`)|(?<bold>\*\*(?<btext>[^*\n]+?)\*\*)|(?<italic>(?<![*\w])\*(?<itext>[^*\n]+?)\*(?![*\w]))|(?<link>https?:\/\/[^\s<>]+)/g;
 
 /** Splits message text into plain runs, bold, italic, code, links and mentions. No HTML is read. */
 export function parseConversationInline(text: string): ConversationInline[] {
@@ -257,7 +257,9 @@ export function parseConversationInline(text: string): ConversationInline[] {
     else if (g.italic) out.push({ kind: "italic", children: parseConversationInline(g.itext!) });
     else if (g.link) {
       // Punctuation that ends a sentence is not part of the address.
-      const href = g.link.replace(/[.,;:!?)\]]+$/, "");
+      let end = g.link.length;
+      while (end > 0 && ".,;:!?)]".includes(g.link[end - 1]!)) end--;
+      const href = g.link.slice(0, end);
       length = href.length;
       out.push({ kind: "link", href, text: href });
     }
@@ -357,6 +359,19 @@ export function isEmailAddress(value: string): boolean {
   return EMAIL.test(value.trim());
 }
 
+/** `Name <address>` or `"Name" <address>`, read without a backtracking pattern. */
+function parseNamedRecipient(piece: string): { address: string; name: string | undefined } | null {
+  if (!piece.endsWith(">")) return null;
+  const lt = piece.indexOf("<");
+  const address = piece.slice(lt + 1, -1);
+  if (lt < 0 || address === "" || address.includes(">")) return null;
+  let name = piece.slice(0, lt).trimEnd();
+  if (name.endsWith('"')) name = name.slice(0, -1);
+  if (name.startsWith('"')) name = name.slice(1);
+  if (name.includes('"')) return null;
+  return { address: address.trim(), name: name.trim() || undefined };
+}
+
 export interface ParsedRecipient {
   /** The address as written, or what could not be read as one. */
   value: string;
@@ -381,8 +396,8 @@ export function parseRecipientText(text: string): ParsedRecipient[] {
   for (const chunk of text.split(/[,;\n]+/)) {
     const piece = chunk.trim();
     if (!piece) continue;
-    const named = /^"?([^"<]*?)"?\s*<([^>]+)>$/.exec(piece);
-    if (named) push(named[2]!.trim(), named[1]!.trim() || undefined);
+    const named = parseNamedRecipient(piece);
+    if (named) push(named.address, named.name);
     else for (const word of piece.split(/\s+/)) push(word.replace(/^<|>$/g, ""));
   }
   return out;
