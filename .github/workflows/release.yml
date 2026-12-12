@@ -113,10 +113,9 @@ jobs:
           [ "$(printf '%s\n11.5.1\n' "$v" | sort -V | head -n 1)" = "11.5.1" ] \
             || { echo "::error::npm $v is older than 11.5.1, which trusted publishing needs: raise node in .prototools"; exit 1; }
       - name: Build and check
-        env:
-          PACKAGE: ${{ inputs.package }}
         run: |
-          bun x moon run "$PACKAGE:build"
+          # publint checks the four packages as packed, so the four are built.
+          for dir in font icons shaders ui; do (cd "packages/$dir" && bun x tsdown); done
           bun scripts/publint.ts
       - name: Stage
         env:
@@ -174,15 +173,14 @@ jobs:
           PACKAGE: ${{ inputs.package }}
         run: |
           if [ "$PACKAGE" = "ui" ]; then
-            echo "project=ui-gallery" >> "$GITHUB_OUTPUT"; echo "dir=apps/ui-gallery" >> "$GITHUB_OUTPUT"
+            echo "dir=apps/ui-gallery" >> "$GITHUB_OUTPUT"
           else
-            echo "project=font-site" >> "$GITHUB_OUTPUT"; echo "dir=apps/font" >> "$GITHUB_OUTPUT"
+            echo "dir=apps/font" >> "$GITHUB_OUTPUT"
           fi
       # The build sees no secret.
       - name: Build the site
-        env:
-          PROJECT: ${{ steps.site.outputs.project }}
-        run: bun x moon run "$PROJECT:build"
+        working-directory: ${{ steps.site.outputs.dir }}
+        run: bun run build
       - name: Deploy to production
         working-directory: ${{ steps.site.outputs.dir }}
         env:

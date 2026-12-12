@@ -48,11 +48,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Build
-        env:
-          SITE: ${{ matrix.site }}
-        run: |
-          project="$SITE"; [ "$SITE" = "font" ] && project="font-site"
-          bun x moon run "$project:build"
+        working-directory: apps/${{ matrix.site }}
+        run: bun run build
+
       - name: Upload the version
         id: upload
         working-directory: apps/${{ matrix.site }}
