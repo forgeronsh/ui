@@ -4,4 +4,8 @@
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./dist" },
   "routes": [{ "pattern": "ui.forgeron.sh", "custom_domain": true }],
+  // Production is ui.forgeron.sh (a release of @forgeron/ui). A pull request uploads a version
+  // that is not deployed and answers on its own https://<prefix>-forgeron-ui.<account>.workers.dev.
+  "workers_dev": false,
+  "preview_urls": true,
 }

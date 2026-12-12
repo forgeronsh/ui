@@ -1,8 +1,13 @@
 {
   "name": "@forgeron/font",
   "version": "0.0.0",
-  "private": true,
+  "homepage": "https://github.com/forgeronsh/ui/tree/main/packages/font",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/forgeronsh/ui.git",
+    "directory": "packages/font"
+  },
   "files": [
     "dist"
   ],
@@ -17,7 +22,8 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       }
-    }
+    },
+    "access": "public"
   },
   "devDependencies": {
     "@ui/tsconfig": "workspace:*"
