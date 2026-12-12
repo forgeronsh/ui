@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BASE_ITEM, THEME_ITEM } from "./build";
-import { groupOf } from "../../registry";
+import { MERGED, MERGES } from "../../merges";
+import { atoms, blocks, groupOf } from "../../registry";
 import { buildFor, entries, fonts, registryFor, sources } from "./registry";
 
 // Vitest hands `?raw` CSS and `?inline` fonts over empty: read them from the disk here.
@@ -85,5 +86,25 @@ describe("the shadcn registry of the gallery", () => {
       expect([slug, groupOf(slug)]).toEqual([slug, "Atoms"]);
       expect([slug, registry.items.get(slug)?.type]).toEqual([slug, "registry:ui"]);
     }
+  });
+
+  it("has no entry for the 15 merged presets, and their parents install them (UI-39)", () => {
+    expect(MERGED.size).toBe(15);
+    for (const slug of MERGED) {
+      expect([slug, registry.items.has(slug)]).toEqual([slug, false]);
+    }
+    for (const [parent, children] of Object.entries(MERGES)) {
+      const entry = [...atoms, ...blocks].find((e) => e.slug === parent)!;
+      const item = registry.items.get(parent)!;
+      expect([parent, item !== undefined]).toEqual([parent, true]);
+      expect(entry.presets?.map((p) => p.slug)).toEqual(children);
+      for (const child of entry.presets ?? []) {
+        for (const name of child.imports) expect(entry.imports).toContain(name);
+      }
+    }
+    // IconButton is defined in identity.tsx: the button's item carries it with the button itself.
+    expect(registry.items.get("button")!.files!.map((f) => f.target)).toContain(
+      "components/forgeron/identity.tsx",
+    );
   });
 });
