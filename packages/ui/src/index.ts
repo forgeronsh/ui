@@ -315,3 +315,6 @@ export * from "./parts-collection";
 export * from "./parts-sortable";
 export { Grid, Inline, Panel, PanelBody, Section, SectionBody, Stack } from "./layout";
 export type { GridProps, InlineProps, LayoutGap, PanelProps, StackProps } from "./layout";
+export { ListRow, ListRowLeading, ListRowMeta, ListRowTitle, ListRowTrailing } from "./list-row";
+export { Text } from "./text";
+export type { TextProps, TextScale } from "./text";
