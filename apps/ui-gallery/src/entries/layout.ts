@@ -1,4 +1,4 @@
-/* The layout primitives (UI-39): Stack, Inline, Grid, Panel, Section. */
+/* The layout primitives (UI-39): Stack, Inline, Grid, Panel, Section, ListRow and Text. */
 import type { Atom, PropRow } from "../types";
 
 const className: PropRow = { name: "className", type: "string", description: "Extra classes." };
@@ -102,5 +102,50 @@ export const entries: ReadonlyArray<Atom> = [
       "A page section: its head (SectionHead), its band (SectionBand) and its body (SectionBody), one under the other.",
     imports: ["Section", "SectionBody", "SectionHead", "SectionBand"],
     props: [asChild, className],
+  },
+  {
+    slug: "list-row",
+    name: "List row",
+    summary:
+      "The row of every list: a leading mark, a title that takes the room, a quiet meta and a trailing part, on one height. With asChild it is a link or a button.",
+    imports: ["ListRow", "ListRowLeading", "ListRowTitle", "ListRowMeta", "ListRowTrailing"],
+    props: [
+      {
+        name: "ListRowLeading",
+        type: "span",
+        description: "An icon, an avatar, a status mark.",
+      },
+      {
+        name: "ListRowTitle",
+        type: "span",
+        description: "The main text, one line cut with an ellipsis.",
+      },
+      { name: "ListRowMeta", type: "span", description: "A date, an owner, a count." },
+      { name: "ListRowTrailing", type: "span", description: "A badge, a button, a switch." },
+      asChild,
+      className,
+    ],
+  },
+  {
+    slug: "text",
+    name: "Text",
+    summary: "The type scale as a primitive: a step of the scale on the tag that fits.",
+    imports: ["Text", "type TextProps", "type TextScale"],
+    props: [
+      {
+        name: "scale",
+        type: '"pixel-hero" | "pixel-h2" | "pixel-h3" | "title-1" | "title-2" | "title-3" | "lead" | "body" | "small" | "caption" | "code" | "code-inline" | "eyebrow" | "bit"',
+        default: '"body"',
+        description: "The step: the `text-*` class of the same name in the tokens.",
+      },
+      {
+        name: "as",
+        type: '"span" | "p" | "div" | "strong" | "em" | "code" | "h1" to "h6"',
+        default: '"span"',
+        description: "The tag drawn.",
+      },
+      asChild,
+      className,
+    ],
   },
 ];
