@@ -207,7 +207,6 @@ export * from "./blocks/navigation";
 export * from "./blocks/views";
 export * from "./blocks/marketing";
 export * from "./blocks/drive";
-export * from "./blocks/automation";
 export * from "./blocks/time";
 export * from "./blocks/approval";
 export * from "./blocks/dashboard";
@@ -281,7 +280,6 @@ export { Toolbar, ToolbarButton, ToolbarGroup, ToolbarLink, ToolbarSeparator } f
 export type { ToolbarButtonProps, ToolbarLinkProps, ToolbarProps } from "./toolbar";
 export { Banner } from "./banner";
 export type { BannerProps } from "./banner";
-export * from "./blocks/forms";
 export * from "./blocks/admin";
 export * from "./blocks/editor";
 export * from "./blocks/structure";
@@ -321,3 +319,30 @@ export type { GridProps, InlineProps, LayoutGap, PanelProps, StackProps } from "
 export { ListRow, ListRowLeading, ListRowMeta, ListRowTitle, ListRowTrailing } from "./list-row";
 export { Text } from "./text";
 export type { TextProps, TextScale } from "./text";
+// Exported through the automation and forms blocks before UI-48 cut them; they belong to these modules.
+export {
+  findTokens,
+  getPath,
+  insertToken,
+  resolveTemplate,
+  tokenOf,
+  tokenQueryAt,
+  variablesFromSample,
+} from "./template-model";
+export type { TokenRange, VariableField, VariableSource } from "./template-model";
+export {
+  describeCondition,
+  evaluateCondition,
+  isConditionGroup,
+  OPERATOR_LABELS,
+  OPERATORS_BY_TYPE,
+  operatorTakesValue,
+} from "./condition-model";
+export type {
+  ConditionField,
+  ConditionFieldType,
+  ConditionGroup,
+  ConditionOperator,
+  ConditionRule,
+} from "./condition-model";
+export type { FormAddress } from "./address-field";

@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
 // The blocks that pick from a filtered list: all of them are built on the Combobox parts.
-import { Clock01Icon, Mail01Icon, Message01Icon } from "@forgeron/icons";
 import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { RecipientInput, StepPicker } from "../index";
+import { RecipientInput } from "../index";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -35,32 +34,6 @@ const typeIn = (el: HTMLInputElement, value: string) =>
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(el, value);
     el.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText" }));
   });
-
-describe("StepPicker on the combobox", () => {
-  const steps = [
-    { id: "schedule", label: "Schedule", icon: Clock01Icon, group: "trigger", tag: "cron" },
-    { id: "mail", label: "Send mail", app: "Mail", icon: Mail01Icon, group: "apps" },
-    { id: "chat", label: "Post message", app: "Chat", icon: Message01Icon, group: "apps" },
-  ];
-  it("groups the steps under their heading and narrows them by category", async () => {
-    const onPick = vi.fn<(id: string) => void>();
-    const el = await mount(h(StepPicker, { options: steps, onPick }));
-    expect([...el.querySelectorAll(".fg-spick-group")].map((g) => g.textContent)).toEqual([
-      "trigger",
-      "apps",
-    ]);
-    expect(el.querySelector(".fg-spick-tag")?.textContent).toBe("cron");
-    await click([...el.querySelectorAll(".fg-spick-cat")].find((b) => b.textContent === "apps"));
-    expect(el.querySelectorAll('[role="option"]')).toHaveLength(2);
-    await click(el.querySelectorAll('[role="option"]')[1]);
-    expect(onPick).toHaveBeenLastCalledWith("chat");
-  });
-  it("says so when nothing matches", async () => {
-    const el = await mount(h(StepPicker, { options: steps, onPick: () => {}, empty: "Nothing" }));
-    await typeIn(el.querySelector("input")!, "zzz");
-    expect(el.querySelector(".fg-spick-empty")?.textContent).toBe("Nothing");
-  });
-});
 
 describe("RecipientInput on the combobox", () => {
   const input = (el: HTMLElement) => el.querySelector<HTMLInputElement>("input")!;

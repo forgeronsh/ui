@@ -14,52 +14,28 @@ import {
   ApprovalChainStep,
   ApprovalChainSteps,
   ApprovalChainTitle,
-  boxAt,
   chainProgress,
   chainStatus,
-  clampPage,
-  clampZoom,
   dataUrlToBlob,
-  DocumentViewer,
-  DocumentViewerMain,
-  DocumentViewerPages,
-  DocumentViewerPager,
-  DocumentViewerToolbar,
-  FieldPlacer,
-  FieldPlacerList,
-  FieldPlacerPanel,
-  FieldPlacerStage,
-  fitScale,
   formatStamp,
-  hashPrefix,
   isOverdue,
   moveById,
   moveItem,
-  nudgeField,
   ParticipantList,
   ParticipantListItem,
   ParticipantListLive,
   ParticipantListRows,
   ParticipantListWho,
-  participantsWithoutField,
   removeParticipant,
-  resizeField,
   resolveChain,
-  SealBadge,
-  SealBadgeFacts,
-  SealBadgeMark,
-  SealBadgeWho,
   SignaturePad,
   smoothStroke,
   stepStatus,
-  stepZoom,
   strokesBounds,
   strokesPath,
   strokesSvgDataUrl,
   type ApprovalParticipant,
   type ApprovalStep,
-  type DocumentPage,
-  type PlacedField,
 } from "../index";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -102,12 +78,6 @@ const p = (id: string, status?: ApprovalParticipant["status"]): ApprovalParticip
   ...(status ? { status } : {}),
 });
 const people = [p("a"), p("b"), p("c")];
-const pages: DocumentPage[] = [1, 2, 3].map((n) => ({
-  id: `p${n}`,
-  src: `data:image/gif;base64,R0lGODlhAQABAAAAACw=#${n}`,
-  width: 600,
-  height: 800,
-}));
 
 describe("chain model", () => {
   it("resolves a sequential step one person at a time", () => {
@@ -157,34 +127,9 @@ describe("chain model", () => {
     expect(moveById(people, "c", -1).map((x) => x.id)).toEqual(["a", "c", "b"]);
   });
 
-  it("writes stamps and hashes", () => {
+  it("writes stamps", () => {
     expect(formatStamp("2026-11-19T14:32:10Z")).toBe("2026-11-19 14:32 UTC");
     expect(formatStamp("2026-11-19")).toBe("2026-11-19");
-    expect(hashPrefix("A3F91C07ffee", 8)).toBe("A3F9 1C07");
-  });
-});
-
-describe("field model", () => {
-  it("keeps boxes on the page", () => {
-    const b = boxAt("signature", 0.99, 0.99);
-    expect(b.x + b.w).toBeLessThanOrEqual(1);
-    expect(b.y + b.h).toBeLessThanOrEqual(1);
-    const f = {
-      id: "f",
-      type: "text",
-      page: 1,
-      participantId: "a",
-      ...boxAt("text", 0.5, 0.5),
-    } as const;
-    expect(nudgeField(f, -2, 0).x).toBe(0);
-    expect(resizeField(f, -1, -1).w).toBeGreaterThanOrEqual(0.02);
-  });
-
-  it("names the people without a signature box", () => {
-    const fields: PlacedField[] = [
-      { id: "f", type: "signature", page: 1, x: 0, y: 0, w: 0.2, h: 0.1, participantId: "a" },
-    ];
-    expect(participantsWithoutField(fields, people).map((x) => x.id)).toEqual(["b", "c"]);
   });
 });
 
@@ -227,19 +172,6 @@ describe("signature model", () => {
     expect(url.startsWith("data:image/svg+xml")).toBe(true);
     expect(dataUrlToBlob(url).type).toBe("image/svg+xml");
     expect(dataUrlToBlob("data:image/png;base64,AAEC").size).toBe(3);
-  });
-});
-
-describe("viewer model", () => {
-  it("clamps and steps the zoom", () => {
-    expect(clampZoom(10)).toBe(50);
-    expect(clampZoom(999)).toBe(300);
-    expect(stepZoom(100, 1)).toBe(125);
-    expect(stepZoom(100, -1)).toBe(75);
-    expect(stepZoom(300, 1)).toBe(300);
-    expect(fitScale(664, 600)).toBe(1);
-    expect(clampPage(9, 3)).toBe(3);
-    expect(clampPage(0, 3)).toBe(1);
   });
 });
 
@@ -366,26 +298,6 @@ describe("ApprovalChain", () => {
   });
 });
 
-describe("SealBadge", () => {
-  it("states who, when, how and the hash prefix", () => {
-    const out = html(
-      h(SealBadge, {
-        action: "Signed",
-        who: "Léa Martin",
-        at: "2026-11-19T14:32:10Z",
-        method: "Email code",
-        hash: "a3f91c07deadbeef",
-      }),
-    );
-    expect(out).toContain("Signed by Léa Martin, 2026-11-19 14:32 UTC, Verified");
-    expect(out).toContain("a3f9 1c07");
-    expect(out).toContain("Email code");
-    expect(
-      html(h(SealBadge, { who: "X", at: "2026-11-19", state: "revoked", compact: true })),
-    ).toContain("Revoked");
-  });
-});
-
 describe("SignaturePad", () => {
   it("types a name into an image and clears it", async () => {
     const onChange = vi.fn<(value: any) => void>();
@@ -422,186 +334,7 @@ describe("SignaturePad", () => {
   });
 });
 
-describe("DocumentViewer", () => {
-  it("changes page with the buttons and the keys, and zooms", async () => {
-    const onPage = vi.fn<(value: any) => void>();
-    const onZoom = vi.fn<(value: any) => void>();
-    const root = await mount(
-      h(DocumentViewer, { label: "Contract", pages, onPageChange: onPage, onZoomChange: onZoom }),
-    );
-    expect(root.querySelectorAll("[data-page]")).toHaveLength(3);
-    expect(root.querySelectorAll(".fg-doc-thumb")).toHaveLength(3);
-    const next = root.querySelector<HTMLElement>("[aria-label='Next page']")!;
-    await click(next);
-    expect(onPage).toHaveBeenLastCalledWith(2);
-    const scroller = root.querySelector<HTMLElement>(".fg-doc-scroll")!;
-    await key(scroller, "End");
-    expect(onPage).toHaveBeenLastCalledWith(3);
-    await key(scroller, "+");
-    expect(onZoom).toHaveBeenLastCalledWith(125);
-    await key(scroller, "0");
-    expect(root.querySelector<HTMLSelectElement>("select")!.value).toBe("fit");
-  });
-
-  it("draws an overlay on each page and searches through the callback", async () => {
-    const onSearch = vi.fn<(q: string) => Promise<{ page: number }[]>>(async () => [
-      { page: 2 },
-      { page: 3 },
-    ]);
-    const onPage = vi.fn<(value: any) => void>();
-    const root = await mount(
-      h(DocumentViewer, {
-        label: "Contract",
-        pages,
-        thumbnails: false,
-        onSearch,
-        onPageChange: onPage,
-        overlay: (i) => h("i", { className: "mark" }, `p${i.number}`),
-      }),
-    );
-    expect([...root.querySelectorAll(".mark")].map((m) => m.textContent)).toEqual([
-      "p1",
-      "p2",
-      "p3",
-    ]);
-    expect(root.querySelector(".fg-doc-thumbs")).toBeNull();
-    const input = root.querySelector<HTMLInputElement>(
-      "input[type=text], .fg-doc-search input:not(.x)",
-    )!;
-    await act(async () => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(
-        input,
-        "term",
-      );
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-    });
-    await act(async () => {
-      root
-        .querySelector("form")!
-        .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
-    });
-    expect(onSearch).toHaveBeenCalledWith("term");
-    expect(onPage).toHaveBeenLastCalledWith(2);
-    expect(root.querySelector(".fg-doc-hits")!.textContent).toBe("1 of 2");
-  });
-});
-
-describe("FieldPlacer", () => {
-  const field: PlacedField = {
-    id: "f1",
-    type: "signature",
-    page: 1,
-    x: 0.2,
-    y: 0.2,
-    w: 0.28,
-    h: 0.06,
-    participantId: "a",
-  };
-
-  it("places a box on the page in view from the keyboard-reachable button", async () => {
-    const onChange = vi.fn<(value: any) => void>();
-    const root = await mount(
-      h(FieldPlacer, {
-        label: "Fields",
-        pages,
-        participants: people,
-        onChange,
-        viewer: { height: 300 },
-      }),
-    );
-    const place = [...root.querySelectorAll("button")].find((b) =>
-      b.textContent?.startsWith("Place on page"),
-    )!;
-    await click(place);
-    const added = onChange.mock.calls[0]![0] as PlacedField[];
-    expect(added).toHaveLength(1);
-    expect(added[0]).toMatchObject({ type: "signature", page: 1, participantId: "a" });
-    expect(root.querySelector("[role=status]:last-of-type")).not.toBeNull();
-  });
-
-  it("nudges, resizes and deletes a focused box with the keys", async () => {
-    const onChange = vi.fn<(value: any) => void>();
-    const root = await mount(
-      h(FieldPlacer, {
-        label: "Fields",
-        pages,
-        participants: people,
-        defaultValue: [field],
-        onChange,
-      }),
-    );
-    const box = root.querySelector<HTMLElement>(".fg-fp-box")!;
-    expect(box.getAttribute("aria-label")).toContain("Signature for A");
-    await key(box, "ArrowRight");
-    expect((onChange.mock.calls.at(-1)![0] as PlacedField[])[0]!.x).toBeCloseTo(0.205);
-    await key(box, "ArrowDown", { shiftKey: true });
-    expect((onChange.mock.calls.at(-1)![0] as PlacedField[])[0]!.y).toBeCloseTo(0.22);
-    await key(box, "ArrowRight", { altKey: true });
-    expect((onChange.mock.calls.at(-1)![0] as PlacedField[])[0]!.w).toBeCloseTo(0.285);
-    await key(box, "Delete");
-    expect(onChange.mock.calls.at(-1)![0]).toEqual([]);
-    expect(root.querySelector(".fg-fp-box")).toBeNull();
-  });
-
-  it("reassigns a box from the list and lists it", async () => {
-    const onChange = vi.fn<(value: any) => void>();
-    const root = await mount(
-      h(FieldPlacer, {
-        label: "Fields",
-        pages,
-        participants: people,
-        defaultValue: [field],
-        onChange,
-      }),
-    );
-    expect(root.querySelector(".fg-fp-list")!.textContent).toContain("A · p. 1");
-    const select = root.querySelector<HTMLSelectElement>(".fg-fp-item select")!;
-    await act(async () => {
-      select.value = "b";
-      select.dispatchEvent(new Event("change", { bubbles: true }));
-    });
-    expect((onChange.mock.calls.at(-1)![0] as PlacedField[])[0]!.participantId).toBe("b");
-  });
-
-  it("only looks when read-only", async () => {
-    const root = await mount(
-      h(FieldPlacer, {
-        label: "Fields",
-        pages,
-        participants: people,
-        defaultValue: [field],
-        readOnly: true,
-      }),
-    );
-    expect(root.querySelector(".fg-fp-types")).toBeNull();
-    await key(root.querySelector<HTMLElement>(".fg-fp-box")!, "Delete");
-    expect(root.querySelector(".fg-fp-box")).not.toBeNull();
-  });
-});
-
 describe("parts form", () => {
-  it("SealBadge takes its parts, and keeps trailing children in the shorthand", async () => {
-    const parts = await mount(
-      h(
-        SealBadge,
-        { who: "Léa", at: "2026-11-19T14:32:10Z", hash: "abcdef0123456789", className: "mine" },
-        h(SealBadgeMark),
-        h(SealBadgeWho),
-        h(SealBadgeFacts),
-      ),
-    );
-    expect(parts.querySelector("figure")?.classList.contains("mine")).toBe(true);
-    expect(parts.querySelector('[data-slot="seal-badge-who"]')?.textContent).toContain("Léa");
-    expect(parts.querySelector('[data-slot="seal-badge-facts"] code')?.textContent).toBe(
-      "abcd ef01",
-    );
-    expect(parts.querySelector('[data-slot="seal-badge-top"]')).toBeNull();
-    const shorthand = await mount(
-      h(SealBadge, { who: "Léa", at: "2026-11-19T14:32:10Z" }, h("a", { href: "#proof" }, "Proof")),
-    );
-    expect(shorthand.querySelector('[data-slot="seal-badge-body"] a')?.textContent).toBe("Proof");
-  });
-
   it("ParticipantList composes its rows and keeps the sortable list props", async () => {
     const el = await mount(
       h(
@@ -647,35 +380,5 @@ describe("parts form", () => {
     expect(el.querySelector('[data-slot="approval-chain-title"]')?.textContent).toBe("Step 1");
     expect(el.querySelector('[data-slot="approval-chain-header"]')).not.toBeNull();
     expect(el.querySelector('[data-slot="approval-audit-item"]')?.textContent).toContain("Léa");
-  });
-
-  it("DocumentViewer and FieldPlacer compose from parts", async () => {
-    const el = await mount(
-      h(
-        "div",
-        null,
-        h(
-          DocumentViewer,
-          { label: "Doc", pages },
-          h(DocumentViewerToolbar, null, h(DocumentViewerPager)),
-          h(DocumentViewerMain, null, h(DocumentViewerPages)),
-        ),
-        h(
-          FieldPlacer,
-          { label: "Fields", pages, participants: people, defaultValue: [] },
-          h(FieldPlacerStage),
-          h(FieldPlacerPanel, null, h(FieldPlacerList)),
-        ),
-      ),
-    );
-    expect(el.querySelector('[data-slot="document-viewer-toolbar"]')?.getAttribute("role")).toBe(
-      "toolbar",
-    );
-    expect(el.querySelectorAll('[data-slot="document-viewer-page"]').length).toBeGreaterThanOrEqual(
-      3,
-    );
-    expect(el.querySelector('[data-slot="field-placer-panel"]')?.textContent).toContain(
-      "No box yet.",
-    );
   });
 });

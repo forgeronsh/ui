@@ -1,6 +1,5 @@
 import { entries as adminBlocks } from "./entries/admin";
 import { entries as approvalBlocks } from "./entries/approval";
-import { entries as automationBlocks } from "./entries/automation";
 import { entries as conversationBlocks } from "./entries/conversation";
 import { entries as dashboardBlocks } from "./entries/dashboard";
 import { entries as dataBlocks } from "./entries/data";
@@ -8,7 +7,6 @@ import { entries as driveBlocks } from "./entries/drive";
 import { entries as editorBlocks } from "./entries/editor";
 import { entries as fieldEntries } from "./entries/fields";
 import { entries as filteringBlocks } from "./entries/filtering";
-import { entries as formsBlocks } from "./entries/forms";
 import { entries as hookEntries } from "./entries/hooks";
 import { entries as iconPickerEntries } from "./entries/icon-picker";
 import { entries as layoutEntries } from "./entries/layout";
@@ -1106,12 +1104,9 @@ const allBlocks: ReadonlyArray<Atom> = [
   ...recordsBlocks,
   ...navigationBlocks,
   ...driveBlocks.filter((b) => b.slug !== SELECTION_BAR),
-  ...automationBlocks,
   ...timeBlocks,
   ...conversationBlocks,
-  ...approvalBlocks,
   ...dashboardBlocks,
-  ...formsBlocks,
   ...editorBlocks,
   ...adminBlocks,
   ...structureBlocks,
@@ -1134,7 +1129,7 @@ export const charts: ReadonlyArray<Atom> = chartEntries;
  * Served under `/r/incubating/`; one leaves when a product imports it (then it is a pattern) or at its
  * review date (then it is archived).
  */
-export const incubating: ReadonlyArray<Atom> = [];
+export const incubating: ReadonlyArray<Atom> = [...approvalBlocks];
 
 export const groupOf = (slug: string): "Atoms" | "Blocks" | "Incubating" | "Hooks" | "Charts" =>
   incubating.some((b) => b.slug === slug)
