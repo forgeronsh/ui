@@ -12,7 +12,6 @@ import {
 import {
   Button,
   buildMenu,
-  CalendarView,
   CommandPalette,
   DEFAULT_LAYOUTS,
   DisplayLayouts,
@@ -129,7 +128,6 @@ const LAYOUTS: DisplayLayout[] = [
   { ...DEFAULT_LAYOUTS[0]!, kbd: "shift+l" },
   { ...DEFAULT_LAYOUTS[1]!, kbd: "shift+b" },
   { ...MORE_LAYOUTS.timeline, kbd: "shift+t" },
-  { ...MORE_LAYOUTS.calendar, kbd: "shift+c" },
 ];
 
 const fields: FilterField[] = [
@@ -182,7 +180,7 @@ const DEFAULTS: DisplayOptions = {
 /* ------------------------------------------------------------------ the screen */
 
 export default function ListViewReference() {
-  // The records live in state, so a date moved on the timeline or the calendar sticks.
+  // The records live in state, so a date moved on the timeline sticks.
   const [items, setItems] = useState(issues);
   const view = useListView(items, spec, { defaultDisplay: DEFAULTS });
   const patch = (id: string, change: Partial<Issue>) =>
@@ -283,13 +281,6 @@ export default function ListViewReference() {
           if (end) change.due = end;
           patch(id, change);
         }}
-      />
-    ),
-    calendar: () => (
-      <CalendarView
-        records={view.records}
-        today={TODAY}
-        onChange={(id, due) => patch(id, { due })}
       />
     ),
   };

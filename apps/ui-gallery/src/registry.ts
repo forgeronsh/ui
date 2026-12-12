@@ -10,7 +10,6 @@ import { entries as hookEntries } from "./entries/hooks";
 import { entries as iconPickerEntries } from "./entries/icon-picker";
 import { entries as layoutEntries } from "./entries/layout";
 import { entries as listBlocks } from "./entries/lists";
-import { entries as navigationBlocks } from "./entries/navigation";
 import { entries as recordBlocks } from "./entries/record";
 import { entries as recordsBlocks } from "./entries/records";
 import { entries as movedMenus } from "./entries/primitives-menus";
@@ -27,7 +26,6 @@ import { entries as shadcnDisplay } from "./entries/shadcn-display";
 import { entries as shadcnDisclosure } from "./entries/shadcn-disclosure";
 import { entries as shadcnOverlays } from "./entries/shadcn-overlays";
 import { entries as shadcnData } from "./entries/shadcn-data";
-import { entries as timeBlocks } from "./entries/time";
 import { entries as viewBlocks } from "./entries/views";
 import { foldMerges } from "./merges";
 import type { Atom, PropRow } from "./types";
@@ -1100,9 +1098,7 @@ const allBlocks: ReadonlyArray<Atom> = [
   ...filteringBlocks,
   ...recordBlocks,
   ...recordsBlocks,
-  ...navigationBlocks,
   ...driveBlocks.filter((b) => b.slug !== SELECTION_BAR),
-  ...timeBlocks,
   ...conversationBlocks,
   ...dashboardBlocks,
   ...editorBlocks,
@@ -1116,6 +1112,7 @@ const INCUBATING: ReadonlySet<string> = new Set([
   "inline-comments",
   "widget-grid",
   "widget-frame",
+  "upload-queue",
 ]);
 
 /** The merged entries leave the lists, their parent carries them as presets (merges.ts). */

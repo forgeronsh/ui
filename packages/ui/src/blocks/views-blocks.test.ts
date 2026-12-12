@@ -1,15 +1,9 @@
 // @vitest-environment jsdom
-import { act, createElement as h, useState } from "react";
+import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  CalendarView,
-  CalendarViewBody,
-  CalendarViewNext,
-  CalendarViewTitle,
-  CalendarViewToday,
-  CalendarViewToolbar,
   Timeline,
   TimelineBar,
   TimelineLabel,
@@ -18,7 +12,6 @@ import {
   TimelineScroller,
   TimelineToolbar,
   TimelineTrack,
-  calendarDays,
   projectFields,
   timelinePlace,
   timelineRange,
@@ -209,155 +202,12 @@ describe("Timeline", () => {
   });
 });
 
-const tasks: Project[] = [
-  { id: "a", name: "Count pallets", due: "2026-11-18" },
-  { id: "b", name: "Print labels", due: "2026-11-18" },
-  { id: "c", name: "Call carrier", due: "2026-11-18" },
-  { id: "d", name: "Book truck", due: "2026-11-18" },
-  { id: "e", name: "Close books", due: "2026-11-18" },
-  { id: "f", name: "Pay rent", due: "2026-12-01" },
-  { id: "g", name: "No date" },
-];
-
-describe("calendarDays", () => {
-  it("keeps whole weeks of the month, Monday first, and a week", () => {
-    const nov = calendarDays(TODAY, "month");
-    expect(nov[0]).toBe("2026-10-26");
-    expect(nov).toHaveLength(42);
-    const feb = calendarDays("2027-02-10", "month");
-    expect(feb[0]).toBe("2027-02-01");
-    expect(feb).toHaveLength(28);
-    expect(calendarDays(TODAY, "week")).toEqual([
-      "2026-11-16",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-19",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-22",
-    ]);
-  });
-});
-
-describe("CalendarView", () => {
-  it("places records on their day, caps a day with +n more, marks today", () => {
-    const out = html(h(CalendarView<Project>, { records: tasks, today: TODAY }));
-    expect(out).toContain("November 2026");
-    expect(out).toMatch(/data-day="2026-11-18"[^>]*aria-current="date"/);
-    expect(out).toContain("+2 more");
-    expect(out).toContain('data-item="f"');
-    expect(out).not.toContain("No date");
-    expect(out.match(/role="gridcell"/g)).toHaveLength(42);
-    expect(out.match(/tabindex="0"/g)).toHaveLength(1);
-  });
-  it("shows every record of a day in week mode", () => {
-    const out = html(
-      h(CalendarView<Project>, { records: tasks, today: TODAY, defaultMode: "week" }),
-    );
-    expect(out).not.toContain("more");
-    expect(out.match(/data-item=/g)).toHaveLength(5);
-    expect(out).toContain("W47");
-  });
-  it("goes to the next month and back to today", async () => {
-    const onDateChange = vi.fn<(d: string) => void>();
-    const { el } = await mount(
-      h(CalendarView<Project>, { records: tasks, today: TODAY, onDateChange }),
-    );
-    await act(async () =>
-      el.querySelector<HTMLButtonElement>('[aria-label="Next month"]')!.click(),
-    );
-    expect(onDateChange).toHaveBeenLastCalledWith("2026-12-18");
-    expect(el.textContent).toContain("December 2026");
-    const todayBtn = [...el.querySelectorAll("button")].find((b) => b.textContent === "Today")!;
-    await act(async () => todayBtn.click());
-    expect(el.textContent).toContain("November 2026");
-  });
-  it("moves between days with the arrows, into a day with Enter, out with Escape", async () => {
-    const onOpen = vi.fn<(id: string) => void>();
-    const { el } = await mount(h(CalendarView<Project>, { records: tasks, today: TODAY, onOpen }));
-    const day = el.querySelector<HTMLElement>('[data-day="2026-11-18"]')!;
-    day.focus();
-    await key(day, "ArrowRight");
-    expect(document.activeElement?.getAttribute("data-day")).toBe("2026-11-19");
-    await key(document.activeElement!, "ArrowLeft");
-    await key(document.activeElement!, "Enter");
-    expect(document.activeElement?.getAttribute("data-item")).toBe("a");
-    await key(document.activeElement!, "ArrowDown");
-    expect(document.activeElement?.getAttribute("data-item")).toBe("b");
-    await act(async () => (document.activeElement as HTMLElement).click());
-    expect(onOpen).toHaveBeenCalledWith("b");
-    await key(document.activeElement!, "Escape");
-    expect(document.activeElement?.getAttribute("data-day")).toBe("2026-11-18");
-    await key(document.activeElement!, "PageDown");
-    expect(document.activeElement?.getAttribute("data-day")).toBe("2026-12-18");
-    expect(el.textContent).toContain("December 2026");
-  });
-  it("moves a record to another day with Alt and the arrows, the focus with it", async () => {
-    const onChange = vi.fn<(id: string, date: string) => void>();
-    function Owner() {
-      const [records, setRecords] = useState(tasks);
-      return h(CalendarView<Project>, {
-        records,
-        today: TODAY,
-        onChange: (id, date) => {
-          onChange(id, date);
-          setRecords((all) => all.map((r) => (r.id === id ? { ...r, due: date } : r)));
-        },
-      });
-    }
-    const { el } = await mount(h(Owner));
-    const item = el.querySelector<HTMLElement>('[data-item="f"]')!;
-    item.focus();
-    await key(item, "ArrowDown", { altKey: true });
-    expect(onChange).toHaveBeenCalledWith("f", "2026-12-08");
-    expect(el.textContent).toContain("December 2026");
-    expect(el.querySelector('[data-day="2026-12-08"] [data-item="f"]')).not.toBeNull();
-    expect(document.activeElement?.getAttribute("data-item")).toBe("f");
-  });
-  it("opens the week of a day from +n more", async () => {
-    const onModeChange = vi.fn<(m: string) => void>();
-    const { el } = await mount(
-      h(CalendarView<Project>, { records: tasks, today: TODAY, onModeChange }),
-    );
-    await act(async () => el.querySelector<HTMLButtonElement>("[data-more]")!.click());
-    expect(onModeChange).toHaveBeenCalledWith("week");
-    expect(el.querySelectorAll("[data-item]")).toHaveLength(5);
-  });
-});
-
 describe("views on the records model", () => {
   const items: ProjectItem[] = [
     { id: "a", name: "Alpha", status: "started", target: "2026-11-19", issues: 3, done: 1 },
     { id: "b", name: "Beta", status: "planned", target: "2026-11-19", issues: 1, done: 0 },
     { id: "c", name: "Gamma", status: "planned", issues: 0, done: 0 },
   ];
-  it("places a calendar item by a date field, with a status mark", () => {
-    const out = html(
-      h(CalendarView<ProjectItem>, {
-        records: items,
-        today: TODAY,
-        fields: projectFields,
-        dateField: "target",
-        labelField: "name",
-        markField: "status",
-      }),
-    );
-    expect(out.match(/data-item=/g)).toHaveLength(2);
-    expect(out).toContain("Alpha");
-    expect(out).toContain("fg-ilist-mark");
-  });
-  it("lets getDate win over the date field", () => {
-    const out = html(
-      h(CalendarView<ProjectItem>, {
-        records: items,
-        today: TODAY,
-        fields: projectFields,
-        dateField: "target",
-        getDate: () => null,
-      }),
-    );
-    expect(out).not.toContain("data-item=");
-  });
   it("sections a timeline by a field and ends bars on a date field", () => {
     const out = html(
       h(Timeline<ProjectItem>, {
@@ -376,36 +226,6 @@ describe("views on the records model", () => {
 });
 
 describe("the views blocks in parts", () => {
-  it("composes the CalendarView from its toolbar and the grid", async () => {
-    const records = [{ id: "a", title: "Ship", date: "2026-11-18" }];
-    const { el } = await mount(
-      h(
-        CalendarView<{ id: string; title: string; date: string }>,
-        { records, today: TODAY, className: "mine", "aria-label": "Plan" } as never,
-        h(
-          CalendarViewToolbar,
-          null,
-          h(CalendarViewToday),
-          h(CalendarViewNext),
-          h(CalendarViewTitle, { className: "when" }),
-        ),
-        h(CalendarViewBody, { maxPerDay: 2 }),
-      ),
-    );
-    const root = el.querySelector<HTMLElement>('[data-slot="calendar-view"]')!;
-    expect(root.classList.contains("mine")).toBe(true);
-    expect(root.getAttribute("aria-label")).toBe("Plan");
-    expect(el.querySelector(".when")?.textContent).toBe("November 2026");
-    // The previous arrow was left out.
-    expect(el.querySelector('[aria-label="Previous month"]')).toBeNull();
-    expect(el.querySelector('[data-slot="day-grid"]')).not.toBeNull();
-    expect(el.querySelector('[data-day="2026-11-18"] [data-item="a"]')).not.toBeNull();
-    await act(async () =>
-      el.querySelector<HTMLButtonElement>('[aria-label="Next month"]')!.click(),
-    );
-    expect(el.querySelector(".when")?.textContent).toBe("December 2026");
-  });
-
   it("composes the Timeline and lets a row be drawn from its parts", async () => {
     const { el } = await mount(
       h(

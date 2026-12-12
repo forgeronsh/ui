@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseRecipientText, parseConversationInline } from "./blocks/conversation-model.js";
-import { editorParseZoom } from "./blocks/editor-model.js";
-import { parseMinutes } from "./blocks/time-model.js";
 import { parseMentions, conversationPlainText } from "./composer-model.js";
+import { parseMinutes } from "./dates.js";
 import { findTokens } from "./template-model.js";
 import { parseNumber } from "./numbers.js";
 import { highlightJson } from "./json-view.js";
@@ -40,11 +39,7 @@ describe("patterns that do not backtrack", () => {
     fast(() => parseConversationInline(`https://a${".".repeat(big)}x`));
   });
 
-  it("reads zoom, minutes and numbers", () => {
-    expect(editorParseZoom("150%")).toBe(1.5);
-    expect(editorParseZoom("1,5")).toBe(0.015);
-    expect(editorParseZoom("1%%")).toBeNull();
-    expect(editorParseZoom("5.")).toBeNull();
+  it("reads minutes and numbers", () => {
     expect(parseMinutes("1h30")).toBe(90);
     expect(parseMinutes("1h 5 min")).toBe(65);
     expect(parseMinutes("2 h")).toBe(120);
@@ -52,7 +47,6 @@ describe("patterns that do not backtrack", () => {
     expect(parseNumber("-", "en")).toBeNull();
     fast(() => parseMinutes(`1h${" ".repeat(big)}x`));
     fast(() => parseNumber(`${"1".repeat(big)}x`, "en"));
-    fast(() => editorParseZoom(`${"1".repeat(big)}x`));
   });
 
   it("reads template tokens", () => {

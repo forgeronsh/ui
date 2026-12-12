@@ -203,11 +203,9 @@ export type { StepperProps } from "./stepper";
 export * from "./blocks/lists";
 export * from "./blocks/filtering";
 export * from "./blocks/record";
-export * from "./blocks/navigation";
 export * from "./blocks/views";
 export * from "./blocks/marketing";
 export * from "./blocks/drive";
-export * from "./blocks/time";
 export * from "./blocks/approval";
 export * from "./blocks/dashboard";
 export * from "./blocks/conversation";
@@ -235,6 +233,24 @@ export type { SliderMark, SliderProps, SliderValue } from "./slider";
 export { Rating, Scale, Star } from "./rating";
 export type { RatingProps, ScaleProps, StarProps } from "./rating";
 export { DateRangePicker, TimePicker, formatTime, parseTime, rangePresets } from "./time";
+export { formatMinutes, parseMinutes } from "./dates";
+export {
+  fromMinutes,
+  layoutOverlaps,
+  snapMinutes,
+  toMinutes,
+  type Placed,
+} from "./event-grid-model";
+export {
+  clockIn,
+  convertTime,
+  formatOffset,
+  isTimezone,
+  listTimezones,
+  timezoneOffset,
+  zonedParts,
+  zonedToUtc,
+} from "./time-zones";
 export type { DateRange, DateRangePickerProps, RangePreset, TimePickerProps } from "./time";
 export {
   CurrencyPicker,

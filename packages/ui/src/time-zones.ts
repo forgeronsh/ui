@@ -1,5 +1,7 @@
 // Time zones read through Intl: the wall clock of a zone at a moment, its offset from UTC, a list of
-// zones and how to name one. Pure, no clock, React or DOM. The time blocks re-export it.
+// zones and how to name one. Pure, no clock, React or DOM.
+
+import { toMinutes } from "./event-grid-model";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -133,3 +135,25 @@ export function listTimezones(): string[] {
 
 /** "America/New York": a zone's name as a person reads it. */
 export const zoneName = (timezone: string) => timezone.replaceAll("_", " ");
+
+/** The moment (UTC milliseconds) when a zone's wall clock reads `date` and `time`. */
+export function zonedToUtc(date: string, time: string, timezone: string): number {
+  const [y, m, d] = date.split("-").map(Number);
+  const mins = toMinutes(time) ?? 0;
+  const wall = Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1, 0, mins);
+  let utc = wall - timezoneOffset(timezone, wall) * 60000;
+  const again = timezoneOffset(timezone, utc);
+  utc = wall - again * 60000;
+  return utc;
+}
+
+/** A local date and time in one zone, read in another. */
+export function convertTime(
+  date: string,
+  time: string,
+  from: string,
+  to: string,
+): { date: string; time: string } {
+  if (from === to) return { date, time };
+  return zonedParts(to, zonedToUtc(date, time, from));
+}

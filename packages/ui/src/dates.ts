@@ -88,6 +88,18 @@ export function formatMinutes(total: number): string {
   return m === 0 ? `${h} h` : `${h} h ${String(m).padStart(2, "0")}`;
 }
 
+/** "1h30", "90", "90 min", "1.5h", "2 h" read as minutes, or null when it says nothing. */
+export function parseMinutes(text: string): number | null {
+  const s = text.trim().toLowerCase().replace(",", ".");
+  if (s === "") return null;
+  const hm = /^(\d+)\s*[h:]\s*(?:(\d{1,2})\s*)?(?:m|min)?$/.exec(s);
+  if (hm) return Number(hm[1]) * 60 + Number(hm[2] ?? 0);
+  const hours = /^(\d+(?:\.\d+)?)\s*h(?:ours?)?$/.exec(s);
+  if (hours) return Math.round(Number(hours[1]) * 60);
+  const mins = /^(\d+)\s*(?:m|min|mins|minutes?)?$/.exec(s);
+  return mins ? Number(mins[1]) : null;
+}
+
 /* ---- stamps: dates and datetimes read by their day */
 
 const DAY_STAMP = /^(\d{4})-(\d{2})-(\d{2})/;
