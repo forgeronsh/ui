@@ -102,7 +102,7 @@ export interface ParsedMention {
 
 /** Every mention in a text, in order: who was named, and where. */
 export function parseMentions(text: string): ParsedMention[] {
-  return [...text.matchAll(/([@#])\[([^\]]+)\]\(([^)\s]+)\)/g)].map((m) => ({
+  return [...text.matchAll(/([@#])\[([^\]]{1,256})\]\(([^)\s]{1,256})\)/g)].map((m) => ({
     char: m[1]!,
     label: m[2]!,
     id: m[3]!,
@@ -113,12 +113,12 @@ export function parseMentions(text: string): ParsedMention[] {
 
 /** The text a person reads: mentions as `@Léa Martin`. For previews and quotes. */
 export function conversationPlainText(text: string): string {
-  return text.replace(/([@#])\[([^\]]+)\]\([^)\s]+\)/g, "$1$2");
+  return text.replace(/([@#])\[([^\]]{1,256})\]\([^)\s]{1,256}\)/g, "$1$2");
 }
 
 /** The text for a markdown renderer: mentions in bold. */
 export function conversationMentionsToMarkdown(text: string): string {
-  return text.replace(/([@#])\[([^\]]+)\]\([^)\s]+\)/g, "**$1$2**");
+  return text.replace(/([@#])\[([^\]]{1,256})\]\([^)\s]{1,256}\)/g, "**$1$2**");
 }
 
 const fold = (s: string) =>

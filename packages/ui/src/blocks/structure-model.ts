@@ -51,7 +51,8 @@ export function structureSlug(text: string, taken: ReadonlySet<string> = new Set
       .replace(/[̀-ͯ]/g, "")
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "section";
+      .replace(/^-/, "")
+      .replace(/-$/, "") || "section";
   if (!taken.has(base)) return base;
   let n = 2;
   while (taken.has(`${base}-${n}`)) n++;
