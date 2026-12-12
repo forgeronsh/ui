@@ -313,3 +313,5 @@ export * from "./parts-tree";
 export * from "./parts-access";
 export * from "./parts-collection";
 export * from "./parts-sortable";
+export { Grid, Inline, Panel, PanelBody, Section, SectionBody, Stack } from "./layout";
+export type { GridProps, InlineProps, LayoutGap, PanelProps, StackProps } from "./layout";
