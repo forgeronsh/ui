@@ -65,7 +65,7 @@ export interface ChartHover {
   payload: ReadonlyArray<ChartPayloadItem>;
 }
 
-interface ChartApi {
+export interface ChartApi {
   config: ChartConfig;
   /** A chart reports the point under the pointer or the focus; `null` when it leaves. */
   report: (hover: ChartHover | null, event?: ReactPointerEvent<Element>) => void;

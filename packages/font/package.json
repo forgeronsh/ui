@@ -3,10 +3,21 @@
   "version": "0.0.0",
   "private": true,
   "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
   },
   "devDependencies": {
     "@ui/tsconfig": "workspace:*"

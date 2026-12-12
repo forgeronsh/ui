@@ -38,7 +38,7 @@ export interface TimeSpan {
 export function parseMinutes(text: string): number | null {
   const s = text.trim().toLowerCase().replace(",", ".");
   if (s === "") return null;
-  const hm = /^(\d+)\s*(?:h|:)\s*(\d{1,2})?\s*(?:m|min)?$/.exec(s);
+  const hm = /^(\d+)\s*[h:]\s*(?:(\d{1,2})\s*)?(?:m|min)?$/.exec(s);
   if (hm) return Number(hm[1]) * 60 + Number(hm[2] ?? 0);
   const hours = /^(\d+(?:\.\d+)?)\s*h(?:ours?)?$/.exec(s);
   if (hours) return Math.round(Number(hours[1]) * 60);

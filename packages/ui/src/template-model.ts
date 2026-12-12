@@ -13,8 +13,8 @@ export interface TokenRange {
 /** The `{{ … }}` of a text, in order. */
 export function findTokens(text: string): TokenRange[] {
   const out: TokenRange[] = [];
-  for (const m of text.matchAll(/\{\{\s*([^{}]*?)\s*\}\}/g)) {
-    out.push({ from: m.index, to: m.index + m[0].length, path: m[1] ?? "" });
+  for (const m of text.matchAll(/\{\{([^{}]*)\}\}/g)) {
+    out.push({ from: m.index, to: m.index + m[0].length, path: (m[1] ?? "").trim() });
   }
   return out;
 }
