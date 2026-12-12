@@ -8,6 +8,7 @@
   "ignorePatterns": [
     "bun.lock",
     "**/dist/**",
+    "**/.astro/**",
     "**/.wrangler/**",
     "**/generated/**",
     ".copier-answers.yml",

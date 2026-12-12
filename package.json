@@ -4,6 +4,7 @@
   "private": true,
   "license": "Apache-2.0",
   "workspaces": [
+    "apps/*",
     "packages/*"
   ],
   "type": "module",
@@ -15,7 +16,7 @@
     "format:check": "oxfmt --check .",
     "test": "vitest run",
     "knip": "knip",
-    "deps": "depcruise packages --config .dependency-cruiser.cjs && bun scripts/deps-selftest.ts"
+    "deps": "depcruise apps packages --config .dependency-cruiser.cjs && bun scripts/deps-selftest.ts"
   },
   "devDependencies": {
     "@moonrepo/cli": "2.6.2",
