@@ -16,6 +16,11 @@ export const MERGES: Readonly<Record<string, ReadonlyArray<string>>> = {
   "input-group": ["search-box"],
   button: ["icon-button"],
   "diff-view": ["version-compare"],
+  // UI-39 point 4: the four pieces of a collection screen, and the issue views as presets of the
+  // generic record views (their exports stay).
+  "collection-view": ["view-header", "filter-bar", "display-menu", "list-view"],
+  "record-list": ["issue-list", "projects-table"],
+  "record-board": ["issue-board"],
 };
 
 /** Every merged slug. */

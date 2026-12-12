@@ -88,8 +88,9 @@ describe("the shadcn registry of the gallery", () => {
     }
   });
 
-  it("has no entry for the 15 merged presets, and their parents install them (UI-39)", () => {
-    expect(MERGED.size).toBe(15);
+  it("has no entry for the 22 merged presets, and their parents install them (UI-39)", () => {
+    // 15 entries of UI-39 point 3, then 7 of point 4 (the collection view and the issue views).
+    expect(MERGED.size).toBe(22);
     for (const slug of MERGED) {
       expect([slug, registry.items.has(slug)]).toEqual([slug, false]);
     }
