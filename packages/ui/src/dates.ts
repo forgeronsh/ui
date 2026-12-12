@@ -93,13 +93,13 @@ export function formatMinutes(total: number): string {
 const DAY_STAMP = /^(\d{4})-(\d{2})-(\d{2})/;
 
 /** The `YYYY-MM-DD` of a stamp (`2026-11-18`, `2026-11-18T09:12:00Z`, `2026-11-18 09:12`), or null. */
-export function adminDay(stamp: string | null | undefined): string | null {
+function adminDay(stamp: string | null | undefined): string | null {
   const m = stamp ? DAY_STAMP.exec(stamp) : null;
   return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
 }
 
 /** Whole days from one day to another (negative when `to` is earlier); null when a stamp is not a date. */
-export function adminDaysBetween(from: string, to: string): number | null {
+function adminDaysBetween(from: string, to: string): number | null {
   const a = adminDay(from);
   const b = adminDay(to);
   if (!a || !b) return null;

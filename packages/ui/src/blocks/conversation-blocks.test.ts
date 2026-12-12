@@ -3,7 +3,6 @@ import { act, createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
-  addRecipients,
   applyConversationFormat,
   AttachmentList,
   AttachmentListItem,
@@ -12,10 +11,6 @@ import {
   AttachmentListRemove,
   AttachmentListThumb,
   buildConversationRows,
-  ConversationList,
-  ConversationListGroups,
-  ConversationListRow,
-  ConversationListTitle,
   InlineComments,
   InlineCommentsBar,
   InlineCommentsLane,
@@ -30,12 +25,6 @@ import {
   PresenceDotMark,
   ReactionBarAdd,
   ReactionBarChips,
-  RecipientFields,
-  RecipientFieldsInput,
-  RecipientFieldsRow,
-  RecipientInputBox,
-  RecipientInputField,
-  RecipientInputLabel,
   ThreadPanelClose,
   ThreadPanelTitle,
   TypingIndicatorText,
@@ -47,17 +36,13 @@ import {
   EmojiPicker,
   filterMentionOptions,
   findMentionTrigger,
-  groupConversationItems,
   insertMention,
-  isEmailAddress,
   MessageList,
   parseConversationInline,
   parseMentions,
-  parseRecipientText,
   PresenceDot,
   pushRecentEmoji,
   ReactionBar,
-  RecipientInput,
   RichComposer,
   searchConversationEmoji,
   ThreadPanel,
@@ -282,41 +267,6 @@ describe("reactions, typing, emoji, recipients, sections", () => {
     expect(searchConversationEmoji("thumb")[0]!.char).toBe("👍");
     expect(searchConversationEmoji("ship")[0]!.char).toBe("🚀");
     expect(pushRecentEmoji(["a", "b", "c"], "b", 3)).toEqual(["b", "a", "c"]);
-  });
-
-  it("reads pasted recipients: separators, names, doubles, invalid", () => {
-    const parsed = parseRecipientText('a@x.io, "Léa Martin" <lea@x.io>;\nA@x.io bad b@x.io');
-    expect(parsed.map((p) => [p.value, p.valid])).toEqual([
-      ["a@x.io", true],
-      ["lea@x.io", true],
-      ["bad", false],
-      ["b@x.io", true],
-    ]);
-    expect(parsed[1]!.name).toBe("Léa Martin");
-    expect(isEmailAddress("a@b")).toBe(false);
-    expect(addRecipients(["a@x.io"], ["A@x.io", "c@x.io"])).toEqual(["a@x.io", "c@x.io"]);
-  });
-
-  it("groups list items: pinned first, then sections, empty ones left out", () => {
-    const items = [
-      { id: "1", section: "dm" },
-      { id: "2", section: "ch", pinned: true },
-      { id: "3", section: "ch" },
-    ];
-    const groups = groupConversationItems(
-      items,
-      [
-        { id: "ch", label: "Channels" },
-        { id: "dm", label: "Direct" },
-        { id: "x", label: "Empty" },
-      ],
-      { label: "Pinned" },
-    );
-    expect(groups.map((g) => [g.label, g.items.map((i) => i.id)])).toEqual([
-      ["Pinned", ["2"]],
-      ["Channels", ["3"]],
-      ["Direct", ["1"]],
-    ]);
   });
 });
 
@@ -587,103 +537,6 @@ describe("pickers and small blocks", () => {
   });
 });
 
-describe("ConversationList", () => {
-  const items = [
-    { id: "a", title: "Design", unread: 3, section: "ch", at: "2026-11-19T09:00:00Z" },
-    { id: "b", title: "Léa", unread: 120, mention: true, pinned: true, at: "2026-11-18T09:00:00Z" },
-    { id: "c", title: "Ops", muted: true, typing: true, section: "ch" },
-  ];
-  const render = (onSelect = vi.fn<(...args: unknown[]) => void>()) =>
-    mount(
-      h(ConversationList, {
-        items,
-        onSelect,
-        sections: [{ id: "ch", label: "Channels" }],
-        now: "2026-11-19T12:00:00Z",
-        timeZone: "UTC",
-      }),
-    );
-
-  it("puts the pinned section first, writes counts and typing", async () => {
-    const el = await render();
-    const rows = [...el.querySelectorAll('[role="option"]')].map((r) => r.textContent);
-    expect(rows[0]).toContain("Léa");
-    expect(rows[0]).toContain("99+");
-    expect(rows[0]).toContain("Yesterday");
-    expect(rows[2]).toContain("typing…");
-    expect(
-      [...el.querySelectorAll('[role="group"]')].map((g) => g.getAttribute("aria-label")),
-    ).toEqual(["Pinned", "Channels"]);
-  });
-
-  it("moves the active row with the arrows and selects on Enter", async () => {
-    const onSelect = vi.fn<(...args: unknown[]) => void>();
-    const el = await render(onSelect);
-    const list = el.querySelector<HTMLElement>('[role="listbox"]')!;
-    const ids = [...el.querySelectorAll('[role="option"]')].map((o) => o.id);
-    expect(list.getAttribute("aria-activedescendant")).toBe(ids[0]);
-    await key(list, "ArrowDown");
-    expect(list.getAttribute("aria-activedescendant")).toBe(ids[1]);
-    await key(list, "Enter");
-    expect(onSelect).toHaveBeenCalledWith("a");
-  });
-});
-
-describe("RecipientInput", () => {
-  const contacts = [
-    { id: "1", name: "Léa Martin", email: "lea@x.io" },
-    { id: "2", name: "Design team", members: ["a@x.io", "b@x.io"] },
-  ];
-  const input = (el: HTMLElement) => el.querySelector<HTMLInputElement>("input")!;
-  // The combobox opens its list on typed text (an input event that names its `inputType`).
-  const typeIn = async (el: HTMLInputElement, value: string) =>
-    act(async () => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(el, value);
-      el.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText" }));
-    });
-  const chips = (el: HTMLElement) =>
-    [...el.querySelectorAll(".fg-combo-chip")].map((c) => c.textContent);
-
-  it("suggests contacts and adds the one chosen", async () => {
-    const onChange = vi.fn<(...args: unknown[]) => void>();
-    const el = await mount(h(RecipientInput, { label: "To", contacts, onChange }));
-    await typeIn(input(el), "lea");
-    // The suggestions are in a popup, out of the field.
-    expect(document.querySelectorAll('[role="option"]')).toHaveLength(1);
-    await key(input(el), "Enter");
-    expect(onChange).toHaveBeenLastCalledWith(["lea@x.io"]);
-  });
-
-  it("expands a group into its members", async () => {
-    const onChange = vi.fn<(...args: unknown[]) => void>();
-    const el = await mount(h(RecipientInput, { label: "To", contacts, onChange }));
-    await typeIn(input(el), "design");
-    await key(input(el), "Enter");
-    expect(onChange).toHaveBeenLastCalledWith(["a@x.io", "b@x.io"]);
-  });
-
-  it("commits a typed address on comma, marks an invalid one", async () => {
-    const el = await mount(h(RecipientInput, { label: "To", defaultValue: ["not-an-email"] }));
-    expect(el.querySelector(".fg-combo-chip-bad")?.textContent).toContain("not-an-email");
-    await type(input(el), "me@x.io");
-    await key(input(el), ",");
-    expect(chips(el)).toHaveLength(2);
-  });
-
-  it("takes a paste of many addresses at once", async () => {
-    const onChange = vi.fn<(...args: unknown[]) => void>();
-    const el = await mount(h(RecipientInput, { label: "To", onChange }));
-    const event = new Event("paste", { bubbles: true, cancelable: true }) as Event & {
-      clipboardData: { getData: () => string };
-    };
-    event.clipboardData = { getData: () => "a@x.io, Bob <b@x.io>\nc@x.io a@x.io" };
-    await act(async () => {
-      input(el).dispatchEvent(event);
-    });
-    expect(onChange).toHaveBeenLastCalledWith(["a@x.io", "b@x.io", "c@x.io"]);
-  });
-});
-
 describe("ThreadPanel", () => {
   it("shows the root, the replies and the composer, and closes on Escape", async () => {
     const onClose = vi.fn<(...args: unknown[]) => void>();
@@ -795,20 +648,12 @@ describe("parts form", () => {
     expect(el.querySelectorAll("article")).toHaveLength(1);
   });
 
-  it("ConversationList and ReactionBar compose from parts", async () => {
-    const onSelect = vi.fn<(...args: unknown[]) => void>();
+  it("ReactionBar, ThreadPanel and InlineComments take parts", async () => {
+    const close = vi.fn<(...args: unknown[]) => void>();
     const el = await mount(
       h(
         "div",
         null,
-        h(
-          ConversationList,
-          { items: [{ id: "a", title: "Ops", preview: "hi" }], onSelect },
-          h(ConversationListGroups, {
-            renderRow: (item: { id: string; title: string }) =>
-              h(ConversationListRow, { item: item as never }, h(ConversationListTitle)),
-          }),
-        ),
         h(
           ReactionBar,
           {
@@ -818,35 +663,6 @@ describe("parts form", () => {
           },
           h(ReactionBarChips),
           h(ReactionBarAdd),
-        ),
-      ),
-    );
-    expect(el.querySelector('[data-slot="conversation-list-row"]')?.getAttribute("role")).toBe(
-      "option",
-    );
-    expect(el.querySelector('[data-slot="conversation-list-title"]')?.textContent).toBe("Ops");
-    expect(el.querySelector('[data-slot="reaction-bar-chip"]')?.getAttribute("aria-pressed")).toBe(
-      "true",
-    );
-    expect(el.querySelector('[data-slot="popover-trigger"]')).not.toBeNull();
-  });
-
-  it("RecipientInput, RecipientFields, ThreadPanel and InlineComments take parts", async () => {
-    const close = vi.fn<(...args: unknown[]) => void>();
-    const el = await mount(
-      h(
-        "div",
-        null,
-        h(
-          RecipientInput,
-          { label: "To" },
-          h(RecipientInputLabel),
-          h(RecipientInputField, null, h(RecipientInputBox)),
-        ),
-        h(
-          RecipientFields,
-          null,
-          h(RecipientFieldsRow, null, h(RecipientFieldsInput, { name: "to" })),
         ),
         h(
           ThreadPanel,
@@ -868,9 +684,10 @@ describe("parts form", () => {
         ),
       ),
     );
-    expect(el.querySelector('[data-slot="recipient-input-label"]')?.textContent).toBe("To");
-    expect(el.querySelector('[data-slot="recipient-input-box"]')).not.toBeNull();
-    expect(el.querySelectorAll('[data-slot="recipient-input"]')).toHaveLength(2);
+    expect(el.querySelector('[data-slot="reaction-bar-chip"]')?.getAttribute("aria-pressed")).toBe(
+      "true",
+    );
+    expect(el.querySelector('[data-slot="popover-trigger"]')).not.toBeNull();
     expect(el.querySelector('[data-slot="thread-panel-title"]')?.textContent).toBe("Thread");
     await click(el.querySelector('[data-slot="thread-panel-close"]')!);
     expect(close).toHaveBeenCalled();

@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  structureActiveHeading,
-  structureCoverCells,
-  structureCoverPath,
   structureDiffFields,
   structureDiffRows,
   structureDiffSeq,
@@ -10,20 +7,12 @@ import {
   structureDropPlacement,
   structureDropZone,
   structureFilter,
-  structureFilterTemplates,
   structureFlatten,
-  structureHeadingsFrom,
   structureHighlight,
   structureLayoutThreads,
   structureMove,
-  structureOrgLayout,
-  structureOrgNavigate,
-  structureOutlineTree,
-  structureRandom,
   structureRebaseAnchor,
-  structureSafeImageUrl,
   structureShift,
-  structureSlug,
   structureSplitRows,
   structureIds,
   type StructureAnchor,
@@ -131,89 +120,6 @@ describe("structure tree helpers", () => {
 
   it("lists every id", () => {
     expect(structureIds(tree())).toEqual(["a", "a1", "a2", "a2x", "b", "c", "c1"]);
-  });
-});
-
-describe("structure outline helpers", () => {
-  it("slugs names and avoids the ones taken", () => {
-    expect(structureSlug("Été à Paris!")).toBe("ete-a-paris");
-    expect(structureSlug("Plan", new Set(["plan", "plan-2"]))).toBe("plan-3");
-    expect(structureSlug("???")).toBe("section");
-  });
-
-  it("nests headings by level, even when a level is skipped", () => {
-    const tree = structureOutlineTree([
-      { id: "1", text: "One", level: 1 },
-      { id: "2", text: "Two", level: 2 },
-      { id: "4", text: "Four", level: 4 },
-      { id: "2b", text: "Two b", level: 2 },
-      { id: "1b", text: "One b", level: 1 },
-    ]);
-    expect(tree.map((n) => n.id)).toEqual(["1", "1b"]);
-    expect(tree[0]!.children.map((n) => n.id)).toEqual(["2", "2b"]);
-    expect(tree[0]!.children[0]!.children.map((n) => n.id)).toEqual(["4"]);
-  });
-
-  it("finds the active heading from tops", () => {
-    const tops = [
-      { id: "a", top: -400 },
-      { id: "b", top: -20 },
-      { id: "c", top: 300 },
-    ];
-    expect(structureActiveHeading(tops, 0)).toBe("b");
-    expect(structureActiveHeading(tops, 300)).toBe("c");
-    expect(structureActiveHeading([{ id: "x", top: 50 }], 0)).toBe("x");
-    expect(structureActiveHeading([], 0)).toBeNull();
-  });
-});
-
-describe("structure org layout", () => {
-  const size = { width: 100, height: 40, gapX: 10, gapY: 20 };
-  const org: N[] = [
-    {
-      id: "ceo",
-      children: [{ id: "cto", children: [{ id: "d1" }, { id: "d2" }] }, { id: "cfo" }],
-    },
-  ];
-
-  it("centres a parent over its reports and never overlaps siblings", () => {
-    const l = structureOrgLayout(org, new Set(), size);
-    const at = (id: string) => l.boxes.find((b) => b.id === id)!;
-    expect(at("d1").x).toBe(0);
-    expect(at("d2").x).toBe(110);
-    expect(at("cto").x).toBe(55);
-    expect(at("cfo").x).toBe(220 + 0);
-    expect(at("ceo").y).toBe(0);
-    expect(at("cto").y).toBe(60);
-    expect(at("d1").y).toBe(120);
-    expect(l.height).toBe(160);
-    expect(l.width).toBe(320);
-    const kids = l.links.filter((k) => k.from === "ceo");
-    expect(kids).toHaveLength(2);
-    expect(kids[0]!.points[0]).toEqual([at("ceo").x + 50, 40]);
-    expect(kids[0]!.points[3]).toEqual([at("cto").x + 50, 60]);
-  });
-
-  it("hides the reports of a folded card", () => {
-    const l = structureOrgLayout(org, new Set(["cto"]), size);
-    expect(l.boxes.map((b) => b.id)).toEqual(["ceo", "cto", "cfo"]);
-    expect(l.boxes.find((b) => b.id === "cto")).toMatchObject({ branch: true, folded: true });
-  });
-
-  it("lays several trees side by side", () => {
-    const l = structureOrgLayout([{ id: "x" }, { id: "y" }], new Set(), size);
-    expect(l.boxes.map((b) => b.x)).toEqual([0, 110]);
-    expect(l.links).toHaveLength(0);
-  });
-
-  it("moves with the arrow keys", () => {
-    const { boxes } = structureOrgLayout(org, new Set(), size);
-    expect(structureOrgNavigate(boxes, "ceo", "ArrowDown")).toBe("cto");
-    expect(structureOrgNavigate(boxes, "cto", "ArrowRight")).toBe("cfo");
-    expect(structureOrgNavigate(boxes, "cfo", "ArrowLeft")).toBe("cto");
-    expect(structureOrgNavigate(boxes, "d2", "ArrowUp")).toBe("cto");
-    expect(structureOrgNavigate(boxes, "ceo", "ArrowUp")).toBeNull();
-    expect(structureOrgNavigate(boxes, "d2", "Home")).toBe("d1");
   });
 });
 
@@ -334,7 +240,11 @@ describe("structure diff", () => {
   };
 
   it("covers both inputs and finds the shortest script on random sequences", () => {
-    const rand = structureRandom(7);
+    let seed = 7;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
     for (let n = 0; n < 200; n++) {
       const a = Array.from(
         { length: Math.floor(rand() * 12) },
@@ -416,77 +326,5 @@ describe("structure diff", () => {
     expect(by.fresh).toMatchObject({ status: "added", after: "" });
     expect(by.same).toMatchObject({ status: "same" });
     expect(by.name!.pieces).toBeDefined();
-  });
-});
-
-describe("structure templates and covers", () => {
-  const templates = [
-    { id: "a", name: "Meeting notes", category: "Team", keywords: ["agenda"] },
-    { id: "b", name: "Roadmap", category: "Product", description: "Quarter by quarter" },
-    { id: "c", name: "Retro", category: "Team" },
-  ];
-  it("filters by category and words", () => {
-    expect(structureFilterTemplates(templates, "Team", "").map((t) => t.id)).toEqual(["a", "c"]);
-    expect(structureFilterTemplates(templates, null, "agenda").map((t) => t.id)).toEqual(["a"]);
-    expect(structureFilterTemplates(templates, null, "quarter").map((t) => t.id)).toEqual(["b"]);
-    expect(structureFilterTemplates(templates, "Product", "retro")).toEqual([]);
-  });
-
-  it("draws the same field for the same seed, and a path of runs", () => {
-    const a = structureCoverCells("noise", 24, 8, 3);
-    const b = structureCoverCells("noise", 24, 8, 3);
-    expect(Array.from(a)).toEqual(Array.from(b));
-    expect(Array.from(structureCoverCells("noise", 24, 8, 4))).not.toEqual(Array.from(a));
-    const cells = new Uint8Array([1, 1, 0, 1, 0, 0, 0, 1]);
-    expect(structureCoverPath(cells, 4, 2)).toBe("M0 0h2v1h-2zM3 0h1v1h-1zM3 1h1v1h-1z");
-    for (const p of [
-      "ember",
-      "dusk",
-      "hatch",
-      "grid",
-      "checker",
-      "steps",
-      "waves",
-      "bricks",
-    ] as const) {
-      const lit = structureCoverCells(p).reduce((s, v) => s + v, 0);
-      expect(lit).toBeGreaterThan(0);
-    }
-  });
-
-  it("accepts only safe picture addresses", () => {
-    expect(structureSafeImageUrl("https://x.test/a.png")).toBe("https://x.test/a.png");
-    expect(structureSafeImageUrl(" /img/a.png ")).toBe("/img/a.png");
-    expect(structureSafeImageUrl("blob:abc")).toBe("blob:abc");
-    expect(structureSafeImageUrl("data:image/png;base64,AAAA")).toBe("data:image/png;base64,AAAA");
-    expect(structureSafeImageUrl("javascript:alert(1)")).toBeNull();
-    expect(structureSafeImageUrl("//evil.test/a.png")).toBeNull();
-    expect(structureSafeImageUrl("data:text/html;base64,AAAA")).toBeNull();
-    expect(structureSafeImageUrl("")).toBeNull();
-  });
-});
-
-describe("structure headings from the DOM", () => {
-  // @vitest-environment jsdom is set on the block test; here a minimal fake keeps this file pure.
-  it("reads levels, skips empty ones and gives ids", () => {
-    const make = (tag: string, text: string, id = "") => ({
-      tagName: tag,
-      id,
-      textContent: text,
-      getAttribute: () => null,
-    });
-    const els = [
-      make("H1", "Intro", "intro"),
-      make("H2", "Plan"),
-      make("H2", "Plan"),
-      make("H3", "  "),
-    ];
-    const root = { querySelectorAll: () => els } as unknown as ParentNode;
-    const out = structureHeadingsFrom(root);
-    expect(out).toEqual([
-      { id: "intro", text: "Intro", level: 1 },
-      { id: "plan", text: "Plan", level: 2 },
-      { id: "plan-2", text: "Plan", level: 2 },
-    ]);
   });
 });
