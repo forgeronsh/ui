@@ -3,7 +3,7 @@
 // Vitest caches this module with its globs expanded: a new file of packages/ui may be missing from the
 // registry test until the cache is reset, by editing this file (touched after the parts of every block).
 import * as icons from "@forgeron/icons";
-import { atoms, blocks, charts, groupOf, hooks } from "../../registry";
+import { atoms, blocks, charts, groupOf, hooks, incubating } from "../../registry";
 import { buildRegistry, shadcnImports, type Entry, type Registry } from "./build";
 
 const raw = import.meta.glob<string>(
@@ -51,24 +51,31 @@ for (const text of Object.values(manifests)) {
 }
 
 export const entries: ReadonlyArray<Entry> = [
-  ...[...atoms, ...charts, ...blocks, ...hooks].map((a) => ({
+  ...[...atoms, ...charts, ...blocks, ...incubating, ...hooks].map((a) => ({
     ...a,
     kind: (groupOf(a.slug) === "Hooks"
       ? "hook"
-      : groupOf(a.slug) === "Blocks"
+      : groupOf(a.slug) === "Blocks" || groupOf(a.slug) === "Incubating"
         ? "block"
         : "atom") as Entry["kind"],
+    ...(groupOf(a.slug) === "Incubating" ? { status: "incubating" as const } : {}),
   })),
 ];
 
 const cache = new Map<string, Registry>();
+
+/** A registry of the given entries, not cached (the tests build theirs). */
+export function buildFor(site: URL | undefined, of: ReadonlyArray<Entry>): Registry {
+  const base = new URL("/r/", site ?? "https://ui.forgeron.sh").href;
+  return buildRegistry({ sources, entries: of, icons, versions, fonts, base });
+}
 
 /** The registry, its URLs under `site` (the gallery's origin, `https://ui.forgeron.sh`). */
 export function registryFor(site: URL | undefined): Registry {
   const base = new URL("/r/", site ?? "https://ui.forgeron.sh").href;
   let registry = cache.get(base);
   if (!registry) {
-    registry = buildRegistry({ sources, entries, icons, versions, fonts, base });
+    registry = buildFor(site, entries);
     cache.set(base, registry);
   }
   return registry;

@@ -17,7 +17,13 @@ export interface Entry {
   /** The names exported by `@forgeron/ui` (`"Button"`, `"type ButtonProps"`). */
   imports: ReadonlyArray<string>;
   kind: "atom" | "block" | "hook";
+  /** `incubating`: a block outside semver, served under `/r/incubating/` (UI-37). */
+  status?: "incubating";
 }
+
+/** The path of an item under the registry's base: incubating ones have a separate folder. */
+export const itemPath = (slug: string, status?: Entry["status"]): string =>
+  status === "incubating" ? `incubating/${slug}.json` : `${slug}.json`;
 
 /** An icon of `@forgeron/icons`, as plain data. */
 interface IconData {
@@ -62,6 +68,8 @@ interface RegistryItem {
     dark?: Record<string, string>;
   };
   docs?: string;
+  /** Free-form data of the registry: the status and the URL of an incubating item. */
+  meta?: Record<string, string>;
 }
 
 const ITEM_SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
@@ -673,6 +681,14 @@ export function buildRegistry(input: BuildInput): Registry {
       ...(built.dependencies.size ? { dependencies: [...built.dependencies].sort() } : {}),
       registryDependencies: [baseUrl],
       files: toFiles(built.files, entry.kind),
+      ...(entry.status
+        ? {
+            meta: {
+              status: entry.status,
+              url: `${input.base}${itemPath(entry.slug, entry.status)}`,
+            },
+          }
+        : {}),
     });
   }
 
