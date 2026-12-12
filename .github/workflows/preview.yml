@@ -4,6 +4,7 @@
 #
 # Only for branches of this repository: a fork's pull request gets no secret and runs nothing.
 # The build runs without any secret; the token is given to the upload step alone.
+# The two repository secrets are the ones release.yml deploys with.
 name: Preview
 
 on:
