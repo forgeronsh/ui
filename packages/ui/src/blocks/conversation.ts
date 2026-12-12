@@ -125,35 +125,6 @@ export {
 } from "./conversation-thread-panel";
 export type { ThreadPanelProps } from "./conversation-thread-panel";
 export {
-  ConversationList,
-  ConversationListCount,
-  ConversationListGroups,
-  ConversationListPreview,
-  ConversationListRow,
-  ConversationListSection,
-  ConversationListTime,
-  ConversationListTitle,
-  ConversationListWho,
-} from "./conversation-list";
-export type { ConversationListItem, ConversationListProps } from "./conversation-list";
-export {
-  RecipientFields,
-  RecipientFieldsInput,
-  RecipientFieldsRow,
-  RecipientFieldsToggles,
-  RecipientInput,
-  RecipientInputBox,
-  RecipientInputField,
-  RecipientInputLabel,
-  RecipientInputStatus,
-  RecipientInputSuggestions,
-} from "./conversation-recipients";
-export type {
-  RecipientFieldsProps,
-  RecipientFieldsValue,
-  RecipientInputProps,
-} from "./conversation-recipients";
-export {
   InlineComments,
   InlineCommentsActions,
   InlineCommentsBar,
