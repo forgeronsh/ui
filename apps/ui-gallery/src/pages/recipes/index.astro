@@ -1,0 +1,40 @@
+---
+import DocsLayout from "../../components/DocsLayout.astro";
+import Frame from "../../components/Frame.astro";
+import { highlight } from "../../lib/highlight";
+import { sourceOf } from "../../lib/sources";
+import { recipes } from "../../recipes";
+
+const shown = recipes.map((r, i) => ({
+  ...r,
+  index: `/${String(i + 1).padStart(2, "0")}`,
+  id: `recipes/${r.slug}`,
+  code: highlight(sourceOf(`recipes/${r.slug}`)),
+}));
+---
+
+<DocsLayout
+  title="Recipes — Forgeron UI"
+  description="Thin reference screens written on the primitives only: copy one and bend it."
+  current="recipes"
+  page="recipes"
+>
+  <header class="doc-head">
+    <span class="t-mono dim">Recipes</span>
+    <h1 class="f-title f-h2">Screens, from the primitives.</h1>
+    <p class="doc-lead">
+      A recipe is a screen of about a hundred lines that uses the public API and nothing else. It is
+      not an export of the package: copy it into your app and change it. When three prototypes need
+      the same recipe, it becomes a pattern.
+    </p>
+  </header>
+  {
+    shown.map((r) => (
+      <section id={r.slug}>
+        <h2 class="f-title f-h3">{r.name}</h2>
+        <p class="dim">{r.summary}</p>
+        <Frame id={r.id} index={r.index} title={r.name} code={r.code} />
+      </section>
+    ))
+  }
+</DocsLayout>

@@ -1,5 +1,6 @@
 ---
 import { identity } from "../lib/identity";
+import { recipes } from "../recipes";
 import { atoms, blocks, charts, hooks, incubating } from "../registry";
 
 interface Props {
@@ -38,6 +39,11 @@ const here = (slug: string) => (slug === current ? "page" : undefined);
       {incubating.map((b) => <a href={`/docs/${b.slug}`} aria-current={here(b.slug)}>{b.name}</a>)}
     </div>
   )}
+  <div class="side-group">
+    <p class="side-head t-mono">/0.5 Recipes</p>
+    <a href="/recipes" aria-current={here("recipes")}>Overview</a>
+    {recipes.map((r) => <a href={`/recipes#${r.slug}`}>{r.name}</a>)}
+  </div>
   <div class="side-group">
     <p class="side-head t-mono">Hooks</p>
     {hooks.map((h) => <a href={`/docs/${h.slug}`} aria-current={here(h.slug)}>{h.name}</a>)}
