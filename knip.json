@@ -5,6 +5,9 @@
       "entry": ["scripts/shaders/*.ts"],
       "ignore": ["assets/design-system/**"]
     },
+    "apps/*": {
+      "ignoreDependencies": ["@astrojs/check"]
+    },
     "packages/*": {},
     "packages/shaders": {
       "entry": ["test/browser/agreement.page.ts"]

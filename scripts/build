@@ -7,4 +7,5 @@ cd "$(dirname "$0")/.."
 
 # The packages are not compiled (`exports` points at src/): an app adds its build task to its
 # moon.yml, and this script runs them with `moon run :build`.
-echo "build: no app to build yet"
+bunx moon run :build
+echo "build: ok"
