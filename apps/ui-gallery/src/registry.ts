@@ -1107,11 +1107,20 @@ export const hooks: ReadonlyArray<Atom> = hookEntries;
 /** The Charts category (D-157): the chart parts and every chart type. */
 export const charts: ReadonlyArray<Atom> = chartEntries;
 
-export const groupOf = (slug: string): "Atoms" | "Blocks" | "Hooks" | "Charts" =>
-  blocks.some((b) => b.slug === slug)
-    ? "Blocks"
-    : hooks.some((h) => h.slug === slug)
-      ? "Hooks"
-      : charts.some((c) => c.slug === slug)
-        ? "Charts"
-        : "Atoms";
+/**
+ * Blocks outside semver (UI-37): no product imports them yet but three prototypes show the need.
+ * Served under `/r/incubating/`; one leaves when a product imports it (then it is a pattern) or at its
+ * review date (then it is archived).
+ */
+export const incubating: ReadonlyArray<Atom> = [];
+
+export const groupOf = (slug: string): "Atoms" | "Blocks" | "Incubating" | "Hooks" | "Charts" =>
+  incubating.some((b) => b.slug === slug)
+    ? "Incubating"
+    : blocks.some((b) => b.slug === slug)
+      ? "Blocks"
+      : hooks.some((h) => h.slug === slug)
+        ? "Hooks"
+        : charts.some((c) => c.slug === slug)
+          ? "Charts"
+          : "Atoms";

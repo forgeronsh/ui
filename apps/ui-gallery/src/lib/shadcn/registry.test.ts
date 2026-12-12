@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BASE_ITEM, THEME_ITEM } from "./build";
-import { entries, fonts, registryFor, sources } from "./registry";
+import { buildFor, entries, fonts, registryFor, sources } from "./registry";
 
 // Vitest hands `?raw` CSS and `?inline` fonts over empty: read them from the disk here.
 const packages = new URL("../../../../../packages/", import.meta.url);
@@ -43,5 +43,27 @@ describe("the shadcn registry of the gallery", () => {
     expect(targets).toContain("components/forgeron/button.tsx");
     expect(targets).toContain("components/forgeron/led.tsx");
     expect(targets).not.toContain("components/forgeron/cx.ts");
+  });
+
+  it("marks an incubating entry with its status and its own URL, and leaves the others alone", () => {
+    const button = entries.find((e) => e.slug === "button")!;
+    const built = buildFor(new URL("https://ui.forgeron.sh"), [
+      button,
+      { ...button, slug: "button-incubating", status: "incubating" },
+    ]);
+    expect(built.items.get("button")?.meta).toBeUndefined();
+    expect(built.items.get("button-incubating")?.meta).toEqual({
+      status: "incubating",
+      url: "https://ui.forgeron.sh/r/incubating/button-incubating.json",
+    });
+    expect(built.index.items.find((i) => i.name === "button-incubating")?.meta?.url).toContain(
+      "/r/incubating/",
+    );
+  });
+
+  it("keeps every stable item at the root of the registry", () => {
+    for (const e of entries.filter((e) => e.status !== "incubating")) {
+      expect(registry.items.get(e.slug)?.meta).toBeUndefined();
+    }
   });
 });

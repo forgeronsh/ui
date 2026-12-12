@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   definingFile,
+  itemPath,
   prefixTokensInCode,
   prefixTokensInCss,
   relativeSpecifier,
@@ -64,5 +65,12 @@ describe("modules", () => {
       "./vendor/icons/glyphs/AIcon",
     );
     expect(relativeSpecifier("blocks/a.tsx", "blocks/lists.css")).toBe("./lists.css");
+  });
+});
+
+describe("the incubating status (UI-37)", () => {
+  it("serves an incubating item in its own folder and a stable one at the root", () => {
+    expect(itemPath("approval-chain", "incubating")).toBe("incubating/approval-chain.json");
+    expect(itemPath("button")).toBe("button.json");
   });
 });

@@ -1,6 +1,6 @@
 ---
 import { identity } from "../lib/identity";
-import { atoms, blocks, charts, hooks } from "../registry";
+import { atoms, blocks, charts, hooks, incubating } from "../registry";
 
 interface Props {
   /** The slug of the page shown: an atom, a block, `installation` or `identity/<page>`. */
@@ -32,6 +32,12 @@ const here = (slug: string) => (slug === current ? "page" : undefined);
     <p class="side-head t-mono">/0.4 Blocks</p>
     {blocks.map((b) => <a href={`/docs/${b.slug}`} aria-current={here(b.slug)}>{b.name}</a>)}
   </div>
+  {incubating.length > 0 && (
+    <div class="side-group">
+      <p class="side-head t-mono">Incubating (outside semver)</p>
+      {incubating.map((b) => <a href={`/docs/${b.slug}`} aria-current={here(b.slug)}>{b.name}</a>)}
+    </div>
+  )}
   <div class="side-group">
     <p class="side-head t-mono">Hooks</p>
     {hooks.map((h) => <a href={`/docs/${h.slug}`} aria-current={here(h.slug)}>{h.name}</a>)}
