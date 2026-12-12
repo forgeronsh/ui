@@ -10,10 +10,10 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/react": "7.1.2",
+    "@astrojs/react": "7.1.10",
     "@forgeron/icons": "workspace:*",
     "@forgeron/shaders": "workspace:*",
-    "astro": "7.4.5",
+    "astro": "7.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
