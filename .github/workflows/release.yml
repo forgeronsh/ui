@@ -151,7 +151,9 @@ jobs:
   # for the gallery, font for the font site. Production is only ever deployed from a release tag.
   deploy:
     needs: [release, publish]
-    if: ${{ !inputs.dry_run && (inputs.package == 'ui' || inputs.package == 'font') }}
+    # A refused npm publication does not hold the site back: the job waits for publish, whatever
+    # its result, and only needs the tag and the GitHub release to exist.
+    if: ${{ !cancelled() && needs.release.result == 'success' && !inputs.dry_run && (inputs.package == 'ui' || inputs.package == 'font') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
