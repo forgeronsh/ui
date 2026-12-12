@@ -3,6 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "src/*.css",
+    "tokens/tokens.css",
+    "tokens/fonts"
+  ],
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
@@ -11,6 +17,22 @@
     "./tokens.css": "./tokens/tokens.css",
     "./fonts/*": "./tokens/fonts/*",
     "./architecture-fixtures": "./src/architecture/fixtures.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./styles.css": "./src/styles.css",
+      "./atoms.css": "./src/atoms.css",
+      "./tokens.css": "./tokens/tokens.css",
+      "./fonts/*": "./tokens/fonts/*",
+      "./architecture-fixtures": {
+        "types": "./dist/architecture-fixtures.d.ts",
+        "default": "./dist/architecture-fixtures.js"
+      }
+    }
   },
   "scripts": {
     "tokens": "node tokens/build.mjs",

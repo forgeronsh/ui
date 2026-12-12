@@ -683,7 +683,14 @@ export function isFormAnswerEmpty(q: FormQuestion, answer: FormAnswer | undefine
   return false;
 }
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/** Something, one at sign, a host with a dot inside it; no spaces. */
+function emailOk(text: string): boolean {
+  const at = text.indexOf("@");
+  if (at < 1 || text.indexOf("@", at + 1) !== -1 || /\s/.test(text)) return false;
+  const host = text.slice(at + 1);
+  const dot = host.indexOf(".", 1);
+  return dot !== -1 && dot < host.length - 1;
+}
 
 function urlOk(text: string): boolean {
   try {
@@ -720,7 +727,7 @@ export function validateFormAnswer(q: FormQuestion, answer: FormAnswer | undefin
         return `Write at least ${plural(v.minLength, "character")}.`;
       if (v.maxLength !== undefined && text.length > v.maxLength)
         return `Keep it to ${plural(v.maxLength, "character")} at most.`;
-      if (v.format === "email" && !EMAIL.test(text))
+      if (v.format === "email" && !emailOk(text))
         return "Enter an email address, like name@example.com.";
       if (v.format === "url" && !urlOk(text))
         return "Enter a link starting with http:// or https://.";

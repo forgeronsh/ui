@@ -385,7 +385,8 @@ export function exportFilename(base: string, format: string, day: string): strin
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "") || "export";
+      .replace(/^-/, "")
+      .replace(/-$/, "") || "export";
   return `${slug}-${adminDay(day) ?? day}.${format.toLowerCase()}`;
 }
 

@@ -115,8 +115,11 @@ export function editorZoomText(zoom: number): string {
 
 /** `"150"`, `"150%"` and `"1,5"` as the zoom they mean; null when it is not a number. */
 export function editorParseZoom(text: string): number | null {
-  const clean = text.trim().replace("%", "").replace(",", ".");
-  if (clean === "" || !/^\d*\.?\d+$/.test(clean)) return null;
+  const parts = text.trim().split("%");
+  // A second percent sign was never a number.
+  if (parts.length > 2) return null;
+  const clean = parts.join("").replace(",", ".");
+  if (clean === "" || !/^(?:\d+|\d*\.\d+)$/.test(clean)) return null;
   const n = Number(clean);
   return n > 0 ? n / 100 : null;
 }

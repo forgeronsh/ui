@@ -24,24 +24,57 @@ export interface JsonViewProps extends Omit<ComponentProps<"figure">, "className
   className?: string;
 }
 
-const TOKEN =
-  /("(?:[^"\\]|\\.)*")(\s*:)?|(-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|\b(true|false)\b|\b(null)\b/g;
+const WORDS = /(-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)|\b(true|false)\b|\b(null)\b/y;
+
+/** The end of the string that opens at `from`, or -1 when it never closes. */
+function stringEnd(text: string, from: number): number {
+  for (let i = from + 1; i < text.length; i++) {
+    const c = text[i];
+    if (c === "\\") i++;
+    else if (c === '"') return i + 1;
+  }
+  return -1;
+}
 
 /** The spans of one JSON text: `k` key, `s` string, `n` number, `b` boolean, `z` null. */
 export function highlightJson(text: string): ReactNode[] {
   const out: ReactNode[] = [];
   let at = 0;
-  for (const m of text.matchAll(TOKEN)) {
-    if (m.index > at) out.push(text.slice(at, m.index));
-    const [all, str, colon, num, bool] = m;
-    const kind = str ? (colon ? "k" : "s") : num ? "n" : bool ? "b" : "z";
+  // Once a string fails to close, every later quote is escaped inside it: none can close either.
+  let open = true;
+  const push = (from: number, to: number, kind: string, shown = to) => {
+    if (from > at) out.push(text.slice(at, from));
     out.push(
-      <span key={m.index} className={`fg-json-${kind}`}>
-        {str && colon ? str : all}
+      <span key={from} className={`fg-json-${kind}`}>
+        {text.slice(from, shown)}
       </span>,
     );
-    if (str && colon) out.push(colon);
-    at = m.index + all.length;
+    if (shown < to) out.push(text.slice(shown, to));
+    at = to;
+  };
+  let i = 0;
+  while (i < text.length) {
+    if (text[i] === '"' && open) {
+      const end = stringEnd(text, i);
+      if (end < 0) open = false;
+      else {
+        let j = end;
+        while (j < text.length && /\s/.test(text[j]!)) j++;
+        if (text[j] === ":") push(i, j + 1, "k", end);
+        else push(i, end, "s");
+        i = at;
+        continue;
+      }
+    } else {
+      WORDS.lastIndex = i;
+      const m = WORDS.exec(text);
+      if (m) {
+        push(i, i + m[0].length, m[1] ? "n" : m[2] ? "b" : "z");
+        i = at;
+        continue;
+      }
+    }
+    i++;
   }
   if (at < text.length) out.push(text.slice(at));
   return out;
