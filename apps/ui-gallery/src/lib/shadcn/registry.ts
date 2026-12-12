@@ -1,4 +1,4 @@
-// (UI-43: list-row.tsx and text.tsx are in the globs below.)
+// (UI-43, UI-44: new files of packages/ui are in the globs below.)
 // The registry served under `/r/` (D-156): the package sources read at build time by Vite, the gallery
 // entries, the icon catalog. Only the `/r/` endpoints import this module, so none of it reaches a page.
 // Vitest caches this module with its globs expanded: a new file of packages/ui may be missing from the

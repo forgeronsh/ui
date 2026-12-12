@@ -994,7 +994,8 @@ const pickers: ReadonlyArray<Atom> = [
   {
     slug: "priority-picker",
     name: "Priority picker",
-    summary: "No priority to Urgent: bars, and an ember square for urgent.",
+    summary:
+      "No priority to Urgent: bars, and an ember square for urgent. A preset of OptionPicker.",
     imports: ["PriorityPicker"],
     props: pickerProps([
       { name: "value", type: "0 | 1 | 2 | 3 | 4", description: "None, urgent, high, medium, low." },
@@ -1003,7 +1004,7 @@ const pickers: ReadonlyArray<Atom> = [
   {
     slug: "size-picker",
     name: "Size picker",
-    summary: "The size of a piece of work, XS to XL, with its points.",
+    summary: "The size of a piece of work, XS to XL, with its points. A preset of OptionPicker.",
     imports: ["SizePicker"],
     props: pickerProps([
       { name: "value", type: "0 | 1 | 2 | 3 | 4 | 5", description: "None, then XS to XL." },
@@ -1034,7 +1035,7 @@ const pickers: ReadonlyArray<Atom> = [
   {
     slug: "quarter-picker",
     name: "Quarter picker",
-    summary: "Q1 to Q4 of the years offered; four cells mark which one.",
+    summary: "Q1 to Q4 of the years offered; four cells mark which one. A preset of OptionPicker.",
     imports: ["QuarterPicker"],
     props: pickerProps([
       { name: "years", type: "number[]", description: "e.g. [2026, 2027]." },
