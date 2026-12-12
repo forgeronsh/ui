@@ -6,12 +6,9 @@ import { useRender } from "@base-ui/react/use-render";
 import {
   Children,
   cloneElement,
-  createContext,
   createElement,
   isValidElement,
-  useContext,
   type ComponentProps,
-  type Context,
   type ElementType,
   type ReactElement,
   type ReactNode,
@@ -92,17 +89,6 @@ export function hasPart(children: ReactNode, parts: ReadonlyArray<unknown>): boo
   return Children.toArray(children).some(
     (child) => isValidElement(child) && parts.includes(child.type),
   );
-}
-
-/** A root's context and its hook: the hook throws `The parts of <Root> go inside a <Root>.`. */
-export function partContext<T>(root: string): [Context<T | null>, () => T] {
-  const Ctx = createContext<T | null>(null);
-  const use = (): T => {
-    const ctx = useContext(Ctx);
-    if (!ctx) throw new Error(`The parts of ${root} go inside a <${root}>.`);
-    return ctx;
-  };
-  return [Ctx, use];
 }
 
 export interface PartElementProps {

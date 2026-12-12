@@ -1,19 +1,14 @@
 // The model of the approval blocks and its pure helpers: who has to act, in which order, what each
-// status is, where fields sit on a page. Nothing here knows an app: a signature, an expense, a
+// status is. Nothing here knows an app: a signature, an expense, a
 // time-off request or a publication all read as a chain of steps with people in them.
 
 import type { IconDefinition } from "@forgeron/icons";
 import { moveById as sortableMoveById, moveItem as sortableMoveItem } from "../sortable-model";
 import {
-  Calendar01Icon,
-  CheckmarkSquare01Icon,
   Clock01Icon,
   MinusSignIcon,
-  Pen01Icon,
   Cancel01Icon,
-  TextAlignLeftIcon,
   Tick01Icon,
-  TextIcon,
   HourglassIcon,
 } from "@forgeron/icons";
 
@@ -277,104 +272,4 @@ export function formatStamp(iso: string): string {
   if (!time) return date!;
   const z = zone === "Z" ? " UTC" : zone ? ` ${zone}` : "";
   return `${date} ${time}${z}`;
-}
-
-/** The first `length` characters of a hash, in groups of four: `a3f9 1c07`. */
-export function hashPrefix(hash: string, length = 8): string {
-  const clean = hash.replace(/[^0-9a-z]/gi, "").slice(0, Math.max(length, 0));
-  return clean.replace(/(.{4})(?=.)/g, "$1 ");
-}
-
-/* ---------------------------------------------------------------- fields on a page */
-
-/** What a box on a document asks for. */
-export type PlacedFieldType = "signature" | "initials" | "date" | "text" | "checkbox";
-
-export const PLACED_FIELD_TYPES: ReadonlyArray<PlacedFieldType> = [
-  "signature",
-  "initials",
-  "date",
-  "text",
-  "checkbox",
-];
-
-export interface FieldKind {
-  label: string;
-  icon: IconDefinition;
-  /** Width as a fraction of the page's width. */
-  w: number;
-  /** Height as a fraction of the page's width (so a box keeps its shape on any page). */
-  h: number;
-}
-
-export const FIELD_KINDS: Readonly<Record<PlacedFieldType, FieldKind>> = {
-  signature: { label: "Signature", icon: Pen01Icon, w: 0.28, h: 0.08 },
-  initials: { label: "Initials", icon: TextIcon, w: 0.1, h: 0.06 },
-  date: { label: "Date", icon: Calendar01Icon, w: 0.16, h: 0.04 },
-  text: { label: "Text", icon: TextAlignLeftIcon, w: 0.28, h: 0.04 },
-  checkbox: { label: "Checkbox", icon: CheckmarkSquare01Icon, w: 0.035, h: 0.035 },
-};
-
-/** A box on a page, in fractions of the page (0 to 1) so that it follows any zoom. */
-export interface PlacedField {
-  id: string;
-  type: PlacedFieldType;
-  /** The page, from 1. */
-  page: number;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  /** Who fills it. */
-  participantId: string;
-  required?: boolean;
-  /** A name for the box: "Date of birth". */
-  label?: string;
-}
-
-type Box = Pick<PlacedField, "x" | "y" | "w" | "h">;
-
-/** The smallest a box may get, as a fraction of the page. */
-export const MIN_FIELD = 0.02;
-
-const clamp = (n: number, min: number, max: number) => Math.min(Math.max(n, min), max);
-
-/** Keeps a box on its page and no smaller than `MIN_FIELD`. */
-export function clampPlacedBox<T extends Box>(box: T): T {
-  const w = clamp(box.w, MIN_FIELD, 1);
-  const h = clamp(box.h, MIN_FIELD, 1);
-  return { ...box, w, h, x: clamp(box.x, 0, 1 - w), y: clamp(box.y, 0, 1 - h) };
-}
-
-/** A box of the type, centred on a point of the page (fractions). `aspect` is height / width. */
-export function boxAt(type: PlacedFieldType, cx: number, cy: number, aspect = 1.414): Box {
-  const kind = FIELD_KINDS[type];
-  const w = kind.w;
-  const h = kind.h / aspect;
-  return clampPlacedBox({ x: cx - w / 2, y: cy - h / 2, w, h });
-}
-
-/** A field moved by a step, kept on the page. */
-export function nudgeField<T extends Box>(field: T, dx: number, dy: number): T {
-  return clampPlacedBox({ ...field, x: field.x + dx, y: field.y + dy });
-}
-
-/** A field made bigger or smaller by a step, its corner at the top left kept. */
-export function resizeField<T extends Box>(field: T, dw: number, dh: number): T {
-  return clampPlacedBox({ ...field, w: field.w + dw, h: field.h + dh });
-}
-
-/** The fields on a page. */
-export const fieldsOfPage = (fields: ReadonlyArray<PlacedField>, page: number): PlacedField[] =>
-  fields.filter((f) => f.page === page);
-
-/** The people who have no box of that type, to tell the sender before it goes out. */
-export function participantsWithoutField(
-  fields: ReadonlyArray<PlacedField>,
-  participants: ReadonlyArray<ApprovalParticipant>,
-  type: PlacedFieldType = "signature",
-): ApprovalParticipant[] {
-  return participants.filter(
-    (p) => !fields.some((f) => f.participantId === p.id && f.type === type),
-  );
 }
