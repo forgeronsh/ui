@@ -2,7 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["scripts/shaders/*.ts"],
+      "entry": ["scripts/shaders/*.ts", "scripts/publint.ts"],
       "ignore": ["assets/design-system/**"]
     },
     "packages/*": {},
