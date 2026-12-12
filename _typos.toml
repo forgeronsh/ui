@@ -9,6 +9,9 @@ nd = "nd"
 ND = "ND"
 pn = "pn"
 giv = "giv"
+# The French "fils" in company names of the gallery examples.
+fils = "fils"
+Fils = "Fils"
 
 [files]
 extend-exclude = [
