@@ -6,6 +6,10 @@
       "ignore": ["assets/design-system/**"]
     },
     "packages/*": {},
+    "apps/*": {},
+    "apps/ui-gallery": {
+      "ignoreDependencies": ["@astrojs/check"]
+    },
     "packages/shaders": {
       "entry": ["test/browser/agreement.page.ts"]
     },
