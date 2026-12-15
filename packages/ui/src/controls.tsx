@@ -1,16 +1,12 @@
-import type { ComponentProps, InputHTMLAttributes, ReactNode } from "react";
-import { useId } from "react";
+import type { ComponentProps, CSSProperties, InputHTMLAttributes, ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { cx } from "./cx";
 import { useControllableState } from "./hooks/use-controllable";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-  type ToggleGroupItemProps,
-  type ToggleGroupProps,
-} from "./toggle-group";
+import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
+import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "role"> {
   label: ReactNode;
@@ -52,7 +48,8 @@ function LabelledSwitch({ label, className, ...rest }: SwitchProps) {
   return (
     <label className={cx("fg-switch", className)}>
       <input {...rest} type="checkbox" role="switch" className="fg-switch-input" />
-      <span>{label}</span>
+      <span aria-hidden="true" />
+      {label}
     </label>
   );
 }
@@ -157,6 +154,7 @@ function RadioFieldset({
                     onChange: () => onChange?.(o.value),
                   })}
             />
+            <span aria-hidden="true" />
             <span className="fg-radio-text">
               <span>{o.label}</span>
               {o.hint ? <span className="fg-radio-hint">{o.hint}</span> : null}
@@ -177,37 +175,19 @@ export interface SegmentedOption {
 
 export interface SegmentedProps extends Omit<
   SegmentedRootProps,
-  | "options"
-  | "label"
-  | "value"
-  | "defaultValue"
-  | "onChange"
-  | "iconOnly"
-  | "className"
-  | "children"
+  "options" | "label" | "value" | "defaultValue" | "onChange" | "children"
 > {
   /** Names the group for assistive technology, e.g. "View". */
   label: string;
   options: ReadonlyArray<SegmentedOption>;
   value: string;
   onChange: (value: string) => void;
-  /** Square segments for icon-only options. */
-  iconOnly?: boolean;
-  className?: string;
 }
 
 /** `options` stays undefined: with options, `Segmented` is the props-driven one. */
 export type SegmentedRootProps = Omit<
-  ToggleGroupProps,
-  | "value"
-  | "defaultValue"
-  | "onValueChange"
-  | "onChange"
-  | "multiple"
-  | "type"
-  | "variant"
-  | "size"
-  | "label"
+  ComponentProps<typeof BaseToggleGroup>,
+  "className" | "value" | "defaultValue" | "onValueChange" | "onChange" | "multiple"
 > & {
   options?: undefined;
   /** Names the group for assistive technology. */
@@ -216,13 +196,19 @@ export type SegmentedRootProps = Omit<
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
+  /** Segments that hold only an icon. */
   iconOnly?: boolean;
+  /** `sm`: 24 px tall, to sit next to small buttons. */
+  size?: "default" | "sm";
+  /** Spreads the segments over the whole width. */
+  block?: boolean;
+  className?: string;
 };
 
 /**
- * A switch between a few views or modes of the same thing: the chosen segment is filled in ink.
- * With `options`, the props-driven one; without, the root of `SegmentedItem` parts. Both are a
- * single-selection `ToggleGroup`, so the arrow keys move between the segments.
+ * Trame's `.seg`: a well holding one key, the chosen segment, which slides to its new place. With
+ * `options`, the props-driven one; without, the root of `SegmentedItem` parts. A single-selection
+ * toggle group, so the arrow keys move between the segments.
  */
 export function Segmented(props: SegmentedProps | SegmentedRootProps) {
   return props.options !== undefined ? (
@@ -239,7 +225,10 @@ function SegmentedRoot({
   defaultValue,
   onChange,
   iconOnly,
+  size = "default",
+  block,
   className,
+  style,
   ...rest
 }: SegmentedRootProps) {
   const [chosen, setChosen] = useControllableState({
@@ -247,50 +236,67 @@ function SegmentedRoot({
     defaultValue: defaultValue ?? "",
     onChange,
   });
+  const root = useRef<HTMLDivElement>(null);
+  const [key, setKey] = useState<CSSProperties | null>(null);
+  // The key under the chosen segment is drawn once by the well (::before) and moved, not redrawn.
+  useLayoutEffect(() => {
+    const well = root.current;
+    if (!well) return;
+    const measure = () => {
+      const on = well.querySelector<HTMLElement>("[data-pressed]");
+      setKey(
+        on
+          ? ({
+              "--tx": `${on.offsetLeft}px`,
+              "--ty": `${on.offsetTop}px`,
+              "--tw": `${on.offsetWidth}px`,
+              "--th": `${on.offsetHeight}px`,
+            } as CSSProperties)
+          : null,
+      );
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(measure);
+    watch.observe(well);
+    return () => watch.disconnect();
+  }, [chosen]);
   return (
-    <ToggleGroup
+    <BaseToggleGroup
       data-slot="segmented"
       aria-label={label}
       {...rest}
+      ref={root}
+      style={{ ...style, ...key }}
       value={chosen === "" ? [] : [chosen]}
       // Pressing the chosen segment again keeps it chosen: a segmented control always has one.
       onValueChange={(next) => next[0] !== undefined && setChosen(next[0])}
-      className={cx("fg-seg", iconOnly && "fg-seg-icons", className)}
+      className={cx(
+        "fg-seg",
+        iconOnly && "fg-seg-icons",
+        size === "sm" && "fg-seg-sm",
+        block && "fg-seg-block",
+        key && "fg-seg-live",
+        className,
+      )}
     />
   );
 }
 
-export type SegmentedItemProps = ToggleGroupItemProps;
+export type SegmentedItemProps = Omit<ComponentProps<typeof BaseToggle>, "className"> & {
+  className?: string;
+};
 
 /** One segment of a composed `Segmented`; `value` is required. */
 export function SegmentedItem({ className, ...rest }: SegmentedItemProps) {
   return (
-    <ToggleGroupItem
-      data-slot="segmented-item"
-      {...rest}
-      className={cx("fg-seg-item", className)}
-    />
+    <BaseToggle data-slot="segmented-item" {...rest} className={cx("fg-seg-item", className)} />
   );
 }
 
-function SegmentedOptions({
-  label,
-  options,
-  value,
-  onChange,
-  iconOnly,
-  className,
-  ...rest
-}: SegmentedProps) {
+function SegmentedOptions({ label, options, value, onChange, ...rest }: SegmentedProps) {
   return (
-    <SegmentedRoot
-      {...rest}
-      label={label}
-      value={value}
-      onChange={onChange}
-      iconOnly={iconOnly}
-      className={className}
-    >
+    <SegmentedRoot {...rest} label={label} value={value} onChange={onChange}>
       {options.map((o) => (
         <SegmentedItem key={o.value} value={o.value} aria-label={o.ariaLabel}>
           {o.label}

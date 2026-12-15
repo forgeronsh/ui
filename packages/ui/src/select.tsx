@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode, SelectHTMLAttributes } from "react";
 import { cx } from "./cx";
 import { Select as Base } from "@base-ui/react/select";
-import { ArrowDown01Icon, Tick02Icon } from "@forgeron/icons";
+import { Tick02Icon, UnfoldMoreIcon } from "@forgeron/icons";
 import { asChildProps } from "./part";
 import { Icon } from "./icon";
 
@@ -100,7 +100,7 @@ export function SelectTrigger({
           {inner.children}
           {variant === "field" ? (
             <Base.Icon className="fg-selm-caret">
-              <Icon icon={ArrowDown01Icon} size={12} variant="mono" />
+              <Icon icon={UnfoldMoreIcon} size={12} variant="mono" />
             </Base.Icon>
           ) : null}
         </>

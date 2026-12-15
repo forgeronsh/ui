@@ -155,14 +155,14 @@ type Part<T> = Omit<T, "className"> & { className?: string };
 
 export type CalendarHeaderProps = Part<ComponentProps<"div">>;
 
-/** The row above the grid: previous month, the month's name, next month. Its children replace them. */
+/** The row above the grid: the month's name, then previous and next month. Its children replace them. */
 export function CalendarHeader({ className, children, ...rest }: CalendarHeaderProps) {
   return (
     <div data-slot="calendar-header" {...rest} className={cx("fg-cal-head", className)}>
       {children ?? (
         <>
-          <CalendarPrevious />
           <CalendarTitle />
+          <CalendarPrevious />
           <CalendarNext />
         </>
       )}
