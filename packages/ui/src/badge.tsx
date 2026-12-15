@@ -35,7 +35,8 @@ export interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
   children?: ReactNode;
 }
 
-const HUE = {
+/** The class that sets a tone's hue (--c, --cw), for any piece drawn as a tag. */
+export const BADGE_HUE = {
   neutral: "fg-c-gray",
   strong: undefined,
   success: "fg-c-green",
@@ -70,7 +71,7 @@ export function Badge({
       className: cx(
         outline ? "fg-badge-outline" : "fg-badge",
         !outline && tone === "strong" && "fg-badge-ink",
-        HUE[tone],
+        BADGE_HUE[tone],
         mono && "fg-badge-mono",
         className,
       ),
