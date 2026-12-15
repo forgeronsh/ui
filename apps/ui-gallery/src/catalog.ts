@@ -384,7 +384,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "A narrow reading column, properties under the title, simple content blocks. The insert menu opens with the slash.",
     reference: "Ref. Notion, Linear",
-    entries: [],
+    entries: ["document"],
   },
   {
     id: "b-company",
@@ -392,7 +392,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "An identity header, tabs that change the content, key facts as cards and a details panel.",
     reference: "Ref. Attio",
-    entries: [],
+    entries: ["company-record"],
   },
   {
     id: "b-roadmap",
@@ -400,7 +400,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "One line per project, the bar shows the duration and its dithered part what is left to do.",
     reference: "Ref. Linear",
-    entries: [],
+    entries: ["roadmap"],
   },
   {
     id: "b-assistant",
@@ -408,7 +408,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "A conversation thread, a structured answer with actions, one-click suggestions. The wait reads in a glinting text.",
     reference: "Ref. Attio, ElevenLabs",
-    entries: [],
+    entries: ["assistant"],
   },
   {
     id: "b-onboarding",

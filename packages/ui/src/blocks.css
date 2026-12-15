@@ -14,3 +14,7 @@
 @import "./blocks/dashboard.css";
 @import "./blocks/automation.css";
 @import "./blocks/popovers.css";
+@import "./blocks/document.css";
+@import "./blocks/record.css";
+@import "./blocks/roadmap.css";
+@import "./blocks/assistant.css";

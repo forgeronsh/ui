@@ -3618,6 +3618,151 @@ const entries: ReadonlyArray<Atom> = [
       { name: ".fg-rule", type: "class", description: "A when-then rule." },
     ],
   },
+  {
+    slug: "document",
+    name: "Document page",
+    summary:
+      "A narrow reading column, the properties under the title, plain content blocks and the insert menu that a slash opens.",
+    imports: [
+      "Alert",
+      "Avatar",
+      "Badge",
+      "Breadcrumb",
+      "Button",
+      "Checkbox",
+      "Chip",
+      "Icon",
+      "IconButton",
+      "Kbd",
+    ],
+    props: [
+      { name: "fg-doc", type: "class", description: "The reading column, 660px wide, centred." },
+      { name: "fg-doc-ico", type: "class", description: "The page icon: a dithered ink key." },
+      { name: "fg-doc-title", type: "class", description: "The page title, 28px bold." },
+      { name: "fg-doc-h", type: "class", description: "A section heading in the page." },
+      {
+        name: "fg-doc-slash",
+        type: "class",
+        description:
+          "The line where a slash opens the insert menu, with its blinking caret (fg-caret).",
+      },
+      {
+        name: "fg-fmenu-r",
+        type: "class",
+        description: "The hint or shortcut at the end of a menu row.",
+      },
+    ],
+  },
+  {
+    slug: "company-record",
+    name: "Company record",
+    summary:
+      "An identity header, tabs that change the content, highlights in cards and a details panel.",
+    imports: [
+      "Avatar",
+      "Badge",
+      "Breadcrumb",
+      "Button",
+      "Chip",
+      "Count",
+      "Icon",
+      "IconButton",
+      "Led",
+      "Table",
+      "Tabs",
+    ],
+    props: [
+      {
+        name: "fg-rec-g",
+        type: "class",
+        description: "The grid: the record, then the 264px details panel (fg-tk-side).",
+      },
+      {
+        name: "fg-rec-main",
+        type: "class",
+        description: "The record column: identity, tabs, panel.",
+      },
+      {
+        name: "fg-rec-id",
+        type: "class",
+        description: "The identity row: square avatar, name, badges at the end.",
+      },
+      {
+        name: "fg-hl",
+        type: "class",
+        description:
+          "Four highlight cards (fg-slab), a muted label (fg-hl-l) over a bold value (fg-hl-v).",
+      },
+      {
+        name: "fg-panel",
+        type: "class",
+        description: "The content of a tab; it rises in when the tab changes.",
+      },
+      { name: "fg-note", type: "class", description: "A note card in the Notes tab." },
+    ],
+  },
+  {
+    slug: "roadmap",
+    name: "Roadmap",
+    summary:
+      "One row per project; the bar shows its span and its dithered part what is left to do. The selector changes the time scale.",
+    imports: ["Avatar", "Badge", "Button", "Icon", "Segmented"],
+    props: [
+      {
+        name: "fg-road",
+        type: "class",
+        description: "The frame; --fg-z zooms the scale (1 a half year, 2 a quarter).",
+      },
+      {
+        name: "fg-road-r",
+        type: "class",
+        description: "A row: the 240px label, then the timeline (fg-road-t).",
+      },
+      { name: "fg-road-m", type: "class", description: "The month header of the timeline." },
+      {
+        name: "fg-road-bar",
+        type: "class",
+        description:
+          "A project bar; --s and --e its start and end in percent, --p the part done. fg-ghost for a planned one.",
+      },
+      {
+        name: "fg-road-now",
+        type: "class",
+        description: "The dotted line of today, with its pixel label.",
+      },
+    ],
+  },
+  {
+    slug: "assistant",
+    name: "Assistant",
+    summary:
+      "A conversation, a structured answer with actions, suggestions in one click; the wait reads in a shimmering text.",
+    imports: ["Avatar", "Badge", "Button", "Icon", "IconButton", "PixelLoader", "PriorityGlyph"],
+    props: [
+      { name: "fg-chat", type: "class", description: "The frame of the conversation, 540px high." },
+      {
+        name: "fg-chat-l",
+        type: "class",
+        description: "The list of messages; it scrolls and is announced politely.",
+      },
+      {
+        name: "fg-msg",
+        type: "class",
+        description:
+          "A message: the assistant's key (fg-bot) and its answer; fg-me for the person's, a raised bubble on the right.",
+      },
+      {
+        name: "fg-think",
+        type: "class",
+        description: "The wait: a pixel loader and a shimmering text (fg-shim).",
+      },
+      {
+        name: "fg-chat-s",
+        type: "class",
+        description: "The suggestions, outline badges that send in one click.",
+      },
+    ],
+  },
 ];
 
 // The two groups of the gallery, in the order of the Trame gallery (catalog.ts).
