@@ -113,7 +113,7 @@ export const primitives: ReadonlyArray<Spec> = [
     title: "Loading",
     summary:
       "The skeleton takes the shape of the content to come. A dithered glint crosses it slowly, from the top left corner to the bottom right: the pixels do not move, their density ripples.",
-    entries: ["skeleton", "shimmer", "spinner"],
+    entries: ["skeleton", "shimmer"],
   },
   {
     id: "p-pixel-loaders",
@@ -136,7 +136,7 @@ export const primitives: ReadonlyArray<Spec> = [
     summary:
       "The toast confirms with the word of the action and offers to undo. The banner stays as long as the situation lasts. All of them are slabs: the floating toast keeps the same underside, with a darker edge and a drop shadow.",
     reference: "Ref. Linear, Attio, ElevenLabs",
-    entries: ["toast", "banner", "alert", "notice"],
+    entries: ["toast", "banner", "alert"],
   },
   {
     id: "p-navigation",

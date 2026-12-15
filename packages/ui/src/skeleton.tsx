@@ -1,19 +1,22 @@
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx";
+import { joinShimmer } from "./skeleton-shimmer";
 
 export interface SkeletonProps extends ComponentProps<"span"> {
   /** Any CSS width; a block fills its line by default. */
   width?: string | number;
-  /** Any CSS height; one line of text by default. */
+  /** Any CSS height; 10px, one line of text, by default. */
   height?: string | number;
   className?: string;
 }
 
 /**
- * A grey block in the place of something that is coming. Decorative: say the wait with
- * `SkeletonGroup`. As in shadcn it can be sized by the caller's classes or `style`.
+ * Trame's skeleton (`.sk`): the shape of what is coming, crossed by the dither shimmer. Decorative:
+ * say the wait with `SkeletonGroup`, which also makes its skeletons ride one wave.
  */
-export function Skeleton({ width, height, className, style, ...rest }: SkeletonProps) {
+export function Skeleton({ width, height, className, style, ref, ...rest }: SkeletonProps) {
+  const own = useRef<HTMLSpanElement | null>(null);
+  useEffect(() => (own.current ? joinShimmer(own.current) : undefined), []);
   const sized: CSSProperties = { ...style };
   if (width !== undefined) sized.width = width;
   if (height !== undefined) sized.height = height;
@@ -22,6 +25,11 @@ export function Skeleton({ width, height, className, style, ...rest }: SkeletonP
       aria-hidden="true"
       data-slot="skeleton"
       {...rest}
+      ref={(node) => {
+        own.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) ref.current = node;
+      }}
       className={cx("fg-skeleton", className)}
       style={sized}
     />
@@ -33,8 +41,8 @@ export interface SkeletonTextProps extends Omit<ComponentProps<"span">, "classNa
   className?: string;
 }
 
-/** A paragraph that is coming; the last line is shorter, as text is. */
-export function SkeletonText({ lines = 3, className, ...rest }: SkeletonTextProps) {
+/** A paragraph that is coming; the first line is shorter, as a title is. */
+export function SkeletonText({ lines = 2, className, ...rest }: SkeletonTextProps) {
   return (
     <span
       data-slot="skeleton-text"
@@ -43,7 +51,7 @@ export function SkeletonText({ lines = 3, className, ...rest }: SkeletonTextProp
       aria-hidden="true"
     >
       {Array.from({ length: lines }, (_, i) => (
-        <Skeleton key={i} width={i === lines - 1 && lines > 1 ? "60%" : "100%"} />
+        <Skeleton key={i} width={i === 0 && lines > 1 ? "60%" : undefined} />
       ))}
     </span>
   );
@@ -56,7 +64,10 @@ export interface SkeletonGroupProps extends Omit<ComponentProps<"div">, "classNa
   children?: ReactNode;
 }
 
-/** Wraps skeletons so the wait is announced once, with a word, while the shapes stay silent. */
+/**
+ * Wraps the skeletons of one block: the wait is announced once, with a word, and every skeleton
+ * inside shows the same wave.
+ */
 export function SkeletonGroup({
   label = "Loading",
   className,

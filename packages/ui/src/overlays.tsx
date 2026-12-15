@@ -8,7 +8,10 @@ import {
   ArrowRight01Icon,
   Calendar01Icon,
   Cancel01Icon,
+  CancelCircleIcon,
+  CheckmarkCircle01Icon,
   Clock01Icon,
+  Tick01Icon,
 } from "@forgeron/icons";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 import { createContext, Fragment, useContext, useState } from "react";
@@ -18,6 +21,7 @@ import { Calendar, type CalendarProps } from "./calendar";
 import { cx } from "./cx";
 import { addDays, formatShort, toIso } from "./dates";
 import { Icon } from "./icon";
+import { PixelLoader } from "./pixel-loader";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import {
   Select,
@@ -178,26 +182,66 @@ export type ToastProps = Part<Omit<ComponentProps<typeof Base.Root>, "toast">> &
   toast: ToastObject;
 };
 
+const TOAST_ICON = {
+  success: CheckmarkCircle01Icon,
+  danger: CancelCircleIcon,
+  error: CancelCircleIcon,
+} as const;
+
+/** A toast with a title alone is the short one, in ink (Trame's `.toast--ink`). */
+function isShort(toast: ToastObject) {
+  return (
+    !toast.description &&
+    !toast.actionProps &&
+    toast.type !== "loading" &&
+    toast.type !== "danger" &&
+    toast.type !== "error"
+  );
+}
+
 /**
- * One toast: the frame. Its children are `ToastTitle`, `ToastDescription`, `ToastAction`,
- * `ToastClose`; without children it draws all four from the toast itself.
+ * One toast, Trame's floating slab: an icon, the title in bold with its description, and the
+ * action (Undo) as a small button. A toast with a title alone is the short ink one with a check.
+ * `type`: `success`, `danger`, `loading` (the pixel loader). Its children replace the content.
  */
 export function Toast({ toast, className, children, ...rest }: ToastProps) {
+  const short = isShort(toast);
+  const icon = short
+    ? Tick01Icon
+    : toast.type && toast.type in TOAST_ICON
+      ? TOAST_ICON[toast.type as keyof typeof TOAST_ICON]
+      : undefined;
   return (
     <Base.Root
       data-slot="toast"
       {...rest}
       toast={toast}
-      className={cx("fg-toast", toast.type && `fg-toast-${toast.type}`, className)}
+      className={cx(
+        "fg-toast",
+        short && "fg-toast-ink",
+        toast.type === "success" && "fg-toast-ok",
+        (toast.type === "danger" || toast.type === "error") && "fg-toast-bad",
+        className,
+      )}
     >
       {children ?? (
         <>
-          <ToastContent>
-            <ToastTitle />
-            <ToastDescription />
-          </ToastContent>
-          {toast.actionProps ? <ToastAction /> : null}
-          <ToastClose />
+          {toast.type === "loading" ? (
+            <PixelLoader pattern="orbit" />
+          ) : icon ? (
+            <Icon icon={icon} size={12} variant="mono" />
+          ) : null}
+          {short ? (
+            <Base.Title data-slot="toast-title" className="fg-toast-word" />
+          ) : (
+            <>
+              <ToastContent>
+                <ToastTitle />
+                <ToastDescription />
+              </ToastContent>
+              {toast.actionProps ? <ToastAction /> : null}
+            </>
+          )}
         </>
       )}
     </Base.Root>
@@ -234,28 +278,14 @@ export function ToastDescription({
   );
 }
 
-/** The button of the toast's `actionProps`; give it children to draw your own. */
+/** The button of the toast's `actionProps`, a small key; give it children to draw your own. */
 export function ToastAction({ className, ...rest }: Part<ComponentProps<typeof Base.Action>>) {
   return (
-    <Base.Action data-slot="toast-action" {...rest} className={cx("fg-toast-action", className)} />
-  );
-}
-
-/** Dismisses the toast. Without children, a cross. */
-export function ToastClose({
-  className,
-  children,
-  ...rest
-}: Part<ComponentProps<typeof Base.Close>>) {
-  return (
-    <Base.Close
-      aria-label="Dismiss"
-      data-slot="toast-close"
+    <Base.Action
+      data-slot="toast-action"
       {...rest}
-      className={cx("fg-toast-close", className)}
-    >
-      {children ?? <Icon icon={Cancel01Icon} size={12} variant="mono" />}
-    </Base.Close>
+      className={cx("fg-btn fg-btn-secondary fg-btn-sm", className)}
+    />
   );
 }
 
@@ -281,6 +311,8 @@ export interface ToasterProps extends Omit<
   renderToast?: (toast: ToastObject) => ReactNode;
   /** Class of the viewport that holds the toasts. */
   viewportClassName?: string;
+  /** Holds the toasts where the Toaster is, in the flow, instead of floating bottom right (docs). */
+  inline?: boolean;
 }
 
 /**
@@ -292,23 +324,29 @@ export function Toaster({
   limit = 3,
   renderToast,
   viewportClassName,
+  inline,
   ...rest
 }: ToasterProps) {
+  const viewport = (
+    <Base.Viewport
+      data-slot="toaster"
+      {...rest}
+      className={cx("fg-toasts", inline && "fg-toasts-inline", viewportClassName)}
+    >
+      <ToastList render={renderToast} />
+    </Base.Viewport>
+  );
   return (
     <Base.Provider limit={limit}>
       {children}
-      <Base.Portal>
-        <Base.Viewport data-slot="toaster" {...rest} className={cx("fg-toasts", viewportClassName)}>
-          <ToastList render={renderToast} />
-        </Base.Viewport>
-      </Base.Portal>
+      {inline ? viewport : <Base.Portal>{viewport}</Base.Portal>}
     </Base.Provider>
   );
 }
 
 /**
- * `add({ title, description, type: "success" | "danger", actionProps: { children: "Undo",
- * onClick } })`, and `close(id)`.
+ * `add({ title, description, type: "success" | "danger" | "loading", actionProps: { children:
+ * "Undo", onClick } })`, and `close(id)`.
  */
 export const useToast = Base.useToastManager;
 

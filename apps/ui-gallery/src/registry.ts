@@ -812,34 +812,52 @@ const entries: ReadonlyArray<Atom> = [
   {
     slug: "badge",
     name: "Badge",
-    summary: "A short label on a small key: a status, a role, a version.",
+    summary:
+      "Trame's tags: a tinted key to classify, the bordered badge for a ticket's labels, with a dot, an icon or a remove button.",
     imports: ["Badge", "EnvTag", "Tag", "Chip"],
     props: [
       {
+        name: "tone",
+        type: '"neutral" | "strong" | "success" | "warning" | "danger" | "info" | "violet"',
+        default: '"neutral"',
+        description: "The hue: grey, ink, green, amber, red, blue, violet.",
+      },
+      {
         name: "variant",
-        type: '"default" | "secondary" | "destructive" | "outline"',
-        description: "shadcn's names (D-156); replaces tone when given.",
+        type: '"tag" | "outline"',
+        default: '"tag"',
+        description: "The tinted tag, or the bordered badge whose hue goes to the dot.",
+      },
+      {
+        name: "dot",
+        type: "boolean",
+        description: "A square dot in the tone's colour.",
+      },
+      {
+        name: "icon",
+        type: "IconDefinition",
+        description: "A pixel icon before the text.",
+      },
+      {
+        name: "onRemove",
+        type: "() => void",
+        description: "Shows a remove button.",
+      },
+      {
+        name: "removeLabel",
+        type: "string",
+        default: '"Remove"',
+        description: "The remove button's name.",
+      },
+      {
+        name: "mono",
+        type: "boolean",
+        description: "Sets an identifier in mono.",
       },
       {
         name: "asChild",
         type: "boolean",
         description: "The one child element becomes the badge.",
-      },
-      {
-        name: "tone",
-        type: '"neutral" | "strong" | "success" | "warning" | "danger"',
-        default: '"neutral"',
-        description: "The colour of the state.",
-      },
-      {
-        name: "dot",
-        type: "boolean",
-        description: "A square LED before the text.",
-      },
-      {
-        name: "mono",
-        type: "boolean",
-        description: "Keeps the case of an identifier.",
       },
       {
         name: "env (EnvTag)",
@@ -1322,7 +1340,8 @@ const entries: ReadonlyArray<Atom> = [
   {
     slug: "skeleton",
     name: "Skeleton",
-    summary: "The shape of what is coming, in place of a spinner.",
+    summary:
+      "The shape of what is coming, crossed by Trame's dither shimmer: one wave for every skeleton of a group.",
     imports: ["Skeleton", "SkeletonText", "SkeletonGroup"],
     props: [
       {
@@ -1363,25 +1382,6 @@ const entries: ReadonlyArray<Atom> = [
         type: "boolean",
         default: "true",
         description: "While false the text is plain.",
-      },
-      {
-        name: "className",
-        type: "string",
-        description: "Extra classes.",
-      },
-    ],
-  },
-  {
-    slug: "spinner",
-    name: "Spinner",
-    summary: "Eight pixels lighting in turn, and a word: the wait, when its shape is unknown.",
-    imports: ["Spinner"],
-    props: [
-      {
-        name: "label",
-        type: "string",
-        default: '"Loading"',
-        description: "Shown and announced.",
       },
       {
         name: "className",
@@ -1442,7 +1442,6 @@ const entries: ReadonlyArray<Atom> = [
       "Toast",
       "Toaster",
       "ToastAction",
-      "ToastClose",
       "ToastContent",
       "ToastDescription",
       "ToastTitle",
@@ -1462,8 +1461,14 @@ const entries: ReadonlyArray<Atom> = [
       },
       {
         name: "type",
-        type: '"success" | "danger"',
-        description: "The mark on its left edge.",
+        type: '"success" | "danger" | "loading"',
+        description:
+          "Its icon; loading shows the pixel loader. A title alone is the short ink toast.",
+      },
+      {
+        name: "inline (Toaster)",
+        type: "boolean",
+        description: "Holds the toasts in the flow instead of bottom right.",
       },
       {
         name: "className",
@@ -1475,45 +1480,24 @@ const entries: ReadonlyArray<Atom> = [
   {
     slug: "banner",
     name: "Banner",
-    summary: "A page-level notice with an action, dismissible. The state always comes with a word.",
+    summary:
+      "Trame's banner: a slab that stays while the situation lasts, one sentence and one action.",
     imports: ["Banner"],
     props: [
       {
-        name: "tone",
-        type: '"info" | "success" | "warning" | "danger"',
-        default: '"info"',
-        description: "Warning and danger are announced at once.",
-      },
-      {
-        name: "title",
-        type: "ReactNode",
-        description: "The short line.",
+        name: "icon",
+        type: "IconDefinition",
+        description: "A pixel icon before the text.",
       },
       {
         name: "children",
         type: "ReactNode",
-        description: "The detail.",
+        description: "The sentence.",
       },
       {
         name: "action",
         type: "ReactNode",
-        description: "A button or link: the next thing to do.",
-      },
-      {
-        name: "dismissible",
-        type: "boolean",
-        description: "Shows a dismiss button.",
-      },
-      {
-        name: "open / defaultOpen / onOpenChange",
-        type: "boolean / boolean / (open) => void",
-        default: "true",
-        description: "Controlled or not.",
-      },
-      {
-        name: "onDismiss",
-        type: "() => void",
-        description: "Hears the dismissal.",
+        description: "A small button: the next thing to do.",
       },
       {
         name: "className",
@@ -1526,49 +1510,29 @@ const entries: ReadonlyArray<Atom> = [
     slug: "alert",
     name: "Alert",
     summary:
-      "A callout with a title and a description; an icon as first child gets its own column.",
+      "Trame's alert: a slab tinted in its hue, in the flow of the page. The bold first words say what happened.",
     imports: ["Alert", "AlertTitle", "AlertDescription"],
     props: [
       {
-        name: "variant (Alert)",
-        type: '"default" | "destructive"',
-        default: '"default"',
-        description: "Destructive turns the edge and the title to the danger colour.",
-      },
-      {
-        name: "parts",
-        type: "AlertTitle, AlertDescription",
-        description: "Both take className and div props. Alert has role=alert.",
-      },
-    ],
-  },
-  {
-    slug: "notice",
-    name: "Notice",
-    summary:
-      "A message in the flow of the page; the state always comes with a word. Composed from parts, with a props shorthand.",
-    imports: ["Notice", "NoticeAction", "NoticeDescription", "NoticeTitle"],
-    props: [
-      {
         name: "tone",
-        type: '"info" | "success" | "warning" | "danger"',
+        type: '"info" | "success" | "warning" | "danger" | "neutral"',
         default: '"info"',
-        description: "Note, Done, Warning, Error.",
+        description: "The hue and the icon. Warning and danger are announced at once.",
       },
       {
         name: "title",
         type: "ReactNode",
-        description: "One line.",
+        description: "The bold first words.",
       },
       {
-        name: "action",
-        type: "ReactNode",
-        description: "The thing to do next.",
+        name: "icon",
+        type: "IconDefinition | null",
+        description: "Replaces the tone's icon.",
       },
       {
-        name: "children",
-        type: "ReactNode",
-        description: "The detail.",
+        name: "parts",
+        type: "AlertTitle, AlertDescription",
+        description: "The bold words and the rest of the sentence, in place of title.",
       },
       {
         name: "className",
