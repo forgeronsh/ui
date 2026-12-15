@@ -1,6 +1,7 @@
 import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
 import { Progress as BaseProgress } from "@base-ui/react/progress";
 import { cx } from "./cx";
+import { PixelLoader } from "./pixel-loader";
 
 export interface KbdProps extends Omit<HTMLAttributes<HTMLSpanElement>, "className" | "children"> {
   /** One key per entry: `["⌘", "K"]` draws two keys. A string is a single key. */
@@ -51,7 +52,7 @@ export interface ProgressProps extends Omit<
 > {
   /** Names the bar for assistive technology, and is written above it. */
   label: string;
-  /** Between 0 and `max`. Absent: the work has no known end, a block runs along the track. */
+  /** Between 0 and `max`. Absent: the work has no known end, a pixel loader stands in for the track. */
   value?: number;
   max?: number;
   /** Writes the percentage next to the label. */
@@ -139,8 +140,10 @@ function LabelledProgress({
               className={cx("fg-progress-seg", i < Math.round(ratio * blocks) && "fg-progress-on")}
             />
           ))
+        ) : known ? (
+          <span className="fg-progress-fill" style={{ width: `${percent}%` }} />
         ) : (
-          <span className="fg-progress-fill" style={known ? { width: `${percent}%` } : undefined} />
+          <PixelLoader />
         )}
       </div>
     </div>

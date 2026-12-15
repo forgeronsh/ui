@@ -629,24 +629,13 @@
 .fg-progress-danger .fg-progress-fill {
   background: var(--danger);
 }
-.fg-progress-indeterminate .fg-progress-fill {
-  width: 25%;
-  animation: fg-progress-run 1.6s steps(16, end) infinite;
-}
-@keyframes fg-progress-run {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(400%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fg-progress-indeterminate .fg-progress-fill {
-    animation: none;
-    width: 100%;
-    background: repeating-linear-gradient(-45deg, var(--accent) 0 2px, transparent 2px 6px);
-  }
+/* Unknown end: no running bar. The pixel loader is the one loading animation (Trame). */
+.fg-progress-track.fg-progress-indeterminate {
+  display: flex;
+  height: auto;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
 }
 
 /* Separator: a 1px line, or the hatched band that announces a section. */
