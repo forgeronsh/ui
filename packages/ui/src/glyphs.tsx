@@ -98,19 +98,20 @@ const STATUS: Record<StatusKind, Rows> = {
     "..########..",
     "....####....",
   ],
+  // Canceled: the same disc as done, a cross through it.
   canceled: [
-    "............",
-    "...######...",
+    "....####....",
     "..########..",
     ".##########.",
-    ".###.##.###.",
-    ".####..####.",
-    ".####..####.",
-    ".###.##.###.",
+    ".##.####.##.",
+    "####.##.####",
+    "#####..#####",
+    "#####..#####",
+    "####.##.####",
+    ".##.####.##.",
     ".##########.",
     "..########..",
-    "...######...",
-    "............",
+    "....####....",
   ],
 };
 
@@ -257,9 +258,6 @@ const CELLS: ReadonlyArray<readonly [number, number]> = (() => {
   return on;
 })();
 
-/** A 4 by 4 Bayer matrix: the order in which the pixels of a step switch, as an ordered dither. */
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
-
 function cellOpacity(rows: Rows, x: number, y: number): number {
   const c = rows[y]?.[x];
   return c === "#" ? 1 : c === "o" ? 0.38 : 0;
@@ -280,12 +278,89 @@ export function statusWalk(from: StatusKind, to: StatusKind): StatusKind[] {
   return path;
 }
 
-const STEP_MS = 110;
+/** The pixels of done's tick: holes in the disc, from its start (left) to its tip (top right). */
+const isTick = (x: number, y: number) =>
+  STATUS.done[y]?.[x] === "." && STATUS.review[y]?.[x] === "#";
+
+/** Where a pixel sits clockwise from twelve o'clock, 0 to 1: fills sweep with it, unfills against it. */
+const turn = (x: number, y: number) => {
+  const a = Math.atan2(x - 5.5, -(y - 5.5)) / (Math.PI * 2);
+  return a < 0 ? a + 1 : a;
+};
+
+export interface StatusFrame {
+  status: StatusKind;
+  rows: Rows;
+}
+
+function chunks<T>(list: T[], parts: number): T[][] {
+  const size = Math.max(1, Math.ceil(list.length / parts));
+  const out: T[][] = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
+}
+
+/**
+ * The frames of a change of status, pixel art in steps: between each pair of statuses on the walk,
+ * the disc fills clockwise or unfills against the clock, and done's tick is drawn from its start to
+ * its tip (or erased from its tip back to its start) after the fill, or before the unfill.
+ */
+export function statusFrames(from: StatusKind, to: StatusKind): StatusFrame[] {
+  const walk = statusWalk(from, to);
+  const per = walk.length > 2 ? 2 : 3;
+  const frames: StatusFrame[] = [];
+  let grid = STATUS[from].map((row) => row.split(""));
+  let prev = from;
+  for (const next of walk) {
+    const target = STATUS[next];
+    const changed = CELLS.filter(([x, y]) => grid[y]?.[x] !== target[y]?.[x]);
+    const tick = changed.filter(([x, y]) => isTick(x, y));
+    const rest = changed.filter(([x, y]) => !isTick(x, y));
+    const darker = rest
+      .filter(([x, y]) => (target[y]?.[x] ?? ".") === ".")
+      .sort((p, q) => turn(q[0], q[1]) - turn(p[0], p[1]));
+    const lighter = rest
+      .filter(([x, y]) => (target[y]?.[x] ?? ".") !== ".")
+      .sort((p, q) => turn(p[0], p[1]) - turn(q[0], q[1]));
+    const sweep = [...darker, ...lighter];
+    // erasing goes from the tip (right) back to the start; drawing from the start to the tip
+    const tickOrder = tick.sort((p, q) => (prev === "done" ? q[0] - p[0] : p[0] - q[0]));
+    // the tick keeps done's colour while it is erased; the disc keeps the colour it had while it
+    // fills up to done, and turns green as the tick is drawn
+    const phases: Array<[Array<readonly [number, number]>, StatusKind]> =
+      prev === "done"
+        ? [
+            [tickOrder, prev],
+            [sweep, next],
+          ]
+        : next === "done"
+          ? [
+              [sweep, prev],
+              [tickOrder, next],
+            ]
+          : [[sweep, next]];
+    for (const [phase, tone] of phases) {
+      for (const chunk of chunks(phase, per)) {
+        for (const [x, y] of chunk) {
+          const row = grid[y];
+          if (row) row[x] = target[y]?.[x] ?? ".";
+        }
+        frames.push({ status: tone, rows: grid.map((row) => row.join("")) });
+      }
+    }
+    grid = target.map((row) => row.split(""));
+    prev = next;
+  }
+  return frames;
+}
+
+/** One step of a change of status: short and even, a clack per frame. */
+const FRAME_MS = 34;
 
 /**
  * The status of an issue, in its colour: in progress amber, in review blue, done green.
- * When `status` changes, the glyph walks through the statuses in between (backlog, todo, in
- * progress, in review, done), each step a pixel dissolve in dither order, then lands with a
+ * When `status` changes, the glyph plays its change in pixel steps (statusFrames): the disc fills
+ * or unfills, the tick is drawn or erased, through every status in between, then lands with a
  * one-pixel hop. With reduced motion it changes at once.
  */
 export function StatusGlyph({
@@ -294,25 +369,33 @@ export function StatusGlyph({
   size = 12,
   ...rest
 }: GlyphProps & { status: StatusKind }) {
-  const [shown, setShown] = useState(status);
+  const [frame, setFrame] = useState<StatusFrame | null>(null);
   const [hop, setHop] = useState(0);
   const last = useRef(status);
   useEffect(() => {
     const from = last.current;
     last.current = status;
     if (from === status) return;
-    const path = statusWalk(from, status);
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const frames = statusFrames(from, status);
     const timers: ReturnType<typeof setTimeout>[] = [];
-    path.forEach((step, i) => {
-      timers.push(setTimeout(() => setShown(step), i * STEP_MS));
+    frames.forEach((f, i) => {
+      timers.push(setTimeout(() => setFrame(f), i * FRAME_MS));
     });
-    timers.push(setTimeout(() => setHop((n) => n + 1), path.length * STEP_MS));
+    timers.push(
+      setTimeout(() => {
+        setFrame(null);
+        setHop((n) => n + 1);
+      }, frames.length * FRAME_MS),
+    );
     return () => {
       for (const t of timers) clearTimeout(t);
-      setShown(status);
+      setFrame(null);
     };
   }, [status]);
-  const rows = STATUS[shown];
+  const shown = frame?.status ?? status;
+  const rows = frame?.rows ?? STATUS[status];
   return (
     <svg
       data-slot="status-glyph"
@@ -330,18 +413,20 @@ export function StatusGlyph({
       shapeRendering="crispEdges"
       aria-hidden="true"
     >
-      {CELLS.map(([x, y]) => (
-        <rect
-          key={`${x}-${y}`}
-          x={x}
-          y={y}
-          width={1}
-          height={1}
-          fill="currentColor"
-          opacity={cellOpacity(rows, x, y)}
-          style={{ transitionDelay: `${((BAYER[(y % 4) * 4 + (x % 4)] ?? 0) * 4).toFixed(0)}ms` }}
-        />
-      ))}
+      {CELLS.map(([x, y]) => {
+        const o = cellOpacity(rows, x, y);
+        return o ? (
+          <rect
+            key={`${x}-${y}`}
+            x={x}
+            y={y}
+            width={1}
+            height={1}
+            fill="currentColor"
+            opacity={o}
+          />
+        ) : null;
+      })}
     </svg>
   );
 }

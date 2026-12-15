@@ -11,6 +11,7 @@ import {
   SizePicker,
   StatusGlyph,
   StatusPicker,
+  statusFrames,
   statusWalk,
 } from "./index";
 
@@ -37,6 +38,16 @@ describe("glyphs", () => {
     expect(statusWalk("review", "todo")).toEqual(["progress", "todo"]);
     expect(statusWalk("todo", "canceled")).toEqual(["canceled"]);
     expect(statusWalk("done", "done")).toEqual([]);
+  });
+  it("erases the tick from its tip before the disc unfills", () => {
+    const frames = statusFrames("done", "review");
+    expect(frames.length).toBeGreaterThan(1);
+    const first = frames[0]?.rows ?? [];
+    // the tip (top right of the tick) is filled back first, its start (left) still a hole
+    expect(first[4]?.[9]).toBe("#");
+    expect(first[6]?.[2]).toBe(".");
+    expect(frames.at(-1)?.status).toBe("review");
+    expect(statusFrames("backlog", "done").length).toBeGreaterThan(frames.length);
   });
   it("sets urgent apart", () => {
     expect(html(h(PriorityGlyph, { level: 1 }))).toContain("fg-pr-urgent");

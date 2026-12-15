@@ -1118,14 +1118,7 @@ a.fg-crumb:active {
 .fg-st-done {
   color: var(--ok);
 }
-/* A status glyph that changes walks through the statuses in between: each pixel fades in its dither
-   order (delays from a Bayer matrix, set inline), the colour follows, then a one-pixel hop. */
-.fg-status-glyph {
-  transition: color var(--t2) var(--ease);
-}
-.fg-status-glyph > rect {
-  transition: opacity 70ms linear;
-}
+/* A status glyph that changes plays its change in pixel steps (StatusGlyph), then a one-pixel hop. */
 .fg-glyph-hop {
   animation: fg-glyph-hop 0.2s steps(1, end);
 }
@@ -1142,10 +1135,6 @@ a.fg-crumb:active {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fg-status-glyph,
-  .fg-status-glyph > rect {
-    transition: none;
-  }
   .fg-glyph-hop {
     animation: none;
   }
