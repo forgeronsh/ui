@@ -28,10 +28,16 @@ const themes = [
       <a href={`/docs/${blocks[0]?.slug ?? "table"}`} aria-current={here("blocks")}>Blocks</a>
     </div>
     <div class="nav-end">
-      <div class="fg-seg" id="theme" role="group" aria-label="Theme">
+      <div class="fg-seg fg-seg-sm" id="theme" role="group" aria-label="Theme">
         {
           themes.map((t) => (
-            <button type="button" class="fg-toggle fg-seg-item" data-v={t.v} aria-pressed={t.v === "system" ? "true" : "false"}>
+            <button
+              type="button"
+              class="fg-seg-item"
+              data-v={t.v}
+              aria-pressed={t.v === "system" ? "true" : "false"}
+              data-pressed={t.v === "system" ? "" : undefined}
+            >
               {t.label}
             </button>
           ))

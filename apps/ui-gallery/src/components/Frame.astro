@@ -17,9 +17,9 @@ const codeId = `code-${id.replace("/", "-")}`;
   <header class="frame-bar">
     <span class="frame-title"><code>{index}</code>{title}</span>
     <div class="frame-tools">
-      <div class="fg-seg" role="group" aria-label={`${title}: preview or code`}>
-        <button type="button" class="fg-toggle fg-seg-item" data-view="preview" aria-pressed="true" data-pressed>Preview</button>
-        <button type="button" class="fg-toggle fg-seg-item" data-view="code" aria-pressed="false">Code</button>
+      <div class="fg-seg fg-seg-sm" role="group" aria-label={`${title}: preview or code`}>
+        <button type="button" class="fg-seg-item" data-view="preview" aria-pressed="true" data-pressed>Preview</button>
+        <button type="button" class="fg-seg-item" data-view="code" aria-pressed="false">Code</button>
       </div>
       <button type="button" class="fg-btn fg-btn-sm" data-copy={codeId}>Copy</button>
     </div>
