@@ -3763,6 +3763,181 @@ const entries: ReadonlyArray<Atom> = [
       },
     ],
   },
+  {
+    slug: "onboarding",
+    name: "Onboarding",
+    summary:
+      "Four screens, one decision per screen, going back always possible. The buttons move the flow forward.",
+    imports: [
+      "Blueprint",
+      "Button",
+      "Checkbox",
+      "Field",
+      "Icon",
+      "Input",
+      "InputGroup",
+      "Kbd",
+      "StepsBar",
+      "Textarea",
+    ],
+    props: [
+      {
+        name: "fg-wiz",
+        type: "class",
+        description: "The card of the flow, 540px wide, the steps bar on top.",
+      },
+      {
+        name: "fg-wiz-b",
+        type: "class",
+        description: "The body: one screen (fg-wiz-p) at a time; it rises in.",
+      },
+      {
+        name: "fg-opts",
+        type: "class",
+        description:
+          "Options as raised cards: a pixel icon, a name, a line of help; the checked one framed in ink.",
+      },
+      { name: "fg-foot", type: "class", description: "The footer: back, where you are, continue." },
+    ],
+  },
+  {
+    slug: "csv-import",
+    name: "CSV import",
+    summary:
+      "Each column of the file shows a sample and the proposed property. Untick a row to leave it out: the count follows.",
+    imports: [
+      "Button",
+      "Checkbox",
+      "Chip",
+      "Icon",
+      "PixelBar",
+      "PixelLoader",
+      "Select",
+      "Table",
+      "Toaster",
+    ],
+    props: [
+      { name: "fg-import", type: "class", description: "The frame of the import." },
+      {
+        name: "fg-off",
+        type: "class",
+        description: "A row left out: faint, its sample struck through, its select disabled.",
+      },
+      { name: "fg-foot", type: "class", description: "The footer: the count, back, import." },
+    ],
+  },
+  {
+    slug: "voice-library",
+    name: "Voice library",
+    summary:
+      "Filters as pills, listening in the row, adding without leaving the list. Filters, playback and adding all respond.",
+    imports: ["Badge", "Blueprint", "Button", "Icon", "Pills", "SearchBox", "Waveform"],
+    props: [
+      { name: "fg-vlist", type: "class", description: "The list of voices." },
+      {
+        name: "fg-vrow",
+        type: "class",
+        description:
+          "A voice: play key (fg-play), orb (fg-orb with a hue, one dither each), name and line, waveform, tags, add.",
+      },
+      {
+        name: "fg-bempty",
+        type: "class",
+        description: "What the list shows when no voice matches.",
+      },
+    ],
+  },
+  {
+    slug: "integrations",
+    name: "Integrations",
+    summary:
+      "One card per service: what it brings, its state, one action. Connecting waits before it confirms.",
+    imports: ["Button", "Icon", "PixelLoader", "Toaster"],
+    props: [
+      { name: "fg-integ", type: "class", description: "The grid of cards, three per row." },
+      { name: "fg-tile-i", type: "class", description: "The raised tile of a service's icon." },
+      {
+        name: "fg-ledtext",
+        type: "class",
+        description:
+          "The state in pixel capitals after a square in its colour (fg-c-green when connected).",
+      },
+    ],
+  },
+  {
+    slug: "notification-preferences",
+    name: "Notification preferences",
+    summary:
+      "A grid of events by channels. The header box ticks its whole column and turns partial when the column is mixed.",
+    imports: ["Button", "Checkbox", "Switch", "Table"],
+    props: [
+      {
+        name: "fg-matrix",
+        type: "class",
+        description: "The table of events by channels, channels 116px wide.",
+      },
+      {
+        name: "fg-foot",
+        type: "class",
+        description: "The footer: the digest switch, reset, save.",
+      },
+    ],
+  },
+  {
+    slug: "page-states",
+    name: "Page states",
+    summary:
+      "Not found, no result, all done: a blueprint scene, one sentence that says what is going on and one action to get out of it.",
+    imports: ["Blueprint", "Button"],
+    props: [
+      { name: "fg-states", type: "class", description: "The three states side by side." },
+      {
+        name: "fg-bempty",
+        type: "class",
+        description: "A state: a blueprint scene, a bold line, a sentence, an action.",
+      },
+    ],
+  },
+  {
+    slug: "dialogs-block",
+    name: "Dialogs",
+    summary:
+      "Quick creation: a title, a description, properties as chips. Destructive confirmation: the consequence is written, the button stays off until the name is typed.",
+    imports: [
+      "Avatar",
+      "Button",
+      "Checkbox",
+      "Chip",
+      "Field",
+      "Icon",
+      "IconButton",
+      "Input",
+      "Led",
+      "PriorityGlyph",
+      "StatusGlyph",
+      "Switch",
+      "Toaster",
+    ],
+    props: [
+      {
+        name: "fg-backdrop",
+        type: "class",
+        description:
+          "A page behind (fg-faux lines) under a dithered scrim (fg-scrim), the dialog on top.",
+      },
+      {
+        name: "fg-modal",
+        type: "class",
+        description:
+          "The quick creation: header (fg-modal-h), title and description fields (fg-modal-title, fg-modal-desc), properties, footer (fg-foot).",
+      },
+      {
+        name: "fg-confirm",
+        type: "class",
+        description: "The destructive confirmation, 360px wide.",
+      },
+    ],
+  },
 ];
 
 // The two groups of the gallery, in the order of the Trame gallery (catalog.ts).

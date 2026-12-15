@@ -136,7 +136,7 @@ export const primitives: ReadonlyArray<Spec> = [
     summary:
       "The toast confirms with the word of the action and offers to undo. The banner stays as long as the situation lasts. All of them are slabs: the floating toast keeps the same underside, with a darker edge and a drop shadow.",
     reference: "Ref. Linear, Attio, ElevenLabs",
-    entries: ["toast", "banner", "alert"],
+    entries: ["toast", "banner", "alert", "empty-state"],
   },
   {
     id: "p-navigation",
@@ -304,7 +304,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Quick creation: a title, a description, properties as chips. Destructive confirmation: the consequence is written, the button stays off until the name is typed.",
     reference: "Ref. Linear",
-    entries: ["dialog", "alert-dialog", "sheet", "popover"],
+    entries: ["dialogs-block", "dialog", "alert-dialog", "sheet", "popover"],
   },
   {
     id: "b-settings",
@@ -415,7 +415,7 @@ export const blocks: ReadonlyArray<Spec> = [
     title: "Onboarding",
     summary: "Four screens, one decision per screen, going back always possible.",
     reference: "Ref. Linear, Notion",
-    entries: [],
+    entries: ["onboarding"],
   },
   {
     id: "b-import",
@@ -423,14 +423,14 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Each column of the file shows a sample and the proposed property. Untick a line to leave it out: the count follows.",
     reference: "Ref. Attio",
-    entries: [],
+    entries: ["csv-import"],
   },
   {
     id: "b-voices",
     title: "Voice library",
     summary: "Filters as chips, listening in the line, adding without leaving the list.",
     reference: "Ref. ElevenLabs",
-    entries: [],
+    entries: ["voice-library"],
   },
   {
     id: "b-integrations",
@@ -438,7 +438,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "One card per service: what it brings, its state, one action. Connecting goes through a waiting state before it confirms.",
     reference: "Ref. Attio, Linear",
-    entries: [],
+    entries: ["integrations"],
   },
   {
     id: "b-notification-settings",
@@ -446,7 +446,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "A grid of events by channels. The header box ticks its whole column and turns partial when the column is mixed.",
     reference: "Ref. Linear, Notion",
-    entries: [],
+    entries: ["notification-preferences"],
   },
   {
     id: "b-states",
@@ -454,6 +454,6 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Not found, no result, done: a blueprint illustration, one sentence that says what is going on and one action to get out of it.",
     reference: "Ref. Linear, forgeronsh/stackforge",
-    entries: ["empty-state"],
+    entries: ["page-states"],
   },
 ];

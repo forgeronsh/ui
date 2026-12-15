@@ -92,26 +92,3 @@
   background: var(--ink);
 }
 /* The empty panel: a blueprint, one sentence, one way out. */
-.fg-bempty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: center;
-  height: 100%;
-  padding: 24px;
-  color: var(--ink-2);
-}
-.fg-bempty > .fg-blueprint {
-  margin-bottom: 8px;
-}
-.fg-bempty b {
-  color: var(--ink);
-  font-weight: 600;
-  font-size: 14px;
-}
-.fg-bempty p {
-  margin: 0;
-  max-width: 34ch;
-}

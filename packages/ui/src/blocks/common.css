@@ -79,3 +79,39 @@
   image-rendering: pixelated;
   flex: none;
 }
+
+/* An empty or finished state: a blueprint scene, a bold line, what to do (Trame's .empty). */
+.fg-bempty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  height: 100%;
+  padding: 24px;
+  color: var(--ink-2);
+}
+.fg-bempty > .fg-blueprint {
+  margin-bottom: 8px;
+}
+.fg-bempty b {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+}
+.fg-bempty p {
+  margin: 0;
+  max-width: 34ch;
+}
+/* The footer of a block: a bar of actions under a line (Trame's .modal-f). */
+.fg-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+.fg-foot > .fg-sp {
+  margin-left: auto;
+}

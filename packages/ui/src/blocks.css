@@ -18,3 +18,10 @@
 @import "./blocks/record.css";
 @import "./blocks/roadmap.css";
 @import "./blocks/assistant.css";
+@import "./blocks/onboarding.css";
+@import "./blocks/import.css";
+@import "./blocks/voices.css";
+@import "./blocks/integrations.css";
+@import "./blocks/notifications.css";
+@import "./blocks/states.css";
+@import "./blocks/dialogs.css";
