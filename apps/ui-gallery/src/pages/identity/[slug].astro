@@ -1,5 +1,5 @@
 ---
-import { Logo, anvilPath } from "@forgeron/ui";
+import { Logo } from "@forgeron/ui";
 import DocsLayout from "../../components/DocsLayout.astro";
 import { colors, families, identity, scales, typeGroups } from "../../lib/identity";
 import { atoms } from "../../registry";
@@ -44,21 +44,8 @@ const logos = [
             <div class="id-logo id-accent"><Logo variant="symbol" size={72} /></div>
           </div>
         </section>
-        <section class="id-block" aria-label="The anvil">
-          <div class="spacer-sm t-mono dim"><span>/02 → The anvil, three renderings</span></div>
-          <div class="id-anvils">
-            {(["solid", "dither", "fade"] as const).map((mode) => (
-              <figure class="id-anvil">
-                <svg viewBox="0 0 24 24" width="120" height="120" shape-rendering="crispEdges" aria-hidden="true">
-                  <path fill="currentColor" d={anvilPath(24, mode)} />
-                </svg>
-                <figcaption class="t-mono dim">{mode}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
         <section class="id-block" aria-label="Files">
-          <div class="spacer-sm t-mono dim"><span>/03 → Files</span></div>
+          <div class="spacer-sm t-mono dim"><span>/02 → Files</span></div>
           <ul class="id-files">
             {logos.map(([name, href]) => (
               <li>
