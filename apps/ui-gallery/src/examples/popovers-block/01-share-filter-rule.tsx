@@ -59,7 +59,11 @@ export default function ShareFilterRule() {
         </Tabs>
         <div className="fg-share-b">
           <div className="fg-b-row" style={{ paddingBottom: 6 }}>
-            <Input placeholder="Emails or groups, comma separated" aria-label="People to invite" className="fg-grow" />
+            <Input
+              placeholder="Emails or groups, comma separated"
+              aria-label="People to invite"
+              className="fg-grow"
+            />
             <Button variant="primary">Invite</Button>
           </div>
           <div className="fg-person">
@@ -106,7 +110,12 @@ export default function ShareFilterRule() {
 
       <div className="fg-float fg-fmenu" role="menu" aria-label="Add a filter">
         <div className="fg-fmenu-search">
-          <input placeholder="Add a filter…" aria-label="Search a property" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input
+            placeholder="Add a filter…"
+            aria-label="Search a property"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
           <Kbd>F</Kbd>
         </div>
         <button type="button" role="menuitem" className="fg-fmenu-i">
@@ -115,7 +124,12 @@ export default function ShareFilterRule() {
         </button>
         <div className="fg-fmenu-sep" />
         {shown.map(([name, glyph], i) => (
-          <button key={name} type="button" role="menuitem" className={i === 0 ? "fg-fmenu-i fg-on" : "fg-fmenu-i"}>
+          <button
+            key={name}
+            type="button"
+            role="menuitem"
+            className={i === 0 ? "fg-fmenu-i fg-on" : "fg-fmenu-i"}
+          >
             {glyph}
             {name}
             <Icon icon={ArrowRight01Icon} size={12} variant="mono" />

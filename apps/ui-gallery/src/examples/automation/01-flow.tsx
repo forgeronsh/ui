@@ -24,7 +24,13 @@ interface Step {
 }
 
 const steps: ReadonlyArray<Step> = [
-  { icon: ZapIcon, color: "var(--info)", name: "Issue created", kind: "Trigger", detail: "In the Product team" },
+  {
+    icon: ZapIcon,
+    color: "var(--info)",
+    name: "Issue created",
+    kind: "Trigger",
+    detail: "In the Product team",
+  },
   {
     icon: ListFilterIcon,
     color: "var(--bad)",
@@ -41,8 +47,20 @@ const steps: ReadonlyArray<Step> = [
       </span>
     ),
   },
-  { icon: AuthorizedIcon, color: "var(--vio)", name: "Assign", kind: "Action", detail: "To the person on call this week" },
-  { icon: Message01Icon, color: "var(--ok)", name: "Send a message", kind: "Action", detail: "Channel #product-urgent" },
+  {
+    icon: AuthorizedIcon,
+    color: "var(--vio)",
+    name: "Assign",
+    kind: "Action",
+    detail: "To the person on call this week",
+  },
+  {
+    icon: Message01Icon,
+    color: "var(--ok)",
+    name: "Send a message",
+    kind: "Action",
+    detail: "Channel #product-urgent",
+  },
 ];
 
 interface Run {
@@ -92,8 +110,14 @@ export default function Flow() {
       <div className="fg-flow-c">
         {steps.map((s, i) => (
           <div key={s.name} style={{ display: "contents" }}>
-            {i > 0 ? <span className={i <= ok ? "fg-wire fg-ok" : "fg-wire"} aria-hidden="true" /> : null}
-            <button type="button" className={on === i ? "fg-node fg-on" : "fg-node"} onClick={() => setOn(i)}>
+            {i > 0 ? (
+              <span className={i <= ok ? "fg-wire fg-ok" : "fg-wire"} aria-hidden="true" />
+            ) : null}
+            <button
+              type="button"
+              className={on === i ? "fg-node fg-on" : "fg-node"}
+              onClick={() => setOn(i)}
+            >
               <span className="fg-node-h">
                 <span className="fg-node-ic" style={{ color: s.color }}>
                   <Icon icon={s.icon} size={12} variant="mono" />
@@ -112,7 +136,12 @@ export default function Flow() {
             <Icon icon={ArrowDown01Icon} size={12} variant="mono" />
           </Button>
           <IconButton icon={HandIcon} label="Move the plane" size="sm" />
-          <Button size="icon" variant="primary" aria-label="Select" style={{ width: 24, height: 24 }}>
+          <Button
+            size="icon"
+            variant="primary"
+            aria-label="Select"
+            style={{ width: 24, height: 24 }}
+          >
             <Icon icon={CursorPointer01Icon} size={12} variant="mono" />
           </Button>
         </div>
@@ -151,9 +180,17 @@ export default function Flow() {
         <div className="fg-b-col">
           {runs.map((r) => (
             <div key={r.n} className="fg-run" data-new={r.isNew ? "" : undefined}>
-              <Icon icon={r.canceled ? BanIcon : CircleCheckIcon} size={12} variant="mono" style={{ color: r.canceled ? "var(--amber)" : "var(--ok)" }} />
+              <Icon
+                icon={r.canceled ? BanIcon : CircleCheckIcon}
+                size={12}
+                variant="mono"
+                style={{ color: r.canceled ? "var(--amber)" : "var(--ok)" }}
+              />
               Run #{r.n}
-              <span className={r.canceled ? undefined : "fg-faint"} style={r.canceled ? { color: "var(--warn)" } : undefined}>
+              <span
+                className={r.canceled ? undefined : "fg-faint"}
+                style={r.canceled ? { color: "var(--warn)" } : undefined}
+              >
                 {r.when}
               </span>
             </div>

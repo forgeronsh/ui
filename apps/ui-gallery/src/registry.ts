@@ -3545,8 +3545,17 @@ const entries: ReadonlyArray<Atom> = [
       "Trame's dashboard: three figures, then the chart that explains them. The secondary series is dithered rather than coloured, readable in print and for colour blindness. Change the range: the bars slide to their new values.",
     imports: ["Badge", "Button", "Progress", "Segmented"],
     props: [
-      { name: ".fg-dash, .fg-kpis, .fg-kpi", type: "class", description: "The page, the row of figures and a figure (fg-kpi-v its value)." },
-      { name: ".fg-chart, .fg-chart-y, .fg-chart-p, .fg-chart-x", type: "class", description: "The chart: its scale, its bars (i, fg-b for the dithered series) and its periods." },
+      {
+        name: ".fg-dash, .fg-kpis, .fg-kpi",
+        type: "class",
+        description: "The page, the row of figures and a figure (fg-kpi-v its value).",
+      },
+      {
+        name: ".fg-chart, .fg-chart-y, .fg-chart-p, .fg-chart-x",
+        type: "class",
+        description:
+          "The chart: its scale, its bars (i, fg-b for the dithered series) and its periods.",
+      },
       { name: ".fg-legend", type: "class", description: "The legend of the two series." },
     ],
   },
@@ -3557,9 +3566,21 @@ const entries: ReadonlyArray<Atom> = [
       "Trame's automation: a flow reads from top to bottom on a squared work plane. The links travelled turn green, the right panel sums up the runs. Run a trial to see the flow walked.",
     imports: ["Badge", "Button", "IconButton", "PriorityGlyph", "Switch"],
     props: [
-      { name: ".fg-flow, .fg-flow-c, .fg-flow-s", type: "class", description: "The work plane and the runs panel." },
-      { name: ".fg-node, .fg-wire", type: "class", description: "A step (fg-on when current) and the link between two (fg-ok once travelled)." },
-      { name: ".fg-stat4, .fg-run", type: "class", description: "The four figures and a run of the history." },
+      {
+        name: ".fg-flow, .fg-flow-c, .fg-flow-s",
+        type: "class",
+        description: "The work plane and the runs panel.",
+      },
+      {
+        name: ".fg-node, .fg-wire",
+        type: "class",
+        description: "A step (fg-on when current) and the link between two (fg-ok once travelled).",
+      },
+      {
+        name: ".fg-stat4, .fg-run",
+        type: "class",
+        description: "The four figures and a run of the history.",
+      },
     ],
   },
   {
@@ -3567,11 +3588,33 @@ const entries: ReadonlyArray<Atom> = [
     name: "Sharing, filters and rules",
     summary:
       "Three common floating panels from Trame, shown in place: invite and set access, add a filter, compose a when-then rule.",
-    imports: ["Avatar", "Badge", "Button", "IconButton", "Input", "Kbd", "PriorityGlyph", "StatusGlyph", "Tabs"],
+    imports: [
+      "Avatar",
+      "Badge",
+      "Button",
+      "IconButton",
+      "Input",
+      "Kbd",
+      "PriorityGlyph",
+      "StatusGlyph",
+      "Tabs",
+    ],
     props: [
-      { name: ".fg-float", type: "class", description: "A floating panel drawn in place, with the float relief." },
-      { name: ".fg-share, .fg-person", type: "class", description: "The share panel and a person with their access." },
-      { name: ".fg-fmenu, .fg-fmenu-i", type: "class", description: "The filter menu, its search line and its items." },
+      {
+        name: ".fg-float",
+        type: "class",
+        description: "A floating panel drawn in place, with the float relief.",
+      },
+      {
+        name: ".fg-share, .fg-person",
+        type: "class",
+        description: "The share panel and a person with their access.",
+      },
+      {
+        name: ".fg-fmenu, .fg-fmenu-i",
+        type: "class",
+        description: "The filter menu, its search line and its items.",
+      },
       { name: ".fg-rule", type: "class", description: "A when-then rule." },
     ],
   },
