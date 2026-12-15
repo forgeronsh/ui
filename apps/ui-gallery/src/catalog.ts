@@ -360,7 +360,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Three figures, then the chart that explains them. The secondary series is dithered rather than coloured.",
     reference: "Ref. Attio, Linear",
-    entries: [],
+    entries: ["dashboard"],
   },
   {
     id: "b-automation",
@@ -368,7 +368,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "A flow reads from top to bottom on a squared work plane. The links travelled turn green, the right panel sums up the runs.",
     reference: "Ref. Attio",
-    entries: [],
+    entries: ["automation"],
   },
   {
     id: "b-popovers",
@@ -376,7 +376,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Three common floating panels: invite and set access, add a filter, compose a when-then rule.",
     reference: "Ref. Notion, Linear",
-    entries: [],
+    entries: ["popovers-block"],
   },
   {
     id: "b-document",

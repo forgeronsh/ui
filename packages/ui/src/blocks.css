@@ -11,3 +11,6 @@
 @import "./blocks/generation.css";
 @import "./blocks/inbox.css";
 @import "./blocks/auth.css";
+@import "./blocks/dashboard.css";
+@import "./blocks/automation.css";
+@import "./blocks/popovers.css";
