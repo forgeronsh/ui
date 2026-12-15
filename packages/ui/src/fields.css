@@ -585,44 +585,42 @@
   border-radius: var(--radius-3);
 }
 
-/* OtpInput */
+/* OtpInput: Trame's otp. Small sunken cells in mono, a short line between the groups. */
 .fg-otp {
   display: inline-flex;
+  align-items: center;
   gap: 6px;
 }
 .fg-otp-cell {
-  box-sizing: border-box;
-  width: 40px;
-  height: 48px;
+  width: 32px;
+  height: 38px;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r2);
   background: var(--surface);
+  box-shadow: var(--sink);
   color: var(--ink);
-  font: 500 20px/1 var(--font-sans);
+  font: 500 16px var(--mono);
   text-align: center;
-  caret-color: var(--accent);
-  box-shadow: var(--shadow-slab);
-}
-.fg-otp-cell:hover {
-  border-color: var(--ink-muted);
+  outline: 0;
+  transition:
+    border-color var(--t1),
+    box-shadow var(--t1);
 }
 .fg-otp-cell:focus {
-  border-color: var(--accent);
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: -2px;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 .fg-otp-cell[aria-invalid="true"] {
-  border-color: var(--danger);
+  border-color: var(--bad);
 }
 .fg-otp-cell:disabled {
   cursor: not-allowed;
-  border-color: var(--line-strong);
-  background: var(--bg-raised);
-  color: var(--ink-dim);
+  background: var(--fill-1);
+  color: var(--ink-3);
 }
 .fg-otp-gap {
-  margin-left: 10px;
+  margin-left: 6px;
 }
 .fg-otp-group {
   display: inline-flex;
@@ -631,12 +629,11 @@
 .fg-otp-sep {
   display: inline-flex;
   align-items: center;
-  color: var(--ink-dim);
 }
 .fg-otp-dash {
   width: 8px;
-  height: 2px;
-  background: currentColor;
+  height: 1px;
+  background: var(--line-2);
 }
 
 /* FileInput */

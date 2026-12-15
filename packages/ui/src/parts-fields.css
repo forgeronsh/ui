@@ -672,15 +672,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  min-height: 180px;
-  padding: var(--space-6) var(--space-4);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-3);
-  background: var(--bg);
-  color: var(--ink-muted);
-  font: 400 13px/18px var(--font-sans);
+  gap: 3px;
+  width: 100%;
+  padding: 14px 14px 18px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r3);
+  background: var(--surface);
+  color: var(--ink-2);
   text-align: center;
+  transition:
+    border-color var(--t1),
+    background-color var(--t1);
+}
+.fg-dropzone:hover {
+  border-color: var(--ink);
+  background: var(--fill-1);
 }
 .fg-dropzone > p {
   margin: 0;
@@ -690,7 +696,7 @@
 }
 .fg-dropzone-title {
   color: var(--ink);
-  font: 500 14px/20px var(--font-sans);
+  font-weight: 600;
 }
 .fg-dropzone-text {
   max-width: 36ch;
@@ -700,13 +706,9 @@
   margin-top: var(--space-2);
 }
 .fg-dropzone-active {
-  border-color: var(--accent);
-  background-color: color-mix(in srgb, var(--accent) 5%, var(--bg));
-  background-image: repeating-linear-gradient(
-    -45deg,
-    color-mix(in srgb, var(--accent) 25%, transparent) 0 1px,
-    transparent 1px 9px
-  );
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--fill-1);
 }
 .fg-dropzone-active .fg-dropzone-icon {
   color: var(--accent);

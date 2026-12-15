@@ -1,5 +1,7 @@
+import { Copy01Icon } from "@forgeron/icons";
 import { useEffect, useState, type ComponentProps } from "react";
 import { cx } from "./cx";
+import { Icon } from "./icon";
 
 export interface CopyBlockProps extends Omit<ComponentProps<"div">, "children"> {
   /** What gets copied: a command, a URL. Shown in mono. */
@@ -33,6 +35,7 @@ export function CopyBlock({ value, label, prefix, className, ...rest }: CopyBloc
       <div className="fg-copy-head">
         <span>{label}</span>
         <button type="button" className="fg-copy-btn" onClick={copy}>
+          <Icon icon={Copy01Icon} size={12} variant="mono" />
           {copied ? "Copied" : "Copy"}
         </button>
       </div>

@@ -1,5 +1,7 @@
+import { Copy01Icon } from "@forgeron/icons";
 import { useEffect, useState, type ComponentProps, type MouseEvent } from "react";
 import { cx } from "./cx";
+import { Icon } from "./icon";
 import { hasPart, renderPart, type Part } from "./part";
 
 export interface CommandLineProps extends ComponentProps<"code"> {
@@ -103,7 +105,14 @@ export function CommandLineCopy({
         // Without clipboard access the text is still there to select.
       }
     },
-    children: asChild ? children : copied ? "Copied" : (children ?? "Copy"),
+    children: asChild ? (
+      children
+    ) : (
+      <>
+        <Icon icon={Copy01Icon} size={12} variant="mono" />
+        {copied ? "Copied" : (children ?? "Copy")}
+      </>
+    ),
   });
 }
 

@@ -306,48 +306,56 @@
   color: var(--ink-muted);
 }
 
-/* Command: $ npx forgeron init, in a well. */
+/* Command: Trame's cmd. $ npx forgeron init in a sunken well, the copy button a ghost key. */
 .fg-cmd {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   height: 36px;
-  padding: 0 6px 0 12px;
-  border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-2);
+  padding: 0 5px 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r2);
   background: var(--fill-1);
-  box-shadow: var(--shadow-sink);
+  box-shadow: var(--sink);
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font: 12.5px var(--mono);
 }
 .fg-cmd-inline {
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 21px;
+  font-family: var(--mono);
+  font-size: 0.92em;
 }
 .fg-cmd-prompt {
-  color: var(--ink-dim);
+  color: var(--ink-3);
+  user-select: none;
 }
 .fg-cmd-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-left: auto;
-  padding: 0 var(--space-2);
   height: 24px;
-  border: var(--border-width) solid var(--line-strong);
+  padding: 0 8px;
+  border: 1px solid transparent;
   border-radius: 4px;
-  background: var(--surface);
-  box-shadow: var(--shadow-key);
-  color: var(--ink-muted);
-  font: 500 12px/1 var(--font-sans);
+  background: transparent;
+  color: var(--ink-2);
+  font: 500 12px/1 var(--ui);
   cursor: pointer;
+  transition:
+    background-color var(--t1),
+    color var(--t1),
+    box-shadow var(--t1),
+    border-color var(--t1);
 }
 .fg-cmd-copy:hover {
+  border-color: var(--line-2);
+  background: var(--surface);
+  box-shadow: var(--key);
   color: var(--ink);
-  background: var(--fill-1);
 }
 .fg-cmd-copy:active {
-  box-shadow: none;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06);
   transform: translateY(1px);
 }
 
@@ -1330,44 +1338,68 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   text-transform: uppercase;
 }
 
-/* Stepper: minus, the number, plus. */
+/* Stepper: Trame's. A sunken tray holding two small keys and the number between them. */
 .fg-stepper {
   display: inline-flex;
   align-items: stretch;
+  gap: 2px;
   height: 30px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-2);
-  background: var(--bg-sunk);
+  padding: 2px 2px 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--fill-2);
+  box-shadow: var(--sink);
+  transition:
+    border-color var(--t1),
+    box-shadow var(--t1);
+}
+.fg-stepper:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--ring);
 }
 .fg-stepper button {
-  width: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-muted);
-  background: none;
-  border: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--key);
+  color: var(--ink-2);
   cursor: pointer;
+  transition:
+    background-color var(--t1),
+    color var(--t1),
+    transform var(--t1) var(--ease),
+    box-shadow var(--t1);
 }
 .fg-stepper button:hover {
-  color: var(--accent);
-  background: var(--bg-raised);
+  background: var(--surface);
+  box-shadow: var(--key-flat);
+  color: var(--ink);
+}
+.fg-stepper button:active {
+  background: var(--fill-1);
+  box-shadow: none;
+  transform: translateY(1px);
 }
 .fg-stepper button:focus-visible,
 .fg-stepper input:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: -1px;
+  outline: 0;
 }
 .fg-stepper input {
+  flex: 1;
   width: 52px;
+  min-width: 0;
   border: 0;
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
   background: none;
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
   text-align: center;
+  outline: 0;
   appearance: textfield;
   -moz-appearance: textfield;
 }
