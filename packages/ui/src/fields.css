@@ -783,8 +783,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--bg-raised, var(--bg));
-  border: var(--border-width) solid var(--line-strong);
+  background: var(--surface);
+  border: var(--border-width) solid var(--elev-edge-soft);
   transform: rotate(45deg);
 }
 .fg-popover-arrow[data-side="top"] {
