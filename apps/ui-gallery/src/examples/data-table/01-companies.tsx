@@ -45,12 +45,82 @@ interface Company {
 }
 
 const companies: ReadonlyArray<Company> = [
-  { name: "Halte Studio", hue: "blue", tags: [["B2B", "warning"], ["SaaS", "violet"]], domain: "halte.example", last: 3, strength: 3, size: ["51-250", "info", 51], arr: 184000 },
-  { name: "Nordlys", hue: "green", tags: [["B2B", "warning"], ["Energy", "success"]], domain: "nordlys.example", last: 48, strength: 2, size: ["251-1K", "violet", 251], arr: 96500 },
-  { name: "Maison Verre", hue: "red", tags: [["B2C", "info"], ["Retail", "danger"]], domain: "maisonverre.example", last: 216, strength: 1, size: ["11-50", "neutral", 11], arr: 12000 },
-  { name: "Quai 9", hue: "amber", tags: [["B2B", "warning"], ["Logistics", "neutral"]], domain: "quai9.example", last: 336, strength: 1, size: ["1K-5K", "success", 1000], arr: 240000 },
-  { name: "Pilote & Fils", hue: "vio", tags: [["B2C", "info"], ["Mobility", "success"]], domain: "pilote.example", last: 720, strength: 2, size: ["51-250", "info", 51], arr: 38400 },
-  { name: "Orbe Labs", hue: "gray", tags: [["B2B", "warning"], ["AI", "violet"]], domain: "orbe.example", strength: 0, size: ["11-50", "neutral", 11] },
+  {
+    name: "Halte Studio",
+    hue: "blue",
+    tags: [
+      ["B2B", "warning"],
+      ["SaaS", "violet"],
+    ],
+    domain: "halte.example",
+    last: 3,
+    strength: 3,
+    size: ["51-250", "info", 51],
+    arr: 184000,
+  },
+  {
+    name: "Nordlys",
+    hue: "green",
+    tags: [
+      ["B2B", "warning"],
+      ["Energy", "success"],
+    ],
+    domain: "nordlys.example",
+    last: 48,
+    strength: 2,
+    size: ["251-1K", "violet", 251],
+    arr: 96500,
+  },
+  {
+    name: "Maison Verre",
+    hue: "red",
+    tags: [
+      ["B2C", "info"],
+      ["Retail", "danger"],
+    ],
+    domain: "maisonverre.example",
+    last: 216,
+    strength: 1,
+    size: ["11-50", "neutral", 11],
+    arr: 12000,
+  },
+  {
+    name: "Quai 9",
+    hue: "amber",
+    tags: [
+      ["B2B", "warning"],
+      ["Logistics", "neutral"],
+    ],
+    domain: "quai9.example",
+    last: 336,
+    strength: 1,
+    size: ["1K-5K", "success", 1000],
+    arr: 240000,
+  },
+  {
+    name: "Pilote & Fils",
+    hue: "vio",
+    tags: [
+      ["B2C", "info"],
+      ["Mobility", "success"],
+    ],
+    domain: "pilote.example",
+    last: 720,
+    strength: 2,
+    size: ["51-250", "info", 51],
+    arr: 38400,
+  },
+  {
+    name: "Orbe Labs",
+    hue: "gray",
+    tags: [
+      ["B2B", "warning"],
+      ["AI", "violet"],
+    ],
+    domain: "orbe.example",
+    strength: 0,
+    size: ["11-50", "neutral", 11],
+  },
 ];
 
 const STRENGTH = [
@@ -75,7 +145,17 @@ const columns: ReadonlyArray<[Key, string, IconDefinition | null]> = [
   ["arr", "Estimated ARR", HashIcon],
 ];
 const sortValue = (c: Company, key: Key): number | string =>
-  key === "last" ? (c.last ?? 1e9) : key === "size" ? c.size[2] : key === "arr" ? (c.arr ?? 0) : key === "strength" ? c.strength : key === "tags" ? c.tags[0]![0] : c[key];
+  key === "last"
+    ? (c.last ?? 1e9)
+    : key === "size"
+      ? c.size[2]
+      : key === "arr"
+        ? (c.arr ?? 0)
+        : key === "strength"
+          ? c.strength
+          : key === "tags"
+            ? c.tags[0]![0]
+            : c[key];
 
 export default function Companies() {
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(["Halte Studio"]));
@@ -84,7 +164,11 @@ export default function Companies() {
     ? [...companies].sort((a, b) => {
         const x = sortValue(a, sort.key);
         const y = sortValue(b, sort.key);
-        return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y))) * sort.dir;
+        return (
+          (typeof x === "number" && typeof y === "number"
+            ? x - y
+            : String(x).localeCompare(String(y))) * sort.dir
+        );
       })
     : companies;
   const picked = companies.filter((c) => selected.has(c.name));
@@ -163,11 +247,16 @@ export default function Companies() {
               <TableHead
                 key={key}
                 data-sortable=""
-                aria-sort={sort?.key === key ? (sort.dir === 1 ? "ascending" : "descending") : undefined}
+                aria-sort={
+                  sort?.key === key ? (sort.dir === 1 ? "ascending" : "descending") : undefined
+                }
                 className={key === "arr" ? "fg-td-num" : undefined}
                 onClick={() => sortBy(key)}
               >
-                <span className="fg-th" style={key === "arr" ? { justifyContent: "flex-end" } : undefined}>
+                <span
+                  className="fg-th"
+                  style={key === "arr" ? { justifyContent: "flex-end" } : undefined}
+                >
                   {key === "name" ? (
                     <span onClick={(e) => e.stopPropagation()}>
                       <Checkbox
@@ -175,7 +264,9 @@ export default function Companies() {
                         aria-label="Select all"
                         checked={all}
                         indeterminate={picked.length > 0 && !all}
-                        onChange={() => setSelected(all ? new Set() : new Set(companies.map((c) => c.name)))}
+                        onChange={() =>
+                          setSelected(all ? new Set() : new Set(companies.map((c) => c.name)))
+                        }
                       />
                     </span>
                   ) : null}
@@ -193,7 +284,12 @@ export default function Companies() {
               <TableRow key={c.name} className={selected.has(c.name) ? "fg-sel" : undefined}>
                 <TableCell>
                   <span className="fg-cell">
-                    <Checkbox label="" aria-label={`Select ${c.name}`} checked={selected.has(c.name)} onChange={() => toggle(c.name)} />
+                    <Checkbox
+                      label=""
+                      aria-label={`Select ${c.name}`}
+                      checked={selected.has(c.name)}
+                      onChange={() => toggle(c.name)}
+                    />
                     <Avatar name={c.name.replace(" & ", " ")} size={16} hue={c.hue} />
                     <span className="fg-cell-name">{c.name}</span>
                   </span>
@@ -212,7 +308,9 @@ export default function Companies() {
                     {c.domain}
                   </a>
                 </TableCell>
-                <TableCell className={c.last ? undefined : "fg-faint"}>{c.last ? ago(c.last) : "No contact"}</TableCell>
+                <TableCell className={c.last ? undefined : "fg-faint"}>
+                  {c.last ? ago(c.last) : "No contact"}
+                </TableCell>
                 <TableCell>
                   <span className={hue ? "fg-state" : "fg-state fg-faint"}>
                     <Led tone={hue ? "current" : "neutral"} className={hue} />
@@ -222,7 +320,9 @@ export default function Companies() {
                 <TableCell>
                   <Badge tone={c.size[1]}>{c.size[0]}</Badge>
                 </TableCell>
-                <TableCell className={c.arr ? "fg-td-num" : "fg-td-num fg-faint"}>{c.arr ? euros(c.arr) : "Not set"}</TableCell>
+                <TableCell className={c.arr ? "fg-td-num" : "fg-td-num fg-faint"}>
+                  {c.arr ? euros(c.arr) : "Not set"}
+                </TableCell>
               </TableRow>
             );
           })}
@@ -230,7 +330,9 @@ export default function Companies() {
         <TableFooter>
           <TableRow>
             <TableCell className="fg-td-num">
-              {picked.length ? `${picked.length} of ${companies.length} selected` : `${companies.length} companies`}
+              {picked.length
+                ? `${picked.length} of ${companies.length} selected`
+                : `${companies.length} companies`}
             </TableCell>
             <TableCell>
               <span className="fg-th">
@@ -243,7 +345,8 @@ export default function Companies() {
             <TableCell />
             <TableCell />
             <TableCell className="fg-td-num">
-              <span className="fg-faint">Sum</span> <b style={{ color: "var(--ink)", fontWeight: 500 }}>{euros(sum)}</b>
+              <span className="fg-faint">Sum</span>{" "}
+              <b style={{ color: "var(--ink)", fontWeight: 500 }}>{euros(sum)}</b>
             </TableCell>
           </TableRow>
         </TableFooter>

@@ -56,9 +56,34 @@ const groups: ReadonlyArray<{ status: Status; name: string; total: number; issue
     name: "In progress",
     total: 3,
     issues: [
-      { id: "PRD-128", title: "Redesign the dashboard home screen", priority: 1, status: "progress", labels: [["Design", "violet"]], owner: "Inès Martin", date: "Mar 31" },
-      { id: "PRD-124", title: "Detect the system theme automatically", priority: 2, status: "progress", labels: [["UX", "success"]], due: "Tomorrow", owner: "Théo Garnier", date: "Mar 31" },
-      { id: "PRD-121", title: "Fix date sorting in the companies table", priority: 3, status: "review", labels: [["Bug", "danger"]], owner: "Camille Roux", date: "Mar 30" },
+      {
+        id: "PRD-128",
+        title: "Redesign the dashboard home screen",
+        priority: 1,
+        status: "progress",
+        labels: [["Design", "violet"]],
+        owner: "Inès Martin",
+        date: "Mar 31",
+      },
+      {
+        id: "PRD-124",
+        title: "Detect the system theme automatically",
+        priority: 2,
+        status: "progress",
+        labels: [["UX", "success"]],
+        due: "Tomorrow",
+        owner: "Théo Garnier",
+        date: "Mar 31",
+      },
+      {
+        id: "PRD-121",
+        title: "Fix date sorting in the companies table",
+        priority: 3,
+        status: "review",
+        labels: [["Bug", "danger"]],
+        owner: "Camille Roux",
+        date: "Mar 30",
+      },
     ],
   },
   {
@@ -66,9 +91,33 @@ const groups: ReadonlyArray<{ status: Status; name: string; total: number; issue
     name: "Todo",
     total: 3,
     issues: [
-      { id: "PRD-131", title: "Export issues as CSV", priority: 2, status: "todo", labels: [["API", "info"]], date: "Apr 1" },
-      { id: "PRD-130", title: "Write the API integration guide", priority: 4, status: "todo", labels: [["Docs", "warning"]], owner: "Sacha Lemoine", date: "Apr 1" },
-      { id: "PRD-129", title: "Search issues from the command palette", priority: 0, status: "todo", labels: [], sub: [1, 4], owner: "Inès Martin", date: "Apr 1" },
+      {
+        id: "PRD-131",
+        title: "Export issues as CSV",
+        priority: 2,
+        status: "todo",
+        labels: [["API", "info"]],
+        date: "Apr 1",
+      },
+      {
+        id: "PRD-130",
+        title: "Write the API integration guide",
+        priority: 4,
+        status: "todo",
+        labels: [["Docs", "warning"]],
+        owner: "Sacha Lemoine",
+        date: "Apr 1",
+      },
+      {
+        id: "PRD-129",
+        title: "Search issues from the command palette",
+        priority: 0,
+        status: "todo",
+        labels: [],
+        sub: [1, 4],
+        owner: "Inès Martin",
+        date: "Apr 1",
+      },
     ],
   },
   {
@@ -76,8 +125,23 @@ const groups: ReadonlyArray<{ status: Status; name: string; total: number; issue
     name: "Backlog",
     total: 21,
     issues: [
-      { id: "PRD-119", title: "Update the colour tokens of the dark theme", priority: 0, status: "backlog", labels: [["Design", "violet"]], date: "Mar 28" },
-      { id: "PRD-117", title: "Prepare the cycle 14 demo", priority: 4, status: "backlog", labels: [], owner: "Nadia Benali", date: "Mar 27" },
+      {
+        id: "PRD-119",
+        title: "Update the colour tokens of the dark theme",
+        priority: 0,
+        status: "backlog",
+        labels: [["Design", "violet"]],
+        date: "Mar 28",
+      },
+      {
+        id: "PRD-117",
+        title: "Prepare the cycle 14 demo",
+        priority: 4,
+        status: "backlog",
+        labels: [],
+        owner: "Nadia Benali",
+        date: "Mar 27",
+      },
     ],
   },
 ];
@@ -167,7 +231,9 @@ export default function Issues() {
             Getting started
             <PixelBar value={4} max={6} label="4 of 6 steps" />
           </div>
-          <span className="fg-trial-p">Two steps left: invite the team and connect the repository.</span>
+          <span className="fg-trial-p">
+            Two steps left: invite the team and connect the repository.
+          </span>
         </div>
       </aside>
 
@@ -175,13 +241,25 @@ export default function Issues() {
         <div className="fg-tb">
           <Breadcrumb
             items={[
-              { label: <><Avatar name="Product" size={16} hue="blue" />Product</>, href: "#product" },
+              {
+                label: (
+                  <>
+                    <Avatar name="Product" size={16} hue="blue" />
+                    Product
+                  </>
+                ),
+                href: "#product",
+              },
               { label: <b>Issues</b> },
             ]}
           />
           <IconButton icon={StarIcon} label="Add to favourites" size="sm" />
           <span className="fg-tb-end">
-            <AvatarGroup names={["Inès Martin", "Théo Garnier", "Camille Roux"]} size={16} style={{ marginRight: 6 }} />
+            <AvatarGroup
+              names={["Inès Martin", "Théo Garnier", "Camille Roux"]}
+              size={16}
+              style={{ marginRight: 6 }}
+            />
             <IconButton icon={BellIcon} label="Notifications" size="sm" />
             <IconButton icon={PanelRightIcon} label="Side panel" size="sm" />
           </span>
@@ -212,7 +290,12 @@ export default function Issues() {
                 const on = selected.has(issue.id);
                 return (
                   <div key={issue.id} className={on ? "fg-irow fg-sel" : "fg-irow"}>
-                    <Checkbox label="" checked={on} onChange={() => toggle(issue.id)} aria-label={`Select ${issue.id}`} />
+                    <Checkbox
+                      label=""
+                      checked={on}
+                      onChange={() => toggle(issue.id)}
+                      aria-label={`Select ${issue.id}`}
+                    />
                     <PriorityGlyph level={issue.priority} size={12} />
                     <span className="fg-irow-id">{issue.id}</span>
                     <StatusGlyph status={issue.status} size={12} />
@@ -220,7 +303,12 @@ export default function Issues() {
                     <span className="fg-irow-meta">
                       {issue.sub ? (
                         <>
-                          <ProgressRing value={issue.sub[0]} max={issue.sub[1]} tone="warning" size="sm" />
+                          <ProgressRing
+                            value={issue.sub[0]}
+                            max={issue.sub[1]}
+                            tone="warning"
+                            size="sm"
+                          />
                           {issue.sub[0]}/{issue.sub[1]}
                         </>
                       ) : null}
@@ -247,7 +335,11 @@ export default function Issues() {
             </div>
           ))}
         </div>
-        <div className={selected.size ? "fg-selbar" : "fg-selbar fg-off"} role="toolbar" aria-label="Selection">
+        <div
+          className={selected.size ? "fg-selbar" : "fg-selbar fg-off"}
+          role="toolbar"
+          aria-label="Selection"
+        >
           <span className="fg-selbar-n">{selected.size} selected</span>
           <span className="fg-vr" />
           <Button variant="ghost" size="sm">
@@ -262,7 +354,12 @@ export default function Issues() {
             <Icon icon={CommandIcon} size={12} variant="mono" />
             Actions
           </Button>
-          <IconButton icon={XIcon} label="Clear the selection" size="sm" onClick={() => setSelected(new Set())} />
+          <IconButton
+            icon={XIcon}
+            label="Clear the selection"
+            size="sm"
+            onClick={() => setSelected(new Set())}
+          />
         </div>
       </section>
     </div>

@@ -336,7 +336,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Writing area on the left, settings on the right, a player at the bottom. Generated takes stack under the text with their waveform.",
     reference: "Ref. ElevenLabs",
-    entries: [],
+    entries: ["generation"],
   },
   {
     id: "b-inbox",
@@ -344,7 +344,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Two-line notifications, an ink dot for unread. The empty panel says what to do, it does not decorate.",
     reference: "Ref. Linear",
-    entries: [],
+    entries: ["inbox"],
   },
   {
     id: "b-login",
@@ -352,7 +352,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "One decision per screen. Sign in offers SSO then the email link. The theme choice shows both renderings before confirming.",
     reference: "Ref. Linear, Notion",
-    entries: [],
+    entries: ["sign-in"],
   },
   {
     id: "b-dashboard",

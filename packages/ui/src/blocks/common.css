@@ -74,3 +74,8 @@
 .fg-state > .fg-led[class*="fg-c-"] {
   background: var(--c);
 }
+.fg-blueprint {
+  display: block;
+  image-rendering: pixelated;
+  flex: none;
+}

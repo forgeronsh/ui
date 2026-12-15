@@ -8,3 +8,6 @@
 @import "./blocks/settings.css";
 @import "./blocks/members.css";
 @import "./blocks/plans.css";
+@import "./blocks/generation.css";
+@import "./blocks/inbox.css";
+@import "./blocks/auth.css";

@@ -574,3 +574,7 @@ export type {
   TreeRowState,
   TreeSelectionMode,
 } from "./tree";
+export { Blueprint, blueprintCells } from "./blueprint";
+export type { BlueprintProps, BlueprintScene } from "./blueprint";
+export { Waveform, waveBars } from "./waveform";
+export type { WaveformProps } from "./waveform";

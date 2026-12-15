@@ -1,4 +1,13 @@
-import { ArrowDown01Icon, LinkIcon, ListFilterIcon, Mail01Icon, MoreIcon, SendIcon, UserPlusIcon, XIcon } from "@forgeron/icons";
+import {
+  ArrowDown01Icon,
+  LinkIcon,
+  ListFilterIcon,
+  Mail01Icon,
+  MoreIcon,
+  SendIcon,
+  UserPlusIcon,
+  XIcon,
+} from "@forgeron/icons";
 import {
   Avatar,
   Badge,
@@ -34,11 +43,22 @@ interface Person {
 }
 
 const people: ReadonlyArray<Person> = [
-  { name: "Inès Morel", email: "ines@atelier-nord.example", teams: "Product, Sales", role: "Admin", you: true },
+  {
+    name: "Inès Morel",
+    email: "ines@atelier-nord.example",
+    teams: "Product, Sales",
+    role: "Admin",
+    you: true,
+  },
   { name: "Théo Garnier", email: "theo@atelier-nord.example", teams: "Product", role: "Member" },
   { name: "Camille Roux", email: "camille@atelier-nord.example", teams: "Product", role: "Member" },
   { name: "Sacha Lemaire", email: "sacha@atelier-nord.example", teams: "Sales", role: "Member" },
-  { email: "noe@atelier-nord.example", teams: "", role: "Member", invitedBy: "Inès Morel 2 days ago" },
+  {
+    email: "noe@atelier-nord.example",
+    teams: "",
+    role: "Member",
+    invitedBy: "Inès Morel 2 days ago",
+  },
 ];
 
 function Role({ role }: { role: string }) {
@@ -78,7 +98,10 @@ export default function Members() {
       <div className="fg-members-in">
         <div className="fg-b-col" style={{ gap: 6 }}>
           <h4 className="fg-b-h2">Members</h4>
-          <p className="fg-muted">Choose who can reach the workspace and with which role. Your plan has 5 seats, all taken.</p>
+          <p className="fg-muted">
+            Choose who can reach the workspace and with which role. Your plan has 5 seats, all
+            taken.
+          </p>
         </div>
         <div className="fg-b-row">
           <SearchBox
@@ -139,7 +162,9 @@ export default function Members() {
                     </span>
                   </span>
                 </TableCell>
-                <TableCell className={p.teams ? undefined : "fg-faint"}>{p.teams || "None"}</TableCell>
+                <TableCell className={p.teams ? undefined : "fg-faint"}>
+                  {p.teams || "None"}
+                </TableCell>
                 <TableCell>
                   <Role role={p.role} />
                 </TableCell>
@@ -156,7 +181,16 @@ export default function Members() {
                 <TableCell className="fg-td-num">
                   {p.invitedBy ? (
                     <DropdownMenu>
-                      <DropdownMenuTrigger render={<IconButton icon={MoreIcon} label="Actions for the invitation" size="sm" variant="boxed" />} />
+                      <DropdownMenuTrigger
+                        render={
+                          <IconButton
+                            icon={MoreIcon}
+                            label="Actions for the invitation"
+                            size="sm"
+                            variant="boxed"
+                          />
+                        }
+                      />
                       <DropdownMenuContent align="end">
                         <DropdownMenuItem>
                           <Icon icon={SendIcon} size={12} variant="mono" />

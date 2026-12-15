@@ -33,18 +33,49 @@ import {
 import { useState, type ReactNode } from "react";
 
 const sections: ReadonlyArray<[string, ReadonlyArray<[string, IconDefinition]>]> = [
-  ["Account", [["Preferences", CustomizeIcon], ["Profile", UserIcon], ["Notifications", BellIcon]]],
+  [
+    "Account",
+    [
+      ["Preferences", CustomizeIcon],
+      ["Profile", UserIcon],
+      ["Notifications", BellIcon],
+    ],
+  ],
   [
     "Administration",
-    [["Workspace", Building02Icon], ["Members", UsersIcon], ["Security", Shield01Icon], ["API", CodeIcon], ["Billing", Payment01Icon], ["Integrations", PlugIcon]],
+    [
+      ["Workspace", Building02Icon],
+      ["Members", UsersIcon],
+      ["Security", Shield01Icon],
+      ["API", CodeIcon],
+      ["Billing", Payment01Icon],
+      ["Integrations", PlugIcon],
+    ],
   ],
-  ["Features", [["Labels", Tag01Icon], ["Cycles", RefreshIcon], ["Response times", Timer01Icon]]],
+  [
+    "Features",
+    [
+      ["Labels", Tag01Icon],
+      ["Cycles", RefreshIcon],
+      ["Response times", Timer01Icon],
+    ],
+  ],
 ];
 
 const months = ["January", "April", "July", "October"].map((m) => ({ value: m, label: m }));
 const lengths = ["1 week", "2 weeks", "3 weeks", "4 weeks"].map((m) => ({ value: m, label: m }));
 
-function Row({ label, help, htmlFor, children }: { label: string; help?: string; htmlFor?: string; children: ReactNode }) {
+function Row({
+  label,
+  help,
+  htmlFor,
+  children,
+}: {
+  label: string;
+  help?: string;
+  htmlFor?: string;
+  children: ReactNode;
+}) {
   return (
     <div className="fg-frow">
       <div>
@@ -56,7 +87,15 @@ function Row({ label, help, htmlFor, children }: { label: string; help?: string;
   );
 }
 
-function Choice({ items, value, label }: { items: ReadonlyArray<{ value: string; label: string }>; value: string; label: string }) {
+function Choice({
+  items,
+  value,
+  label,
+}: {
+  items: ReadonlyArray<{ value: string; label: string }>;
+  value: string;
+  label: string;
+}) {
   return (
     <Select items={items} defaultValue={value}>
       <SelectTrigger className="fg-frow-control" aria-label={label}>
@@ -120,7 +159,11 @@ export default function Workspace() {
               <Row label="Name" htmlFor="set-name">
                 <Input id="set-name" defaultValue="Atelier Nord" className="fg-frow-control" />
               </Row>
-              <Row label="Address" htmlFor="set-url" help="Changing the address breaks the links already shared.">
+              <Row
+                label="Address"
+                htmlFor="set-url"
+                help="Changing the address breaks the links already shared."
+              >
                 <InputGroup className="fg-frow-control-wide">
                   <InputGroupAddon>
                     <InputGroupText>app.example.com/</InputGroupText>
@@ -142,10 +185,16 @@ export default function Workspace() {
               <Row label="Length of a cycle">
                 <Choice items={lengths} value="2 weeks" label="Length of a cycle" />
               </Row>
-              <Row label="Carry unfinished issues over" help="They move to the next cycle when it closes.">
+              <Row
+                label="Carry unfinished issues over"
+                help="They move to the next cycle when it closes."
+              >
                 <Switch defaultChecked aria-label="Carry unfinished issues over" />
               </Row>
-              <Row label="Add issues finished outside a cycle" help="To the current cycle, or to the next one during a break.">
+              <Row
+                label="Add issues finished outside a cycle"
+                help="To the current cycle, or to the next one during a break."
+              >
                 <Switch aria-label="Add issues finished outside a cycle" />
               </Row>
             </div>
@@ -153,7 +202,10 @@ export default function Workspace() {
           <section className="fg-sect">
             <h5 className="fg-b-h3">Danger zone</h5>
             <div className="fg-rows">
-              <Row label="Delete the workspace" help="Deletes the issues, projects and comments for good.">
+              <Row
+                label="Delete the workspace"
+                help="Deletes the issues, projects and comments for good."
+              >
                 <Button variant="danger">Delete the workspace</Button>
               </Row>
             </div>

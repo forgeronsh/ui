@@ -33,17 +33,49 @@ const names: Record<Column, string> = {
 const initial: Record<Column, Card[]> = {
   todo: [
     { id: "PRD-131", title: "Export issues as CSV", priority: 2, label: ["API", "info"] },
-    { id: "PRD-130", title: "Write the API integration guide", priority: 4, label: ["Docs", "warning"], owner: "Sacha Lemoine", due: "Apr 8" },
+    {
+      id: "PRD-130",
+      title: "Write the API integration guide",
+      priority: 4,
+      label: ["Docs", "warning"],
+      owner: "Sacha Lemoine",
+      due: "Apr 8",
+    },
   ],
   progress: [
-    { id: "PRD-128", title: "Redesign the dashboard home screen", priority: 1, label: ["Design", "violet"], owner: "Inès Martin" },
-    { id: "PRD-124", title: "Detect the system theme automatically", priority: 2, label: ["UX", "success"], owner: "Théo Garnier" },
+    {
+      id: "PRD-128",
+      title: "Redesign the dashboard home screen",
+      priority: 1,
+      label: ["Design", "violet"],
+      owner: "Inès Martin",
+    },
+    {
+      id: "PRD-124",
+      title: "Detect the system theme automatically",
+      priority: 2,
+      label: ["UX", "success"],
+      owner: "Théo Garnier",
+    },
   ],
   review: [
-    { id: "PRD-121", title: "Fix date sorting in the table", priority: 3, label: ["Bug", "danger"], owner: "Camille Roux" },
+    {
+      id: "PRD-121",
+      title: "Fix date sorting in the table",
+      priority: 3,
+      label: ["Bug", "danger"],
+      owner: "Camille Roux",
+    },
   ],
   done: [
-    { id: "PRD-116", title: "Run the scoping interviews", priority: 3, label: ["Research", "success"], owner: "Inès Martin", done: true },
+    {
+      id: "PRD-116",
+      title: "Run the scoping interviews",
+      priority: 3,
+      label: ["Research", "success"],
+      owner: "Inès Martin",
+      done: true,
+    },
   ],
 };
 // The done column counts more cards than it shows.
@@ -75,7 +107,19 @@ export default function Board() {
     if (e.button !== 0 || e.pointerType === "touch") return;
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.setPointerCapture(e.pointerId);
-    setDrag({ id, from, to: from, index: cols[from].findIndex((c) => c.id === id), x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, width: r.width, height: r.height, on: false });
+    setDrag({
+      id,
+      from,
+      to: from,
+      index: cols[from].findIndex((c) => c.id === id),
+      x: e.clientX,
+      y: e.clientY,
+      dx: e.clientX - r.left,
+      dy: e.clientY - r.top,
+      width: r.width,
+      height: r.height,
+      on: false,
+    });
   };
   const move = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!drag) return;
@@ -88,7 +132,9 @@ export default function Board() {
       .find((el) => el && board.current?.contains(el));
     if (col) {
       to = col.dataset.col as Column;
-      const cards = [...col.querySelectorAll<HTMLElement>("[data-card]")].filter((c) => c.dataset.card !== drag.id);
+      const cards = [...col.querySelectorAll<HTMLElement>("[data-card]")].filter(
+        (c) => c.dataset.card !== drag.id,
+      );
       const at = cards.findIndex((c) => {
         const r = c.getBoundingClientRect();
         return e.clientY < r.top + r.height / 2;
@@ -119,7 +165,11 @@ export default function Board() {
       data-settle={!ghost && settled === card.id ? "" : undefined}
       onAnimationEnd={() => setSettled(null)}
       className={ghost ? "fg-kb-card fg-kb-ghost" : "fg-kb-card"}
-      style={ghost && drag ? { left: drag.x - drag.dx, top: drag.y - drag.dy, width: drag.width } : undefined}
+      style={
+        ghost && drag
+          ? { left: drag.x - drag.dx, top: drag.y - drag.dy, width: drag.width }
+          : undefined
+      }
       onPointerDown={ghost ? undefined : (e) => start(e, col, card.id)}
       onPointerMove={ghost ? undefined : move}
       onPointerUp={ghost ? undefined : end}
@@ -127,13 +177,21 @@ export default function Board() {
     >
       <div className="fg-kb-card-top">
         {card.id}
-        {card.owner ? <Avatar name={card.owner} size={16} /> : <Avatar name="" size={16} variant="empty" />}
+        {card.owner ? (
+          <Avatar name={card.owner} size={16} />
+        ) : (
+          <Avatar name="" size={16} variant="empty" />
+        )}
       </div>
       <div className="fg-kb-card-t" style={card.done ? { color: "var(--ink-2)" } : undefined}>
         {card.title}
       </div>
       <div className="fg-kb-card-meta">
-        <Badge variant="outline" className="fg-badge-glyph" aria-label={`Priority ${card.priority}`}>
+        <Badge
+          variant="outline"
+          className="fg-badge-glyph"
+          aria-label={`Priority ${card.priority}`}
+        >
           <PriorityGlyph level={card.priority} size={12} />
         </Badge>
         {card.due ? (
@@ -167,8 +225,16 @@ export default function Board() {
             value={view}
             onChange={setView}
             options={[
-              { value: "list", label: <Icon icon={ListIcon} size={12} variant="mono" />, ariaLabel: "List" },
-              { value: "board", label: <Icon icon={KanbanIcon} size={12} variant="mono" />, ariaLabel: "Board" },
+              {
+                value: "list",
+                label: <Icon icon={ListIcon} size={12} variant="mono" />,
+                ariaLabel: "List",
+              },
+              {
+                value: "board",
+                label: <Icon icon={KanbanIcon} size={12} variant="mono" />,
+                ariaLabel: "Board",
+              },
             ]}
           />
           <Button size="sm">
@@ -182,10 +248,26 @@ export default function Board() {
           const cards = cols[col].filter((c) => !(drag?.on && c.id === drag.id));
           const items = cards.map((c) => renderCard(col, c));
           if (drag?.on && drag.to === col)
-            items.splice(drag.index, 0, <div key="drop" className="fg-kb-drop" style={{ ["--dh" as string]: `${drag.height}px` }} />);
-          const count = cards.length + (drag?.on && drag.to === col ? 1 : 0) + (col === "done" ? hiddenDone : 0);
+            items.splice(
+              drag.index,
+              0,
+              <div
+                key="drop"
+                className="fg-kb-drop"
+                style={{ ["--dh" as string]: `${drag.height}px` }}
+              />,
+            );
+          const count =
+            cards.length +
+            (drag?.on && drag.to === col ? 1 : 0) +
+            (col === "done" ? hiddenDone : 0);
           return (
-            <div key={col} className="fg-kb-col" data-col={col} data-over={drag?.on && drag.to === col ? "" : undefined}>
+            <div
+              key={col}
+              className="fg-kb-col"
+              data-col={col}
+              data-over={drag?.on && drag.to === col ? "" : undefined}
+            >
               <div className="fg-kb-h">
                 <StatusGlyph status={col} size={12} />
                 {names[col]}

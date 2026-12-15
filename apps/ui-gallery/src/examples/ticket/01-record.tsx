@@ -49,8 +49,18 @@ interface Comment {
 
 export default function Record() {
   const [subs, setSubs] = useState<Sub[]>([
-    { title: "Index titles on the server", status: "done", label: ["API", "info"], owner: "Sacha Lemoine" },
-    { title: "Show the results under the commands", status: "progress", label: ["UX", "success"], owner: "Inès Morel" },
+    {
+      title: "Index titles on the server",
+      status: "done",
+      label: ["API", "info"],
+      owner: "Sacha Lemoine",
+    },
+    {
+      title: "Show the results under the commands",
+      status: "progress",
+      label: ["UX", "success"],
+      owner: "Inès Morel",
+    },
     { title: "Highlight the matching text", status: "todo", label: ["UX", "success"] },
     { title: "Handle the empty result", status: "todo" },
   ]);
@@ -59,7 +69,11 @@ export default function Record() {
     { emoji: "🎉", count: 1, mine: true },
   ]);
   const [comments, setComments] = useState<Comment[]>([
-    { who: "Camille Roux", when: "yesterday at 4:40 pm", text: "Think of ids typed without the dash, such as “prd129”." },
+    {
+      who: "Camille Roux",
+      when: "yesterday at 4:40 pm",
+      text: "Think of ids typed without the dash, such as “prd129”.",
+    },
   ]);
   const [draft, setDraft] = useState("");
   const done = subs.filter((s) => s.status === "done").length;
@@ -76,13 +90,32 @@ export default function Record() {
       <div className="fg-tb">
         <Breadcrumb
           items={[
-            { label: <><Avatar name="Product" size={16} hue="blue" />Product</>, href: "#product" },
-            { label: <b><span className="fg-faint" style={{ fontFamily: "var(--mono)", fontWeight: 400 }}>PRD-129</span> Issue search in the palette</b> },
+            {
+              label: (
+                <>
+                  <Avatar name="Product" size={16} hue="blue" />
+                  Product
+                </>
+              ),
+              href: "#product",
+            },
+            {
+              label: (
+                <b>
+                  <span className="fg-faint" style={{ fontFamily: "var(--mono)", fontWeight: 400 }}>
+                    PRD-129
+                  </span>{" "}
+                  Issue search in the palette
+                </b>
+              ),
+            },
           ]}
         />
         <IconButton icon={StarIcon} label="Add to favourites" size="sm" />
         <span className="fg-tb-end">
-          <span className="fg-faint" style={{ fontFamily: "var(--mono)", marginRight: 6 }}>2 / 9</span>
+          <span className="fg-faint" style={{ fontFamily: "var(--mono)", marginRight: 6 }}>
+            2 / 9
+          </span>
           <IconButton icon={ArrowUp01Icon} label="Previous issue" size="sm" />
           <IconButton icon={ArrowDown01Icon} label="Next issue" size="sm" />
           <IconButton icon={LinkIcon} label="Copy the link" size="sm" />
@@ -96,7 +129,8 @@ export default function Record() {
               Search issues from the command palette
             </h4>
             <p className="fg-tk-desc" contentEditable suppressContentEditableWarning>
-              The palette finds an issue by its id or by a word of its title, then opens it with Enter. Results show under the commands, sorted by last change.
+              The palette finds an issue by its id or by a word of its title, then opens it with
+              Enter. Results show under the commands, sorted by last change.
             </p>
             <div className="fg-tk-row">
               {reactions.map((r, i) => (
@@ -107,7 +141,9 @@ export default function Record() {
                   aria-pressed={r.mine}
                   onClick={() =>
                     setReactions((all) =>
-                      all.map((x, j) => (j === i ? { ...x, mine: !x.mine, count: x.count + (x.mine ? -1 : 1) } : x)),
+                      all.map((x, j) =>
+                        j === i ? { ...x, mine: !x.mine, count: x.count + (x.mine ? -1 : 1) } : x,
+                      ),
                     )
                   }
                 >
@@ -120,13 +156,23 @@ export default function Record() {
             </div>
             <div className="fg-tk-section">
               <div className="fg-tk-section-h">
-                <Icon icon={ArrowDown01Icon} size={12} variant="mono" style={{ color: "var(--ink-3)" }} />
+                <Icon
+                  icon={ArrowDown01Icon}
+                  size={12}
+                  variant="mono"
+                  style={{ color: "var(--ink-3)" }}
+                />
                 <span style={{ fontWeight: 500 }}>Sub-issues</span>
                 <ProgressRing value={done} max={subs.length} tone="warning" size="sm" />
                 <span className="fg-faint">
                   {done}/{subs.length}
                 </span>
-                <IconButton icon={PlusIcon} label="Add a sub-issue" size="sm" style={{ marginLeft: "auto" }} />
+                <IconButton
+                  icon={PlusIcon}
+                  label="Add a sub-issue"
+                  size="sm"
+                  style={{ marginLeft: "auto" }}
+                />
               </div>
               {subs.map((s, i) => (
                 <button
@@ -134,7 +180,11 @@ export default function Record() {
                   type="button"
                   className="fg-sub"
                   data-done={s.status === "done" ? "" : undefined}
-                  onClick={() => setSubs((all) => all.map((x, j) => (j === i ? { ...x, status: NEXT[x.status] } : x)))}
+                  onClick={() =>
+                    setSubs((all) =>
+                      all.map((x, j) => (j === i ? { ...x, status: NEXT[x.status] } : x)),
+                    )
+                  }
                 >
                   <StatusGlyph status={s.status} size={12} />
                   <span className="fg-sub-t">{s.title}</span>
@@ -144,12 +194,19 @@ export default function Record() {
                         {s.label[0]}
                       </Badge>
                     ) : null}
-                    {s.owner ? <Avatar name={s.owner} size={16} /> : <Avatar name="" size={16} variant="empty" />}
+                    {s.owner ? (
+                      <Avatar name={s.owner} size={16} />
+                    ) : (
+                      <Avatar name="" size={16} variant="empty" />
+                    )}
                   </span>
                 </button>
               ))}
             </div>
-            <div className="fg-tk-section" style={{ gap: 6, borderTop: "1px solid var(--line)", paddingTop: 16 }}>
+            <div
+              className="fg-tk-section"
+              style={{ gap: 6, borderTop: "1px solid var(--line)", paddingTop: 16 }}
+            >
               <div className="fg-tk-row">
                 <span className="fg-tk-h3">Activity</span>
                 <Button variant="ghost" size="sm" className="fg-tk-end">
@@ -162,7 +219,8 @@ export default function Record() {
                     <Icon icon={PlusIcon} size={12} variant="mono" />
                   </span>
                   <div>
-                    <b>Inès Morel</b> created the issue <span className="fg-faint">10 days ago</span>
+                    <b>Inès Morel</b> created the issue{" "}
+                    <span className="fg-faint">10 days ago</span>
                   </div>
                 </div>
                 <div className="fg-tl-i">
@@ -170,7 +228,8 @@ export default function Record() {
                     <Icon icon={PencilIcon} size={12} variant="mono" />
                   </span>
                   <div>
-                    <b>Théo Garnier</b> changed the status and 2 other properties <span className="fg-faint">4 days ago</span>
+                    <b>Théo Garnier</b> changed the status and 2 other properties{" "}
+                    <span className="fg-faint">4 days ago</span>
                     <div className="fg-diff">
                       <span className="fg-state">
                         <StatusGlyph status="todo" size={12} />

@@ -2,7 +2,15 @@ import { CheckIcon, CogIcon, PlusIcon, XIcon } from "@forgeron/icons";
 import { Badge, Button, Icon, Progress, Segmented } from "@forgeron/ui";
 import { useState, type ReactNode } from "react";
 
-function Feature({ icon = CheckIcon, faint, children }: { icon?: typeof CheckIcon; faint?: boolean; children: ReactNode }) {
+function Feature({
+  icon = CheckIcon,
+  faint,
+  children,
+}: {
+  icon?: typeof CheckIcon;
+  faint?: boolean;
+  children: ReactNode;
+}) {
   return (
     <li className={faint ? "fg-faint" : undefined}>
       <Icon icon={icon} size={12} variant="mono" />
@@ -81,7 +89,8 @@ export default function Billing() {
               <Badge tone="strong">Current plan</Badge>
             </div>
             <span className="fg-price">
-              {yearly ? "€10" : "€12"} <small>{yearly ? "/ seat / month, billed yearly" : "/ seat / month"}</small>
+              {yearly ? "€10" : "€12"}{" "}
+              <small>{yearly ? "/ seat / month, billed yearly" : "/ seat / month"}</small>
             </span>
           </div>
           <Button disabled>

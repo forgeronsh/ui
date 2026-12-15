@@ -3177,15 +3177,58 @@ const entries: ReadonlyArray<Atom> = [
     name: "Application shell",
     summary:
       "Trame's shell: a navigation rail on the page ground, the content in a raised panel, a list grouped by status and the action bar of a selection. Tick rows or filter the view.",
-    imports: ["Avatar", "AvatarGroup", "Badge", "Button", "Checkbox", "Count", "IconButton", "Pills", "PixelBar", "PriorityGlyph", "ProgressRing", "StatusGlyph"],
+    imports: [
+      "Avatar",
+      "AvatarGroup",
+      "Badge",
+      "Button",
+      "Checkbox",
+      "Count",
+      "IconButton",
+      "Pills",
+      "PixelBar",
+      "PriorityGlyph",
+      "ProgressRing",
+      "StatusGlyph",
+    ],
     props: [
-      { name: ".fg-app", type: "class", description: "The frame: the rail and the main panel side by side." },
-      { name: ".fg-side, .fg-ws", type: "class", description: "The navigation rail and its workspace line." },
-      { name: ".fg-nav-i, .fg-nav-l, .fg-nav-sub", type: "class", description: "A navigation item (fg-on or aria-current for the current one), a section label, a nested group." },
-      { name: ".fg-main, .fg-tb, .fg-tb-sub", type: "class", description: "The raised panel, its title bar and its view bar." },
-      { name: ".fg-list, .fg-grp-h, .fg-irow", type: "class", description: "The list, a sticky group header and an issue row (fg-sel when ticked); fg-irow-id, fg-irow-t and fg-irow-meta inside." },
-      { name: ".fg-selbar", type: "class", description: "The floating action bar of a selection; fg-off hides it." },
-      { name: ".fg-trial", type: "class", description: "The card at the foot of the rail, with a PixelBar." },
+      {
+        name: ".fg-app",
+        type: "class",
+        description: "The frame: the rail and the main panel side by side.",
+      },
+      {
+        name: ".fg-side, .fg-ws",
+        type: "class",
+        description: "The navigation rail and its workspace line.",
+      },
+      {
+        name: ".fg-nav-i, .fg-nav-l, .fg-nav-sub",
+        type: "class",
+        description:
+          "A navigation item (fg-on or aria-current for the current one), a section label, a nested group.",
+      },
+      {
+        name: ".fg-main, .fg-tb, .fg-tb-sub",
+        type: "class",
+        description: "The raised panel, its title bar and its view bar.",
+      },
+      {
+        name: ".fg-list, .fg-grp-h, .fg-irow",
+        type: "class",
+        description:
+          "The list, a sticky group header and an issue row (fg-sel when ticked); fg-irow-id, fg-irow-t and fg-irow-meta inside.",
+      },
+      {
+        name: ".fg-selbar",
+        type: "class",
+        description: "The floating action bar of a selection; fg-off hides it.",
+      },
+      {
+        name: ".fg-trial",
+        type: "class",
+        description: "The card at the foot of the rail, with a PixelBar.",
+      },
     ],
   },
   {
@@ -3193,13 +3236,44 @@ const entries: ReadonlyArray<Atom> = [
     name: "Data table",
     summary:
       "Trame's data table: a saved view, sorting and filters as sentences, columns typed by an icon, a footer with totals. Click a header to sort, tick rows to see the sum follow the selection.",
-    imports: ["Avatar", "Badge", "Button", "Checkbox", "Led", "Table", "TableBody", "TableCell", "TableFooter", "TableHead", "TableHeader", "TableRow"],
+    imports: [
+      "Avatar",
+      "Badge",
+      "Button",
+      "Checkbox",
+      "Led",
+      "Table",
+      "TableBody",
+      "TableCell",
+      "TableFooter",
+      "TableHead",
+      "TableHeader",
+      "TableRow",
+    ],
     props: [
-      { name: ".fg-frame", type: "class", description: "The raised panel that holds the bars and the table." },
+      {
+        name: ".fg-frame",
+        type: "class",
+        description: "The raised panel that holds the bars and the table.",
+      },
       { name: ".fg-tb, .fg-tb-sub", type: "class", description: "The title bar and the view bar." },
-      { name: ".fg-fchip", type: "class", description: "A sort or a filter as a sentence, one segment per part (fg-op for the operator)." },
-      { name: ".fg-th, .fg-cell", type: "class", description: "A header with its type icon, a cell with several pieces; th[data-sortable] and aria-sort show the sort." },
-      { name: "tr.fg-sel, .fg-num", type: "class", description: "A ticked row, a figure aligned right." },
+      {
+        name: ".fg-fchip",
+        type: "class",
+        description:
+          "A sort or a filter as a sentence, one segment per part (fg-op for the operator).",
+      },
+      {
+        name: ".fg-th, .fg-cell",
+        type: "class",
+        description:
+          "A header with its type icon, a cell with several pieces; th[data-sortable] and aria-sort show the sort.",
+      },
+      {
+        name: "tr.fg-sel, .fg-num",
+        type: "class",
+        description: "A ticked row, a figure aligned right.",
+      },
     ],
   },
   {
@@ -3207,13 +3281,44 @@ const entries: ReadonlyArray<Atom> = [
     name: "Kanban board",
     summary:
       "Trame's board: columns by status, compact cards. Drag a card from one column to another: the dotted slot follows the pointer and the counters update.",
-    imports: ["Avatar", "Badge", "Button", "IconButton", "Pills", "PriorityGlyph", "Segmented", "StatusGlyph"],
+    imports: [
+      "Avatar",
+      "Badge",
+      "Button",
+      "IconButton",
+      "Pills",
+      "PriorityGlyph",
+      "Segmented",
+      "StatusGlyph",
+    ],
     props: [
-      { name: ".fg-kb", type: "class", description: "The board: four columns and the hidden ones." },
-      { name: ".fg-kb-col, .fg-kb-h", type: "class", description: "A column (data-over while a card hovers it) and its header." },
-      { name: ".fg-kb-card", type: "class", description: "A card: fg-kb-card-top, fg-kb-card-t and fg-kb-card-meta inside; data-settle plays the landing." },
-      { name: ".fg-kb-ghost, .fg-kb-drop", type: "class", description: "The card in the hand and the pressed, dotted slot it will land in (--dh its height)." },
-      { name: ".fg-kb-hidden", type: "class", description: "The hidden columns, as slabs with their count." },
+      {
+        name: ".fg-kb",
+        type: "class",
+        description: "The board: four columns and the hidden ones.",
+      },
+      {
+        name: ".fg-kb-col, .fg-kb-h",
+        type: "class",
+        description: "A column (data-over while a card hovers it) and its header.",
+      },
+      {
+        name: ".fg-kb-card",
+        type: "class",
+        description:
+          "A card: fg-kb-card-top, fg-kb-card-t and fg-kb-card-meta inside; data-settle plays the landing.",
+      },
+      {
+        name: ".fg-kb-ghost, .fg-kb-drop",
+        type: "class",
+        description:
+          "The card in the hand and the pressed, dotted slot it will land in (--dh its height).",
+      },
+      {
+        name: ".fg-kb-hidden",
+        type: "class",
+        description: "The hidden columns, as slabs with their count.",
+      },
       { name: ".fg-badge-glyph", type: "class", description: "A badge that only holds a glyph." },
     ],
   },
@@ -3222,14 +3327,49 @@ const entries: ReadonlyArray<Atom> = [
     name: "Ticket record",
     summary:
       "Trame's ticket page: editable title and description, sub-issues, an activity feed with the detail of changes, a comment box, a properties panel on the right. Click a sub-issue to move its status on, or post a comment.",
-    imports: ["Avatar", "Badge", "Breadcrumb", "Button", "Chip", "IconButton", "PriorityGlyph", "Progress", "ProgressRing", "StatusGlyph"],
+    imports: [
+      "Avatar",
+      "Badge",
+      "Breadcrumb",
+      "Button",
+      "Chip",
+      "IconButton",
+      "PriorityGlyph",
+      "Progress",
+      "ProgressRing",
+      "StatusGlyph",
+    ],
     props: [
-      { name: ".fg-tk, .fg-tk-body, .fg-tk-side", type: "class", description: "The two columns: the record and its properties." },
-      { name: ".fg-sub", type: "class", description: "A sub-issue row (a button; data-done greys its title)." },
-      { name: ".fg-props, .fg-pbtn", type: "class", description: "The property list and a value that rises into a key under the pointer." },
-      { name: ".fg-tl, .fg-tl-i, .fg-tl-ic, .fg-diff", type: "class", description: "The activity thread, an event, its key and the detail of a change." },
-      { name: ".fg-composer", type: "class", description: "The comment box: a raised field and its bar." },
-      { name: ".fg-react", type: "class", description: "A reaction, down once pressed (aria-pressed)." },
+      {
+        name: ".fg-tk, .fg-tk-body, .fg-tk-side",
+        type: "class",
+        description: "The two columns: the record and its properties.",
+      },
+      {
+        name: ".fg-sub",
+        type: "class",
+        description: "A sub-issue row (a button; data-done greys its title).",
+      },
+      {
+        name: ".fg-props, .fg-pbtn",
+        type: "class",
+        description: "The property list and a value that rises into a key under the pointer.",
+      },
+      {
+        name: ".fg-tl, .fg-tl-i, .fg-tl-ic, .fg-diff",
+        type: "class",
+        description: "The activity thread, an event, its key and the detail of a change.",
+      },
+      {
+        name: ".fg-composer",
+        type: "class",
+        description: "The comment box: a raised field and its bar.",
+      },
+      {
+        name: ".fg-react",
+        type: "class",
+        description: "A reaction, down once pressed (aria-pressed).",
+      },
     ],
   },
   {
@@ -3239,9 +3379,22 @@ const entries: ReadonlyArray<Atom> = [
       "Trame's settings page: sections on the left, a centred reading column. Each line pairs a label, a help sentence and one control; the danger zone closes the page.",
     imports: ["Avatar", "Button", "Input", "InputGroup", "Select", "Switch"],
     props: [
-      { name: ".fg-set, .fg-set-body, .fg-set-in", type: "class", description: "The frame, the raised panel and the reading column; the rail is .fg-side with .fg-nav-i." },
-      { name: ".fg-sect, .fg-rows, .fg-frow", type: "class", description: "A section, its slab of settings and a line (label, help, one control)." },
-      { name: ".fg-frow-control, .fg-frow-control-wide", type: "class", description: "The width of a control in a line: 220 or 260 px." },
+      {
+        name: ".fg-set, .fg-set-body, .fg-set-in",
+        type: "class",
+        description:
+          "The frame, the raised panel and the reading column; the rail is .fg-side with .fg-nav-i.",
+      },
+      {
+        name: ".fg-sect, .fg-rows, .fg-frow",
+        type: "class",
+        description: "A section, its slab of settings and a line (label, help, one control).",
+      },
+      {
+        name: ".fg-frow-control, .fg-frow-control-wide",
+        type: "class",
+        description: "The width of a control in a line: 220 or 260 px.",
+      },
     ],
   },
   {
@@ -3249,11 +3402,34 @@ const entries: ReadonlyArray<Atom> = [
     name: "Members and invitations",
     summary:
       "Trame's members page: search, tabs by kind of account, a role changed in the line. A pending invitation carries its own menu. The search and the tabs filter the list.",
-    imports: ["Avatar", "Badge", "Button", "Count", "DropdownMenu", "IconButton", "Led", "SearchBox", "Table", "Tabs"],
+    imports: [
+      "Avatar",
+      "Badge",
+      "Button",
+      "Count",
+      "DropdownMenu",
+      "IconButton",
+      "Led",
+      "SearchBox",
+      "Table",
+      "Tabs",
+    ],
     props: [
-      { name: ".fg-members, .fg-members-in", type: "class", description: "The frame and its centred column." },
-      { name: ".fg-members-who", type: "class", description: "A person: their name above, their address below." },
-      { name: ".fg-table-plain, .fg-table-bare", type: "class", description: "A table without column rules, laid straight on the block." },
+      {
+        name: ".fg-members, .fg-members-in",
+        type: "class",
+        description: "The frame and its centred column.",
+      },
+      {
+        name: ".fg-members-who",
+        type: "class",
+        description: "A person: their name above, their address below.",
+      },
+      {
+        name: ".fg-table-plain, .fg-table-bare",
+        type: "class",
+        description: "A table without column rules, laid straight on the block.",
+      },
     ],
   },
   {
@@ -3263,9 +3439,103 @@ const entries: ReadonlyArray<Atom> = [
       "Trame's billing page: usage first, then the choice of plan. The current plan is framed in ink, without ribbon or colour; the period selector updates the price.",
     imports: ["Badge", "Button", "Progress", "Segmented"],
     props: [
-      { name: ".fg-billing, .fg-billing-top", type: "class", description: "The page and its usage row." },
-      { name: ".fg-plans, .fg-plan", type: "class", description: "The three plans; fg-on frames the current one in ink." },
-      { name: ".fg-price, .fg-feat", type: "class", description: "The price and the list of features." },
+      {
+        name: ".fg-billing, .fg-billing-top",
+        type: "class",
+        description: "The page and its usage row.",
+      },
+      {
+        name: ".fg-plans, .fg-plan",
+        type: "class",
+        description: "The three plans; fg-on frames the current one in ink.",
+      },
+      {
+        name: ".fg-price, .fg-feat",
+        type: "class",
+        description: "The price and the list of features.",
+      },
+    ],
+  },
+  {
+    slug: "generation",
+    name: "Generation studio",
+    summary:
+      "Trame's studio: writing area on the left, settings on the right, a player at the bottom. Generated takes stack under the text with their waveform, dithered until played; the play keys move the wave on.",
+    imports: [
+      "Badge",
+      "Breadcrumb",
+      "Button",
+      "Chip",
+      "IconButton",
+      "ProgressRing",
+      "Slider",
+      "Switch",
+      "Tabs",
+      "Waveform",
+    ],
+    props: [
+      {
+        name: ".fg-gen, .fg-gen-main, .fg-gen-text, .fg-gen-side",
+        type: "class",
+        description: "The two columns: the text with its voice tags (mark), the settings.",
+      },
+      {
+        name: ".fg-take, .fg-play, .fg-player",
+        type: "class",
+        description: "A take, the ink play key, the player bar.",
+      },
+      { name: ".fg-model", type: "class", description: "A slab whose rim carries a slow glint." },
+      {
+        name: ".fg-orb",
+        type: "class",
+        description: "A voice: a dither pattern in its colour (with fg-c-*).",
+      },
+    ],
+  },
+  {
+    slug: "inbox",
+    name: "Inbox and empty state",
+    summary:
+      "Trame's inbox: two-line notifications, an ink dot for unread. The empty panel says what to do, it does not decorate. Open a notification to mark it read.",
+    imports: ["Avatar", "Blueprint", "Button", "Count", "IconButton", "Kbd"],
+    props: [
+      {
+        name: ".fg-inbox, .fg-inbox-l, .fg-inbox-list",
+        type: "class",
+        description: "The two panes and the list.",
+      },
+      {
+        name: ".fg-ntf",
+        type: "class",
+        description:
+          "A notification (a button): fg-on when open, data-read once read; fg-ntf-t, fg-ntf-s, fg-ntf-dot inside.",
+      },
+      {
+        name: ".fg-bempty",
+        type: "class",
+        description: "The empty panel: a Blueprint, one sentence, one way out.",
+      },
+    ],
+  },
+  {
+    slug: "sign-in",
+    name: "Sign in and first launch",
+    summary:
+      "Trame's first screens: one decision per screen. Sign in offers SSO then the email link; the theme choice shows both renderings before confirming.",
+    imports: ["Button", "Checkbox", "Field", "Input"],
+    props: [
+      {
+        name: ".fg-duo, .fg-auth",
+        type: "class",
+        description: "Two screens side by side, a card per screen.",
+      },
+      { name: ".fg-or", type: "class", description: "The dotted 'or' between two ways in." },
+      {
+        name: ".fg-choice, .fg-mini",
+        type: "class",
+        description: "A choice between renderings, framed in ink when picked.",
+      },
+      { name: ".fg-auth-steps", type: "class", description: "The steps of the first launch." },
     ],
   },
 ];
