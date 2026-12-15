@@ -16,20 +16,9 @@ const modules = import.meta.glob<{ default: ComponentType }>("../examples/*/*.ts
 
 const idOf = (path: string) => path.replace("../examples/", "").replace(/\.tsx$/, "");
 
-const recipeModules = import.meta.glob<{ default: ComponentType }>("../recipes/*.tsx", {
-  eager: true,
-});
-
-export const components: Record<string, ComponentType> = {
-  ...Object.fromEntries(Object.entries(modules).map(([path, mod]) => [idOf(path), mod.default])),
-  // A recipe is rendered like an example, under the id `recipes/<slug>` (UI-52).
-  ...Object.fromEntries(
-    Object.entries(recipeModules).map(([path, mod]) => [
-      `recipes/${path.replace("../recipes/", "").replace(/\.tsx$/, "")}`,
-      mod.default,
-    ]),
-  ),
-};
+export const components: Record<string, ComponentType> = Object.fromEntries(
+  Object.entries(modules).map(([path, mod]) => [idOf(path), mod.default]),
+);
 
 const titleOf = (file: string) => {
   const words = file.replace(/^\d+-/, "").replace(/-/g, " ");
