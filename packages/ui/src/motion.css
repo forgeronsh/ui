@@ -1,0 +1,25 @@
+/* Motion: one way in, one way out. Whatever appears (dialog, alert dialog, sheet, popover, menu,
+   toast, panel, chip) fades in from a light blur and fades out into it, in place: nothing slides in
+   from a side. Collapsible and accordion keep their own sequenced height animation. */
+@keyframes fg-enter {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@keyframes fg-exit {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+:root {
+  --motion-enter: fg-enter var(--t2) var(--ease) both;
+  --motion-exit: fg-exit 0.14s ease-in forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-enter: none;
+    --motion-exit: none;
+  }
+}

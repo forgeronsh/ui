@@ -44,7 +44,10 @@
   box-shadow: var(--elev-overlay);
   color: var(--ink);
   font: 400 13px/20px var(--ui);
-  animation: fg-pop-in var(--motion-base) var(--motion-ease);
+  animation: var(--motion-enter);
+}
+.fg-dialog[data-ending-style] {
+  animation: var(--motion-exit);
 }
 .fg-dialog:focus {
   outline: none;
@@ -76,6 +79,10 @@
   inset: 0;
   z-index: 40;
   background: var(--elev-scrim);
+  animation: var(--motion-enter);
+}
+.fg-dialog-backdrop[data-ending-style] {
+  animation: var(--motion-exit);
 }
 .fg-dialog-popup {
   position: fixed;
@@ -316,13 +323,6 @@
   box-sizing: content-box;
 }
 
-/* What floats opens with one short movement (Trame: one easing, only on what the person touches). */
-@keyframes fg-pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.98);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .fg-dialog {
     animation: none;

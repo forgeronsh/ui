@@ -14,7 +14,10 @@
   color: var(--ink);
   font: 400 13px/20px var(--ui);
   overflow-y: auto;
-  transition: transform 200ms ease;
+  animation: var(--motion-enter);
+}
+.fg-sheet[data-ending-style] {
+  animation: var(--motion-exit);
 }
 .fg-sheet:focus {
   outline: none;
@@ -42,22 +45,6 @@
   right: 0;
   bottom: 0;
   max-height: 80vh;
-}
-.fg-sheet[data-side="right"][data-starting-style],
-.fg-sheet[data-side="right"][data-ending-style] {
-  transform: translateX(100%);
-}
-.fg-sheet[data-side="left"][data-starting-style],
-.fg-sheet[data-side="left"][data-ending-style] {
-  transform: translateX(-100%);
-}
-.fg-sheet[data-side="top"][data-starting-style],
-.fg-sheet[data-side="top"][data-ending-style] {
-  transform: translateY(-100%);
-}
-.fg-sheet[data-side="bottom"][data-starting-style],
-.fg-sheet[data-side="bottom"][data-ending-style] {
-  transform: translateY(100%);
 }
 .fg-sheet-header {
   display: grid;

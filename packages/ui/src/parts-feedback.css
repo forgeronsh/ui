@@ -106,10 +106,10 @@ button.fg-badge-outline:active {
 
 /* ───────── Chosen values in a field (Combobox chips, TagInput tags): Trame's tags in a .tokens
    field, the same tinted key with its edge and light, popping in when added. Nested radius: a tag
-   sits 4px inside the field (3px of padding, 1px of border), so its corners follow the field's,
+   sits 4px inside the field (3px of padding, 1px of border), so its corners follow the field's (--combo-r),
    inner = outer - inset, never below 2px. */
 .fg-combo-chips {
-  --nest-r: var(--r2);
+  --nest-r: var(--combo-r, var(--r2));
   --nest-pad: 4px;
   --r-in: max(var(--r-min), calc(var(--nest-r) - var(--nest-pad)));
   gap: 4px;
@@ -130,7 +130,7 @@ button.fg-badge-outline:active {
   color: var(--c, var(--ink-2));
   font: 500 12px/1 var(--ui);
   white-space: nowrap;
-  animation: fg-pop-in var(--t2) var(--ease);
+  animation: var(--motion-enter);
 }
 .fg-combo-chip[data-highlighted],
 .fg-combo-chip:focus-within {
@@ -158,12 +158,6 @@ button.fg-badge-outline:active {
 .fg-combo-chip .fg-combo-chip-x .fg-icon {
   width: 12px;
   height: 12px;
-}
-@keyframes fg-pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.98);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .fg-combo-chip {
@@ -318,22 +312,10 @@ button.fg-badge-outline:active {
 }
 .fg-toasts .fg-toast {
   margin-bottom: 2px;
-  animation: fg-toast-in var(--t3) var(--ease);
+  animation: var(--motion-enter);
 }
 .fg-toasts .fg-toast[data-ending-style] {
-  animation: fg-toast-out 0.16s ease-in forwards;
-}
-@keyframes fg-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.98);
-  }
-}
-@keyframes fg-toast-out {
-  to {
-    opacity: 0;
-    transform: translateY(4px);
-  }
+  animation: var(--motion-exit);
 }
 
 /* ───────── Banner: a slab that stays while the situation lasts (Trame .banner) ───────── */

@@ -67,8 +67,9 @@
 /* Trame's cmdk: a 46px search row, rows of 34px, a footer of keys. Inline, Command is a slab; in its
    dialog, the dialog is the frame (overlay level) and the scrim below is dithered. */
 .fg-cmdk {
+  /* rows sit 4px inside the frame (3px of list padding, 1px of border): 8 - 4 = 4px, as in menus */
   --nest-r: var(--r3);
-  --nest-pad: 5px;
+  --nest-pad: 4px;
   --r-in: max(var(--r-min), calc(var(--nest-r) - var(--nest-pad)));
   display: flex;
   flex-direction: column;
@@ -101,6 +102,9 @@
   overflow: hidden;
   border: 0;
   box-shadow: var(--elev-overlay);
+}
+.fg-cmd-dialog .fg-palette-list {
+  padding: 4px; /* no border in the dialog: the 4px gap is all padding */
 }
 .fg-cmd-dialog .fg-cmdk {
   border: 0;
@@ -138,7 +142,7 @@
 }
 .fg-palette-list {
   max-height: min(360px, 60vh);
-  padding: 4px;
+  padding: 3px;
   overflow: auto;
 }
 .fg-palette-group {

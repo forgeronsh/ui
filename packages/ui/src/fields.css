@@ -23,9 +23,8 @@
     background-color var(--t1);
 }
 .fg-combo:has(.fg-combo-chips) {
-  border-radius: var(--r3);
-  /* chips sit 5px inside (1px border + 4px padding) */
-  --r-in: max(var(--r-min, 2px), calc(var(--r3) - 5px));
+  --combo-r: var(--r3);
+  border-radius: var(--combo-r);
 }
 .fg-combo:hover {
   border-color: var(--ink-3);
@@ -80,13 +79,6 @@
 .fg-combo-input::placeholder {
   color: var(--ink-3);
 }
-@keyframes fg-chip-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.98);
-    filter: blur(4px);
-  }
-}
 /* a chosen value: Trame's .tag, raised into a key */
 .fg-combo-chip {
   display: inline-flex;
@@ -102,7 +94,7 @@
   color: var(--ink-2);
   font: 500 12px/1 var(--ui);
   white-space: nowrap;
-  animation: fg-chip-in var(--t2) var(--ease);
+  animation: var(--motion-enter);
 }
 .fg-combo-chip[data-highlighted] {
   border-color: var(--ink-3);
@@ -132,7 +124,8 @@
   height: 24px;
   margin-right: 2px;
   border: 1px solid transparent;
-  border-radius: calc(var(--r2) - 2px);
+  /* 3px inside the field (2px of margin, 1px of border): concentric with its corner */
+  border-radius: max(var(--r-min), calc(var(--combo-r, var(--r2)) - 3px));
   color: var(--ink-3);
   opacity: 1;
   transition:

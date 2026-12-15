@@ -109,6 +109,8 @@
   bottom: 3px;
   left: 4px;
   padding: 2px 3px;
+  /* 4px inside the frame's corner: inner = outer - gap */
+  border-radius: max(var(--r-min), calc(var(--r3) - 4px));
   background: var(--surface);
   font: 500 10px/1 var(--px);
   letter-spacing: 0.04em;

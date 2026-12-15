@@ -22,7 +22,7 @@
   align-items: flex-start;
   gap: 10px;
   max-width: 88%;
-  animation: fg-panel-in var(--t3, 0.24s) var(--ease, ease);
+  animation: var(--motion-enter);
 }
 .fg-msg p {
   margin: 0;
@@ -39,6 +39,10 @@
 }
 .fg-msg .fg-sub {
   cursor: default;
+}
+.fg-msg .fg-slab > .fg-sub {
+  /* flush in its slab (1px of border): inner = outer - gap */
+  border-radius: calc(var(--r3) - 1px);
 }
 .fg-bot {
   display: inline-grid;

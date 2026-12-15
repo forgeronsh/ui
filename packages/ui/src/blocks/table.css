@@ -167,6 +167,10 @@
 .fg-fchip > :last-child {
   border-right: 0;
 }
+.fg-fchip .fg-badge {
+  /* a value badge sits about 3px inside the chip: inner = outer - gap */
+  border-radius: max(var(--r-min), calc(var(--r2) - 3px));
+}
 .fg-fchip > .fg-op {
   color: var(--ink-3);
 }

@@ -4,13 +4,14 @@ Forgeron is the platform where companies forge, version and host their internal 
 
 ## Principles
 
-The design language is Trame (`packages/trame`, version 7), the reference since December 2026. It replaced the "lab" language of the old landing (near-black, ember accent, square corners). Five rules come first; every component follows them.
+The design language is Trame (`packages/trame`, version 7), the reference since December 2026. It replaced the "lab" language of the old landing (near-black, ember accent, square corners). Six rules come first; every component follows them.
 
 1. **Slight 3D on almost everything.** Nearly every piece has a little relief: keys you press, wells you fill, slabs that hold, floats above the page. Not every element: running text, rules, labels in a row and icons stay flat. Things come **out** of the page, they never sink into it: fields, search, steppers and segmented controls are raised like keys, and the only hollow look is a key held down, pushed in below its neighbours (Trame's button group is the model). Relief comes from one scale (below), the same in light and dark.
 2. **Nested radii are concentric.** A rounded piece inside a rounded container takes the container's radius minus the gap between their edges, never under 2px: `inner = max(2px, outer - gap)`.
 3. **Very minimal.** Black and white with no accent; `ink` marks every emphasis (the primary button, the selected item, the focus ring, a checked box). Colour is information: `success`, `warning`, `danger`, `info` only for a state and always with a word; `violet` is a hue for labels, never a state.
 4. **Pixel icons, whole pixels.** Icons are pixel icons (`@forgeron/icons`, 12px steps), Forge Sans steps by 10px, ticks and canvases are drawn in pixels with `image-rendering: pixelated`. Small radii (3, 5, 8px), no circles: radios, avatars and LEDs are squares with a small radius.
 5. **Pixel grid loaders only.** Every small animation of waiting (a loading state, a spinner, a blink) is a `PixelLoader` grid (3x3, 4x4, 5x5…). Nothing else spins or blinks, and icons do not animate.
+6. **Appear in place: opacity and blur.** Whatever appears (a dialog, an alert dialog, a sheet, a popover, a menu, a toast, a chip) fades in from a light blur where it stands and fades out the same way: nothing slides in from a side. One pair of tokens in `packages/ui/src/motion.css`, `--motion-enter` and `--motion-exit`. Collapsible and accordion keep their sequenced height animation.
 
 Code, identifiers and versions are first-class citizens, in Geist Mono.
 

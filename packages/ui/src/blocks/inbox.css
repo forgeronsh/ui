@@ -36,7 +36,8 @@
   padding: 8px 10px;
   margin: 0 4px;
   border: 1px solid transparent;
-  border-radius: var(--r2);
+  /* 5px inside the inbox (4px of margin, 1px of border): concentric with its corners */
+  border-radius: max(var(--r-min), calc(var(--r3) - 5px));
   background: none;
   color: inherit;
   font: inherit;
