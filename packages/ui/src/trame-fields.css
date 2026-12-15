@@ -174,8 +174,8 @@
   cursor: pointer;
   transition:
     background-color var(--t1),
-    transform var(--t1) var(--ease),
-    box-shadow var(--t1);
+    transform var(--steps-press),
+    box-shadow var(--steps-press);
 }
 .fg-selm-trigger:hover,
 .fg-selm-trigger[data-popup-open] {
@@ -316,8 +316,9 @@
   background: var(--surface);
   box-shadow: var(--field-raise);
   transition:
-    background-color var(--t1),
-    border-color var(--t1);
+    background-color var(--steps-fill),
+    border-color var(--steps-fill),
+    box-shadow var(--steps-fill);
 }
 .fg-checkbox,
 .fg-radio-item {
@@ -361,7 +362,7 @@
     2px 2px var(--inv),
     4px 0 var(--inv),
     6px -2px var(--inv);
-  animation: fg-tick var(--t2) steps(4) both;
+  animation: fg-tick var(--steps-draw) both;
 }
 .fg-check > input:indeterminate + span::after,
 .fg-check.mixed > input + span::after,
@@ -393,9 +394,9 @@
   border-color: var(--ink);
   box-shadow: 0 1px 0 var(--edge);
 }
-@keyframes fg-fade-in {
+@keyframes fg-pin-in {
   from {
-    opacity: 0;
+    inset: 6px;
   }
 }
 .fg-radio > input:checked + span::after,
@@ -405,7 +406,7 @@
   inset: 3px;
   border-radius: 1px;
   background: var(--ink);
-  animation: fg-fade-in var(--t1) both;
+  animation: fg-pin-in var(--steps-draw) both;
 }
 
 /* switch: a square track, dithered when off; its key slides and the track fills with ink */
@@ -431,8 +432,8 @@
   background-size: 2px 2px;
   cursor: pointer;
   transition:
-    background-color var(--t2),
-    border-color var(--t2);
+    background-color var(--steps-fill),
+    border-color var(--steps-fill);
 }
 .fg-switch > input + span::after,
 .fg-sw-thumb {
@@ -449,8 +450,8 @@
     0 0 0 1px var(--line-2),
     0 1px 0 1px var(--edge);
   transition:
-    transform var(--t2) var(--ease),
-    background-color var(--t2);
+    transform var(--steps-travel),
+    background-color var(--steps-fill);
 }
 .fg-switch > input:checked + span,
 .fg-sw[data-checked] {
@@ -568,10 +569,10 @@
   white-space: nowrap;
   cursor: pointer;
   transition:
-    color var(--t1),
-    background-color var(--t1),
-    box-shadow var(--t1),
-    transform var(--t1) var(--ease);
+    color var(--steps-fill),
+    background-color var(--steps-fill),
+    box-shadow var(--steps-press),
+    transform var(--steps-press);
 }
 .fg-seg-item:first-child {
   margin-left: 0;

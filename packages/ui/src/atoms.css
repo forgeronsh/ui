@@ -72,8 +72,8 @@
     background-color var(--t1),
     border-color var(--t1),
     color var(--t1),
-    transform var(--t1) var(--ease),
-    box-shadow var(--t1);
+    transform var(--steps-press),
+    box-shadow var(--steps-press);
 }
 .fg-btn:hover {
   background: var(--fill-1);
