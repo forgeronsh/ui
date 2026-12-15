@@ -40,7 +40,7 @@
   background: var(--cw, var(--fill-2));
   box-shadow:
     0 1px 0 color-mix(in srgb, var(--c, var(--ink-3)) 46%, var(--surface)),
-    inset 0 1px 0 var(--hi);
+    inset 0 1px 0 var(--elev-hi);
   color: var(--c, var(--ink-2));
   font: 500 12px/1 var(--ui);
   white-space: nowrap;
@@ -49,7 +49,7 @@
 .fg-badge-ink {
   border-color: var(--ink);
   background: var(--ink);
-  box-shadow: var(--key-ink);
+  box-shadow: var(--elev-key-ink);
   color: var(--inv);
 }
 .fg-badge .fg-icon,
@@ -91,7 +91,7 @@ button.fg-badge-outline {
 a.fg-badge:active,
 button.fg-badge:active {
   transform: translateY(1px);
-  box-shadow: inset 0 1px 0 var(--hi);
+  box-shadow: var(--elev-press);
 }
 a.fg-badge-outline:hover,
 button.fg-badge-outline:hover {
@@ -109,7 +109,9 @@ button.fg-badge-outline:active {
    sits 4px inside the field (3px of padding, 1px of border), so its corners follow the field's,
    inner = outer - inset, never below 2px. */
 .fg-combo-chips {
-  --fg-chip-inset: 4px;
+  --nest-r: var(--r2);
+  --nest-pad: 4px;
+  --r-in: max(var(--r-min), calc(var(--nest-r) - var(--nest-pad)));
   gap: 4px;
   padding: 3px;
 }
@@ -120,11 +122,11 @@ button.fg-badge-outline:active {
   height: 21px;
   padding: 0 6px;
   border: 1px solid color-mix(in srgb, var(--c, var(--ink-3)) 30%, var(--surface));
-  border-radius: max(2px, calc(var(--r2) - var(--fg-chip-inset, 4px)));
+  border-radius: var(--r-in);
   background: var(--cw, var(--fill-2));
   box-shadow:
     0 1px 0 color-mix(in srgb, var(--c, var(--ink-3)) 46%, var(--surface)),
-    inset 0 1px 0 var(--hi);
+    inset 0 1px 0 var(--elev-hi);
   color: var(--c, var(--ink-2));
   font: 500 12px/1 var(--ui);
   white-space: nowrap;
@@ -179,7 +181,7 @@ button.fg-badge-outline:active {
   border: 1px solid var(--line-2);
   border-radius: var(--r2);
   background: var(--surface);
-  box-shadow: var(--key);
+  box-shadow: var(--elev-key);
   color: var(--ink-2);
   font: 400 12px/1 var(--ui);
   white-space: nowrap;
@@ -213,7 +215,7 @@ button.fg-badge-outline:active {
   border: 1px solid var(--line-2);
   border-radius: var(--r1);
   background: var(--fill-2);
-  box-shadow: var(--key);
+  box-shadow: var(--elev-key);
   color: var(--ink-2);
   font: 500 10.5px/1 var(--mono);
   font-variant-numeric: tabular-nums;
@@ -221,7 +223,7 @@ button.fg-badge-outline:active {
 .fg-count-ink {
   border-color: var(--ink-rim);
   background: var(--ink-face);
-  box-shadow: var(--key-ink);
+  box-shadow: var(--elev-key-ink);
   color: var(--inv);
 }
 
@@ -236,7 +238,7 @@ button.fg-badge-outline:active {
   border: 0;
   border-radius: var(--r3);
   background: var(--surface);
-  box-shadow: var(--pop);
+  box-shadow: var(--elev-float);
   color: var(--ink);
   font: 400 13px/1.45 var(--ui);
 }
@@ -285,7 +287,7 @@ button.fg-badge-outline:active {
   background: var(--ink-face);
   box-shadow:
     0 1px 0 1px var(--ink-edge),
-    0 16px 28px -16px var(--drop),
+    0 16px 28px -16px var(--elev-drop),
     inset 0 1px 0 var(--hi-ink);
   color: var(--inv);
 }
@@ -343,7 +345,7 @@ button.fg-badge-outline:active {
   border: 1px solid var(--line-2);
   border-radius: var(--r3);
   background: var(--surface);
-  box-shadow: var(--slab);
+  box-shadow: var(--elev-slab);
   color: var(--ink);
   font: 400 13px/1.45 var(--ui);
 }
@@ -365,7 +367,8 @@ button.fg-badge-outline:active {
   background: var(--cw);
   box-shadow:
     0 1px 0 color-mix(in srgb, var(--c) 48%, var(--surface)),
-    inset 0 1px 0 var(--hi);
+    0 3px 6px -3px var(--elev-ambient),
+    inset 0 1px 0 var(--elev-hi);
   color: var(--c);
   font: 400 13px/1.45 var(--ui);
 }
