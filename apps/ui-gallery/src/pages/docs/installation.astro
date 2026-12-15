@@ -43,7 +43,7 @@ const steps = [
             <p class="t-title">{s.title}</p>
             <div class="hero-cmd">
               <div class="hero-cmd-code" id={`step-${i}`} set:html={highlight(s.code, s.lang)} />
-              <button type="button" class="btn btn-sm" data-copy={`step-${i}`}>
+              <button type="button" class="fg-btn fg-btn-sm" data-copy={`step-${i}`}>
                 Copy
               </button>
             </div>

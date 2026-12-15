@@ -7,7 +7,9 @@ import { colors, identity } from "../lib/identity";
 import { atoms, blocks } from "../registry";
 
 const install = "bun add @forgeron/ui";
-const swatches = colors.filter((c) => !c.value.dark.startsWith("var")).slice(0, 10);
+const swatches = colors
+  .filter((c) => !c.value.dark.startsWith("var") && !c.value.light.startsWith("var"))
+  .slice(0, 10);
 ---
 
 <Layout
@@ -23,7 +25,7 @@ const swatches = colors.filter((c) => !c.value.dark.startsWith("var")).slice(0, 
         <h1 class="f-title f-h1">The parts of<br />every app.</h1>
         <div class="hero-cmd">
           <div class="hero-cmd-code" id="hero-install" set:html={highlight(install, "shellscript")} />
-          <button type="button" class="btn btn-sm" data-copy="hero-install">Copy</button>
+          <button type="button" class="fg-btn fg-btn-sm" data-copy="hero-install">Copy</button>
         </div>
       </div>
     </header>
@@ -41,7 +43,7 @@ const swatches = colors.filter((c) => !c.value.dark.startsWith("var")).slice(0, 
               {p.slug === "colors" && (
                 <span class="id-strip">
                   {swatches.map((c) => (
-                    <span style={`background:${c.value.dark}`} />
+                    <span style={`background:light-dark(${c.value.light}, ${c.value.dark})`} />
                   ))}
                 </span>
               )}

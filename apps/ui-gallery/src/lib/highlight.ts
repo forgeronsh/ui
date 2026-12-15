@@ -1,32 +1,37 @@
 import { createHighlighter, type ThemeRegistration } from "shiki";
 
-// Code in the lab palette: greys, components in ink, strings muted, one touch of ink on keywords.
-// Build time only.
+// Code in Trame's colours, read from the theme of the page (light or dark): names in ink, strings in
+// --ok, numbers in --info, keywords and punctuation in the greys. Build time only.
 
-const lab: ThemeRegistration = {
-  name: "forgeron-lab",
-  type: "dark",
-  colors: { "editor.background": "#050505", "editor.foreground": "#b5b5b5" },
+const trame: ThemeRegistration = {
+  name: "trame",
+  type: "light",
+  colors: { "editor.background": "transparent", "editor.foreground": "var(--ink-2)" },
   tokenColors: [
-    { scope: ["comment", "punctuation.definition.comment"], settings: { foreground: "#5e5e5e" } },
+    {
+      scope: ["comment", "punctuation.definition.comment"],
+      settings: { foreground: "var(--ink-3)" },
+    },
     {
       scope: ["keyword", "storage", "keyword.control", "storage.type", "storage.modifier"],
-      settings: { foreground: "#ff4f1f" },
+      settings: { foreground: "var(--ink-3)" },
     },
-    { scope: ["string", "string.quoted"], settings: { foreground: "#8f8f8f" } },
+    { scope: ["string", "string.quoted"], settings: { foreground: "var(--ok)" } },
+    // A command line reads in ink: its arguments are words, not strings.
+    { scope: ["string.unquoted"], settings: { foreground: "var(--ink)" } },
     {
       scope: ["entity.name.tag", "support.class.component", "entity.name.function"],
-      settings: { foreground: "#ededed" },
+      settings: { foreground: "var(--ink)" },
     },
-    { scope: ["entity.other.attribute-name"], settings: { foreground: "#a8a8a8" } },
-    { scope: ["constant.numeric", "constant.language"], settings: { foreground: "#ededed" } },
-    { scope: ["punctuation", "meta.brace"], settings: { foreground: "#6e6e6e" } },
-    { scope: ["variable", "meta.definition.variable"], settings: { foreground: "#d0d0d0" } },
+    { scope: ["entity.other.attribute-name"], settings: { foreground: "var(--ink-2)" } },
+    { scope: ["constant.numeric", "constant.language"], settings: { foreground: "var(--info)" } },
+    { scope: ["punctuation", "meta.brace"], settings: { foreground: "var(--ink-3)" } },
+    { scope: ["variable", "meta.definition.variable"], settings: { foreground: "var(--ink)" } },
   ],
 };
 
 const highlighter = await createHighlighter({
-  themes: [lab],
+  themes: [trame],
   langs: ["tsx", "shellscript", "css", "jsonc"],
 });
 
@@ -34,5 +39,5 @@ export function highlight(
   code: string,
   lang: "tsx" | "shellscript" | "css" | "jsonc" = "tsx",
 ): string {
-  return highlighter.codeToHtml(code.trimEnd(), { lang, theme: "forgeron-lab" });
+  return highlighter.codeToHtml(code.trimEnd(), { lang, theme: "trame" });
 }

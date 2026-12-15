@@ -9,7 +9,10 @@ function wire() {
       button.addEventListener("click", () => {
         const view = button.dataset.view ?? "preview";
         frame.dataset.show = view;
-        for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+        for (const b of buttons) {
+          b.setAttribute("aria-pressed", String(b === button));
+          b.toggleAttribute("data-pressed", b === button);
+        }
       });
     }
   }
