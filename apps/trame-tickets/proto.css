@@ -1,0 +1,106 @@
+/* Trame, prototype de suivi de tickets.
+   Everything visual comes from kit.css (v5). This file only lays the kit out as a full-window app
+   and adds the few pieces a running app needs: floating menus, overlays, editable ticket fields. */
+html,body{height:100%}
+body{overflow:hidden}
+.app{height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:none;grid-template-columns:232px minmax(0,1fr)}
+.side{gap:1px;overflow:auto}
+.side .nav-i{cursor:pointer}
+.side .nav-sub .nav-i{height:26px}
+.side-ft{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:12px 6px 2px;color:var(--ink-3);font-size:12px}
+.side-ft>span{display:flex;align-items:center;gap:4px}
+.side-ft .kbd:last-of-type{margin-right:4px}
+.vw{display:flex;flex-direction:column;min-height:0;flex:1;position:relative}
+.tb .crumbs a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tb .crumbs a:hover{color:var(--ink)}
+.only-s{display:none}
+
+/* list */
+.gb{display:grid;place-items:center;width:14px;height:14px;padding:0;border:0;background:none;border-radius:3px;color:inherit}
+.gb:hover{background:var(--fill-2);box-shadow:0 0 0 3px var(--fill-2)}
+.gb--av{width:auto;height:auto}
+.irow{cursor:pointer}
+.irow.cur{background:var(--fill-1);box-shadow:inset 2px 0 var(--ink-3)}
+.irow.sel.cur{box-shadow:inset 2px 0 var(--ink)}
+.irow .meta .dt{min-width:46px;text-align:right}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.fbar .fchip{box-shadow:var(--key)}
+.skl>div{display:grid;grid-template-columns:14px 58px 14px minmax(0,1fr) 64px 16px;gap:12px;align-items:center;height:36px;padding:0 14px;border-bottom:1px solid var(--line)}
+
+/* board */
+.kb{grid-template-columns:repeat(var(--n,4),minmax(212px,1fr)) 150px;overflow:auto;flex:1;min-height:0;align-content:start}
+.kb--all{grid-template-columns:repeat(var(--n,4),minmax(212px,1fr))}
+.kb-col{min-height:84px}
+.kb-x{opacity:0;transition:opacity var(--t1)}
+.kb-h:hover .kb-x,.kb-x:focus-visible{opacity:1}
+.kb-side{display:flex;flex-direction:column;gap:6px;padding-top:6px;min-width:0}
+.kb-side>.faint{font-size:12px;padding:5px 4px}
+.kb-hid{padding:7px 10px;width:100%;font:inherit;font-size:12.5px;color:var(--ink-2);text-align:left;cursor:pointer}
+.kb-hid:hover{border-color:var(--ink-3)}
+.kb-card .t{font-weight:500}
+
+/* ticket */
+.tk-title{display:block;resize:none;overflow:hidden;border:0;background:none;outline:0;width:100%;padding:0;font:600 22px/1.25 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+.tk-desc{display:block;border:0;background:none;outline:0;resize:none;width:100%;padding:0;font-size:14px;line-height:1.55;color:var(--ink);overflow:hidden}
+.tk-desc::placeholder,.tk-title::placeholder{color:var(--ink-3)}
+.sub .gb{width:14px}
+.sub-add{display:grid;grid-template-columns:14px minmax(0,1fr);align-items:center;gap:9px;height:32px;padding:0 8px}
+.sub-add input{border:0;background:none;outline:0;width:100%;padding:0}
+.props dt{height:32px}.props dd{min-height:32px}
+.tk-side .badge button{border:0;background:none;padding:0;margin-right:-3px;display:flex;color:var(--ink-3)}
+.tk-side .badge button:hover{color:var(--ink)}
+
+/* projects, cycles */
+.prow{display:grid;grid-template-columns:22px minmax(0,1.6fr) minmax(0,1fr) 72px 170px;gap:12px;align-items:center;height:46px;padding:0 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:background-color var(--t1)}
+.prow:hover{background:var(--fill-1)}
+.prow .tile-i{width:22px;height:22px}
+.cyc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cyc .meter{width:180px}
+
+/* inbox */
+.inbox{height:auto;flex:1;min-height:0;border:0;border-radius:0;box-shadow:none;grid-template-columns:330px minmax(0,1fr)}
+.inbox-l{overflow:auto;padding:6px 0;gap:2px}
+.inbox-r{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ntf{cursor:pointer}
+@media (max-width:1240px){.inbox .tk{grid-template-columns:minmax(0,1fr)}.inbox .tk-side{display:none}}
+
+/* floating menus, overlays, toasts */
+.fl{position:fixed;z-index:80;min-width:228px;max-width:calc(100vw - 16px);max-height:min(380px,calc(100vh - 24px));overflow:auto;transform-origin:top left;animation:pop-in var(--t2) var(--ease)}
+.fl:focus{outline:0}
+.fl .menu-i{cursor:pointer}
+.fl .menu-i .r .pxi{color:var(--ink)}
+.ovl{position:fixed;inset:0;z-index:70;display:grid;justify-items:center;align-items:start;padding:12vh 16px 16px}
+.ovl>.scrim{animation:fade-in var(--t2)}
+.ovl>.pop{position:relative;animation:pop-in var(--t3) var(--ease)}
+.cmdk-list{max-height:min(380px,56vh);overflow:auto}
+.cmdk-list .menu-i{cursor:pointer}
+#toasts .toast{pointer-events:auto}
+.toast-a{border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;padding:0 0 0 4px;font-weight:500}
+
+@media (max-width:1100px){.irow .meta .badge{display:none}.tk{grid-template-columns:minmax(0,1fr) 236px}}
+@media (max-width:860px){
+  .tk{display:block;overflow:auto}.tk-body{overflow:visible;padding:20px 18px}.tk-side{overflow:visible;padding:4px 18px 24px}
+  .inbox{grid-template-columns:minmax(0,1fr)}.inbox-r{display:none}.inbox.has-open .inbox-l{display:none}.inbox.has-open .inbox-r{display:flex}
+  .prow{grid-template-columns:22px minmax(0,1fr) 110px}.prow>:nth-child(3),.prow>:nth-child(4){display:none}
+}
+@media (max-width:720px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .app.nav-open .side{display:flex;position:fixed;inset:0 auto 0 0;width:248px;z-index:60;background:var(--fill-1);box-shadow:var(--pop)}
+  .main{margin:0;border:0;border-radius:0}
+  .only-s{display:inline-flex}
+  .irow .meta .dt,.tb .av-stack{display:none}
+}
+
+.pxi.bad{color:var(--bad)}
+.tl-i>.av{margin:2px}
+
+.tb .crumbs{overflow:hidden}
+@media (max-width:720px){.tb .crumbs [data-title],.tb .pos{display:none}}
+
+.empty canvas{margin-bottom:10px}
+.cyc .btn{height:28px}
+
+.sync{display:flex;align-items:center;gap:7px;min-height:16px;color:var(--ink-3)}
+.sync .pxi{width:12px;height:12px}
+.cmdk-in>.pxl{margin:0 2px}

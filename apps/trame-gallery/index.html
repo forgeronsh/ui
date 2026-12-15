@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trame UI kit v7</title>
+<meta name="claude:search" content="Trame v7 est un kit UI pour applications de startup, présenté comme une galerie de composants interactifs. On y parcourt des fondations, des primitives (boutons, champs, statuts, calendrier, arborescence, accordéon) et des blocks (shell, table, kanban, ticket, assistant, feuille de route, import CSV), chacun rendu en thème clair et sombre. Noir et blanc sans couleur d'accent, relief de touche de clavier sur toutes les pièces, icônes pixel, typographie bitmap Forge Sans et illustrations isométriques blueprint. Autres noms : design system, bibliothèque de composants, UI kit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body data-view="both">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="s-backlog" viewBox="0 0 12 12" data-icon="circle-dashed"><path d="M4 0h4v1h-4zM2 1h1v1h-1zM9 1h1v1h-1zM1 2h1v1h-1zM10 2h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h1v1h-1zM9 10h1v1h-1zM4 11h4v1h-4z" fill="currentColor"/></symbol>
+  <symbol id="s-todo" viewBox="0 0 12 12" data-icon="circle"><path d="M4 0h4v1h-4zM2 1h2v1h-2zM8 1h2v1h-2zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h2v1h-2zM8 10h2v1h-2zM4 11h4v1h-4z" fill="currentColor"/></symbol>
+  <symbol id="s-prog" viewBox="0 0 12 12" data-icon="contrast"><path d="M4 0h4v1h-4zM2 1h2v1h-2zM6 1h4v1h-4zM1 2h1v1h-1zM6 2h5v1h-5zM1 3h1v1h-1zM6 3h5v1h-5zM0 4h1v1h-1zM6 4h6v1h-6zM0 5h1v1h-1zM6 5h6v1h-6zM0 6h1v1h-1zM6 6h6v1h-6zM0 7h1v1h-1zM6 7h6v1h-6zM1 8h1v1h-1zM6 8h5v1h-5zM1 9h1v1h-1zM6 9h5v1h-5zM2 10h2v1h-2zM6 10h4v1h-4zM4 11h4v1h-4z" fill="currentColor"/></symbol>
+  <symbol id="s-review" viewBox="0 0 12 12" data-icon="circle-dot"><path d="M4 0h4v1h-4zM2 1h2v1h-2zM8 1h2v1h-2zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h2v1h-2zM8 10h2v1h-2zM4 11h4v1h-4z" fill="currentColor"/><path class="o" d="M5 4h2v1h-2zM4 5h4v1h-4zM4 6h4v1h-4zM5 7h2v1h-2z" fill="currentColor"/></symbol>
+  <symbol id="s-done" viewBox="0 0 12 12" data-icon="checkmark-circle-02-fill"><path d="M4 0h4v1h-4zM2 1h8v1h-8zM1 2h10v1h-10zM1 3h10v1h-10zM0 4h8v1h-8zM10 4h2v1h-2zM0 5h7v1h-7zM9 5h3v1h-3zM0 6h2v1h-2zM4 6h2v1h-2zM8 6h4v1h-4zM0 7h3v1h-3zM7 7h5v1h-5zM1 8h3v1h-3zM6 8h5v1h-5zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z" fill="currentColor"/></symbol>
+  <symbol id="s-cancel" viewBox="0 0 12 12" data-icon="cancel-circle-fill"><path d="M3 1h6v1h-6zM2 2h8v1h-8zM1 3h10v1h-10zM1 4h3v1h-3zM5 4h2v1h-2zM8 4h3v1h-3zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h4v1h-4zM7 6h4v1h-4zM1 7h3v1h-3zM5 7h2v1h-2zM8 7h3v1h-3zM1 8h10v1h-10zM2 9h8v1h-8zM3 10h6v1h-6z" fill="currentColor"/></symbol>
+  <symbol id="p-none" viewBox="0 0 12 12" data-icon="more-horizontal"><path d="M1 5h2v1h-2zM5 5h2v1h-2zM9 5h2v1h-2zM1 6h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2z" fill="currentColor"/></symbol>
+  <symbol id="p-low" viewBox="0 0 12 12" data-icon="signal-low-01"><path d="M1 8h1v1h-1zM1 9h1v1h-1z" fill="currentColor"/><path class="o" d="M10 2h1v1h-1zM10 3h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1z" fill="currentColor"/></symbol>
+  <symbol id="p-med" viewBox="0 0 12 12" data-icon="signal-medium-01"><path d="M7 4h1v1h-1zM7 5h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1z" fill="currentColor"/><path class="o" d="M10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 8h1v1h-1zM10 9h1v1h-1z" fill="currentColor"/></symbol>
+  <symbol id="p-high" viewBox="0 0 12 12" data-icon="signal-high"><path d="M10 2h1v1h-1zM10 3h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1z" fill="currentColor"/></symbol>
+  <symbol id="p-urgent" viewBox="0 0 12 12" data-icon="alert-square-fill"><path d="M2 1h8v1h-8zM1 2h10v1h-10zM1 3h4v1h-4zM7 3h4v1h-4zM1 4h4v1h-4zM7 4h4v1h-4zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h4v1h-4zM7 6h4v1h-4zM1 7h10v1h-10zM1 8h4v1h-4zM7 8h4v1h-4zM1 9h10v1h-10zM2 10h8v1h-8z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#top"><span class="mark d3"></span>Trame<span class="ver">v7</span></a>
+  <nav aria-label="Catégories"><a href="#fondations">Fondations</a><a href="#primitives">Primitives</a><a href="#blocks">Blocks</a></nav>
+  <div class="seg sp" id="view" role="group" aria-label="Thème affiché"><button data-v="light">Clair</button><button data-v="dark">Sombre</button><button data-v="both" class="on">Les deux</button></div>
+</header>
+
+<section class="hero" id="top">
+  <div>
+    <h1>Trame</h1>
+    <p class="lede">Un kit UI pour applications de startup, dense et sobre. La rigueur des listes de Linear, les tables d'Attio, les bases de Notion et les panneaux d'ElevenLabs, redessinés en noir et blanc. Chaque pièce a l'épaisseur d'une touche de clavier et chaque icône est dessinée au pixel.</p>
+    <p class="facts"><b id="n-f">0</b> fondations, <b id="n-p">0</b> primitives et <b id="n-b">0</b> blocks, presque tous manipulables. Chaque pièce est rendue en clair et en sombre à partir des mêmes jetons.</p>
+    <p class="hero-meta"><span class="btag"><b>FIG.00</b> scène blueprint</span><span class="btag"><b>Forge Sans</b> + Geist</span><span class="btag"><b>12 px</b> icônes pixel</span><span class="btag"><b>0</b> couleur d'accent</span></p>
+  </div>
+  <div class="hero-art"><canvas id="scene" class="pxc" data-bp="hero" aria-hidden="true"></canvas></div>
+</section>
+<div class="ruler" aria-hidden="true"></div>
+
+<div class="layout">
+<nav class="rail" id="rail" aria-label="Index des composants"></nav>
+<main>
+
+<!-- ═════════ FONDATIONS ═════════ -->
+<div class="cat-h" id="fondations" style="margin-top:28px"><h2>Fondations</h2><p>Les jetons dont tout le reste découle : couleur, typographie, formes et les trois textures qui signent le kit.</p></div>
+
+<article class="spec" id="f-couleurs" data-g="F">
+<header class="spec-h"><h3>Couleurs</h3><p>Neutres à peine chauds et encre pour tout ce qui compte : action principale, sélection, focus. Aucune couleur d'accent. Les seules teintes sont sémantiques (succès, alerte, erreur, information) ou servent à distinguer des libellés.</p></header>
+<div class="stage"><div class="sws">
+  <div class="sw" data-t="--bg"><i></i><b>bg</b><span>Fond de page</span><em></em></div>
+  <div class="sw" data-t="--surface"><i></i><b>surface</b><span>Cartes, champs</span><em></em></div>
+  <div class="sw" data-t="--fill-1"><i></i><b>fill-1</b><span>Survol, rail</span><em></em></div>
+  <div class="sw" data-t="--fill-2"><i></i><b>fill-2</b><span>Actif, pistes</span><em></em></div>
+  <div class="sw" data-t="--line"><i></i><b>line</b><span>Séparateurs</span><em></em></div>
+  <div class="sw" data-t="--line-2"><i></i><b>line-2</b><span>Bords de contrôle</span><em></em></div>
+  <div class="sw" data-t="--ink-3"><i></i><b>ink-3</b><span>Texte tertiaire</span><em></em></div>
+  <div class="sw" data-t="--ink-2"><i></i><b>ink-2</b><span>Texte secondaire</span><em></em></div>
+  <div class="sw" data-t="--ink"><i></i><b>ink</b><span>Texte, action</span><em></em></div>
+  <div class="sw" data-t="--edge"><i></i><b>edge</b><span>Arête du relief</span><em></em></div>
+  <div class="sw" data-t="--sel"><i></i><b>sel</b><span>Ligne sélectionnée</span><em></em></div>
+  <div class="sw" data-t="--ok"><i></i><b>ok</b><span>Réussite</span><em></em></div>
+  <div class="sw" data-t="--warn"><i></i><b>warn</b><span>Attention</span><em></em></div>
+  <div class="sw" data-t="--bad"><i></i><b>bad</b><span>Erreur, danger</span><em></em></div>
+  <div class="sw" data-t="--info"><i></i><b>info</b><span>Information, lien</span><em></em></div>
+  <div class="sw" data-t="--vio"><i></i><b>vio</b><span>Catégorie, IA</span><em></em></div>
+</div></div>
+</article>
+
+<article class="spec" id="f-typographie" data-g="F">
+<header class="spec-h"><h3>Typographie</h3><p>Forge Sans, une bitmap sur grille de 5 pixels, pour l'affichage et les étiquettes : toujours à un multiple de 10 px pour que chaque pixel tombe juste. Geist pour l'interface à 13 px. Geist Mono pour les identifiants, raccourcis et valeurs alignées.</p></header>
+<div class="stage"><div style="width:100%">
+  <div class="type-row"><span class="cap">Affichage<br>Forge Sans 500, 40/40</span><span style="font:500 40px/1 var(--px)">Trame 0123</span></div>
+  <div class="type-row"><span class="cap">Intertitre<br>Forge Sans 400, 20/20</span><span style="font:400 20px/1 var(--px)">Primitives et blocks</span></div>
+  <div class="type-row"><span class="cap">Étiquette<br>Forge Sans 500, 10/10</span><span class="eyebrow">EN LIGNE &nbsp; FIG.01 &nbsp; CYCLE 14 &nbsp; 0123456789</span></div>
+  <div class="type-row"><span class="cap">Titre<br>Geist 600, 18/23</span><span class="h2">Synchroniser les tickets du cycle</span></div>
+  <div class="type-row"><span class="cap">Sous-titre<br>Geist 600, 14/18</span><span class="h3">Membres de l'espace</span></div>
+  <div class="type-row"><span class="cap">Corps<br>Geist 400, 13/19</span><span>Le corps porte l'essentiel de l'interface : listes, tables, formulaires et menus.</span></div>
+  <div class="type-row"><span class="cap">Légende<br>Geist 400, 12/16</span><span class="muted" style="font-size:12px">Modifié il y a 3 minutes par Inès Morel</span></div>
+  <div class="type-row"><span class="cap">Code<br>Geist Mono 500, 12</span><span class="mono" style="font-weight:500">PRD-128 &nbsp; ⌘K &nbsp; 14:32 &nbsp; 2 500</span></div>
+</div></div>
+</article>
+
+<article class="spec" id="f-formes" data-g="F">
+<header class="spec-h"><h3>Formes et espaces</h3><p>Rayons courts, jamais de pilule ni de cercle : une personne, un badge ou un bouton de lecture gardent le même arrondi que le reste. Espacements sur une base de 4 px. Trois niveaux d'élévation, détaillés dans le relief ci-dessous.</p></header>
+<div class="stage">
+  <div class="grp"><div class="row" style="gap:12px">
+    <div class="tile" style="border-radius:3px"></div><div class="tile" style="border-radius:5px"></div><div class="tile" style="border-radius:8px"></div>
+  </div><span class="cap">rayons 3, 5 et 8, rien au-delà</span></div>
+  <div class="grp space" style="gap:5px">
+    <i style="width:4px"></i><i style="width:8px"></i><i style="width:12px"></i><i style="width:16px"></i><i style="width:24px"></i><i style="width:32px"></i><i style="width:48px"></i>
+    <span class="cap" style="margin-top:3px">4, 8, 12, 16, 24, 32, 48</span></div>
+  <div class="grp"><div class="row" style="gap:16px">
+    <div class="tile" style="border-radius:8px;border-color:var(--line)"></div><div class="tile" style="border-radius:8px;box-shadow:var(--raise)"></div><div class="tile" style="border-radius:8px;border:0;box-shadow:var(--pop)"></div>
+  </div><span class="cap">touche, dalle, flottant</span></div>
+</div>
+</article>
+
+<article class="spec" id="f-relief" data-g="F">
+<header class="spec-h"><h3>Relief</h3><p>Une seule proportion, celle des badges : un pixel de bord sur les côtés, deux en bas, un filet de lumière en haut. La touche pour ce qui se presse, la dalle pour les cartes et les cadres. Le flottant, pour les menus et les toasts, ne prend pas une arête plus épaisse : son bord est plus sombre sur tout le tour et il porte une ombre. Le creux pour ce qui se remplit. À l'appui, la pièce descend d'un pixel.</p></header>
+<div class="stage">
+  <div class="grp"><div class="row"><span class="kbd">⌘</span><span class="kbd">C</span><button class="btn">Secondaire</button><button class="btn btn--primary">Primaire</button></div><span class="cap">relevé : touche, boutons (appuyez)</span></div>
+  <div class="grp" style="width:180px"><input class="input" placeholder="Champ en creux" aria-label="Champ en creux"><span class="cap">en creux : champs, cases vides</span></div>
+  <div class="grp"><div class="row" style="gap:14px"><label class="switch"><input type="checkbox" checked><span></span>Actif</label><label class="check"><input type="checkbox" checked><span></span>Coché</label><div class="seg"><button class="on">Jour</button><button>Semaine</button></div></div><span class="cap">interrupteur, case, segment dans son creux</span></div>
+  <div class="grp"><div class="row" style="gap:16px"><div class="tile tile--raise" style="border-radius:8px"></div><div class="tile" style="border-radius:8px;box-shadow:var(--slab)"></div><div class="tile" style="border-radius:8px;border:0;box-shadow:var(--pop)"></div></div><span class="cap">touche, dalle, flottant</span></div>
+</div>
+</article>
+
+<article class="spec" id="f-trames" data-g="F">
+<header class="spec-h"><h3>Trames, grille et reflets</h3><p>La trame ordonnée remplace les aplats secondaires : pistes vides, voiles, zones de dépôt. La grille de points marque les plans de travail. Le reflet signale l'attente.</p></header>
+<div class="stage">
+  <div class="grp"><div class="row" style="gap:8px">
+    <div class="swatch-d d1" style="--dc:var(--ink)"></div><div class="swatch-d d2" style="--dc:var(--ink)"></div><div class="swatch-d d3" style="--dc:var(--ink)"></div><div class="swatch-d d4" style="--dc:var(--ink)"></div>
+  </div><span class="cap">trame 6, 25, 50 et 75 %</span></div>
+  <div class="grp"><div class="swatch-d grid" style="width:150px"></div><span class="cap">grille de points, pas de 16</span></div>
+  <div class="grp" style="width:180px"><div class="col" style="gap:7px"><div class="sk" style="width:70%"></div><div class="sk"></div><div class="sk" style="width:86%"></div></div><span class="cap">squelette</span></div>
+  <div class="grp"><span class="shim" style="font-weight:500">Analyse des 128 tickets…</span><span class="cap">texte en reflet</span></div>
+  <div class="grp"><span class="chip glow" style="border-color:transparent;padding-left:7px"><i data-i="sparkles"></i>Modèle v3</span><span class="cap">bord en reflet</span></div>
+  <div class="grp"><div class="swatch-d" style="position:relative;width:110px"><div class="col" style="padding:8px;gap:6px"><div class="ph" style="width:60%"></div><div class="ph"></div><div class="ph" style="width:80%"></div></div><div class="scrim"></div></div><span class="cap">voile tramé</span></div>
+</div>
+</article>
+
+<article class="spec" id="f-icones" data-g="F">
+<header class="spec-h"><h3>Icônes</h3><p>Un seul jeu : les icônes pixel de Forgeron, dessinées sur une grille de 12 et posées à l'échelle 1 pour rester nettes. Les statuts, les priorités et l'indicateur de chargement en viennent aussi.</p><small>Réf. @forgeron/icons</small></header>
+<div class="stage">
+  <div class="icos"><span class="ico"><i data-i="search"></i><code>search-01</code></span><span class="ico"><i data-i="inbox"></i><code>inbox</code></span><span class="ico"><i data-i="bell"></i><code>bell</code></span><span class="ico"><i data-i="calendar"></i><code>calendar-01</code></span><span class="ico"><i data-i="check"></i><code>check</code></span><span class="ico"><i data-i="x"></i><code>x</code></span><span class="ico"><i data-i="plus"></i><code>plus</code></span><span class="ico"><i data-i="ellipsis"></i><code>ellipsis</code></span><span class="ico"><i data-i="star"></i><code>star</code></span><span class="ico"><i data-i="user"></i><code>user</code></span><span class="ico"><i data-i="users"></i><code>users</code></span><span class="ico"><i data-i="settings-2"></i><code>settings-02</code></span><span class="ico"><i data-i="list-filter"></i><code>list-filter</code></span><span class="ico"><i data-i="link"></i><code>link</code></span><span class="ico"><i data-i="mail"></i><code>mail-01</code></span><span class="ico"><i data-i="folder"></i><code>folder-01</code></span><span class="ico"><i data-i="file-text"></i><code>file-text</code></span><span class="ico"><i data-i="play"></i><code>play</code></span><span class="ico"><i data-i="pause"></i><code>pause</code></span><span class="ico"><i data-i="download"></i><code>download-01</code></span><span class="ico"><i data-i="trash-2"></i><code>trash</code></span><span class="ico"><i data-i="pencil"></i><code>pencil</code></span><span class="ico"><i data-i="zap"></i><code>zap</code></span><span class="ico"><i data-i="sparkles"></i><code>sparkles</code></span></div>
+  <div class="ico-g"><span class="state"><svg class="g g--backlog"><use href="#s-backlog"/></svg><code>circle-dashed</code></span><span class="state"><svg class="g g--todo"><use href="#s-todo"/></svg><code>circle</code></span><span class="state"><svg class="g g--prog"><use href="#s-prog"/></svg><code>contrast</code></span><span class="state"><svg class="g g--review"><use href="#s-review"/></svg><code>circle-dot</code></span><span class="state"><svg class="g g--done"><use href="#s-done"/></svg><code>checkmark-circle-02-fill</code></span><span class="state"><svg class="g g--cancel"><use href="#s-cancel"/></svg><code>cancel-circle-fill</code></span><span class="state"><svg class="g g--pri"><use href="#p-none"/></svg><code>more-horizontal</code></span><span class="state"><svg class="g g--pri"><use href="#p-low"/></svg><code>signal-low-01</code></span><span class="state"><svg class="g g--pri"><use href="#p-med"/></svg><code>signal-medium-01</code></span><span class="state"><svg class="g g--pri"><use href="#p-high"/></svg><code>signal-high</code></span><span class="state"><svg class="g g--urgent"><use href="#p-urgent"/></svg><code>alert-square-fill</code></span><span class="state"><span class="spin"></span><code>loading-01</code></span></div>
+</div>
+</article>
+
+<article class="spec" id="f-blueprint" data-g="F">
+<header class="spec-h"><h3>Blueprint</h3><p>Les illustrations sont des scènes isométriques décrites par blocs (boîte, plaque, fantôme, étages, ligne, étiquette) puis pixelisées et tramées par le moteur. Elles prennent les couleurs du thème : encre, encre atténuée, arête.</p><small>Réf. @forgeron/blueprint</small></header>
+<div class="stage">
+  <div class="grp"><canvas class="pxc" data-bp="parts" aria-hidden="true"></canvas><span class="cap">les blocs de base d'une scène</span></div>
+  <div class="grp"><div class="row" style="gap:20px"><canvas class="pxc" data-bp="tray" aria-hidden="true"></canvas><canvas class="pxc" data-bp="lost" aria-hidden="true"></canvas></div><span class="cap">scènes d'état vide et d'erreur</span></div>
+</div>
+</article>
+
+<!-- ═════════ PRIMITIVES ═════════ -->
+<div class="cat-h" id="primitives"><h2>Primitives</h2><p>Les pièces de base, autonomes et sans contexte métier. La plupart répondent au clic. Hauteur de contrôle par défaut : 28 px.</p></div>
+
+<article class="spec" id="p-boutons" data-g="P">
+<header class="spec-h"><h3>Boutons</h3><p>L'encre porte l'action principale, une seule par écran. Chaque bouton a l'épaisseur d'une touche et descend d'un pixel à l'appui.</p><small>Réf. ElevenLabs, Linear</small></header>
+<div class="stage">
+  <div class="grp"><div class="row"><button class="btn btn--primary">Créer un ticket</button><button class="btn">Annuler</button><button class="btn btn--ghost">Passer</button><button class="btn btn--danger">Supprimer</button></div><span class="cap">primaire, secondaire, discret, danger</span></div>
+  <div class="grp"><div class="row"><button class="btn btn--sm">Petit</button><button class="btn">Moyen</button><button class="btn btn--lg">Grand</button></div><span class="cap">24, 28 et 34 px</span></div>
+  <div class="grp"><div class="row"><button class="btn"><i data-i="plus"></i>Nouveau</button><button class="btn btn--primary">Enregistrer<span class="kbd">⌘S</span></button><button class="btn btn--icon" aria-label="Filtrer"><i data-i="list-filter"></i></button><button class="btn btn--ghost btn--icon" aria-label="Plus d'actions"><i data-i="ellipsis"></i></button></div><span class="cap">icône, raccourci, icône seule</span></div>
+  <div class="grp"><div class="row"><button class="btn btn--primary is-loading"><span class="pxl" data-fx="orbite"></span>Création…</button><button class="btn" disabled>Indisponible</button><span class="btn-group"><button class="btn btn--primary">Nouveau</button><button class="btn btn--primary btn--icon" aria-label="Autres options"><i data-i="chevron-down"></i></button></span></div><span class="cap">chargement, désactivé, bouton double</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-champs" data-g="P">
+<header class="spec-h"><h3>Champs de saisie</h3><p>Bord net, anneau de focus en encre délavée. Le message d'erreur dit quoi corriger.</p><small>Réf. Attio, Linear</small></header>
+<div class="stage">
+  <div class="field" style="width:220px"><label class="label" for="in-nom">Nom de l'espace</label><input class="input" id="in-nom" value="Atelier Nord"><span class="hint">Visible par tous les membres.</span></div>
+  <div class="field" style="width:220px"><label class="label" for="in-mail">Adresse e-mail</label><input class="input is-error" id="in-mail" value="ines@atelier" aria-invalid="true"><span class="err"><i data-i="circle-alert"></i>Ajoutez un domaine, par exemple « .fr ».</span></div>
+  <div class="field" style="width:220px"><label class="label" for="in-rech">Recherche</label><div class="input-wrap"><i data-i="search"></i><input class="input is-focus" id="in-rech" placeholder="Chercher un ticket…"><span class="kbd">/</span></div><span class="hint">État focus.</span></div>
+  <div class="field" style="width:220px"><label class="label" for="in-url">Adresse de l'espace</label><div class="addon"><span>app.exemple.fr/</span><input class="input" id="in-url" value="atelier-nord"></div></div>
+  <div class="field" style="width:220px"><label class="label" for="in-desc">Description <small>facultatif</small></label><textarea class="input" id="in-desc" placeholder="À quoi sert ce projet ?"></textarea></div>
+  <div class="field" style="width:220px"><label class="label" for="in-id">Identifiant</label><input class="input mono" id="in-id" value="PRD" disabled><span class="hint">Verrouillé après le premier ticket.</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-selecteur" data-g="P">
+<header class="spec-h"><h3>Sélecteur et liste déroulante</h3><p>Le déclencheur ressemble à un champ. La liste filtre dès la première frappe et coche la valeur courante.</p><small>Réf. Linear, Notion</small></header>
+<div class="stage">
+  <div class="grp" style="width:200px"><button class="select select--block" aria-haspopup="listbox"><i data-i="globe"></i>Français<i data-i="chevrons-up-down"></i></button><span class="cap">fermé</span></div>
+  <div class="grp"><div class="menu" role="listbox" style="width:220px">
+    <div class="menu-search"><i data-i="search"></i><input placeholder="Filtrer…" aria-label="Filtrer les langues"></div>
+    <button class="menu-i" role="option">Deutsch</button><button class="menu-i" role="option">English (UK)</button><button class="menu-i" role="option">Español</button>
+    <button class="menu-i on" role="option" aria-selected="true">Français<span class="r"><i data-i="check"></i></span></button><button class="menu-i" role="option">Italiano</button>
+  </div><span class="cap">ouvert, avec filtre</span></div>
+  <div class="grp"><div class="menu" style="width:230px">
+    <div class="menu-search"><i data-i="search"></i><input placeholder="Assigner à…" aria-label="Chercher un membre"></div>
+    <button class="menu-i"><span class="av av--sm av--empty"><i data-i="user" style="width:10px;height:10px"></i></span>Personne<span class="r"><span class="kbd">0</span></span></button>
+    <button class="menu-i on"><span class="av av--sm c-vio">IM</span>Inès Morel<span class="r"><i data-i="check"></i></span></button>
+    <button class="menu-i"><span class="av av--sm c-green">TG</span>Théo Garnier</button>
+    <button class="menu-i"><span class="av av--sm c-amber">CR</span>Camille Roux</button>
+    <div class="menu-sep"></div>
+    <button class="menu-i"><i data-i="user-plus"></i>Inviter un membre…</button>
+  </div><span class="cap">sélecteur de personne</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-choix" data-g="P">
+<header class="spec-h"><h3>Cases, radios, interrupteurs</h3><p>Coche de quatre pixels dans une case pleine, radio en douille carrée avec son plot. Interrupteur carré dont la piste éteinte est tramée.</p></header>
+<div class="stage">
+  <div class="grp"><label class="check"><input type="checkbox" checked><span></span>Notifier l'équipe</label><label class="check"><input type="checkbox"><span></span>Créer d'autres tickets</label><label class="check mixed"><input type="checkbox"><span></span>Sélection partielle</label><label class="check faint"><input type="checkbox" disabled><span></span>Indisponible</label></div>
+  <div class="grp" role="radiogroup" aria-label="Accès"><label class="radio"><input type="radio" name="acces" checked><span></span>Accès complet</label><label class="radio"><input type="radio" name="acces"><span></span>Commentaire seul</label><label class="radio"><input type="radio" name="acces"><span></span>Lecture seule</label></div>
+  <div class="grp"><label class="switch"><input type="checkbox" checked><span></span>Cycles activés</label><label class="switch"><input type="checkbox"><span></span>Liens d'invitation</label><label class="switch faint"><input type="checkbox" disabled><span></span>SAML, offre Entreprise</label></div>
+</div>
+</article>
+
+<article class="spec" id="p-onglets" data-g="P">
+<header class="spec-h"><h3>Onglets et contrôle segmenté</h3><p>Onglets soulignés pour changer de contenu, pastilles pour filtrer une vue, segments pour un choix exclusif. La touche active glisse vers sa nouvelle place. Le contenu entre du côté où vous êtes allé, en fondu et en flou, pendant que l'ancien sort de l'autre côté.</p><small>Réf. Attio, Linear, ElevenLabs</small></header>
+<div class="stage">
+  <div class="grp" style="width:100%" data-tabs><div class="tabs" role="tablist"><button class="tab on" data-tab="act"><i data-i="activity"></i>Activité</button><button class="tab" data-tab="mail"><i data-i="mail"></i>E-mails<span class="count">73</span></button><button class="tab" data-tab="notes"><i data-i="file-text"></i>Notes</button><button class="tab" data-tab="files"><i data-i="folder"></i>Fichiers</button></div><div class="txbox"><div class="panel" data-panel="act"><b>3 événements cette semaine</b><span>Le ticket PRD-128 est passé en revue, deux commentaires et un fichier ont été ajoutés.</span></div><div class="panel" data-panel="mail" hidden><b>73 e-mails liés à cette fiche</b><span>Le dernier date de mardi : une demande de devis pour douze postes.</span></div><div class="panel" data-panel="notes" hidden><b>2 notes épinglées</b><span>Compte rendu du point de lancement, puis la liste des questions restées ouvertes.</span></div><div class="panel" data-panel="files" hidden><b>5 fichiers</b><span>Le contrat signé, trois maquettes et un export de la table des entreprises.</span></div></div><span class="cap">onglets : allez à droite, le contenu entre par la droite</span></div>
+  <div class="grp"><div class="pills"><button class="on">Tous</button><button>Actifs</button><button>Backlog</button></div><span class="cap">pastilles de vue</span></div>
+  <div class="grp"><div class="seg"><button class="on">Mensuel</button><button>Annuel</button></div><span class="cap">segmenté</span></div>
+  <div class="grp"><div class="seg"><button class="on" aria-label="Liste"><i data-i="list"></i></button><button aria-label="Kanban"><i data-i="kanban"></i></button><button aria-label="Table"><i data-i="table-2"></i></button></div><span class="cap">segmenté, icônes</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-curseur" data-g="P">
+<header class="spec-h"><h3>Curseur</h3><p>La partie parcourue est pleine, le reste est tramé. Les deux extrêmes sont nommés, pas chiffrés.</p><small>Réf. ElevenLabs</small></header>
+<div class="stage">
+  <div class="field" style="width:240px"><label class="label" for="rg-vit">Vitesse</label><input class="range" id="rg-vit" type="range" min="0" max="100" value="58" style="--v:58%"><div class="range-l"><span>Plus lent</span><span>Plus rapide</span></div></div>
+  <div class="field" style="width:240px"><label class="label" for="rg-stab">Stabilité</label><input class="range" id="rg-stab" type="range" min="0" max="100" value="32" style="--v:32%"><div class="range-l"><span>Plus variable</span><span>Plus stable</span></div></div>
+</div>
+</article>
+
+<article class="spec" id="p-etiquettes" data-g="P">
+<header class="spec-h"><h3>Étiquettes et compteurs</h3><p>Étiquette teintée pour classer, pastille bordée pour les libellés de ticket, compteur pour les volumes. Toutes sont des touches : un bord, une arête et un filet de lumière, dans leur propre teinte.</p><small>Réf. Notion, Attio, Linear</small></header>
+<div class="stage">
+  <div class="grp"><div class="row" style="gap:6px"><span class="tag c-gray">Interne</span><span class="tag c-vio">Design</span><span class="tag c-red">Bug</span><span class="tag c-blue">API</span><span class="tag c-amber">Docs</span><span class="tag c-green">Recherche</span><span class="tag tag--ink">Nouveau</span></div><span class="cap">étiquettes</span></div>
+  <div class="grp"><div class="row" style="gap:6px"><span class="tag c-blue">B2B<button aria-label="Retirer B2B"><i data-i="x"></i></button></span><span class="tag c-green"><span class="dot c-green"></span>Temps plein</span><span class="tag c-gray"><i data-i="lock"></i>Privé</span></div><span class="cap">retirable, à point, à icône</span></div>
+  <div class="grp"><div class="row" style="gap:6px"><span class="badge"><span class="dot c-vio"></span>Fonctionnalité</span><span class="badge"><span class="dot c-green"></span>UX</span><span class="badge"><i data-i="calendar"></i>8 avr.</span></div><span class="cap">pastilles bordées</span></div>
+  <div class="grp"><div class="row"><span class="count">3</span><span class="count">128</span><span class="count count--ink">4</span></div><span class="cap">compteurs</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-statut" data-g="P">
+<header class="spec-h"><h3>Statut</h3><p>Six états lisibles sans couleur : le remplissage du glyphe suit l'avancement. Tous viennent du jeu d'icônes pixel. Quand le statut change, le glyphe passe par les états intermédiaires puis se pose d'un saut d'un pixel.</p><small>Réf. Linear</small></header>
+<div class="stage">
+  <div class="grp"><div class="col" style="gap:8px">
+    <span class="state"><svg class="g g--backlog"><use href="#s-backlog"/></svg>Backlog</span><span class="state"><svg class="g g--todo"><use href="#s-todo"/></svg>À faire</span><span class="state"><svg class="g g--prog"><use href="#s-prog"/></svg>En cours</span>
+    <span class="state"><svg class="g g--review"><use href="#s-review"/></svg>En revue</span><span class="state"><svg class="g g--done"><use href="#s-done"/></svg>Terminé</span><span class="state"><svg class="g g--cancel"><use href="#s-cancel"/></svg>Annulé</span>
+  </div><span class="cap">glyphes</span></div>
+  <div class="grp"><div class="row" style="gap:8px"><button class="btn btn--sm" data-status-cycle><svg class="g g--backlog"><use href="#s-backlog"/></svg><span>Backlog</span></button><button class="btn btn--sm" data-status-cycle="todo done"><svg class="g g--todo"><use href="#s-todo"/></svg><span>À faire</span></button></div><span class="cap">cliquez : un pas à la fois, ou tout le chemin jusqu'à Terminé</span></div>
+  <div class="grp" data-select>
+    <button class="btn btn--sm" data-trigger aria-haspopup="listbox"><svg class="g g--prog"><use href="#s-prog"/></svg><span>En cours</span></button>
+    <div class="menu" role="listbox" style="width:210px">
+      <div class="menu-search"><input placeholder="Changer le statut…" aria-label="Filtrer les statuts"><span class="kbd">S</span></div>
+      <button class="menu-i" role="option"><svg class="g g--backlog"><use href="#s-backlog"/></svg><span>Backlog</span><span class="r"><span class="kbd">1</span></span></button>
+      <button class="menu-i" role="option"><svg class="g g--todo"><use href="#s-todo"/></svg><span>À faire</span><span class="r"><span class="kbd">2</span></span></button>
+      <button class="menu-i on" role="option"><svg class="g g--prog"><use href="#s-prog"/></svg><span>En cours</span><span class="r"><span class="kbd">3</span></span></button>
+      <button class="menu-i" role="option"><svg class="g g--review"><use href="#s-review"/></svg><span>En revue</span><span class="r"><span class="kbd">4</span></span></button>
+      <button class="menu-i" role="option"><svg class="g g--done"><use href="#s-done"/></svg><span>Terminé</span><span class="r"><span class="kbd">5</span></span></button>
+      <button class="menu-i" role="option"><svg class="g g--cancel"><use href="#s-cancel"/></svg><span>Annulé</span><span class="r"><span class="kbd">6</span></span></button>
+    </div><span class="cap">sélecteur de statut</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-priorite" data-g="P">
+<header class="spec-h"><h3>Priorité</h3><p>Des barres de signal pour l'échelle, un carré plein pour l'urgence. Le sélecteur accepte les chiffres du clavier.</p><small>Réf. Linear</small></header>
+<div class="stage">
+  <div class="grp"><div class="col" style="gap:8px">
+    <span class="state"><svg class="g g--pri"><use href="#p-none"/></svg>Aucune priorité</span><span class="state"><svg class="g g--urgent"><use href="#p-urgent"/></svg>Urgente</span><span class="state"><svg class="g g--pri"><use href="#p-high"/></svg>Haute</span>
+    <span class="state"><svg class="g g--pri"><use href="#p-med"/></svg>Moyenne</span><span class="state"><svg class="g g--pri"><use href="#p-low"/></svg>Basse</span>
+  </div><span class="cap">glyphes</span></div>
+  <div class="grp" data-select>
+    <button class="btn btn--sm" data-trigger aria-haspopup="listbox"><svg class="g g--pri"><use href="#p-high"/></svg><span>Haute</span></button>
+    <div class="menu" role="listbox" style="width:210px">
+      <div class="menu-search"><input placeholder="Définir la priorité…" aria-label="Filtrer les priorités"><span class="kbd">P</span></div>
+      <button class="menu-i" role="option"><svg class="g g--pri"><use href="#p-none"/></svg><span>Aucune priorité</span><span class="r"><span class="kbd">0</span></span></button>
+      <button class="menu-i" role="option"><svg class="g g--urgent"><use href="#p-urgent"/></svg><span>Urgente</span><span class="r"><span class="kbd">1</span></span></button>
+      <button class="menu-i on" role="option"><svg class="g g--pri"><use href="#p-high"/></svg><span>Haute</span><span class="r"><span class="kbd">2</span></span></button>
+      <button class="menu-i" role="option"><svg class="g g--pri"><use href="#p-med"/></svg><span>Moyenne</span><span class="r"><span class="kbd">3</span></span></button>
+      <button class="menu-i" role="option"><svg class="g g--pri"><use href="#p-low"/></svg><span>Basse</span><span class="r"><span class="kbd">4</span></span></button>
+    </div><span class="cap">sélecteur de priorité</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-avatars" data-g="P">
+<header class="spec-h"><h3>Avatars</h3><p>Un avatar est un badge : même hauteur, même police, même relief. La couleur passe dans les initiales. L'encre pleine désigne l'espace ou la personne connectée. Le mini-badge de 16 px sert dans un bouton, une pastille ou une ligne dense.</p><small>Réf. ElevenLabs, Attio</small></header>
+<div class="stage">
+  <div class="grp"><div class="row"><span class="av av--sm c-vio">IM</span><span class="av c-vio">IM</span><span class="av av--lg c-vio">IM</span></div><span class="cap">16, 22, 36</span></div>
+  <div class="grp"><div class="row"><span class="av c-green">TG</span><span class="av c-amber">CR</span><span class="av c-blue">SL</span><span class="av c-red">NB</span><span class="av av--ink">LF</span></div><span class="cap">initiales</span></div>
+  <div class="grp"><div class="row"><span class="av av--orb c-vio"></span><span class="av av--orb c-green"></span><span class="av av--orb c-amber"></span><span class="av av--orb c-blue"></span></div><span class="cap">motifs tramés</span></div>
+  <div class="grp"><div class="row"><span class="av av--sq av--ink">AN</span><span class="av av--sq c-blue">HS</span><span class="av av--sq c-amber">Q9</span></div><span class="cap">espaces, entreprises</span></div>
+  <div class="grp"><div class="row"><span class="av-stack"><span class="av c-vio">IM</span><span class="av c-green">TG</span><span class="av c-amber">CR</span><span class="av c-gray">+3</span></span><span class="av c-blue">SL<span class="pres"></span></span><span class="av av--empty"><i data-i="user" style="width:12px;height:12px"></i></span></div><span class="cap">pile, présence, non assigné</span></div>
+  <div class="grp"><div class="row" style="gap:6px"><span class="av c-vio">IM</span><span class="badge"><span class="dot c-vio"></span>Design</span><span class="tag c-blue">API</span><span class="av c-green">TG</span><span class="badge"><i data-i="calendar"></i>8 avr.</span><button class="btn btn--sm"><span class="av av--sm c-amber">CR</span>Camille Roux</button></div><span class="cap">à côté d'un badge, d'une étiquette, dans un bouton</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-raccourcis" data-g="P">
+<header class="spec-h"><h3>Raccourcis et infobulles</h3><p>Chaque action fréquente affiche sa touche. L'infobulle nomme l'action, puis le raccourci.</p><small>Réf. Linear</small></header>
+<div class="stage">
+  <div class="grp"><div class="row"><span class="row" style="gap:3px"><span class="kbd">⌘</span><span class="kbd">K</span></span><span class="row" style="gap:3px"><span class="kbd">⇧</span><span class="kbd">⌘</span><span class="kbd">P</span></span><span class="kbd">Échap</span><span class="kbd">↵</span><span class="row" style="gap:3px"><span class="kbd">G</span><span class="faint">puis</span><span class="kbd">I</span></span></div><span class="cap">touches et séquences</span></div>
+  <div class="grp" style="align-items:center;padding-top:2px"><span class="tip">Créer un ticket<span class="kbd">C</span></span><button class="btn btn--icon" aria-label="Créer un ticket" style="margin-top:6px"><i data-i="square-pen"></i></button><span class="cap">infobulle</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-progression" data-g="P">
+<header class="spec-h"><h3>Progression</h3><p>Jauge continue pour un quota, barre en pixels pour des étapes comptées, anneau pour tenir dans une ligne.</p><small>Réf. Attio, Linear, ElevenLabs</small></header>
+<div class="stage">
+  <div class="grp" style="width:220px"><div class="row" style="justify-content:space-between"><span>Crédits utilisés</span><span class="mono muted">47 726 / 110 000</span></div><div class="meter" style="--v:43%"><i></i></div><span class="cap">jauge, 43 %</span></div>
+  <div class="grp" style="width:220px"><div class="row" style="justify-content:space-between"><span>Sièges</span><span class="mono muted">5 / 5</span></div><div class="meter" style="--v:100%;--c:var(--amber)"><i></i></div><span class="cap">jauge pleine, attention</span></div>
+  <div class="grp"><div class="row"><span class="pxbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="mono muted">4/6</span></div><span class="cap">barre en pixels</span></div>
+  <div class="grp"><div class="row"><span class="ring" style="--v:72%;--c:var(--amber)"></span>72 %<span class="ring" style="--v:31%;--c:var(--amber)"></span>31 %<span class="ring" style="--v:100%;--c:var(--ok)"></span>100 %</div><span class="cap">anneaux</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-chargement" data-g="P">
+<header class="spec-h"><h3>Chargement</h3><p>Le squelette reprend la forme du contenu attendu. Un reflet tramé le traverse lentement, du coin haut gauche au coin bas droit : les pixels ne bougent pas, c'est leur densité qui ondule, avec un front irrégulier. Tous les squelettes d'un même bloc montrent la même vague.</p></header>
+<div class="stage">
+  <div class="grp"><div class="card" style="width:320px;padding:12px;display:grid;gap:12px"><div style="display:grid;grid-template-columns:22px 1fr 44px;gap:10px;align-items:center"><div class="sk" style="height:22px;border-radius:5px"></div><div class="col" style="gap:6px"><div class="sk" style="width:60%"></div><div class="sk"></div></div><div class="sk" style="height:16px;border-radius:4px"></div></div><div style="display:grid;grid-template-columns:22px 1fr 44px;gap:10px;align-items:center"><div class="sk" style="height:22px;border-radius:5px"></div><div class="col" style="gap:6px"><div class="sk" style="width:45%"></div><div class="sk"></div></div><div class="sk" style="height:16px;border-radius:4px"></div></div><div style="display:grid;grid-template-columns:22px 1fr 44px;gap:10px;align-items:center"><div class="sk" style="height:22px;border-radius:5px"></div><div class="col" style="gap:6px"><div class="sk" style="width:70%"></div><div class="sk"></div></div><div class="sk" style="height:16px;border-radius:4px"></div></div><div style="display:grid;grid-template-columns:22px 1fr 44px;gap:10px;align-items:center"><div class="sk" style="height:22px;border-radius:5px"></div><div class="col" style="gap:6px"><div class="sk" style="width:52%"></div><div class="sk"></div></div><div class="sk" style="height:16px;border-radius:4px"></div></div></div><span class="cap">squelette de liste, reflet tramé</span></div>
+  <div class="grp"><div class="row"><span class="pxl" data-fx="orbite"></span><span class="shim" style="font-weight:500">Génération en cours…</span></div><span class="cap">roue à 8 pas, texte en reflet</span></div>
+  <div class="grp"><button class="btn is-loading"><span class="pxl" data-fx="orbite"></span>Import de 240 lignes</button><span class="cap">dans un bouton</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-pixels" data-g="P">
+<header class="spec-h"><h3>Chargeurs en pixels</h3><p>Une petite grille dont les cases s'allument par paliers, sans fondu. Dix motifs, tous un front qui se déplace : aucun ne clignote au hasard. En 3 sur 3 par défaut, en 4 sur 4 quand il y a un peu plus de place, en 5 sur 5 pour un écran d'attente. Partout où l'interface attend, c'est ce chargeur qui le dit.</p></header>
+<div class="stage">
+  <div class="grp"><div class="pxl-set"><div><span class="pxl pxl--xl" data-fx="onde"></span><span class="cap">onde</span></div><div><span class="pxl pxl--xl" data-fx="anneaux"></span><span class="cap">anneaux</span></div><div><span class="pxl pxl--xl" data-fx="repli"></span><span class="cap">repli</span></div><div><span class="pxl pxl--xl" data-fx="diagonale"></span><span class="cap">diagonale</span></div><div><span class="pxl pxl--xl" data-fx="balayage"></span><span class="cap">balayage</span></div><div><span class="pxl pxl--xl" data-fx="orbite"></span><span class="cap">orbite</span></div><div><span class="pxl pxl--xl" data-fx="radar"></span><span class="cap">radar</span></div><div><span class="pxl pxl--xl" data-fx="spirale"></span><span class="cap">spirale</span></div><div><span class="pxl pxl--xl" data-fx="serpent"></span><span class="cap">serpent</span></div><div><span class="pxl pxl--xl" data-fx="pluie"></span><span class="cap">pluie</span></div></div><span class="cap">3 sur 3, les dix motifs</span></div>
+  <div class="grp"><div class="pxl-set"><div><span class="pxl pxl--xl" data-fx="onde" data-n="4"></span><span class="cap">onde</span></div><div><span class="pxl pxl--xl" data-fx="anneaux" data-n="4"></span><span class="cap">anneaux</span></div><div><span class="pxl pxl--xl" data-fx="repli" data-n="4"></span><span class="cap">repli</span></div><div><span class="pxl pxl--xl" data-fx="diagonale" data-n="4"></span><span class="cap">diagonale</span></div><div><span class="pxl pxl--xl" data-fx="balayage" data-n="4"></span><span class="cap">balayage</span></div><div><span class="pxl pxl--xl" data-fx="orbite" data-n="4"></span><span class="cap">orbite</span></div><div><span class="pxl pxl--xl" data-fx="radar" data-n="4"></span><span class="cap">radar</span></div><div><span class="pxl pxl--xl" data-fx="spirale" data-n="4"></span><span class="cap">spirale</span></div><div><span class="pxl pxl--xl" data-fx="serpent" data-n="4"></span><span class="cap">serpent</span></div><div><span class="pxl pxl--xl" data-fx="pluie" data-n="4"></span><span class="cap">pluie</span></div></div><span class="cap">4 sur 4</span></div>
+  <div class="grp"><div class="pxl-set"><div><span class="pxl pxl--xl" data-fx="onde" data-n="5"></span><span class="cap">onde</span></div><div><span class="pxl pxl--xl" data-fx="anneaux" data-n="5"></span><span class="cap">anneaux</span></div><div><span class="pxl pxl--xl" data-fx="repli" data-n="5"></span><span class="cap">repli</span></div><div><span class="pxl pxl--xl" data-fx="diagonale" data-n="5"></span><span class="cap">diagonale</span></div><div><span class="pxl pxl--xl" data-fx="balayage" data-n="5"></span><span class="cap">balayage</span></div><div><span class="pxl pxl--xl" data-fx="orbite" data-n="5"></span><span class="cap">orbite</span></div><div><span class="pxl pxl--xl" data-fx="radar" data-n="5"></span><span class="cap">radar</span></div><div><span class="pxl pxl--xl" data-fx="spirale" data-n="5"></span><span class="cap">spirale</span></div><div><span class="pxl pxl--xl" data-fx="serpent" data-n="5"></span><span class="cap">serpent</span></div><div><span class="pxl pxl--xl" data-fx="pluie" data-n="5"></span><span class="cap">pluie</span></div></div><span class="cap">5 sur 5</span></div>
+  <div class="grp"><div class="row" style="gap:20px"><span class="pxl pxl--lg" data-fx="onde"></span><span class="pxl pxl--lg c-blue" data-n="4" data-fx="radar"></span><span class="pxl pxl--lg c-green" data-fx="orbite"></span><span class="pxl pxl--lg c-amber" data-n="4" data-fx="diagonale"></span><span class="pxl pxl--lg c-red" data-fx="repli"></span><span class="pxl pxl--lg c-vio" data-n="5" data-fx="spirale"></span></div><span class="cap">encre et couleurs du kit</span></div>
+  <div class="grp"><div class="row" style="gap:8px"><button class="btn btn--primary" data-busy="Enregistrement…" data-done="Modifications enregistrées" data-fx="onde">Enregistrer</button><button class="btn" data-busy="Import…" data-done="240 lignes importées" data-fx="diagonale"><i data-i="download"></i>Importer</button><button class="btn btn--ghost" data-busy="Synchronisation…" data-done="Synchronisation terminée" data-fx="orbite"><i data-i="refresh-cw"></i>Synchroniser</button></div><span class="cap">dans un bouton, cliquez pour lancer</span></div>
+  <div class="grp"><div class="row" style="gap:12px"><button class="btn is-loading"><span class="pxl" data-fx="orbite"></span>Envoi…</button><span class="badge"><span class="pxl pxl--sm c-blue" data-fx="radar"></span>Synchronisation</span><span class="row" style="gap:8px"><span class="pxl" data-n="4" data-fx="pluie"></span><span class="shim" style="font-weight:500">Analyse du fichier…</span></span></div><span class="cap">état fixe, badge, ligne de texte</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-mouvement" data-g="P">
+<header class="spec-h"><h3>Mouvement</h3><p>Par défaut, rien ne bouge : changer de page, de ligne ou de filtre est instantané. Le mouvement répond à un geste ou accompagne une attente, jamais une simple navigation. Une seule transition de contenu existe, entre les panneaux d'un jeu d'onglets ; elle reste en réserve pour le reste.</p></header>
+<div class="stage">
+  <div class="grp"><ul class="rules">
+    <li><b>Changer de page, de ligne, de filtre</b><span>Instantané, sans transition.</span></li>
+    <li><b>Données en attente</b><span>Squelette en reflet tramé, chargeur en pixels.</span></li>
+    <li><b>Appuyer, cocher, changer un statut</b><span>La touche s'enfonce, le glyphe avance d'un état à l'autre.</span></li>
+    <li><b>Menu, fenêtre, toast</b><span>Apparition courte, sur place.</span></li>
+    <li><b>Panneaux d'un jeu d'onglets</b><span>Arrivée courte du côté de l'onglet choisi, remplissage en trame.</span></li>
+  </ul><span class="cap">ce qui bouge, et ce qui ne bouge pas</span></div>
+  <div class="grp"><div class="card" data-dither-target style="width:260px;padding:14px;display:grid;gap:8px"><b style="font-weight:600">Transition tramée</b><p class="muted">Le contenu se remplit case par case à travers une trame ordonnée, pendant un quart de seconde.</p></div><div class="row"><button class="btn btn--sm" data-dither-demo><i data-i="rotate-cw"></i>Rejouer</button></div><span class="cap">en réserve : onglets seulement</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-notifications" data-g="P">
+<header class="spec-h"><h3>Notifications et alertes</h3><p>Le toast confirme avec le même mot que l'action et propose d'annuler. Le bandeau reste tant que la situation dure. Tous sont des dalles : le toast flottant garde la même arête, avec un bord plus sombre et une ombre portée.</p><small>Réf. Linear, Attio, ElevenLabs</small></header>
+<div class="stage">
+  <div class="grp"><div class="row"><button class="btn" data-toast="Nom mis à jour"><i data-i="bell"></i>Afficher un toast</button></div><span class="cap">toast réel, il se referme seul</span></div>
+  <div class="grp"><div class="toast"><i data-i="circle-check" style="color:var(--ok)"></i><div class="grow"><b>Ticket créé</b><p>PRD-131 est ajouté au cycle 14.</p></div><button class="btn btn--sm">Annuler</button></div><span class="cap">toast avec annulation</span></div>
+  <div class="grp"><div class="toast toast--ink"><i data-i="check"></i>Nom mis à jour</div><span class="cap">toast court</span></div>
+  <div class="grp" style="width:340px"><div class="banner"><i data-i="clock"></i><span class="grow">Il reste 12 jours d'essai.</span><button class="btn btn--sm btn--primary">Ajouter un moyen de paiement</button></div><span class="cap">bandeau</span></div>
+  <div class="grp" style="width:340px"><div class="alert c-blue"><i data-i="info"></i><p><b>Ce flux n'est pas encore publié.</b> Les déclencheurs restent inactifs jusqu'à la publication.</p></div><div class="alert c-red"><i data-i="triangle-alert"></i><p><b>Import interrompu à la ligne 82.</b> La colonne « Domaine » est vide. Complétez-la puis relancez l'import.</p></div><span class="cap">alertes en ligne</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-navigation" data-g="P">
+<header class="spec-h"><h3>Fil d'Ariane et pagination</h3><p>Le fil situe la page dans l'espace. La pagination ne sert qu'aux tables longues, les listes défilent.</p></header>
+<div class="stage">
+  <div class="grp"><div class="crumbs"><span><span class="av av--sm av--sq c-blue">PR</span>Produit</span><i data-i="chevron-right"></i><span>Projets</span><i data-i="chevron-right"></i><b>Refonte du tableau de bord</b></div><span class="cap">fil d'Ariane</span></div>
+  <div class="grp"><div class="pager"><button aria-label="Page précédente"><i data-i="chevron-left"></i></button><button class="on">1</button><button>2</button><button>3</button><span class="faint">…</span><button>12</button><button aria-label="Page suivante"><i data-i="chevron-right"></i></button></div><span class="cap">pagination</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-indicateurs" data-g="P">
+<header class="spec-h"><h3>Indicateurs d'état</h3><p>Un point carré et un mot. Le point seul ne suffit jamais : la couleur double l'information, elle ne la porte pas.</p><small>Réf. Attio, Linear</small></header>
+<div class="stage">
+  <div class="grp"><span class="state"><span class="dot c-green"></span>Très forte</span><span class="state"><span class="dot c-blue"></span>Bonne</span><span class="state"><span class="dot c-amber"></span>Faible</span><span class="state faint"><span class="dot"></span>Aucun échange</span><span class="cap">force du lien</span></div>
+  <div class="grp"><span class="state"><i data-i="circle-check" style="color:var(--ok)"></i>Synchronisé</span><span class="state"><span class="pxl" data-fx="orbite"></span>Synchronisation…</span><span class="state" style="color:var(--bad)"><i data-i="circle-x"></i>Échec de la synchronisation</span><span class="cap">synchronisation</span></div>
+  <div class="grp"><span class="tag c-green"><i data-i="trending-up"></i>En bonne voie</span><span class="tag c-amber"><i data-i="trending-down"></i>À risque</span><span class="tag c-red"><i data-i="octagon-alert"></i>Hors délai</span><span class="cap">santé de projet</span></div>
+  <div class="grp"><span class="state"><span class="dot live"></span>En direct</span><span class="tag c-blue">Brouillon</span><span class="tag c-amber">Invitation en attente</span><span class="cap">divers</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-puces" data-g="P">
+<header class="spec-h"><h3>Puces de propriété et de filtre</h3><p>La puce nomme une relation : une personne, une entreprise, un projet. La puce de filtre se lit comme une phrase, chaque segment se modifie seul.</p><small>Réf. Attio, Linear</small></header>
+<div class="stage">
+  <div class="grp"><div class="row" style="gap:6px"><span class="chip"><span class="av c-vio">IM</span>Inès Morel</span><span class="chip"><span class="av av--sq c-blue">HS</span>Halte Studio</span><span class="chip" style="padding-left:7px"><i data-i="box"></i>Refonte du tableau de bord</span><span class="chip" style="padding-left:7px"><i data-i="calendar"></i>15 avr.</span></div><span class="cap">relations</span></div>
+  <div class="grp"><div class="row" style="gap:6px"><span class="fchip"><span><svg class="g g--pri"><use href="#p-high"/></svg>Priorité</span><span class="op">est</span><span><svg class="g g--urgent"><use href="#p-urgent"/></svg>Urgente</span><button aria-label="Retirer le filtre"><i data-i="x"></i></button></span><span class="fchip"><span><i data-i="users"></i>Effectif</span><span class="op">inférieur à</span><span><span class="tag c-amber">1K-5K</span></span><button aria-label="Retirer le filtre"><i data-i="x"></i></button></span><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ajouter un filtre"><i data-i="plus"></i></button></div><span class="cap">filtres actifs</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-menu" data-g="P">
+<header class="spec-h"><h3>Menu contextuel</h3><p>Groupes séparés, raccourcis alignés à droite, action destructive en dernier et en rouge.</p><small>Réf. Linear, Notion, ElevenLabs</small></header>
+<div class="stage">
+  <div class="grp"><div class="dd" data-dd><button class="btn" aria-haspopup="menu" aria-expanded="false"><i data-i="ellipsis"></i>Actions<i data-i="chevron-down" class="faint"></i></button><div class="menu dd-m" role="menu" hidden><button class="menu-i" role="menuitem" data-toast="Lien copié"><i data-i="link"></i>Copier le lien<span class="r"><span class="kbd">⌘</span><span class="kbd">L</span></span></button><button class="menu-i" role="menuitem" data-toast="Ticket dupliqué"><i data-i="copy"></i>Dupliquer</button><button class="menu-i" role="menuitem" data-toast="Ajouté aux favoris"><i data-i="star"></i>Ajouter aux favoris</button><div class="menu-sep"></div><button class="menu-i danger" role="menuitem" data-toast="Ticket placé dans la corbeille"><i data-i="trash-2"></i>Supprimer</button></div></div><span class="cap">menu réel : cliquez, Échap referme</span></div>
+  <div class="menu" style="width:240px">
+    <button class="menu-i on"><i data-i="arrow-right-left"></i>Déplacer vers<span class="r"><span class="kbd">⇧</span><span class="kbd">P</span><i data-i="chevron-right"></i></span></button>
+    <button class="menu-i"><i data-i="copy"></i>Dupliquer</button>
+    <button class="menu-i"><i data-i="pencil"></i>Renommer…<span class="r"><span class="kbd">R</span></span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-i"><i data-i="star"></i>Ajouter aux favoris<span class="r"><span class="kbd">⌥</span><span class="kbd">F</span></span></button>
+    <button class="menu-i"><i data-i="link"></i>Copier le lien</button>
+    <button class="menu-i"><i data-i="bell"></i>Me le rappeler<span class="r"><span class="kbd">H</span></span></button>
+    <div class="menu-sep"></div>
+    <button class="menu-i"><i data-i="history"></i>Historique des versions</button>
+    <button class="menu-i danger"><i data-i="trash-2"></i>Supprimer<span class="r"><span class="kbd">⌘</span><span class="kbd">⌫</span></span></button>
+  </div>
+  <div class="menu" style="width:210px">
+    <div class="menu-l">Insérer</div>
+    <button class="menu-i"><i data-i="heading-1"></i>Titre</button>
+    <button class="menu-i"><i data-i="list-checks"></i>Liste de tâches<span class="r mono">[]</span></button>
+    <button class="menu-i on"><i data-i="table-2"></i>Table</button>
+    <button class="menu-i"><i data-i="quote"></i>Citation<span class="r mono">"</span></button>
+    <button class="menu-i"><i data-i="code"></i>Code<span class="r mono">```</span></button>
+    <div class="menu-sep"></div>
+    <div class="menu-l">Génération</div>
+    <button class="menu-i"><i data-i="sparkles"></i>Image<span class="r"><span class="tag c-blue">Nouveau</span></span></button>
+  </div>
+</div>
+</article>
+
+<article class="spec" id="p-calendrier" data-g="P">
+<header class="spec-h"><h3>Sélecteur de date</h3><p>Le calendrier confirme la date, les raccourcis couvrent les échéances courantes. Changez de mois ou cliquez un jour.</p><small>Réf. Linear, Notion</small></header>
+<div class="stage"><div class="row" data-date style="align-items:flex-start;gap:22px 28px">
+  <div class="grp"><button class="select" style="width:228px" data-date-out><i data-i="calendar"></i><span>18 déc. 2026</span><i data-i="chevron-down"></i></button><div class="pop cal" data-cal="2026-12-18"></div><span class="cap">calendrier, navigation au mois</span></div>
+  <div class="grp"><div class="menu" style="width:214px"><div class="menu-l">Raccourcis</div>
+    <button class="menu-i" data-add="0"><i data-i="calendar"></i>Aujourd'hui<span class="r"></span></button>
+    <button class="menu-i" data-add="1"><i data-i="arrow-right"></i>Demain<span class="r"></span></button>
+    <button class="menu-i" data-add="7"><i data-i="clock"></i>Dans une semaine<span class="r"></span></button>
+    <div class="menu-sep"></div><button class="menu-i" data-add="clear"><i data-i="x"></i>Retirer l'échéance</button></div><span class="cap">raccourcis</span></div>
+</div></div>
+</article>
+
+<article class="spec" id="p-multiselect" data-g="P">
+<header class="spec-h"><h3>Multi-sélection</h3><p>Les valeurs choisies deviennent des étiquettes dans le champ. La liste reste ouverte tant qu'on coche.</p><small>Réf. Linear, Attio</small></header>
+<div class="stage">
+  <div class="grp" data-multi style="width:270px">
+    <div class="input tokens" data-multi-out></div>
+    <div class="menu"><div class="menu-search"><input placeholder="Chercher un libellé…" aria-label="Chercher un libellé"><span class="kbd">L</span></div>
+      <label class="menu-i"><span class="check"><input type="checkbox" checked data-c="c-vio"><span></span></span><span class="dot c-vio"></span><span>Design</span></label>
+      <label class="menu-i"><span class="check"><input type="checkbox" checked data-c="c-green"><span></span></span><span class="dot c-green"></span><span>UX</span></label>
+      <label class="menu-i"><span class="check"><input type="checkbox" data-c="c-red"><span></span></span><span class="dot c-red"></span><span>Bug</span></label>
+      <label class="menu-i"><span class="check"><input type="checkbox" data-c="c-blue"><span></span></span><span class="dot c-blue"></span><span>API</span></label>
+      <label class="menu-i"><span class="check"><input type="checkbox" data-c="c-amber"><span></span></span><span class="dot c-amber"></span><span>Docs</span></label>
+      <div class="menu-i faint" data-none hidden>Aucun libellé à ce nom</div>
+    </div><span class="cap">libellés d'un ticket</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-accordeon" data-g="P">
+<header class="spec-h"><h3>Accordéon</h3><p>Une section à la fois, la hauteur s'ouvre sans à-coup. Le chevron tourne, le titre reste cliquable sur toute sa largeur.</p><small>Réf. Notion, Attio</small></header>
+<div class="stage">
+  <div class="grp" style="width:380px"><div class="acc card">
+    <div class="acc-i open"><button class="acc-h" aria-expanded="true"><i data-i="chevron-right"></i>Qui peut voir un ticket privé ?</button><div class="acc-p"><div><p>Son auteur, les personnes assignées et les administrateurs de l'espace. Les autres membres ne le voient ni dans les listes ni dans la recherche.</p></div></div></div>
+    <div class="acc-i"><button class="acc-h" aria-expanded="false"><i data-i="chevron-right"></i>Que devient un ticket à la clôture du cycle ?</button><div class="acc-p"><div><p>S'il n'est pas terminé, il passe au cycle suivant. Ce comportement se règle dans les réglages de l'équipe.</p></div></div></div>
+    <div class="acc-i"><button class="acc-h" aria-expanded="false"><i data-i="chevron-right"></i>Peut-on restaurer un ticket supprimé ?</button><div class="acc-p"><div><p>Oui, pendant 30 jours depuis la corbeille de l'équipe. Passé ce délai, la suppression est définitive.</p></div></div></div>
+  </div><span class="cap">une section ouverte à la fois</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-saisies" data-g="P">
+<header class="spec-h"><h3>Saisies spécialisées</h3><p>Compteur borné, code de vérification à cases qui avancent seules, titre modifiable sur place.</p><small>Réf. Linear, ElevenLabs</small></header>
+<div class="stage">
+  <div class="field" style="width:150px"><label class="label" for="st-pts">Estimation</label><div class="stepper" data-stepper><button aria-label="Diminuer"><i data-i="minus"></i></button><input id="st-pts" value="3" inputmode="numeric" data-min="0" data-max="21"><button aria-label="Augmenter"><i data-i="plus"></i></button></div><span class="hint">En points, de 0 à 21.</span></div>
+  <div class="field"><span class="label">Code de vérification</span><div class="otp" data-otp><input maxlength="1" inputmode="numeric" aria-label="Chiffre 1" value="4"><input maxlength="1" inputmode="numeric" aria-label="Chiffre 2" value="0"><input maxlength="1" inputmode="numeric" aria-label="Chiffre 3" value="7"><span></span><input maxlength="1" inputmode="numeric" aria-label="Chiffre 4"><input maxlength="1" inputmode="numeric" aria-label="Chiffre 5"><input maxlength="1" inputmode="numeric" aria-label="Chiffre 6"></div><span class="hint">Code fictif, à saisir pour voir l'avance automatique.</span></div>
+  <div class="grp" style="width:270px"><div class="inline" data-inline tabindex="0" role="button" aria-label="Modifier le titre"><span>Refonte du tableau de bord</span><i data-i="pencil"></i></div><span class="cap">cliquez pour modifier, Entrée valide</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-code" data-g="P">
+<header class="spec-h"><h3>Code et ligne de commande</h3><p>Tout ce qui se copie est en mono, dans un bloc en creux. Le bouton confirme la copie par son propre libellé.</p><small>Réf. forgeronsh/ui, Linear</small></header>
+<div class="stage">
+  <div class="grp" style="width:340px"><div class="cmd"><span class="pr" aria-hidden="true">$</span><code>trame tickets list --cycle 14</code><button class="btn btn--ghost btn--sm" data-copy><i data-i="copy"></i><span>Copier</span></button></div><span class="cap">ligne de commande</span></div>
+  <div class="grp" style="width:340px"><pre class="code"><code><span class="ln"><span class="tk-k">"ticket"</span>: {</span><span class="ln">  <span class="tk-k">"id"</span>: <span class="tk-s">"PRD-128"</span>,</span><span class="ln">  <span class="tk-k">"statut"</span>: <span class="tk-s">"en_cours"</span>,</span><span class="ln">  <span class="tk-k">"priorite"</span>: <span class="tk-n">1</span>,</span><span class="ln">  <span class="tk-k">"points"</span>: <span class="tk-n">3</span></span><span class="ln">}</span></code></pre><span class="cap">bloc de code, lignes numérotées</span></div>
+  <div class="grp"><p style="max-width:30ch">La branche <code class="ci">ines/prd-128-accueil</code> est liée au ticket <code class="ci">PRD-128</code>.</p><span class="cap">code en ligne</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-arbre" data-g="P">
+<header class="spec-h"><h3>Arborescence</h3><p>Pages et dossiers imbriqués, repères en pointillés. Le chevron replie une branche sans changer la sélection.</p><small>Réf. Notion</small></header>
+<div class="stage">
+  <div class="grp" style="width:260px"><ul class="tree">
+    <li class="open"><div class="tree-i"><button class="tw" aria-label="Replier Produit"><i data-i="chevron-right"></i></button><i data-i="folder"></i><span>Produit</span><span class="count sp">4</span></div><ul>
+      <li class="open"><div class="tree-i"><button class="tw" aria-label="Replier Notes de cadrage"><i data-i="chevron-right"></i></button><i data-i="file-text"></i><span>Notes de cadrage</span></div><ul>
+        <li><div class="tree-i on"><span class="tw"></span><i data-i="file-text"></i><span>Cycle 14</span></div></li>
+        <li><div class="tree-i"><span class="tw"></span><i data-i="file-text"></i><span>Cycle 13</span></div></li></ul></li>
+      <li><div class="tree-i"><button class="tw" aria-label="Déplier Recherche"><i data-i="chevron-right"></i></button><i data-i="folder"></i><span>Recherche</span></div><ul>
+        <li><div class="tree-i"><span class="tw"></span><i data-i="file-text"></i><span>Entretiens de mars</span></div></li></ul></li>
+      <li><div class="tree-i"><span class="tw"></span><i data-i="table-2"></i><span>Suivi des versions</span></div></li></ul></li>
+    <li><div class="tree-i"><button class="tw" aria-label="Déplier Ventes"><i data-i="chevron-right"></i></button><i data-i="folder"></i><span>Ventes</span><span class="count sp">2</span></div><ul>
+      <li><div class="tree-i"><span class="tw"></span><i data-i="file-text"></i><span>Argumentaire</span></div></li>
+      <li><div class="tree-i"><span class="tw"></span><i data-i="table-2"></i><span>Comptes suivis</span></div></li></ul></li>
+  </ul><span class="cap">cliquez un chevron ou une ligne</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-depot" data-g="P">
+<header class="spec-h"><h3>Zone de dépôt et envoi</h3><p>Contour en pointillés au repos, plein au survol d'un fichier. La ligne de fichier montre l'avancement puis le résultat.</p><small>Réf. Attio, Notion</small></header>
+<div class="stage">
+  <div class="grp" style="width:300px" data-upload><button class="drop" data-drop><canvas class="pxc" data-bp="drop" aria-hidden="true"></canvas><b>Déposez un fichier CSV</b><span class="faint">ou cliquez pour simuler un envoi</span></button>
+    <div class="file"><i data-i="file-text"></i><div class="grow"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span class="trunc">entreprises-mars.csv</span><span class="mono faint" data-pct>64 %</span></div><div class="meter" style="--v:64%"><i></i></div></div><button class="btn btn--ghost btn--icon btn--sm" aria-label="Annuler l'envoi"><i data-i="x"></i></button></div>
+    <span class="cap">zone de dépôt, fichier en cours d'envoi</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-barre" data-g="P">
+<header class="spec-h"><h3>Barre d'outils</h3><p>Groupe de bascules compact pour la mise en forme. Chaque bouton annonce son nom et son raccourci au survol.</p><small>Réf. Notion, Linear</small></header>
+<div class="stage">
+  <div class="grp"><div class="toolbar" role="toolbar" aria-label="Mise en forme"><button class="on" aria-pressed="true" data-tip="Gras ⌘B" aria-label="Gras"><i data-i="bold"></i></button><button aria-pressed="false" data-tip="Italique ⌘I" aria-label="Italique"><i data-i="italic"></i></button><button aria-pressed="false" data-tip="Barré" aria-label="Barré"><i data-i="strikethrough"></i></button><span class="vr"></span><button aria-pressed="false" data-tip="Liste" aria-label="Liste"><i data-i="list"></i></button><button aria-pressed="false" data-tip="Liste de tâches" aria-label="Liste de tâches"><i data-i="list-checks"></i></button><button aria-pressed="false" data-tip="Citation" aria-label="Citation"><i data-i="quote"></i></button><span class="vr"></span><button aria-pressed="false" data-tip="Lien ⌘K" aria-label="Lien"><i data-i="link"></i></button><button aria-pressed="false" data-tip="Code" aria-label="Code"><i data-i="code"></i></button></div><span class="cap">bascules, infobulle au survol</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-survol" data-g="P">
+<header class="spec-h"><h3>Carte de survol</h3><p>Le survol d'une personne ouvre son résumé : rôle, équipe, fuseau, une action. Elle apparaît en 150 ms et ne vole pas le focus.</p><small>Réf. Linear, Attio</small></header>
+<div class="stage">
+  <div class="grp hc" tabindex="0"><span class="chip"><span class="av c-vio">IM</span>Inès Morel</span>
+    <div class="pop hc-card"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="av av--lg c-vio">IM<span class="pres"></span></span><div class="grow"><b style="font-weight:600">Inès Morel</b><div class="muted" style="font-size:12.5px">Responsable produit</div></div><button class="btn btn--sm">Écrire</button></div>
+      <dl class="props" style="grid-template-columns:86px minmax(0,1fr)"><dt>Équipe</dt><dd><span class="av av--sm av--sq c-blue">PR</span>Produit</dd><dt>Heure locale</dt><dd>14:32, Nantes</dd><dt>En cours</dt><dd><span class="mono faint">PRD-128</span></dd></dl></div>
+    <span class="cap">survolez la puce pour rejouer l'ouverture</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-formes" data-g="P">
+<header class="spec-h"><h3>Environnements, crochets et voyants</h3><p>L'environnement se lit à la forme, pas à la teinte : plein, contour, pointillé. Les crochets encadrent une métadonnée, le voyant accompagne toujours un mot.</p><small>Réf. forgeronsh/ui</small></header>
+<div class="stage">
+  <div class="grp"><div class="row"><span class="env env--prod"><i></i>Production</span><span class="env env--chan"><i></i>Canal bêta</span><span class="env env--prev"><i></i>Aperçu</span></div><span class="cap">production, canal, aperçu de branche</span></div>
+  <div class="grp"><div class="row" style="gap:12px"><span class="btag"><b>v2.4</b> stable</span><span class="btag"><b>FIG.01</b> shell</span><span class="btag"><b>4</b> interfaces</span></div><span class="cap">étiquettes à crochets</span></div>
+  <div class="grp"><div class="row" style="gap:16px"><span class="led c-green">EN LIGNE</span><span class="led c-amber">BUILD</span><span class="led c-red">ÉCHEC</span><span class="led">VEILLE</span></div><span class="cap">voyants carrés, mot en Forge Sans</span></div>
+</div>
+</article>
+
+<article class="spec" id="p-etapes" data-g="P">
+<header class="spec-h"><h3>Étapes</h3><p>Une suite numérotée parce que l'ordre compte. L'étape faite porte une coche, l'étape en cours est pleine, les suivantes restent en contour.</p><small>Réf. Attio, Linear</small></header>
+<div class="stage">
+  <div class="grp" style="width:440px;max-width:100%"><ol class="stepsbar"><li class="done"><span>1</span>Espace</li><li class="on"><span>2</span>Équipe</li><li><span>3</span>Import</li><li><span>4</span>Terminé</li></ol><span class="cap">parcours en quatre étapes</span></div>
+</div>
+</article>
+
+<!-- ═════════ BLOCKS ═════════ -->
+<div class="cat-h" id="blocks"><h2>Blocks</h2><p>Des assemblages complets, prêts à poser dans un produit. Chacun n'utilise que les primitives ci-dessus.</p></div>
+
+<article class="spec spec--block" id="b-shell" data-g="B">
+<header class="spec-h"><h3>Shell d'application</h3><p>Rail de navigation sur fond teinté, contenu dans un panneau surélevé. Barre de titre, barre de vue, liste groupée par statut et barre d'actions de sélection. Cochez des lignes ou filtrez la vue.</p><small>Réf. Linear, Attio</small></header>
+<div class="stage" style="--min:940px">
+<div class="app">
+  <aside class="side">
+    <div class="ws"><span class="av av--sq av--ink av--sm" style="width:20px;height:20px">AN</span>Atelier Nord<i data-i="chevron-down" class="faint"></i><span class="sp row" style="gap:2px;flex-wrap:nowrap"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Rechercher"><i data-i="search"></i></button><button class="btn btn--icon btn--sm" aria-label="Nouveau ticket"><i data-i="square-pen"></i></button></span></div>
+    <a class="nav-i"><i data-i="inbox"></i>Boîte de réception<span class="count count--ink sp">4</span></a>
+    <a class="nav-i"><i data-i="circle-user"></i>Mes tickets</a>
+    <div class="nav-l">Espace<i data-i="chevron-down"></i></div>
+    <a class="nav-i"><i data-i="box"></i>Projets</a>
+    <a class="nav-i"><i data-i="layers"></i>Vues</a>
+    <a class="nav-i"><i data-i="chart-no-axes-column"></i>Rapports</a>
+    <div class="nav-l">Vos équipes<i data-i="chevron-down"></i></div>
+    <a class="nav-i"><span class="av av--sm av--sq c-blue">PR</span>Produit</a>
+    <div class="nav-sub"><a class="nav-i on">Tickets</a><a class="nav-i">Cycles</a><a class="nav-i">Projets</a></div>
+    <a class="nav-i"><span class="av av--sm av--sq c-green">VE</span>Ventes</a>
+    <div class="trial"><div class="row" style="justify-content:space-between"><span style="font-weight:500">Premiers pas</span><span class="pxbar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><span class="muted" style="font-size:12px">Encore 2 étapes : inviter l'équipe et connecter le dépôt de code.</span></div>
+  </aside>
+  <section class="main">
+    <div class="tb"><div class="crumbs"><span><span class="av av--sm av--sq c-blue">PR</span>Produit</span><i data-i="chevron-right"></i><b>Tickets</b></div><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ajouter aux favoris"><i data-i="star"></i></button><span class="sp row" style="gap:2px"><span class="av-stack" style="margin-right:6px"><span class="av av--sm c-vio">IM</span><span class="av av--sm c-green">TG</span><span class="av av--sm c-amber">CR</span></span><button class="btn btn--ghost btn--icon btn--sm" aria-label="Notifications"><i data-i="bell"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Panneau latéral"><i data-i="panel-right"></i></button></span></div>
+    <div class="tb tb--sub"><div class="pills"><button class="on">Tous</button><button>Actifs</button><button>Backlog</button></div><span class="sp row" style="gap:6px"><button class="btn btn--sm"><i data-i="list-filter"></i>Filtrer</button><button class="btn btn--sm"><i data-i="sliders-horizontal"></i>Affichage</button></span></div>
+    <div class="list">
+      <div class="grp-h"><svg class="g g--prog"><use href="#s-prog"/></svg>En cours<span class="faint">3</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Ajouter un ticket en cours"><i data-i="plus"></i></button></div>
+      <div class="irow sel"><label class="check"><input type="checkbox" checked aria-label="Sélectionner PRD-128"><span></span></label><svg class="g g--urgent"><use href="#p-urgent"/></svg><span class="id">PRD-128</span><svg class="g g--prog"><use href="#s-prog"/></svg><span class="t trunc">Refondre l'écran d'accueil du tableau de bord</span><span class="meta"><span class="badge"><span class="dot c-vio"></span>Design</span><span class="av av--sm c-vio">IM</span>31 mars</span></div>
+      <div class="irow sel"><label class="check"><input type="checkbox" checked aria-label="Sélectionner PRD-124"><span></span></label><svg class="g g--pri"><use href="#p-high"/></svg><span class="id">PRD-124</span><svg class="g g--prog"><use href="#s-prog"/></svg><span class="t trunc">Détecter automatiquement le thème du système</span><span class="meta"><span class="badge"><span class="dot c-green"></span>UX</span><span class="badge"><i data-i="calendar" style="color:var(--bad)"></i>Demain</span><span class="av av--sm c-green">TG</span>31 mars</span></div>
+      <div class="irow"><label class="check"><input type="checkbox" aria-label="Sélectionner PRD-121"><span></span></label><svg class="g g--pri"><use href="#p-med"/></svg><span class="id">PRD-121</span><svg class="g g--review"><use href="#s-review"/></svg><span class="t trunc">Corriger le tri par date dans la table des entreprises</span><span class="meta"><span class="badge"><span class="dot c-red"></span>Bug</span><span class="av av--sm c-amber">CR</span>30 mars</span></div>
+      <div class="grp-h"><svg class="g g--todo"><use href="#s-todo"/></svg>À faire<span class="faint">3</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Ajouter un ticket à faire"><i data-i="plus"></i></button></div>
+      <div class="irow"><label class="check"><input type="checkbox" aria-label="Sélectionner PRD-131"><span></span></label><svg class="g g--pri"><use href="#p-high"/></svg><span class="id">PRD-131</span><svg class="g g--todo"><use href="#s-todo"/></svg><span class="t trunc">Exporter les tickets au format CSV</span><span class="meta"><span class="badge"><span class="dot c-blue"></span>API</span><span class="av av--sm av--empty"></span>1 avr.</span></div>
+      <div class="irow"><label class="check"><input type="checkbox" aria-label="Sélectionner PRD-130"><span></span></label><svg class="g g--pri"><use href="#p-low"/></svg><span class="id">PRD-130</span><svg class="g g--todo"><use href="#s-todo"/></svg><span class="t trunc">Rédiger le guide d'intégration de l'API</span><span class="meta"><span class="badge"><span class="dot c-amber"></span>Docs</span><span class="av av--sm c-blue">SL</span>1 avr.</span></div>
+      <div class="irow"><label class="check"><input type="checkbox" aria-label="Sélectionner PRD-129"><span></span></label><svg class="g g--pri"><use href="#p-none"/></svg><span class="id">PRD-129</span><svg class="g g--todo"><use href="#s-todo"/></svg><span class="t trunc">Ajouter la recherche de tickets à la palette de commandes</span><span class="meta"><span class="ring" style="--v:25%;--c:var(--amber)"></span>1/4<span class="av av--sm c-vio">IM</span>1 avr.</span></div>
+      <div class="grp-h"><svg class="g g--backlog"><use href="#s-backlog"/></svg>Backlog<span class="faint">21</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Ajouter un ticket au backlog"><i data-i="plus"></i></button></div>
+      <div class="irow"><label class="check"><input type="checkbox" aria-label="Sélectionner PRD-119"><span></span></label><svg class="g g--pri"><use href="#p-none"/></svg><span class="id">PRD-119</span><svg class="g g--backlog"><use href="#s-backlog"/></svg><span class="t trunc">Mettre à jour les jetons de couleur du thème sombre</span><span class="meta"><span class="badge"><span class="dot c-vio"></span>Design</span><span class="av av--sm av--empty"></span>28 mars</span></div>
+      <div class="irow"><label class="check"><input type="checkbox" aria-label="Sélectionner PRD-117"><span></span></label><svg class="g g--pri"><use href="#p-low"/></svg><span class="id">PRD-117</span><svg class="g g--backlog"><use href="#s-backlog"/></svg><span class="t trunc">Préparer la démonstration du cycle 14</span><span class="meta"><span class="av av--sm c-red">NB</span>27 mars</span></div>
+    </div>
+    <div class="selbar"><span style="font-weight:500">2 sélectionnés</span><span class="vr"></span><button class="btn btn--ghost btn--sm"><svg class="g g--todo"><use href="#s-todo"/></svg>Statut</button><button class="btn btn--ghost btn--sm"><i data-i="user"></i>Assigner</button><button class="btn btn--ghost btn--sm"><i data-i="command"></i>Actions</button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Annuler la sélection"><i data-i="x"></i></button></div>
+  </section>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-table" data-g="B">
+<header class="spec-h"><h3>Table de données</h3><p>Vue enregistrée, tri et filtres en phrases, colonnes typées par une icône, pied de table avec calculs. Cliquez un en-tête pour trier, cochez des lignes pour voir la somme suivre la sélection.</p><small>Réf. Attio, Notion</small></header>
+<div class="stage" style="--min:980px">
+<div class="frame">
+  <div class="tb"><span class="h3" style="margin-right:6px">Entreprises</span><button class="btn btn--sm"><i data-i="table-2" style="color:var(--ok)"></i>Toutes les entreprises<i data-i="chevron-down" class="faint"></i></button><span class="sp row" style="gap:6px"><button class="btn btn--sm btn--ghost"><i data-i="settings-2"></i>Réglages de vue</button><button class="btn btn--sm"><i data-i="download"></i>Importer ou exporter</button><button class="btn btn--sm btn--primary"><i data-i="plus"></i>Nouvelle entreprise</button></span></div>
+  <div class="tb tb--sub"><span class="fchip"><span class="op"><i data-i="arrow-up-down"></i>Trié par</span><span>Dernière interaction</span></span><span class="fchip"><span><i data-i="users"></i>Effectif</span><span class="op">supérieur à</span><span><span class="tag c-gray">11-50</span></span><button aria-label="Retirer le filtre"><i data-i="x"></i></button></span><button class="btn btn--ghost btn--sm"><i data-i="plus"></i>Filtre</button><span class="sp row" style="gap:6px"><button class="btn btn--ghost btn--sm">Annuler les changements</button><button class="btn btn--sm" data-toast="Vue enregistrée">Enregistrer la vue</button></span></div>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr>
+      <th><span class="th"><label class="check mixed"><input type="checkbox" aria-label="Tout sélectionner"><span></span></label>Entreprise</span></th>
+      <th><span class="th"><i data-i="tag"></i>Catégories</span></th><th><span class="th"><i data-i="globe"></i>Domaine</span></th><th><span class="th"><i data-i="clock"></i>Dernière interaction</span></th>
+      <th><span class="th"><i data-i="activity"></i>Force du lien</span></th><th><span class="th"><i data-i="users"></i>Effectif</span></th><th class="num"><span class="th" style="justify-content:flex-end"><i data-i="hash"></i>ARR estimé</span></th>
+    </tr></thead>
+    <tbody>
+      <tr class="sel"><td><span class="cell"><label class="check"><input type="checkbox" checked aria-label="Sélectionner Halte Studio"><span></span></label><span class="av av--sm av--sq c-blue">HS</span><b style="font-weight:500">Halte Studio</b></span></td><td><span class="cell" style="gap:4px"><span class="tag c-amber">B2B</span><span class="tag c-vio">SaaS</span></span></td><td><span class="link">halte.example</span></td><td>il y a 3 heures</td><td><span class="state"><span class="dot c-green"></span>Très forte</span></td><td><span class="tag c-blue">51-250</span></td><td class="num">184 000 €</td></tr>
+      <tr><td><span class="cell"><label class="check"><input type="checkbox" aria-label="Sélectionner Nordlys"><span></span></label><span class="av av--sm av--sq c-green">NO</span><b style="font-weight:500">Nordlys</b></span></td><td><span class="cell" style="gap:4px"><span class="tag c-amber">B2B</span><span class="tag c-green">Énergie</span></span></td><td><span class="link">nordlys.example</span></td><td>il y a 2 jours</td><td><span class="state"><span class="dot c-blue"></span>Bonne</span></td><td><span class="tag c-vio">251-1K</span></td><td class="num">96 500 €</td></tr>
+      <tr><td><span class="cell"><label class="check"><input type="checkbox" aria-label="Sélectionner Maison Verre"><span></span></label><span class="av av--sm av--sq c-red">MV</span><b style="font-weight:500">Maison Verre</b></span></td><td><span class="cell" style="gap:4px"><span class="tag c-blue">B2C</span><span class="tag c-red">Commerce</span></span></td><td><span class="link">maisonverre.example</span></td><td>il y a 9 jours</td><td><span class="state"><span class="dot c-amber"></span>Faible</span></td><td><span class="tag c-gray">11-50</span></td><td class="num">12 000 €</td></tr>
+      <tr><td><span class="cell"><label class="check"><input type="checkbox" aria-label="Sélectionner Quai 9"><span></span></label><span class="av av--sm av--sq c-amber">Q9</span><b style="font-weight:500">Quai 9</b></span></td><td><span class="cell" style="gap:4px"><span class="tag c-amber">B2B</span><span class="tag c-gray">Logistique</span></span></td><td><span class="link">quai9.example</span></td><td>il y a 14 jours</td><td><span class="state"><span class="dot c-amber"></span>Faible</span></td><td><span class="tag c-green">1K-5K</span></td><td class="num">240 000 €</td></tr>
+      <tr><td><span class="cell"><label class="check"><input type="checkbox" aria-label="Sélectionner Pilote et Fils"><span></span></label><span class="av av--sm av--sq c-vio">PF</span><b style="font-weight:500">Pilote &amp; Fils</b></span></td><td><span class="cell" style="gap:4px"><span class="tag c-blue">B2C</span><span class="tag c-green">Mobilité</span></span></td><td><span class="link">pilote.example</span></td><td>il y a 1 mois</td><td><span class="state"><span class="dot c-blue"></span>Bonne</span></td><td><span class="tag c-blue">51-250</span></td><td class="num">38 400 €</td></tr>
+      <tr><td><span class="cell"><label class="check"><input type="checkbox" aria-label="Sélectionner Orbe Labs"><span></span></label><span class="av av--sm av--sq av--ink">OL</span><b style="font-weight:500">Orbe Labs</b></span></td><td><span class="cell" style="gap:4px"><span class="tag c-amber">B2B</span><span class="tag c-vio">IA</span></span></td><td><span class="link">orbe.example</span></td><td class="faint">Aucun contact</td><td><span class="state faint"><span class="dot"></span>Aucun échange</span></td><td><span class="tag c-gray">11-50</span></td><td class="num faint">Non renseigné</td></tr>
+    </tbody>
+    <tfoot><tr><td class="num">6 entreprises</td><td><span class="th"><i data-i="plus"></i>Ajouter un calcul</span></td><td></td><td></td><td></td><td></td><td class="num"><span class="faint">Somme</span> <b style="color:var(--ink);font-weight:500">570 900 €</b></td></tr></tfoot>
+  </table></div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-kanban" data-g="B">
+<header class="spec-h"><h3>Tableau kanban</h3><p>Colonnes par statut, cartes compactes. Glissez une carte d'une colonne à l'autre : la zone de dépôt tramée suit le pointeur et les compteurs se mettent à jour.</p><small>Réf. Linear, Attio, Notion</small></header>
+<div class="stage" style="--min:980px">
+<div class="frame">
+  <div class="tb tb--sub"><div class="pills"><button>Aperçu</button><button>Mises à jour</button><button class="on">Tickets</button></div><span class="sp row" style="gap:6px"><div class="seg"><button aria-label="Liste"><i data-i="list"></i></button><button class="on" aria-label="Kanban"><i data-i="kanban"></i></button></div><button class="btn btn--sm"><i data-i="list-filter"></i>Filtrer</button></span></div>
+  <div class="kb">
+    <div class="kb-col"><div class="kb-h"><svg class="g g--todo"><use href="#s-todo"/></svg>À faire<span class="faint">2</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Ajouter à À faire"><i data-i="plus"></i></button></div>
+      <div class="kb-card"><div class="row" style="justify-content:space-between"><span class="mono faint">PRD-131</span><span class="av av--sm av--empty"></span></div><div style="font-weight:500">Exporter les tickets au format CSV</div><div class="row" style="gap:6px"><span class="badge badge--g"><svg class="g g--pri"><use href="#p-high"/></svg></span><span class="badge"><span class="dot c-blue"></span>API</span></div></div>
+      <div class="kb-card"><div class="row" style="justify-content:space-between"><span class="mono faint">PRD-130</span><span class="av av--sm c-blue">SL</span></div><div style="font-weight:500">Rédiger le guide d'intégration de l'API</div><div class="row" style="gap:6px"><span class="badge badge--g"><svg class="g g--pri"><use href="#p-low"/></svg></span><span class="badge"><i data-i="calendar"></i>8 avr.</span><span class="badge"><span class="dot c-amber"></span>Docs</span></div></div>
+    </div>
+    <div class="kb-col"><div class="kb-h"><svg class="g g--prog"><use href="#s-prog"/></svg>En cours<span class="faint">2</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Ajouter à En cours"><i data-i="plus"></i></button></div>
+      <div class="kb-card"><div class="row" style="justify-content:space-between"><span class="mono faint">PRD-128</span><span class="av av--sm c-vio">IM</span></div><div style="font-weight:500">Refondre l'écran d'accueil du tableau de bord</div><div class="row" style="gap:6px"><span class="badge badge--g"><svg class="g g--urgent"><use href="#p-urgent"/></svg></span><span class="badge"><span class="dot c-vio"></span>Design</span></div></div>
+      <div class="kb-card"><div class="row" style="justify-content:space-between"><span class="mono faint">PRD-124</span><span class="av av--sm c-green">TG</span></div><div style="font-weight:500">Détecter automatiquement le thème du système</div><div class="row" style="gap:6px"><span class="badge badge--g"><svg class="g g--pri"><use href="#p-high"/></svg></span><span class="badge"><span class="dot c-green"></span>UX</span></div></div>
+    </div>
+    <div class="kb-col"><div class="kb-h"><svg class="g g--review"><use href="#s-review"/></svg>En revue<span class="faint">1</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Ajouter à En revue"><i data-i="plus"></i></button></div>
+      <div class="kb-card"><div class="row" style="justify-content:space-between"><span class="mono faint">PRD-121</span><span class="av av--sm c-amber">CR</span></div><div style="font-weight:500">Corriger le tri par date dans la table</div><div class="row" style="gap:6px"><span class="badge badge--g"><svg class="g g--pri"><use href="#p-med"/></svg></span><span class="badge"><span class="dot c-red"></span>Bug</span></div></div>
+    </div>
+    <div class="kb-col"><div class="kb-h"><svg class="g g--done"><use href="#s-done"/></svg>Terminé<span class="faint">11</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Ajouter à Terminé"><i data-i="plus"></i></button></div>
+      <div class="kb-card"><div class="row" style="justify-content:space-between"><span class="mono faint">PRD-116</span><span class="av av--sm c-vio">IM</span></div><div style="font-weight:500" class="muted">Mener les entretiens de cadrage</div><div class="row" style="gap:6px"><span class="badge badge--g"><svg class="g g--pri"><use href="#p-med"/></svg></span><span class="badge"><span class="dot c-green"></span>Recherche</span></div></div>
+    </div>
+    <div class="col" style="gap:6px;padding-top:6px"><span class="faint" style="font-size:12px;padding:5px 4px">Colonnes masquées</span><span class="card state" style="padding:7px 10px"><svg class="g g--backlog"><use href="#s-backlog"/></svg>Backlog<span class="faint sp">21</span></span><span class="card state" style="padding:7px 10px"><svg class="g g--cancel"><use href="#s-cancel"/></svg>Annulé<span class="faint sp">2</span></span></div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-ticket" data-g="B">
+<header class="spec-h"><h3>Fiche de ticket</h3><p>Titre et description éditables, sous-tickets, fil d'activité avec le détail des changements, zone de commentaire, panneau de propriétés à droite. Cliquez un sous-ticket pour avancer son statut, ou publiez un commentaire.</p><small>Réf. Linear, Attio</small></header>
+<div class="stage" style="--min:940px">
+<div class="frame" style="display:flex;flex-direction:column;height:770px">
+  <div class="tb"><div class="crumbs"><span><span class="av av--sm av--sq c-blue">PR</span>Produit</span><i data-i="chevron-right"></i><b><span class="mono faint">PRD-129</span>Recherche de tickets dans la palette</b></div><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ajouter aux favoris"><i data-i="star"></i></button><span class="sp row" style="gap:2px"><span class="mono faint" style="margin-right:6px">2 / 9</span><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ticket précédent"><i data-i="chevron-up"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ticket suivant"><i data-i="chevron-down"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Copier le lien"><i data-i="link"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Copier le nom de branche"><i data-i="git-branch"></i></button></span></div>
+  <div class="tk">
+    <div class="tk-body"><div class="col" style="gap:18px;max-width:680px">
+      <h4 class="h2" style="font-size:22px">Ajouter la recherche de tickets à la palette de commandes</h4>
+      <p style="font-size:14px;line-height:1.55">La palette doit trouver un ticket par son identifiant ou par un mot du titre, puis l'ouvrir avec Entrée. Les résultats apparaissent sous les commandes, triés par date de modification.</p>
+      <div class="row" style="gap:6px"><button class="react" data-react aria-pressed="false"><span class="e">👍</span><span>2</span></button><button class="react" data-react aria-pressed="true"><span class="e">🎉</span><span>1</span></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ajouter une réaction"><i data-i="smile-plus"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Joindre un fichier"><i data-i="paperclip"></i></button></div>
+      <div class="col" style="gap:2px">
+        <div class="row" style="padding:0 8px 4px"><i data-i="chevron-down" class="faint"></i><span style="font-weight:500">Sous-tickets</span><span class="ring" style="--v:25%;--c:var(--amber)"></span><span class="faint">1/4</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Ajouter un sous-ticket"><i data-i="plus"></i></button></div>
+        <div class="sub"><svg class="g g--done"><use href="#s-done"/></svg><span class="trunc muted">Indexer les titres côté serveur</span><span class="row" style="gap:6px"><span class="badge"><span class="dot c-blue"></span>API</span><span class="av av--sm c-blue">SL</span></span></div>
+        <div class="sub"><svg class="g g--prog"><use href="#s-prog"/></svg><span class="trunc">Afficher les résultats sous les commandes</span><span class="row" style="gap:6px"><span class="badge"><span class="dot c-green"></span>UX</span><span class="av av--sm c-vio">IM</span></span></div>
+        <div class="sub"><svg class="g g--todo"><use href="#s-todo"/></svg><span class="trunc">Mettre en évidence le texte trouvé</span><span class="row" style="gap:6px"><span class="badge"><span class="dot c-green"></span>UX</span><span class="av av--sm av--empty"></span></span></div>
+        <div class="sub"><svg class="g g--todo"><use href="#s-todo"/></svg><span class="trunc">Gérer l'absence de résultat</span><span class="row" style="gap:6px"><span class="av av--sm av--empty"></span></span></div>
+      </div>
+      <div class="col" style="gap:6px;border-top:1px solid var(--line);padding-top:16px">
+        <div class="row"><span class="h3">Activité</span><button class="btn btn--ghost btn--sm sp">Se désabonner</button></div>
+        <div class="tl">
+          <div class="tl-i"><span class="tl-ic"><i data-i="plus"></i></span><div><b>Inès Morel</b> a créé le ticket <span class="faint">il y a 10 jours</span></div></div>
+          <div class="tl-i"><span class="tl-ic"><i data-i="pencil"></i></span><div><b>Théo Garnier</b> a modifié le statut et 2 autres propriétés <span class="faint">il y a 4 jours</span>
+            <div class="diff"><span class="state"><svg class="g g--todo"><use href="#s-todo"/></svg>À faire</span><i data-i="arrow-right" class="faint"></i><span class="state" style="color:var(--ink)"><svg class="g g--prog"><use href="#s-prog"/></svg>En cours</span>
+              <span class="state"><svg class="g g--pri"><use href="#p-none"/></svg>Aucune priorité</span><i data-i="arrow-right" class="faint"></i><span class="state" style="color:var(--ink)"><svg class="g g--pri"><use href="#p-high"/></svg>Haute</span>
+              <span class="faint">Non assigné</span><i data-i="arrow-right" class="faint"></i><span class="chip"><span class="av c-vio">IM</span>Inès Morel</span></div></div></div>
+          <div class="tl-i"><span class="av av--sm c-amber" style="width:20px;height:20px">CR</span><div><b>Camille Roux</b> <span class="faint">hier à 16:40</span><p style="color:var(--ink);margin-top:4px">Pensez aux identifiants saisis sans tiret, par exemple « prd129 ».</p></div></div>
+        </div>
+        <div class="composer"><textarea placeholder="Écrire un commentaire…" aria-label="Commentaire"></textarea><div class="row"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Mentionner"><i data-i="at-sign"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Joindre un fichier"><i data-i="paperclip"></i></button><button class="btn btn--sm btn--primary sp">Commenter<span class="kbd">⌘↵</span></button></div></div>
+      </div>
+    </div></div>
+    <aside class="tk-side">
+      <div class="card"><div class="nav-l" style="padding:2px 0 4px">Propriétés</div><dl class="props">
+        <dt>Statut</dt><dd><span class="state"><svg class="g g--prog"><use href="#s-prog"/></svg>En cours</span></dd>
+        <dt>Priorité</dt><dd><span class="state"><svg class="g g--pri"><use href="#p-high"/></svg>Haute</span></dd>
+        <dt>Assigné</dt><dd><span class="chip"><span class="av c-vio">IM</span>Inès Morel</span></dd>
+        <dt>Estimation</dt><dd><span class="state"><i data-i="triangle" class="faint"></i>3 points</span></dd>
+        <dt>Échéance</dt><dd><span class="state"><i data-i="calendar" class="faint"></i>15 avr.</span></dd>
+        <dt>Cycle</dt><dd><span class="state"><span class="ring" style="--v:64%"></span>Cycle 14</span></dd>
+      </dl></div>
+      <div class="card"><div class="nav-l" style="padding:2px 0 6px">Libellés</div><div class="row" style="gap:6px;padding-bottom:4px"><span class="badge"><span class="dot c-vio"></span>Fonctionnalité</span><span class="badge"><span class="dot c-green"></span>UX</span><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ajouter un libellé"><i data-i="plus"></i></button></div></div>
+      <div class="card"><div class="nav-l" style="padding:2px 0 4px">Projet</div><div class="col" style="gap:6px;padding-bottom:4px"><span class="state"><i data-i="box"></i>Palette de commandes v2</span><div class="meter" style="--v:38%"><i></i></div><span class="faint" style="font-size:12px">5 tickets terminés sur 13</span></div></div>
+    </aside>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-palette" data-g="B">
+<header class="spec-h"><h3>Palette de commandes</h3><p>Ouverte par ⌘K au-dessus d'un voile tramé. Suggestions d'abord, navigation ensuite, raccourci de chaque commande à droite. Tapez pour filtrer, les flèches déplacent la sélection.</p><small>Réf. Linear, Attio</small></header>
+<div class="stage" style="--min:640px">
+<div class="backdrop" style="height:470px">
+  <div class="faux"><div class="ph" style="width:22%"></div><div class="ph" style="width:64%"></div><div class="ph" style="width:48%"></div><div class="ph" style="width:71%"></div><div class="ph" style="width:38%"></div><div class="ph" style="width:58%"></div><div class="ph" style="width:44%"></div><div class="ph" style="width:67%"></div><div class="ph" style="width:30%"></div><div class="ph" style="width:52%"></div></div>
+  <div class="scrim"></div>
+  <div class="pop cmdk" role="dialog" aria-label="Palette de commandes">
+    <div class="cmdk-in"><i data-i="search" class="faint"></i><input placeholder="Tapez une commande ou cherchez un ticket…" aria-label="Commande"><span class="kbd">Échap</span></div>
+    <div class="cmdk-list">
+      <div class="menu-l">Suggestions</div>
+      <button class="menu-i on"><i data-i="square-pen"></i>Créer un ticket<span class="r"><span class="kbd">C</span></span></button>
+      <button class="menu-i"><i data-i="user"></i>Assigner à…<span class="r"><span class="kbd">A</span></span></button>
+      <button class="menu-i"><svg class="g g--todo"><use href="#s-todo"/></svg>Changer le statut…<span class="r"><span class="kbd">S</span></span></button>
+      <button class="menu-i"><svg class="g g--pri"><use href="#p-high"/></svg>Définir la priorité…<span class="r"><span class="kbd">P</span></span></button>
+      <div class="menu-l">Navigation</div>
+      <button class="menu-i"><i data-i="inbox"></i>Aller à la boîte de réception<span class="r"><span class="kbd">G</span><span class="kbd">I</span></span></button>
+      <button class="menu-i"><i data-i="refresh-cw"></i>Aller au cycle en cours<span class="r"><span class="kbd">G</span><span class="kbd">C</span></span></button>
+      <div class="menu-l">Préférences</div>
+      <button class="menu-i"><i data-i="moon"></i>Passer au thème sombre</button>
+      <div class="menu-i faint" data-none hidden>Aucune commande à ce nom</div>
+    </div>
+    <div class="cmdk-ft"><span><span class="kbd">↑</span><span class="kbd">↓</span>Naviguer</span><span><span class="kbd">↵</span>Ouvrir</span><span class="sp"><span class="kbd">⌘</span><span class="kbd">K</span>Fermer</span></div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-dialogues" data-g="B">
+<header class="spec-h"><h3>Dialogues</h3><p>Création rapide : un titre, une description, des propriétés en puces. Confirmation destructive : la conséquence est écrite, le bouton reste inactif tant que le nom n'est pas saisi.</p><small>Réf. Linear</small></header>
+<div class="stage" style="--min:1000px">
+<div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:stretch">
+  <div class="backdrop" style="padding:36px 20px"><div class="faux"><div class="ph" style="width:30%"></div><div class="ph" style="width:70%"></div><div class="ph" style="width:52%"></div><div class="ph" style="width:64%"></div><div class="ph" style="width:40%"></div><div class="ph" style="width:58%"></div><div class="ph" style="width:46%"></div></div><div class="scrim"></div>
+    <div class="pop modal" role="dialog" aria-label="Nouveau ticket">
+      <div class="modal-h"><span class="chip" style="padding-left:4px"><span class="av av--sq c-blue">PR</span>PRD</span><i data-i="chevron-right" class="faint"></i><span>Nouveau ticket</span><span class="sp row" style="gap:2px"><button class="btn btn--ghost btn--sm">Enregistrer le brouillon</button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Agrandir"><i data-i="maximize-2"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Fermer"><i data-i="x"></i></button></span></div>
+      <div class="modal-b"><input class="title" value="Gérer l'absence de résultat dans la palette" aria-label="Titre du ticket"><textarea class="desc" placeholder="Ajouter une description…" aria-label="Description"></textarea>
+        <div class="row" style="gap:6px"><button class="btn btn--sm"><svg class="g g--todo"><use href="#s-todo"/></svg>À faire</button><button class="btn btn--sm"><svg class="g g--pri"><use href="#p-high"/></svg>Haute</button><button class="btn btn--sm"><span class="av av--sm c-vio" style="width:14px;height:14px;font-size:7px">IM</span>Inès Morel</button><button class="btn btn--sm"><i data-i="box"></i>Palette de commandes v2</button><button class="btn btn--sm"><span class="dot c-green"></span>UX</button><button class="btn btn--sm btn--icon" aria-label="Autres propriétés"><i data-i="ellipsis"></i></button></div></div>
+      <div class="modal-f"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Joindre un fichier"><i data-i="paperclip"></i></button><label class="switch sp muted"><input type="checkbox"><span></span>Créer d'autres tickets</label><button class="btn btn--primary" data-toast="Ticket créé">Créer le ticket<span class="kbd">⌘↵</span></button></div>
+    </div>
+  </div>
+  <div class="backdrop" style="padding:36px 20px"><div class="faux"><div class="ph" style="width:50%"></div><div class="ph" style="width:80%"></div><div class="ph" style="width:62%"></div><div class="ph" style="width:74%"></div></div><div class="scrim"></div>
+    <div class="pop" role="alertdialog" aria-label="Supprimer l'espace" style="width:360px;max-width:100%;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div class="row"><span class="h3">Supprimer l'espace Atelier Nord</span><button class="btn btn--ghost btn--icon btn--sm sp" aria-label="Fermer"><i data-i="x"></i></button></div>
+      <p class="muted">Cette action est définitive. Les 128 tickets, 6 projets et tous les commentaires seront supprimés pour les 5 membres.</p>
+      <div class="field"><label class="label" for="in-confirm">Saisissez « Atelier Nord » pour confirmer</label><input class="input" id="in-confirm" placeholder="Atelier Nord"></div>
+      <label class="check"><input type="checkbox"><span></span>Je comprends que rien ne pourra être récupéré.</label>
+      <div class="row" style="justify-content:flex-end"><button class="btn">Annuler</button><button class="btn btn--destructive" disabled data-toast="Démonstration : rien n'a été supprimé">Supprimer l'espace</button></div>
+    </div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-reglages" data-g="B">
+<header class="spec-h"><h3>Réglages</h3><p>Navigation par sections à gauche, colonne de lecture centrée. Chaque ligne associe un libellé, une phrase d'aide et un seul contrôle. La zone sensible ferme la page.</p><small>Réf. Linear, Attio, Notion</small></header>
+<div class="stage" style="--min:900px">
+<div class="set">
+  <aside class="side">
+    <a class="nav-i" style="color:var(--ink)"><i data-i="chevron-left"></i>Retour à l'application</a>
+    <div class="nav-l">Compte</div>
+    <a class="nav-i"><i data-i="sliders-horizontal"></i>Préférences</a><a class="nav-i"><i data-i="user"></i>Profil</a><a class="nav-i"><i data-i="bell"></i>Notifications</a>
+    <div class="nav-l">Administration</div>
+    <a class="nav-i on"><i data-i="building-2"></i>Espace de travail</a><a class="nav-i"><i data-i="users"></i>Membres</a><a class="nav-i"><i data-i="shield"></i>Sécurité</a><a class="nav-i"><i data-i="code"></i>API</a><a class="nav-i"><i data-i="credit-card"></i>Facturation</a><a class="nav-i"><i data-i="plug"></i>Intégrations</a>
+    <div class="nav-l">Fonctionnalités</div>
+    <a class="nav-i"><i data-i="tag"></i>Libellés</a><a class="nav-i"><i data-i="refresh-cw"></i>Cycles</a><a class="nav-i"><i data-i="timer"></i>Délais de réponse</a>
+  </aside>
+  <div class="set-body"><div class="set-in">
+    <div class="col" style="gap:6px"><h4 class="h2" style="font-size:22px">Espace de travail</h4><p class="muted">Ces réglages s'appliquent à tous les membres d'Atelier Nord.</p></div>
+    <div class="sect"><span class="h3">Général</span><div class="rows">
+      <div class="frow"><div><b>Logo</b><p>Carré, 256 px minimum.</p></div><span class="av av--sq av--ink av--lg">AN</span><button class="btn btn--sm">Remplacer</button></div>
+      <div class="frow"><div><label for="set-nom"><b>Nom</b></label></div><input class="input" id="set-nom" value="Atelier Nord"></div>
+      <div class="frow"><div><label for="set-url"><b>Adresse</b></label><p>Changer l'adresse casse les liens déjà partagés.</p></div><div class="addon"><span>app.exemple.fr/</span><input class="input" id="set-url" value="atelier-nord"></div></div>
+      <div class="frow"><div><b>Début de l'exercice</b><p>Sert au calcul des trimestres dans les rapports.</p></div><button class="select">Janvier<i data-i="chevron-down"></i></button></div>
+    </div></div>
+    <div class="sect"><span class="h3">Cycles</span><div class="rows">
+      <div class="frow"><div><b>Activer les cycles</b><p>Des périodes de travail de durée fixe, planifiées à l'avance.</p></div><label class="switch"><input type="checkbox" checked aria-label="Activer les cycles"><span></span></label></div>
+      <div class="frow"><div><b>Durée d'un cycle</b></div><button class="select">2 semaines<i data-i="chevron-down"></i></button></div>
+      <div class="frow"><div><b>Reporter les tickets non terminés</b><p>Ils passent au cycle suivant à la clôture.</p></div><label class="switch"><input type="checkbox" checked aria-label="Reporter les tickets non terminés"><span></span></label></div>
+      <div class="frow"><div><b>Ajouter les tickets terminés hors cycle</b><p>Au cycle en cours, ou au suivant pendant la pause.</p></div><label class="switch"><input type="checkbox" aria-label="Ajouter les tickets terminés hors cycle"><span></span></label></div>
+    </div></div>
+    <div class="sect"><span class="h3">Zone sensible</span><div class="rows">
+      <div class="frow"><div><b>Supprimer l'espace</b><p>Suppression définitive des tickets, projets et commentaires.</p></div><button class="btn btn--danger">Supprimer l'espace</button></div>
+    </div></div>
+  </div></div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-membres" data-g="B">
+<header class="spec-h"><h3>Membres et invitations</h3><p>Recherche, onglets par type de compte, rôle modifiable dans la ligne. L'invitation en attente porte son propre menu. La recherche et les onglets filtrent la liste.</p><small>Réf. Attio, Notion</small></header>
+<div class="stage" style="--min:820px">
+<div class="frame" style="padding:24px 24px 12px;overflow:visible"><div class="col" style="gap:16px;max-width:860px;margin:0 auto">
+  <div class="col" style="gap:6px"><h4 class="h2">Membres</h4><p class="muted">Gérez qui accède à l'espace et avec quel rôle. Votre offre comprend 5 sièges, tous occupés.</p></div>
+  <div class="row"><div class="input-wrap grow"><i data-i="search"></i><input class="input" placeholder="Chercher un nom ou une adresse" aria-label="Chercher un membre"></div><button class="btn"><i data-i="list-filter"></i>Filtrer</button><button class="btn btn--primary"><i data-i="user-plus"></i>Inviter un membre</button></div>
+  <div class="tabs"><button class="tab on" data-m="member">Membres<span class="count">4</span></button><button class="tab" data-m="invite">Invités<span class="count">1</span></button><button class="tab" data-m="group">Groupes</button></div>
+  <div style="position:relative"><table class="tbl tbl--plain">
+    <thead><tr><th>Membre</th><th>Équipes</th><th>Rôle</th><th>État</th><th></th></tr></thead>
+    <tbody>
+      <tr><td><span class="cell"><span class="av c-vio">IM</span><span><b style="font-weight:500">Inès Morel</b> <span class="faint">(vous)</span><br><span class="faint" style="font-size:12px">ines@atelier-nord.example</span></span></span></td><td>Produit, Ventes</td><td><button class="btn btn--ghost btn--sm">Administratrice<i data-i="chevron-down"></i></button></td><td><span class="state"><span class="dot c-green"></span>Active</span></td><td class="num"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Actions pour Inès Morel"><i data-i="ellipsis"></i></button></td></tr>
+      <tr><td><span class="cell"><span class="av c-green">TG</span><span><b style="font-weight:500">Théo Garnier</b><br><span class="faint" style="font-size:12px">theo@atelier-nord.example</span></span></span></td><td>Produit</td><td><button class="btn btn--ghost btn--sm">Membre<i data-i="chevron-down"></i></button></td><td><span class="state"><span class="dot c-green"></span>Actif</span></td><td class="num"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Actions pour Théo Garnier"><i data-i="ellipsis"></i></button></td></tr>
+      <tr><td><span class="cell"><span class="av c-amber">CR</span><span><b style="font-weight:500">Camille Roux</b><br><span class="faint" style="font-size:12px">camille@atelier-nord.example</span></span></span></td><td>Produit</td><td><button class="btn btn--ghost btn--sm">Membre<i data-i="chevron-down"></i></button></td><td><span class="state"><span class="dot c-green"></span>Active</span></td><td class="num"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Actions pour Camille Roux"><i data-i="ellipsis"></i></button></td></tr>
+      <tr><td><span class="cell"><span class="av c-blue">SL</span><span><b style="font-weight:500">Sacha Lemaire</b><br><span class="faint" style="font-size:12px">sacha@atelier-nord.example</span></span></span></td><td>Ventes</td><td><button class="btn btn--ghost btn--sm">Membre<i data-i="chevron-down"></i></button></td><td><span class="state"><span class="dot c-green"></span>Actif</span></td><td class="num"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Actions pour Sacha Lemaire"><i data-i="ellipsis"></i></button></td></tr>
+      <tr><td><span class="cell"><span class="av av--empty"><i data-i="mail" style="width:12px;height:12px"></i></span><span>noe@atelier-nord.example<br><span class="faint" style="font-size:12px">Invité par Inès Morel il y a 2 jours</span></span></span></td><td class="faint">Aucune</td><td><button class="btn btn--ghost btn--sm">Membre<i data-i="chevron-down"></i></button></td><td><span class="tag c-amber">Invitation en attente</span></td><td class="num"><button class="btn btn--icon btn--sm" data-invite aria-label="Actions pour l'invitation" aria-expanded="true"><i data-i="ellipsis"></i></button></td></tr>
+      <tr data-none hidden><td colspan="5" class="faint" style="text-align:center;padding:22px">Aucun résultat</td></tr>
+    </tbody>
+  </table>
+  <div class="menu" style="position:absolute;right:0;top:calc(100% - 8px);width:200px;min-width:0"><button class="menu-i" data-toast="Invitation renvoyée"><i data-i="send"></i>Renvoyer l'invitation</button><button class="menu-i" data-toast="Lien copié"><i data-i="link"></i>Copier le lien</button><button class="menu-i danger" data-revoke><i data-i="x"></i>Révoquer l'invitation</button></div></div>
+  <div style="height:86px"></div>
+</div></div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-offres" data-g="B">
+<header class="spec-h"><h3>Offres et utilisation</h3><p>La consommation d'abord, puis le choix d'offre. L'offre en cours est encadrée d'encre, sans ruban ni couleur. Le sélecteur de période met le prix à jour.</p><small>Réf. ElevenLabs, Attio</small></header>
+<div class="stage" style="--min:820px">
+<div class="col" style="gap:14px;max-width:960px;margin:0 auto">
+  <div style="display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px">
+    <div class="card col" style="padding:14px 16px;gap:10px"><div class="row" style="justify-content:space-between"><span>Crédits utilisés ce mois</span><span class="mono"><b style="font-weight:500">47 726</b> <span class="faint">/ 110 000</span></span></div><div class="meter" style="--v:43%"><i></i></div><span class="faint" style="font-size:12px">Remise à zéro le 26 avril.</span></div>
+    <div class="card row" style="padding:14px 16px"><div class="grow"><b style="font-weight:500">Offre Équipe, 5 sièges</b><p class="muted" style="font-size:12.5px">Prochain prélèvement le 26 avril.</p></div><button class="btn"><i data-i="settings-2"></i>Gérer</button></div>
+  </div>
+  <div class="row"><div class="seg" data-bill><button class="on" data-b="m">Mensuel</button><button data-b="y">Annuel, 2 mois offerts</button></div><button class="btn btn--ghost sp">Contacter l'équipe commerciale</button></div>
+  <div class="plans">
+    <div class="plan"><div class="col" style="gap:8px"><span class="h3">Découverte</span><span class="price">0 € <small>/ mois</small></span></div><button class="btn btn--block">Revenir à Découverte</button><ul class="feat"><li><i data-i="check"></i>3 sièges</li><li><i data-i="check"></i>10 000 crédits par mois</li><li><i data-i="check"></i>1 équipe, projets illimités</li><li class="faint"><i data-i="x"></i>Automatisations</li></ul></div>
+    <div class="plan on"><div class="col" style="gap:8px"><div class="row" style="justify-content:space-between"><span class="h3">Équipe</span><span class="tag tag--ink">Offre en cours</span></div><span class="price"><span data-price data-m="12 €" data-y="10 €">12 €</span> <small data-m="/ siège / mois" data-y="/ siège / mois, facturé à l'année">/ siège / mois</small></span></div><button class="btn btn--block" disabled><i data-i="check"></i>Offre actuelle</button><ul class="feat"><li><i data-i="check"></i>Sièges illimités</li><li><i data-i="check"></i>110 000 crédits par mois</li><li><i data-i="check"></i>Équipes et cycles illimités</li><li><i data-i="check"></i>Automatisations et API</li></ul></div>
+    <div class="plan"><div class="col" style="gap:8px"><span class="h3">Entreprise</span><span class="price">Sur devis</span></div><button class="btn btn--primary btn--block">Demander un devis</button><ul class="feat"><li><i data-i="plus" class="faint"></i>Tout le contenu d'Équipe</li><li><i data-i="check"></i>SAML et provisionnement</li><li><i data-i="check"></i>Journal d'audit</li><li><i data-i="check"></i>Assistance prioritaire</li></ul></div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-generation" data-g="B">
+<header class="spec-h"><h3>Atelier de génération</h3><p>Zone d'écriture à gauche, réglages à droite, lecteur en pied. Les prises générées s'empilent sous le texte avec leur forme d'onde, tramée tant qu'elle n'est pas lue. Les boutons de lecture font avancer l'onde.</p><small>Réf. ElevenLabs</small></header>
+<div class="stage" style="--min:900px">
+<div class="gen">
+  <div class="gen-main">
+    <div class="tb"><div class="crumbs"><span>Studio</span><i data-i="chevron-right"></i><b>Annonce de la version 14</b></div><span class="tag c-blue">Brouillon</span><span class="sp row" style="gap:6px"><button class="btn btn--ghost btn--sm"><i data-i="history"></i>Historique</button><button class="btn btn--sm"><i data-i="share-2"></i>Partager</button></span></div>
+    <div class="gen-text">
+      <div><span class="chip"><span class="av av--orb c-vio"></span>Alba</span><p style="margin-top:8px"><mark>[enjouée]</mark> Bonjour et bienvenue dans la version 14. <mark>[posée]</mark> Ce mois-ci, la palette de commandes apprend à chercher dans vos tickets, et le thème sombre suit enfin celui de votre système.</p></div>
+      <div><span class="chip"><span class="av av--orb c-green"></span>Marius</span><p style="margin-top:8px">Il suffit de taper un mot du titre. <mark>[amusé]</mark> Ou « prd129 », sans le tiret, pour les plus pressés.</p></div>
+      <button class="btn btn--ghost btn--sm" style="align-self:center"><i data-i="plus"></i>Ajouter une voix</button>
+    </div>
+    <div class="row" style="padding:0 16px 10px;gap:10px;flex-wrap:nowrap">
+      <div class="take"><button class="play" aria-label="Lire la prise 1"><i data-i="play"></i></button><div class="grow"><span class="faint" style="font-size:11.5px">Prise 1</span><span class="wave" data-n="52" data-on="0" data-seed="3"></span></div><button class="btn btn--ghost btn--icon btn--sm" aria-label="Télécharger la prise 1"><i data-i="download"></i></button></div>
+      <div class="take"><button class="play" aria-label="Lire la prise 2"><i data-i="play"></i></button><div class="grow"><span class="faint" style="font-size:11.5px">Prise 2</span><span class="wave" data-n="52" data-on="0" data-seed="8"></span></div><button class="btn btn--ghost btn--icon btn--sm" aria-label="Télécharger la prise 2"><i data-i="download"></i></button></div>
+    </div>
+    <div class="row" style="padding:0 16px 12px"><span class="ring" style="--v:82%"></span><span class="muted" style="font-size:12px">108 199 crédits restants</span><span class="sp muted mono" style="font-size:12px">318 / 5 000</span><button class="btn"><i data-i="wand-sparkles"></i>Améliorer</button><button class="btn btn--primary" data-busy="Génération…" data-done="Prise générée">Générer la voix</button></div>
+    <div class="player"><div style="width:170px;min-width:0"><div class="trunc" style="font-weight:500">Bonjour et bienvenue dans la…</div><div class="faint" style="font-size:12px">Prise 2, Alba et Marius</div></div><button class="btn btn--ghost btn--icon btn--sm" aria-label="Reculer de 10 secondes"><i data-i="rotate-ccw"></i></button><button class="play" aria-label="Lire ou mettre en pause"><i data-i="play"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Avancer de 10 secondes"><i data-i="rotate-cw"></i></button><span class="mono faint" style="font-size:12px">0:14</span><span class="wave" data-n="90" data-on="30" data-seed="8"></span><span class="mono faint" style="font-size:12px">0:42</span><button class="btn btn--ghost btn--icon btn--sm" aria-label="Télécharger"><i data-i="download"></i></button></div>
+  </div>
+  <aside class="gen-side">
+    <div class="tabs"><button class="tab on">Réglages</button><button class="tab">Historique</button></div>
+    <div class="gen-set">
+      <div class="field"><span class="label">Voix</span><button class="select select--block"><span class="av av--sm av--orb c-vio"></span>Alba, claire et posée<i data-i="chevron-right"></i></button></div>
+      <div class="field"><span class="label">Modèle</span><div class="model glow"><span class="tag c-gray mono">v3</span><div class="grow"><b style="font-weight:500">Modèle multilingue v3</b><p class="faint" style="font-size:12px">Le plus expressif, 70 langues.</p></div><i data-i="chevron-right" class="faint"></i></div></div>
+      <div class="field"><label class="label" for="g-vit">Vitesse</label><input class="range" id="g-vit" type="range" min="0" max="100" value="60" style="--v:60%"><div class="range-l"><span>Plus lent</span><span>Plus rapide</span></div></div>
+      <div class="field"><label class="label" for="g-stab">Stabilité</label><input class="range" id="g-stab" type="range" min="0" max="100" value="50" style="--v:50%"><div class="range-l"><span>Plus variable</span><span>Plus stable</span></div></div>
+      <div class="field"><label class="label" for="g-sim">Similarité</label><input class="range" id="g-sim" type="range" min="0" max="100" value="75" style="--v:75%"><div class="range-l"><span>Faible</span><span>Élevée</span></div></div>
+      <label class="switch" style="justify-content:space-between;flex-direction:row-reverse"><input type="checkbox"><span></span><b style="font-weight:500">Forcer la langue</b></label>
+      <div class="field"><span class="label">Format de sortie</span><button class="select select--block">MP3, 128 kb/s<i data-i="chevron-down"></i></button></div>
+      <button class="btn btn--ghost btn--sm" style="align-self:flex-end"><i data-i="rotate-ccw"></i>Rétablir les valeurs</button>
+    </div>
+  </aside>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-reception" data-g="B">
+<header class="spec-h"><h3>Boîte de réception et état vide</h3><p>Liste de notifications à deux lignes, point d'encre pour le non-lu. Le panneau vide dit quoi faire, il ne décore pas. Ouvrez une notification pour la marquer comme lue.</p><small>Réf. Linear</small></header>
+<div class="stage" style="--min:820px">
+<div class="inbox">
+  <div class="inbox-l">
+    <div class="tb"><span class="h3">Boîte de réception</span><span class="count count--ink">4</span><span class="sp row" style="gap:2px"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Filtrer"><i data-i="list-filter"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Tout marquer comme lu"><i data-i="check-check"></i></button></span></div>
+    <div class="col" style="gap:1px;padding:6px 0;overflow:auto">
+      <div class="ntf on"><span class="av c-amber">CR</span><span class="t"><span class="dot" style="--c:var(--ink)"></span><span class="trunc">Recherche de tickets dans la palette</span></span><time>12 min</time><span class="s trunc">Camille Roux a commenté : Pensez aux identifiants…</span></div>
+      <div class="ntf"><span class="av c-green">TG</span><span class="t"><span class="dot" style="--c:var(--ink)"></span><span class="trunc">Détecter le thème du système</span></span><time>26 min</time><span class="s trunc">Théo Garnier vous a assigné ce ticket</span></div>
+      <div class="ntf"><span class="av av--sq c-blue">PR</span><span class="t"><span class="dot" style="--c:var(--ink)"></span><span class="trunc">Palette de commandes v2</span></span><time>35 min</time><span class="s trunc">Rappel : mise à jour de projet attendue</span></div>
+      <div class="ntf"><span class="av c-blue">SL</span><span class="t"><span class="dot" style="--c:var(--ink)"></span><span class="trunc">Exporter les tickets au format CSV</span></span><time>2 h</time><span class="s trunc">Sacha Lemaire vous a mentionnée</span></div>
+      <div class="ntf read"><span class="av c-vio">IM</span><span class="t"><span class="trunc">Corriger le tri par date dans la table</span></span><time>hier</time><span class="s trunc">Statut passé à En revue</span></div>
+      <div class="ntf read"><span class="av av--empty"><i data-i="calendar" style="width:12px;height:12px"></i></span><span class="t"><span class="trunc">Préparer la démonstration du cycle 14</span></span><time>3 j</time><span class="s trunc" style="color:var(--bad)">Échéance dépassée</span></div>
+    </div>
+  </div>
+  <div class="empty"><canvas class="pxc" data-bp="tray" data-bg="surface" aria-hidden="true"></canvas><b>4 notifications non lues</b><p>Choisissez-en une à gauche, ou parcourez-les avec <span class="kbd">J</span> et <span class="kbd">K</span>.</p><button class="btn btn--sm" style="margin-top:6px"><i data-i="check-check"></i>Tout marquer comme lu</button></div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-connexion" data-g="B">
+<header class="spec-h"><h3>Connexion et premier lancement</h3><p>Une seule décision par écran. La connexion propose le SSO puis le lien par e-mail. Le choix du thème montre les deux rendus avant de valider.</p><small>Réf. Linear, Notion</small></header>
+<div class="stage" style="--min:760px">
+<div class="duo">
+  <div class="card auth">
+    <div class="col" style="gap:10px;align-items:flex-start"><span class="mark d3" style="width:22px;height:22px"></span><h4 class="h2">Connexion à Trame</h4></div>
+    <button class="btn btn--lg btn--block"><i data-i="key-round"></i>Continuer avec le SSO</button>
+    <div class="or">ou</div>
+    <div class="field"><label class="label" for="au-mail">Adresse e-mail professionnelle</label><input class="input" id="au-mail" type="email" placeholder="prenom@entreprise.fr" style="height:34px"></div>
+    <button class="btn btn--primary btn--lg btn--block" data-busy="Envoi…" data-done="Lien envoyé">Recevoir un lien de connexion</button>
+    <p class="hint">Aucun mot de passe : le lien reçu par e-mail vous connecte pendant 30 jours sur cet appareil.</p>
+  </div>
+  <div class="card auth">
+    <div class="col" style="gap:6px"><h4 class="h2">Choisissez votre thème</h4><p class="muted">Vous pourrez en changer à tout moment depuis la palette de commandes.</p></div>
+    <div class="choice" role="radiogroup" aria-label="Thème">
+      <label><input type="radio" name="theme" checked><span class="mini t-light"><div><i></i><i></i><i></i></div><div><i class="a"></i><i></i><i></i><i style="width:60%"></i></div></span>Clair</label>
+      <label><input type="radio" name="theme"><span class="mini t-dark"><div><i></i><i></i><i></i></div><div><i class="a"></i><i></i><i></i><i style="width:60%"></i></div></span>Sombre</label>
+    </div>
+    <label class="check muted"><input type="checkbox" checked><span></span>Suivre le thème du système</label>
+    <button class="btn btn--primary btn--lg btn--block">Continuer</button>
+    <div class="steps" aria-label="Étape 2 sur 6"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-tableau-de-bord" data-g="B">
+<header class="spec-h"><h3>Tableau de bord</h3><p>Trois chiffres, puis le graphique qui les explique. La série secondaire est tramée plutôt que colorée, elle reste lisible en impression et pour les daltoniens. Changez de période : les barres glissent vers leurs nouvelles valeurs.</p><small>Réf. Attio, Linear</small></header>
+<div class="stage" style="--min:820px">
+<div class="col" style="gap:10px;max-width:960px;margin:0 auto">
+  <div class="row" data-dash><h4 class="h2">Produit, 6 dernières semaines</h4><span class="sp row" style="gap:6px"><div class="seg"><button class="on" data-r="w6">6 semaines</button><button data-r="m3">3 mois</button><button data-r="m12">12 mois</button></div><button class="btn" data-toast="Export CSV prêt"><i data-i="download"></i>Exporter</button></span></div>
+  <div class="kpis">
+    <div class="card kpi"><span class="muted">Tickets résolus</span><span class="v">134</span><span class="row" style="gap:6px"><span class="tag c-green"><i data-i="trending-up"></i>24 cette semaine</span></span></div>
+    <div class="card kpi"><span class="muted">Tickets créés</span><span class="v">141</span><span class="row" style="gap:6px"><span class="tag c-gray">22 cette semaine</span></span></div>
+    <div class="card kpi"><span class="muted">Avancement du cycle 14</span><span class="v">64 %</span><span class="row"><span class="meter grow" style="--v:64%"><i></i></span><span class="faint mono" style="font-size:12px">16 / 25</span></span></div>
+  </div>
+  <div class="card col" style="padding:16px;gap:16px">
+    <div class="row"><span class="h3">Tickets créés et résolus par semaine</span><span class="legend sp"><span><i></i>Résolus</span><span><i class="b"></i>Créés</span></span></div>
+    <div class="chart">
+      <div class="chart-y"><span>32</span><span>24</span><span>16</span><span>8</span><span>0</span></div>
+      <div class="chart-p" role="img" aria-label="Tickets créés puis résolus, semaines 9 à 14 : 18 et 14, 24 et 20, 21 et 23, 30 et 25, 26 et 28, 22 et 24">
+        <div><i class="b" style="--h:56.25%"></i><i style="--h:43.75%"></i></div><div><i class="b" style="--h:75%"></i><i style="--h:62.5%"></i></div><div><i class="b" style="--h:65.6%"></i><i style="--h:71.9%"></i></div>
+        <div><i class="b" style="--h:93.75%"></i><i style="--h:78.1%"></i></div><div><i class="b" style="--h:81.25%"></i><i style="--h:87.5%"></i></div><div><i class="b" style="--h:68.75%"></i><i style="--h:75%"></i></div>
+      </div>
+      <div class="chart-x"><span>S9</span><span>S10</span><span>S11</span><span>S12</span><span>S13</span><span>S14</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-automatisation" data-g="B">
+<header class="spec-h"><h3>Automatisation</h3><p>Un flux se lit de haut en bas sur un plan de travail quadrillé. Les liaisons parcourues passent au vert, le panneau de droite résume les exécutions. Lancez un essai pour voir le flux se parcourir.</p><small>Réf. Attio</small></header>
+<div class="stage" style="--min:860px">
+<div class="flow">
+  <div class="flow-c">
+    <div class="node"><div><span class="tl-ic c-blue" style="color:var(--info)"><i data-i="zap"></i></span><b style="font-weight:500">Ticket créé</b><span class="tag c-gray sp">Déclencheur</span></div><p>Dans l'équipe Produit</p></div>
+    <span class="wire ok"></span>
+    <div class="node"><div><span class="tl-ic" style="color:var(--bad)"><i data-i="list-filter"></i></span><b style="font-weight:500">Filtre</b><span class="tag c-gray sp">Condition</span></div><p><span class="fchip" style="height:22px;font-size:12px;color:var(--ink)"><span>Priorité</span><span class="op">est</span><span><svg class="g g--urgent"><use href="#p-urgent"/></svg>Urgente</span></span></p></div>
+    <span class="wire ok"></span>
+    <div class="node on"><div><span class="tl-ic" style="color:var(--vio)"><i data-i="user-check"></i></span><b style="font-weight:500">Assigner</b><span class="tag c-gray sp">Action</span></div><p>À la personne de permanence cette semaine</p></div>
+    <span class="wire"></span>
+    <div class="node"><div><span class="tl-ic" style="color:var(--ok)"><i data-i="message-square"></i></span><b style="font-weight:500">Envoyer un message</b><span class="tag c-gray sp">Action</span></div><p>Canal #produit-urgences</p></div>
+    <div class="pop row" style="position:sticky;bottom:0;margin-top:18px;padding:3px;gap:2px;flex-wrap:nowrap"><button class="btn btn--ghost btn--sm"><i data-i="search"></i>100 %<i data-i="chevron-down"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Déplacer le plan"><i data-i="hand"></i></button><button class="btn btn--icon btn--sm btn--primary" aria-label="Sélectionner"><i data-i="mouse-pointer-2"></i></button></div>
+  </div>
+  <aside class="flow-s">
+    <div class="row"><span class="h3">Exécutions</span><label class="switch sp" style="flex-direction:row-reverse"><input type="checkbox" checked><span></span><span class="tag c-green"><span class="dot c-green"></span>En service</span></label></div>
+    <div class="stat4"><div><span class="faint" style="font-size:12px">Terminées</span><b>61</b></div><div><span class="faint" style="font-size:12px">En échec</span><b>0</b></div><div><span class="faint" style="font-size:12px">En cours</span><b>0</b></div><div><span class="faint" style="font-size:12px">Durée moyenne</span><b>18 s</b></div></div>
+    <span class="nav-l" style="padding:4px 0 0">Historique</span>
+    <div class="col" style="gap:0">
+      <div class="run"><i data-i="circle-check" style="color:var(--ok)"></i>Exécution n° 61<span class="faint sp" style="font-size:12px">il y a 3 jours</span></div>
+      <div class="run"><i data-i="circle-check" style="color:var(--ok)"></i>Exécution n° 60<span class="faint sp" style="font-size:12px">il y a 3 jours</span></div>
+      <div class="run"><i data-i="circle-check" style="color:var(--ok)"></i>Exécution n° 59<span class="faint sp" style="font-size:12px">il y a 4 jours</span></div>
+      <div class="run"><i data-i="circle-slash" style="color:var(--amber)"></i>Exécution n° 58<span class="sp" style="font-size:12px;color:var(--warn)">annulée</span></div>
+      <div class="run"><i data-i="circle-check" style="color:var(--ok)"></i>Exécution n° 57<span class="faint sp" style="font-size:12px">il y a 6 jours</span></div>
+    </div>
+    <button class="btn btn--block" style="margin-top:auto" data-run><i data-i="play"></i>Lancer un essai</button>
+  </aside>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-popovers" data-g="B">
+<header class="spec-h"><h3>Partage, filtres et règles</h3><p>Trois panneaux flottants courants : inviter et régler l'accès, ajouter un filtre, composer une règle « quand, alors ».</p><small>Réf. Notion, Linear</small></header>
+<div class="stage" style="--min:700px">
+<div class="trio">
+  <div class="pop share"><div class="tabs"><button class="tab on">Partager</button><button class="tab">Publier</button></div>
+    <div class="share-b"><div class="row" style="flex-wrap:nowrap;padding-bottom:6px"><input class="input" placeholder="E-mail ou groupe, séparés par des virgules" aria-label="Personnes à inviter"><button class="btn btn--primary">Inviter</button></div>
+      <div class="person"><span class="av c-vio">IM</span><span>Inès Morel <span class="faint">(vous)</span></span><small>ines@atelier-nord.example</small><button class="btn btn--ghost btn--sm">Accès complet<i data-i="chevron-down"></i></button></div>
+      <div class="person"><span class="av c-green">TG</span><span>Théo Garnier</span><small>theo@atelier-nord.example</small><button class="btn btn--ghost btn--sm">Accès complet<i data-i="chevron-down"></i></button></div>
+      <div class="person"><span class="av c-gray">J</span><span>j.doe@exemple.fr <span class="tag c-amber">Invité</span></span><small>Externe à l'espace</small><button class="btn btn--ghost btn--sm">Commentaire<i data-i="chevron-down"></i></button></div>
+      <div class="menu-l" style="padding-left:0">Accès général</div>
+      <div class="person"><span class="av av--sq av--ink">AN</span><span>Tout Atelier Nord</span><small>5 membres</small><button class="btn btn--ghost btn--sm">Lecture<i data-i="chevron-down"></i></button></div>
+    </div>
+    <div class="modal-f"><span class="faint row" style="gap:6px"><i data-i="circle-help"></i>En savoir plus sur le partage</span><button class="btn btn--sm sp"><i data-i="link"></i>Copier le lien</button></div>
+  </div>
+  <div class="menu" style="width:220px"><div class="menu-search"><input placeholder="Ajouter un filtre…" aria-label="Chercher une propriété"><span class="kbd">F</span></div>
+    <button class="menu-i"><i data-i="sparkles"></i>Filtre en langage naturel</button><div class="menu-sep"></div>
+    <button class="menu-i on"><svg class="g g--todo"><use href="#s-todo"/></svg>Statut<span class="r"><i data-i="chevron-right"></i></span></button>
+    <button class="menu-i"><i data-i="user"></i>Assigné<span class="r"><i data-i="chevron-right"></i></span></button>
+    <button class="menu-i"><svg class="g g--pri"><use href="#p-high"/></svg>Priorité<span class="r"><i data-i="chevron-right"></i></span></button>
+    <button class="menu-i"><i data-i="tag"></i>Libellés<span class="r"><i data-i="chevron-right"></i></span></button>
+    <button class="menu-i"><i data-i="calendar"></i>Dates<span class="r"><i data-i="chevron-right"></i></span></button>
+    <button class="menu-i"><i data-i="box"></i>Projet<span class="r"><i data-i="chevron-right"></i></span></button>
+  </div>
+  <div class="card rule">
+    <div class="row"><span>Quand</span><span class="fchip"><span>Priorité</span><span class="op">est</span><span><svg class="g g--urgent"><use href="#p-urgent"/></svg>Urgente</span><button aria-label="Retirer la condition"><i data-i="x"></i></button></span><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ajouter une condition"><i data-i="plus"></i></button></div>
+    <div class="row"><span>Alors</span><button class="btn btn--sm">Fixer un délai<i data-i="chevron-down"></i></button><button class="btn btn--sm">24 heures<i data-i="chevron-down"></i></button></div>
+    <div class="row" style="justify-content:flex-end;border-top:1px dashed var(--line-2);padding-top:10px"><button class="btn btn--ghost btn--sm">Annuler</button><button class="btn btn--sm btn--primary">Enregistrer la règle</button></div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-document" data-g="B">
+<header class="spec-h"><h3>Page de document</h3><p>Colonne de lecture étroite, propriétés sous le titre, blocs de contenu simples. Le menu d'insertion s'ouvre avec la barre oblique.</p><small>Réf. Notion, Linear</small></header>
+<div class="stage" style="--min:760px">
+<div class="frame">
+  <div class="tb"><div class="crumbs"><span><i data-i="file-text"></i>Notes de cadrage</span><i data-i="chevron-right"></i><b>Cycle 14</b></div><span class="tag c-gray"><i data-i="lock"></i>Privé</span><span class="sp row" style="gap:6px"><span class="faint" style="font-size:12px">Modifié à l'instant</span><button class="btn btn--sm">Partager</button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ajouter aux favoris"><i data-i="star"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Plus d'actions"><i data-i="ellipsis"></i></button></span></div>
+  <div class="doc">
+    <span class="doc-ico d3" style="--dc:var(--ink)"></span>
+    <h4>Note de cadrage du cycle 14</h4>
+    <dl class="props" style="grid-template-columns:120px minmax(0,1fr)">
+      <dt><i data-i="user"></i>Autrice</dt><dd><span class="chip"><span class="av c-vio">IM</span>Inès Morel</span></dd>
+      <dt><i data-i="loader"></i>État</dt><dd><span class="tag c-blue"><span class="dot c-blue"></span>En relecture</span></dd>
+      <dt><i data-i="calendar"></i>Période</dt><dd>31 mars <i data-i="arrow-right" class="faint"></i> 11 avril</dd>
+    </dl>
+    <div class="alert c-amber" style="margin-top:4px"><i data-i="lightbulb"></i><p>Objectif du cycle : rendre la palette de commandes suffisante pour ne plus toucher la souris sur les actions courantes.</p></div>
+    <h5>Ce qui entre dans le cycle</h5>
+    <div class="col" style="gap:8px"><label class="check"><input type="checkbox" checked><span></span><span class="muted" style="text-decoration:line-through">Indexer les titres côté serveur</span></label><label class="check"><input type="checkbox"><span></span>Afficher les résultats sous les commandes</label><label class="check"><input type="checkbox"><span></span>Détecter le thème du système</label></div>
+    <p class="faint doc-slash"><span style="color:var(--ink)">/</span>tab<span class="caret"></span></p>
+    <div class="menu" style="width:250px;margin-top:-6px"><div class="menu-l">Blocs</div>
+      <button class="menu-i on"><i data-i="table-2"></i>Table<span class="r faint" style="font-size:12px">Vue en lignes et colonnes</span></button>
+      <button class="menu-i"><i data-i="kanban"></i>Tableau kanban</button>
+      <button class="menu-i"><i data-i="list-checks"></i>Liste de tâches<span class="r mono">[]</span></button>
+      <div class="menu-sep"></div><button class="menu-i faint">Fermer le menu<span class="r"><span class="kbd">Échap</span></span></button></div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-fiche" data-g="B">
+<header class="spec-h"><h3>Fiche d'entreprise</h3><p>En-tête d'identité, onglets qui changent le contenu, faits saillants en cartes et panneau de détails. Les onglets sont actifs.</p><small>Réf. Attio</small></header>
+<div class="stage" style="--min:940px">
+<div class="frame rec" data-tabs>
+  <div class="tb"><div class="crumbs"><span><i data-i="building-2"></i>Entreprises</span><i data-i="chevron-right"></i><b>Halte Studio</b></div><button class="btn btn--ghost btn--icon btn--sm" aria-label="Ajouter aux favoris"><i data-i="star"></i></button><span class="sp row" style="gap:6px"><span class="mono faint">1 / 6</span><button class="btn btn--ghost btn--icon btn--sm" aria-label="Fiche précédente"><i data-i="chevron-up"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Fiche suivante"><i data-i="chevron-down"></i></button><button class="btn btn--sm"><i data-i="mail"></i>Écrire un e-mail</button></span></div>
+  <div class="rec-g">
+    <div class="rec-main">
+      <div class="row" style="gap:12px"><span class="av av--sq av--lg c-blue">HS</span><div><h4 class="h2">Halte Studio</h4><span class="muted">Studio de design produit, Nantes</span></div><span class="sp row" style="gap:6px"><span class="tag c-green"><span class="dot c-green"></span>Compte actif</span><span class="tag c-amber">B2B</span><span class="tag c-vio">SaaS</span></span></div>
+      <div class="tabs"><button class="tab on" data-tab="apercu"><i data-i="activity"></i>Aperçu</button><button class="tab" data-tab="activite"><i data-i="history"></i>Activité<span class="count">12</span></button><button class="tab" data-tab="contacts"><i data-i="users"></i>Contacts<span class="count">3</span></button><button class="tab" data-tab="notes"><i data-i="file-text"></i>Notes<span class="count">2</span></button></div>
+      <div class="panel" data-panel="apercu">
+        <div class="hl"><div class="card"><span class="muted"><i data-i="activity"></i>Force du lien</span><b><span class="dot c-green"></span>Très forte</b></div><div class="card"><span class="muted"><i data-i="clock"></i>Dernier échange</span><b>il y a 3 heures</b></div><div class="card"><span class="muted"><i data-i="calendar"></i>Prochaine étape</span><b>Démo le 18 déc.</b></div><div class="card"><span class="muted"><i data-i="trending-up"></i>ARR estimé</span><b class="mono">184 000 €</b></div></div>
+        <span class="h3">Activité récente</span>
+        <div class="tl"><div class="tl-i"><span class="tl-ic"><i data-i="mail"></i></span><div><b>Camille Roux</b> a reçu une réponse de Lou Perrin <span class="faint">il y a 3 heures</span></div></div><div class="tl-i"><span class="tl-ic"><i data-i="calendar"></i></span><div><b>Inès Morel</b> a planifié une démonstration <span class="faint">hier</span></div></div><div class="tl-i"><span class="tl-ic"><i data-i="pencil"></i></span><div><b>Sacha Lemaire</b> a fait passer l'effectif à 51-250 <span class="faint">il y a 4 jours</span></div></div></div>
+      </div>
+      <div class="panel" data-panel="activite" hidden>
+        <div class="tl"><div class="tl-i"><span class="tl-ic"><i data-i="mail"></i></span><div><b>Camille Roux</b> a reçu une réponse de Lou Perrin <span class="faint">il y a 3 heures</span><div class="diff" style="display:block">« Jeudi 15 h nous convient, nous serons trois. »</div></div></div><div class="tl-i"><span class="tl-ic"><i data-i="calendar"></i></span><div><b>Inès Morel</b> a planifié une démonstration pour le 18 décembre <span class="faint">hier</span></div></div><div class="tl-i"><span class="tl-ic"><i data-i="pencil"></i></span><div><b>Sacha Lemaire</b> a modifié l'effectif <span class="faint">il y a 4 jours</span><div class="diff"><span class="tag c-gray">11-50</span><i data-i="arrow-right" class="faint"></i><span class="tag c-blue">51-250</span></div></div></div><div class="tl-i"><span class="tl-ic"><i data-i="plus"></i></span><div><b>Sacha Lemaire</b> a créé la fiche <span class="faint">il y a 2 mois</span></div></div></div>
+      </div>
+      <div class="panel" data-panel="contacts" hidden>
+        <table class="tbl tbl--plain"><thead><tr><th>Personne</th><th>Rôle</th><th>Dernier échange</th><th>Lien</th></tr></thead><tbody>
+          <tr><td><span class="cell"><span class="av c-green">LP</span><b style="font-weight:500">Lou Perrin</b></span></td><td>Directrice produit</td><td>il y a 3 heures</td><td><span class="state"><span class="dot c-green"></span>Très fort</span></td></tr>
+          <tr><td><span class="cell"><span class="av c-amber">MB</span><b style="font-weight:500">Malo Brun</b></span></td><td>Responsable technique</td><td>il y a 6 jours</td><td><span class="state"><span class="dot c-blue"></span>Bon</span></td></tr>
+          <tr><td><span class="cell"><span class="av c-vio">AR</span><b style="font-weight:500">Anouk Rey</b></span></td><td>Achats</td><td>il y a 1 mois</td><td><span class="state"><span class="dot c-amber"></span>Faible</span></td></tr></tbody></table>
+      </div>
+      <div class="panel" data-panel="notes" hidden>
+        <div class="col"><div class="card" style="padding:12px 14px"><div class="row"><b style="font-weight:600">Cadrage de la démonstration</b><span class="faint sp" style="font-size:12px">Inès Morel, hier</span></div><p class="muted" style="margin-top:4px">Montrer la palette de commandes et l'import CSV. Trois personnes côté Halte, dont la direction produit.</p></div><div class="card" style="padding:12px 14px"><div class="row"><b style="font-weight:600">Premier appel</b><span class="faint sp" style="font-size:12px">Sacha Lemaire, il y a 2 mois</span></div><p class="muted" style="margin-top:4px">Équipe de 60 personnes, suivi actuel dans un tableur. Besoin principal : une vue par cycle.</p></div></div>
+      </div>
+    </div>
+    <aside class="tk-side">
+      <div class="card"><div class="nav-l" style="padding:2px 0 4px">Détails</div><dl class="props"><dt>Domaine</dt><dd><span class="link">halte.example</span></dd><dt>Catégories</dt><dd><span class="tag c-amber">B2B</span><span class="tag c-vio">SaaS</span></dd><dt>Effectif</dt><dd><span class="tag c-blue">51-250</span></dd><dt>Responsable</dt><dd><span class="chip"><span class="av c-blue">SL</span>Sacha Lemaire</span></dd><dt>Créée le</dt><dd>12 oct. 2026</dd></dl></div>
+      <div class="card"><div class="nav-l" style="padding:2px 0 6px">Listes</div><div class="col" style="gap:6px;padding-bottom:4px"><span class="state"><i data-i="list"></i>Comptes suivis</span><span class="state"><i data-i="kanban"></i>Démonstrations de décembre</span></div></div>
+    </aside>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-feuille" data-g="B">
+<header class="spec-h"><h3>Feuille de route</h3><p>Une ligne par projet, la barre montre la durée et la part tramée ce qui reste à faire. Le sélecteur change l'échelle de temps.</p><small>Réf. Linear</small></header>
+<div class="stage" style="--min:900px">
+<div class="frame road" data-road style="--z:1">
+  <div class="tb"><span class="h3">Feuille de route</span><span class="tag c-gray">1er semestre 2027</span><span class="sp row" style="gap:6px"><div class="seg"><button class="on" data-z="1">Semestre</button><button data-z="2">Trimestre</button></div><button class="btn btn--sm"><i data-i="plus"></i>Projet</button></span></div>
+  <div class="road-b">
+    <div class="road-r road-h"><div class="road-l faint">Projet</div><div class="road-t"><div class="road-m"><span>Janv.</span><span>Févr.</span><span>Mars</span><span>Avr.</span><span>Mai</span><span>Juin</span></div></div></div>
+    <div class="road-r"><div class="road-l"><i data-i="box"></i><span class="trunc">Palette de commandes v2</span><span class="av av--sm c-vio sp">IM</span></div><div class="road-t"><span class="bar" style="--s:2;--e:30;--p:72%"><b>72 %</b></span></div></div>
+    <div class="road-r"><div class="road-l"><i data-i="box"></i><span class="trunc">Import et export CSV</span><span class="av av--sm c-blue sp">SL</span></div><div class="road-t"><span class="bar" style="--s:14;--e:44;--p:35%"><b>35 %</b></span></div></div>
+    <div class="road-r"><div class="road-l"><i data-i="box"></i><span class="trunc">Thème sombre automatique</span><span class="av av--sm c-green sp">TG</span></div><div class="road-t"><span class="bar" style="--s:22;--e:38;--p:100%"><b>Terminé</b></span></div></div>
+    <div class="road-r"><div class="road-l"><i data-i="box"></i><span class="trunc">Automatisations</span><span class="av av--sm c-amber sp">CR</span></div><div class="road-t"><span class="bar" style="--s:36;--e:78;--p:8%"><b>8 %</b></span></div></div>
+    <div class="road-r"><div class="road-l"><i data-i="box"></i><span class="trunc">Application mobile</span><span class="av av--sm av--empty sp"></span></div><div class="road-t"><span class="bar ghost" style="--s:58;--e:96;--p:0%"><b>Planifié</b></span></div></div>
+    <div class="road-now" aria-hidden="true"><span>Aujourd'hui</span></div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-assistant" data-g="B">
+<header class="spec-h"><h3>Assistant</h3><p>Fil de conversation, réponse structurée avec actions, suggestions en un clic. L'attente se lit dans un texte en reflet. Envoyez un message pour voir l'enchaînement.</p><small>Réf. Attio, ElevenLabs</small></header>
+<div class="stage" style="--min:640px">
+<div class="frame chat" data-chat>
+  <div class="tb"><i data-i="sparkles"></i><span class="h3">Assistant</span><span class="tag c-gray">Démonstration</span><button class="btn btn--ghost btn--sm sp" data-reset><i data-i="square-pen"></i>Nouvelle discussion</button></div>
+  <div class="chat-l" aria-live="polite">
+    <div class="msg me"><p>Quels tickets urgents ne sont pas assignés ?</p></div>
+    <div class="msg"><span class="av av--sq av--ink av--sm"><i data-i="sparkles"></i></span><div class="col" style="gap:8px"><p>Un ticket urgent n'a pas de responsable dans l'équipe Produit :</p><div class="card" style="padding:2px 0"><div class="sub"><svg class="g g--urgent"><use href="#p-urgent"/></svg><span class="trunc"><span class="mono faint">PRD-133</span> &nbsp;Erreur à l'export des tickets archivés</span><span class="av av--sm av--empty"></span></div></div><div class="row" style="gap:6px"><button class="btn btn--sm">Assigner à la permanence</button><button class="btn btn--ghost btn--sm">Ouvrir le ticket</button></div></div></div>
+  </div>
+  <div class="chat-s"><button class="badge" data-ask="Résume le cycle 14">Résume le cycle 14</button><button class="badge" data-ask="Quels tickets n'ont pas d'estimation ?">Tickets sans estimation</button><button class="badge" data-ask="Rédige la note de version">Rédige la note de version</button></div>
+  <div class="composer" style="margin:0 14px 14px"><textarea placeholder="Posez une question sur vos tickets…" aria-label="Message à l'assistant" rows="1"></textarea><div class="row"><button class="btn btn--ghost btn--icon btn--sm" aria-label="Mentionner"><i data-i="at-sign"></i></button><button class="btn btn--ghost btn--icon btn--sm" aria-label="Joindre un fichier"><i data-i="paperclip"></i></button><span class="faint sp" style="font-size:12px;margin-right:6px">Entrée pour envoyer</span><button class="btn btn--sm btn--primary" data-send>Envoyer<span class="kbd">↵</span></button></div></div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-parcours" data-g="B">
+<header class="spec-h"><h3>Parcours d'accueil</h3><p>Quatre écrans, une décision par écran, retour toujours possible. Les boutons font avancer le parcours.</p><small>Réf. Linear, Notion</small></header>
+<div class="stage" style="--min:560px">
+<div class="card wiz" data-wiz>
+  <ol class="stepsbar"><li class="on"><span>1</span>Espace</li><li><span>2</span>Équipe</li><li><span>3</span>Import</li><li><span>4</span>Terminé</li></ol>
+  <div class="wiz-b">
+    <div class="wiz-p">
+      <div class="col" style="gap:4px"><h4 class="h2">Nommez votre espace</h4><p class="muted">C'est le nom que verront vos collègues. Il se change plus tard.</p></div>
+      <div class="field"><label class="label" for="wz-nom">Nom de l'espace</label><input class="input" id="wz-nom" value="Atelier Nord"></div>
+      <div class="field"><label class="label" for="wz-url">Adresse</label><div class="addon"><span>app.exemple.fr/</span><input class="input" id="wz-url" value="atelier-nord"></div></div>
+    </div>
+    <div class="wiz-p" hidden>
+      <div class="col" style="gap:4px"><h4 class="h2">Invitez votre équipe</h4><p class="muted">Une adresse par ligne. Chacun reçoit un lien valable 7 jours.</p></div>
+      <div class="field"><label class="label" for="wz-mails">Adresses e-mail</label><textarea class="input" id="wz-mails" placeholder="prenom@entreprise.fr"></textarea></div>
+      <label class="check"><input type="checkbox" checked><span></span>Autoriser les adresses du domaine atelier-nord.example à rejoindre l'espace</label>
+    </div>
+    <div class="wiz-p" hidden>
+      <div class="col" style="gap:4px"><h4 class="h2">D'où viennent vos tickets ?</h4><p class="muted">Vous pourrez relancer un import depuis les réglages.</p></div>
+      <div class="opts" role="radiogroup" aria-label="Source des tickets"><label><input type="radio" name="wz-src" checked><i data-i="file-text"></i><b>Un fichier CSV</b><span>Associez vos colonnes à l'étape suivante.</span></label><label><input type="radio" name="wz-src"><i data-i="plug"></i><b>Un autre outil</b><span>Import par connexion, historique compris.</span></label><label><input type="radio" name="wz-src"><i data-i="sparkles"></i><b>Partir de zéro</b><span>Un projet d'exemple pour prendre en main.</span></label></div>
+    </div>
+    <div class="wiz-p" hidden>
+      <div class="empty" style="height:auto;padding:6px"><canvas class="pxc" data-bp="done" data-bg="surface" aria-hidden="true"></canvas><b>Votre espace est prêt</b><p>Créez un premier ticket avec <span class="kbd">C</span>, ou ouvrez la palette avec <span class="kbd">⌘</span><span class="kbd">K</span>.</p></div>
+    </div>
+  </div>
+  <div class="modal-f"><button class="btn btn--ghost" data-prev disabled>Retour</button><span class="faint sp" data-count>Étape 1 sur 4</span><button class="btn btn--primary" data-next>Continuer</button></div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-import" data-g="B">
+<header class="spec-h"><h3>Import CSV</h3><p>Chaque colonne du fichier montre un exemple et la propriété proposée. Décochez une ligne pour l'écarter : le décompte suit.</p><small>Réf. Attio</small></header>
+<div class="stage" style="--min:780px">
+<div class="frame" data-import>
+  <div class="tb"><span class="h3">Importer des entreprises</span><span class="chip" style="padding-left:7px"><i data-i="file-text"></i>entreprises-mars.csv</span><span class="faint">128 lignes</span><span class="sp pxbar" aria-label="Étape 2 sur 3"><i class="on"></i><i class="on"></i><i></i></span></div>
+  <table class="tbl tbl--plain"><thead><tr><th style="width:36px"></th><th>Colonne du fichier</th><th>Exemple</th><th>Propriété</th></tr></thead><tbody>
+    <tr><td><label class="check"><input type="checkbox" checked aria-label="Importer la colonne Nom"><span></span></label></td><td><b style="font-weight:500">Nom</b></td><td class="mono muted">Halte Studio</td><td><select class="input" aria-label="Propriété pour Nom"><option>Nom de l'entreprise</option><option>Domaine</option><option>Effectif</option><option>ARR estimé</option></select></td></tr>
+    <tr><td><label class="check"><input type="checkbox" checked aria-label="Importer la colonne Site"><span></span></label></td><td><b style="font-weight:500">Site</b></td><td class="mono muted">halte.example</td><td><select class="input" aria-label="Propriété pour Site"><option>Domaine</option><option>Nom de l'entreprise</option><option>Effectif</option><option>ARR estimé</option></select></td></tr>
+    <tr><td><label class="check"><input type="checkbox" checked aria-label="Importer la colonne Taille"><span></span></label></td><td><b style="font-weight:500">Taille</b></td><td class="mono muted">51-250</td><td><select class="input" aria-label="Propriété pour Taille"><option>Effectif</option><option>Nom de l'entreprise</option><option>Domaine</option><option>ARR estimé</option></select></td></tr>
+    <tr><td><label class="check"><input type="checkbox" checked aria-label="Importer la colonne CA estimé"><span></span></label></td><td><b style="font-weight:500">CA estimé</b></td><td class="mono muted">184000</td><td><select class="input" aria-label="Propriété pour CA estimé"><option>ARR estimé</option><option>Nom de l'entreprise</option><option>Domaine</option><option>Effectif</option></select></td></tr>
+    <tr class="off"><td><label class="check"><input type="checkbox" aria-label="Importer la colonne Commentaire"><span></span></label></td><td><b style="font-weight:500">Commentaire</b></td><td class="mono muted">Rencontré au salon</td><td><select class="input" aria-label="Propriété pour Commentaire"><option>Créer une propriété « Commentaire »</option><option>Nom de l'entreprise</option><option>Domaine</option></select></td></tr>
+  </tbody></table>
+  <div class="modal-f"><span class="muted"><b data-n style="color:var(--ink);font-weight:600">4</b> colonnes sur 5 seront importées</span><button class="btn sp">Retour</button><button class="btn btn--primary" data-go>Importer 128 lignes</button></div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-voix" data-g="B">
+<header class="spec-h"><h3>Bibliothèque de voix</h3><p>Filtres en puces, écoute dans la ligne, ajout sans quitter la liste. Les filtres, la lecture et l'ajout répondent.</p><small>Réf. ElevenLabs</small></header>
+<div class="stage" style="--min:780px">
+<div class="frame" data-lib>
+  <div class="tb"><span class="h3">Bibliothèque de voix</span><span class="sp row" style="gap:6px"><div class="input-wrap" style="width:220px"><i data-i="search"></i><input class="input" placeholder="Chercher une voix" aria-label="Chercher une voix" data-q></div><button class="btn btn--primary"><i data-i="plus"></i>Créer une voix</button></span></div>
+  <div class="tb tb--sub"><div class="pills" data-filter><button class="on" data-f="">Toutes</button><button data-f="fr">Français</button><button data-f="en">Anglais</button><button data-f="narration">Narration</button><button data-f="conversation">Conversation</button></div><span class="faint sp" data-n>6 voix</span></div>
+  <div class="vlist">
+    <div class="vrow" data-tags="fr narration"><button class="play" aria-label="Écouter Alba"><i data-i="play"></i></button><span class="av av--orb c-vio"></span><div class="grow"><b>Alba</b><span class="muted trunc">Claire et posée, idéale pour les annonces</span></div><span class="wave" data-n="28" data-seed="3"></span><span class="tag c-gray">Français</span><span class="tag c-blue">Narration</span><button class="btn btn--sm" data-add><i data-i="plus"></i><span>Ajouter</span></button></div>
+    <div class="vrow" data-tags="fr conversation"><button class="play" aria-label="Écouter Marius"><i data-i="play"></i></button><span class="av av--orb c-green"></span><div class="grow"><b>Marius</b><span class="muted trunc">Chaleureux, rythme de conversation</span></div><span class="wave" data-n="28" data-seed="8"></span><span class="tag c-gray">Français</span><span class="tag c-green">Conversation</span><button class="btn btn--sm" data-add><i data-i="plus"></i><span>Ajouter</span></button></div>
+    <div class="vrow" data-tags="fr narration"><button class="play" aria-label="Écouter Céleste"><i data-i="play"></i></button><span class="av av--orb c-amber"></span><div class="grow"><b>Céleste</b><span class="muted trunc">Grave et lente, pour le documentaire</span></div><span class="wave" data-n="28" data-seed="5"></span><span class="tag c-gray">Français</span><span class="tag c-blue">Narration</span><button class="btn btn--sm" data-add><i data-i="plus"></i><span>Ajouter</span></button></div>
+    <div class="vrow" data-tags="en conversation"><button class="play" aria-label="Écouter Octave"><i data-i="play"></i></button><span class="av av--orb c-blue"></span><div class="grow"><b>Octave</b><span class="muted trunc">Neutre et rapide, assistance en ligne</span></div><span class="wave" data-n="28" data-seed="11"></span><span class="tag c-gray">Anglais</span><span class="tag c-green">Conversation</span><button class="btn btn--sm" data-add><i data-i="plus"></i><span>Ajouter</span></button></div>
+    <div class="vrow" data-tags="en narration"><button class="play" aria-label="Écouter Lou"><i data-i="play"></i></button><span class="av av--orb c-red"></span><div class="grow"><b>Lou</b><span class="muted trunc">Enjouée, pour les vidéos courtes</span></div><span class="wave" data-n="28" data-seed="14"></span><span class="tag c-gray">Anglais</span><span class="tag c-blue">Narration</span><button class="btn btn--sm" data-add><i data-i="plus"></i><span>Ajouter</span></button></div>
+    <div class="vrow" data-tags="fr conversation"><button class="play" aria-label="Écouter Basile"><i data-i="play"></i></button><span class="av av--orb c-gray"></span><div class="grow"><b>Basile</b><span class="muted trunc">Calme, pour le support téléphonique</span></div><span class="wave" data-n="28" data-seed="17"></span><span class="tag c-gray">Français</span><span class="tag c-green">Conversation</span><button class="btn btn--sm" data-add><i data-i="plus"></i><span>Ajouter</span></button></div>
+    <div class="empty" data-none hidden style="height:auto;padding:28px"><canvas class="pxc" data-bp="search" data-bg="surface" aria-hidden="true"></canvas><b>Aucune voix ne correspond</b><p>Retirez un filtre ou essayez un autre mot.</p></div>
+  </div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-integrations" data-g="B">
+<header class="spec-h"><h3>Intégrations</h3><p>Une carte par service : ce qu'il apporte, son état, une seule action. La connexion passe par un état d'attente avant de se confirmer.</p><small>Réf. Attio, Linear</small></header>
+<div class="stage" style="--min:760px">
+<div class="integ">
+  <div class="card" data-integ="on"><div class="row"><span class="tile-i"><i data-i="git-branch"></i></span><span class="led c-green sp">CONNECTÉ</span></div><b>Dépôt de code</b><p class="muted">Lie les branches et les demandes de fusion aux tickets, et ferme le ticket à la fusion.</p><button class="btn btn--sm">Gérer</button></div>
+  <div class="card" data-integ="on"><div class="row"><span class="tile-i"><i data-i="message-square"></i></span><span class="led c-green sp">CONNECTÉ</span></div><b>Messagerie d'équipe</b><p class="muted">Crée un ticket depuis un message et publie les mises à jour de projet dans un canal.</p><button class="btn btn--sm">Gérer</button></div>
+  <div class="card" data-integ="off"><div class="row"><span class="tile-i"><i data-i="calendar"></i></span><span class="led sp">INACTIF</span></div><b>Calendrier</b><p class="muted">Affiche les échéances et les cycles dans l'agenda de chaque membre.</p><button class="btn btn--sm btn--primary" data-connect>Connecter</button></div>
+  <div class="card" data-integ="off"><div class="row"><span class="tile-i"><i data-i="mail"></i></span><span class="led sp">INACTIF</span></div><b>Boîte de support</b><p class="muted">Transforme une demande reçue par e-mail en ticket, avec le fil en pièce jointe.</p><button class="btn btn--sm btn--primary" data-connect>Connecter</button></div>
+  <div class="card" data-integ="off"><div class="row"><span class="tile-i"><i data-i="table-2"></i></span><span class="led sp">INACTIF</span></div><b>Tableur</b><p class="muted">Exporte une vue chaque nuit vers une feuille partagée.</p><button class="btn btn--sm btn--primary" data-connect>Connecter</button></div>
+  <div class="card" data-integ="off"><div class="row"><span class="tile-i"><i data-i="zap"></i></span><span class="led sp">INACTIF</span></div><b>Webhooks</b><p class="muted">Envoie chaque changement de ticket vers une adresse de votre choix.</p><button class="btn btn--sm btn--primary" data-connect>Connecter</button></div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-notifs" data-g="B">
+<header class="spec-h"><h3>Préférences de notification</h3><p>Une grille événements par canaux. La case d'en-tête coche toute sa colonne et passe en état partiel quand la colonne est mixte.</p><small>Réf. Linear, Notion</small></header>
+<div class="stage" style="--min:640px">
+<div class="frame" data-matrix style="max-width:760px;margin:0 auto">
+  <table class="tbl tbl--plain matrix"><thead><tr><th>Me prévenir quand</th><th><label class="check"><input type="checkbox" data-col="1" aria-label="Tout par e-mail"><span></span>E-mail</label></th><th><label class="check"><input type="checkbox" data-col="2" aria-label="Tout dans l'application"><span></span>Application</label></th><th><label class="check"><input type="checkbox" data-col="3" aria-label="Tout sur mobile"><span></span>Mobile</label></th></tr></thead><tbody>
+    <tr><td><b>Un ticket m'est assigné</b><p>Y compris par une règle d'automatisation.</p></td><td><label class="check"><input type="checkbox" checked aria-label="E-mail"><span></span></label></td><td><label class="check"><input type="checkbox" checked aria-label="Application"><span></span></label></td><td><label class="check"><input type="checkbox" checked aria-label="Mobile"><span></span></label></td></tr>
+    <tr><td><b>On me mentionne</b><p>Dans un commentaire ou une description.</p></td><td><label class="check"><input type="checkbox" aria-label="E-mail"><span></span></label></td><td><label class="check"><input type="checkbox" checked aria-label="Application"><span></span></label></td><td><label class="check"><input type="checkbox" checked aria-label="Mobile"><span></span></label></td></tr>
+    <tr><td><b>Un ticket que je suis change de statut</b></td><td><label class="check"><input type="checkbox" aria-label="E-mail"><span></span></label></td><td><label class="check"><input type="checkbox" checked aria-label="Application"><span></span></label></td><td><label class="check"><input type="checkbox" aria-label="Mobile"><span></span></label></td></tr>
+    <tr><td><b>Une échéance approche</b><p>La veille à 9 h, heure locale.</p></td><td><label class="check"><input type="checkbox" checked aria-label="E-mail"><span></span></label></td><td><label class="check"><input type="checkbox" checked aria-label="Application"><span></span></label></td><td><label class="check"><input type="checkbox" aria-label="Mobile"><span></span></label></td></tr>
+    <tr><td><b>Une mise à jour de projet est publiée</b></td><td><label class="check"><input type="checkbox" checked aria-label="E-mail"><span></span></label></td><td><label class="check"><input type="checkbox" aria-label="Application"><span></span></label></td><td><label class="check"><input type="checkbox" aria-label="Mobile"><span></span></label></td></tr>
+  </tbody></table>
+  <div class="modal-f"><label class="switch"><input type="checkbox" checked><span></span>Regrouper les e-mails dans un résumé quotidien</label><button class="btn sp">Rétablir</button><button class="btn btn--primary">Enregistrer</button></div>
+</div>
+</div>
+</article>
+
+<article class="spec spec--block" id="b-etats" data-g="B">
+<header class="spec-h"><h3>États de page</h3><p>Introuvable, sans résultat, terminé : une illustration blueprint, une phrase qui dit ce qui se passe et une action pour en sortir.</p><small>Réf. Linear, forgeronsh/stackforge</small></header>
+<div class="stage" style="--min:760px">
+<div class="states">
+  <div class="card empty"><canvas class="pxc" data-bp="lost" data-bg="surface" aria-hidden="true"></canvas><b>Cette page n'existe plus</b><p>Le ticket a pu être supprimé ou déplacé dans une autre équipe.</p><button class="btn btn--sm btn--primary" style="margin-top:6px">Revenir aux tickets</button></div>
+  <div class="card empty"><canvas class="pxc" data-bp="search" data-bg="surface" aria-hidden="true"></canvas><b>Aucun ticket pour « prd-999 »</b><p>Vérifiez l'identifiant ou cherchez un mot du titre.</p><button class="btn btn--sm" style="margin-top:6px">Effacer la recherche</button></div>
+  <div class="card empty"><canvas class="pxc" data-bp="done" data-bg="surface" aria-hidden="true"></canvas><b>Tout est traité</b><p>Aucune notification en attente. Les nouvelles arriveront ici.</p><button class="btn btn--sm btn--ghost" style="margin-top:6px">Voir l'historique</button></div>
+</div>
+</div>
+</article>
+
+</main>
+</div>
+
+<footer class="foot"><span>Trame UI kit, version 7</span><span>Références d'interface étudiées sur Mobbin : Linear, Attio, Notion, ElevenLabs.</span><span>Forge Sans, icônes pixel et moteur blueprint : forgeronsh/ui et forgeronsh/stackforge. Interface : Geist.</span><span>Noms, entreprises, prix et chiffres sont fictifs.</span></footer>
+
+<script src="bp.js"></script>
+<script src="icons.js"></script>
+<script src="shimmer.js"></script>
+<script src="fx.js"></script>
+<script src="kit.js"></script>
+</body>
+</html>

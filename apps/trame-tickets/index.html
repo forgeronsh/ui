@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trame, prototype de suivi de tickets</title>
+<meta name="claude:search" content="Prototype cliquable d'un outil de suivi de tickets construit avec le kit UI Trame v5. On y trouve une liste de tickets groupée par statut, une vue tableau avec glisser-déposer, la fiche d'un ticket avec ses propriétés modifiables, une boîte de réception, les projets, les cycles, une palette de commandes et la création de ticket. Données de démonstration fictives, thème clair et sombre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="s-backlog" viewBox="0 0 12 12" data-icon="circle-dashed"><path d="M4 0h4v1h-4zM2 1h1v1h-1zM9 1h1v1h-1zM1 2h1v1h-1zM10 2h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h1v1h-1zM9 10h1v1h-1zM4 11h4v1h-4z" fill="currentColor"/></symbol>
+  <symbol id="s-todo" viewBox="0 0 12 12" data-icon="circle"><path d="M4 0h4v1h-4zM2 1h2v1h-2zM8 1h2v1h-2zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h2v1h-2zM8 10h2v1h-2zM4 11h4v1h-4z" fill="currentColor"/></symbol>
+  <symbol id="s-prog" viewBox="0 0 12 12" data-icon="contrast"><path d="M4 0h4v1h-4zM2 1h2v1h-2zM6 1h4v1h-4zM1 2h1v1h-1zM6 2h5v1h-5zM1 3h1v1h-1zM6 3h5v1h-5zM0 4h1v1h-1zM6 4h6v1h-6zM0 5h1v1h-1zM6 5h6v1h-6zM0 6h1v1h-1zM6 6h6v1h-6zM0 7h1v1h-1zM6 7h6v1h-6zM1 8h1v1h-1zM6 8h5v1h-5zM1 9h1v1h-1zM6 9h5v1h-5zM2 10h2v1h-2zM6 10h4v1h-4zM4 11h4v1h-4z" fill="currentColor"/></symbol>
+  <symbol id="s-review" viewBox="0 0 12 12" data-icon="circle-dot"><path d="M4 0h4v1h-4zM2 1h2v1h-2zM8 1h2v1h-2zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h2v1h-2zM8 10h2v1h-2zM4 11h4v1h-4z" fill="currentColor"/><path class="o" d="M5 4h2v1h-2zM4 5h4v1h-4zM4 6h4v1h-4zM5 7h2v1h-2z" fill="currentColor"/></symbol>
+  <symbol id="s-done" viewBox="0 0 12 12" data-icon="checkmark-circle-02-fill"><path d="M4 0h4v1h-4zM2 1h8v1h-8zM1 2h10v1h-10zM1 3h10v1h-10zM0 4h8v1h-8zM10 4h2v1h-2zM0 5h7v1h-7zM9 5h3v1h-3zM0 6h2v1h-2zM4 6h2v1h-2zM8 6h4v1h-4zM0 7h3v1h-3zM7 7h5v1h-5zM1 8h3v1h-3zM6 8h5v1h-5zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z" fill="currentColor"/></symbol>
+  <symbol id="s-cancel" viewBox="0 0 12 12" data-icon="cancel-circle-fill"><path d="M3 1h6v1h-6zM2 2h8v1h-8zM1 3h10v1h-10zM1 4h3v1h-3zM5 4h2v1h-2zM8 4h3v1h-3zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h4v1h-4zM7 6h4v1h-4zM1 7h3v1h-3zM5 7h2v1h-2zM8 7h3v1h-3zM1 8h10v1h-10zM2 9h8v1h-8zM3 10h6v1h-6z" fill="currentColor"/></symbol>
+  <symbol id="p-none" viewBox="0 0 12 12" data-icon="more-horizontal"><path d="M1 5h2v1h-2zM5 5h2v1h-2zM9 5h2v1h-2zM1 6h2v1h-2zM5 6h2v1h-2zM9 6h2v1h-2z" fill="currentColor"/></symbol>
+  <symbol id="p-low" viewBox="0 0 12 12" data-icon="signal-low-01"><path d="M1 8h1v1h-1zM1 9h1v1h-1z" fill="currentColor"/><path class="o" d="M10 2h1v1h-1zM10 3h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1z" fill="currentColor"/></symbol>
+  <symbol id="p-med" viewBox="0 0 12 12" data-icon="signal-medium-01"><path d="M7 4h1v1h-1zM7 5h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1z" fill="currentColor"/><path class="o" d="M10 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 8h1v1h-1zM10 9h1v1h-1z" fill="currentColor"/></symbol>
+  <symbol id="p-high" viewBox="0 0 12 12" data-icon="signal-high"><path d="M10 2h1v1h-1zM10 3h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1z" fill="currentColor"/></symbol>
+  <symbol id="p-urgent" viewBox="0 0 12 12" data-icon="alert-square-fill"><path d="M2 1h8v1h-8zM1 2h10v1h-10zM1 3h4v1h-4zM7 3h4v1h-4zM1 4h4v1h-4zM7 4h4v1h-4zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h4v1h-4zM7 6h4v1h-4zM1 7h10v1h-10zM1 8h4v1h-4zM7 8h4v1h-4zM1 9h10v1h-10zM2 10h8v1h-8z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <aside class="side" id="side" aria-label="Navigation"></aside>
+  <section class="main" id="main" aria-live="off"></section>
+</div>
+<div id="layer"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script src="icons.js"></script>
+<script src="bp.js"></script>
+<script src="shimmer.js"></script>
+<script src="fx.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

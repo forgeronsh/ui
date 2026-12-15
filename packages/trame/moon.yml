@@ -1,0 +1,9 @@
+$schema: "https://moonrepo.dev/schemas/project.json"
+
+# The Trame kit as it is delivered: CSS, plain scripts and fonts. Nothing to type-check or build.
+language: javascript
+tags: ["layer-design"]
+
+workspace:
+  inheritedTasks:
+    exclude: ["typecheck"]
