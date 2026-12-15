@@ -45,7 +45,8 @@
   --ring: rgba(238,238,234,0.2);
   --sel: #232323;
   --edge: #484848;
-  --edge-ink: #6f6f69;
+  --edge-ink: #8d8d87;
+  --ink-edge: #6f6f69;
   --hi: rgba(255,255,255,0.07);
   --hi-ink: rgba(255,255,255,0.9);
   --lo: rgba(0,0,0,0.35);
@@ -64,9 +65,9 @@
   --violet-subtle: #1f1936;
   --scrim: rgba(0,0,0,0.7);
   --shadow-key: 0 1px 0 var(--edge), inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo);
-  --shadow-key-ink: 0 1px 0 var(--edge-ink), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
+  --shadow-key-ink: 0 1px 0 var(--ink-edge), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
   --shadow-btn: 0 2px 0 var(--edge), inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo);
-  --shadow-btn-ink: 0 2px 0 var(--edge-ink), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
+  --shadow-btn-ink: 0 2px 0 var(--ink-edge), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
   --shadow-key-flat: inset 0 0 0 1px var(--line-strong), inset 0 2px 0 0 var(--hi), 0 1px 0 var(--edge);
   --shadow-slab: 0 2px 0 var(--edge), inset 0 1px 0 var(--hi);
   --shadow-sink: inset 0 1px 0 rgba(0,0,0,0.5);
@@ -123,7 +124,8 @@
     --ring: rgba(21,21,21,0.13);
     --sel: #e9e9e5;
     --edge: #bdbdb6;
-    --edge-ink: #0b0b0b;
+    --edge-ink: #7b7b74;
+    --ink-edge: #0b0b0b;
     --hi: rgba(255,255,255,0.95);
     --hi-ink: rgba(255,255,255,0.24);
     --lo: rgba(0,0,0,0.06);
@@ -142,9 +144,9 @@
     --violet-subtle: #ece7fb;
     --scrim: rgba(21,21,21,0.5);
     --shadow-key: 0 1px 0 var(--edge), inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo);
-    --shadow-key-ink: 0 1px 0 var(--edge-ink), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
+    --shadow-key-ink: 0 1px 0 var(--ink-edge), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
     --shadow-btn: 0 2px 0 var(--edge), inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo);
-    --shadow-btn-ink: 0 2px 0 var(--edge-ink), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
+    --shadow-btn-ink: 0 2px 0 var(--ink-edge), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
     --shadow-key-flat: inset 0 0 0 1px var(--line-strong), inset 0 2px 0 0 var(--hi), 0 1px 0 var(--edge);
     --shadow-slab: 0 2px 0 var(--edge), inset 0 1px 0 var(--hi);
     --shadow-sink: inset 0 1px 0 rgba(21,21,21,0.07);
@@ -173,7 +175,8 @@
   --ring: rgba(21,21,21,0.13);
   --sel: #e9e9e5;
   --edge: #bdbdb6;
-  --edge-ink: #0b0b0b;
+  --edge-ink: #7b7b74;
+  --ink-edge: #0b0b0b;
   --hi: rgba(255,255,255,0.95);
   --hi-ink: rgba(255,255,255,0.24);
   --lo: rgba(0,0,0,0.06);
@@ -192,9 +195,9 @@
   --violet-subtle: #ece7fb;
   --scrim: rgba(21,21,21,0.5);
   --shadow-key: 0 1px 0 var(--edge), inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo);
-  --shadow-key-ink: 0 1px 0 var(--edge-ink), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
+  --shadow-key-ink: 0 1px 0 var(--ink-edge), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
   --shadow-btn: 0 2px 0 var(--edge), inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo);
-  --shadow-btn-ink: 0 2px 0 var(--edge-ink), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
+  --shadow-btn-ink: 0 2px 0 var(--ink-edge), inset 0 1px 0 var(--hi-ink), inset 0 -1px 0 var(--lo-ink);
   --shadow-key-flat: inset 0 0 0 1px var(--line-strong), inset 0 2px 0 0 var(--hi), 0 1px 0 var(--edge);
   --shadow-slab: 0 2px 0 var(--edge), inset 0 1px 0 var(--hi);
   --shadow-sink: inset 0 1px 0 rgba(21,21,21,0.07);

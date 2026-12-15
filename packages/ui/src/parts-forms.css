@@ -20,7 +20,7 @@
 .fg-checkbox[data-indeterminate] {
   background: var(--ink);
   border-color: var(--ink);
-  box-shadow: 0 1px 0 var(--edge-ink);
+  box-shadow: 0 1px 0 var(--ink-edge);
 }
 .fg-checkbox[data-disabled] {
   cursor: not-allowed;
@@ -100,7 +100,7 @@
 }
 .fg-sw-thumb[data-checked] {
   background: var(--inv);
-  box-shadow: 0 1px 0 var(--edge-ink);
+  box-shadow: 0 1px 0 var(--ink-edge);
   transform: translateX(12px);
 }
 .fg-sw[data-disabled] {

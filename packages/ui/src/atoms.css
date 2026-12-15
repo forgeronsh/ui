@@ -311,7 +311,7 @@
   border-color: var(--ink);
   box-shadow:
     inset 0 0 0 1px var(--ink),
-    0 1px 0 var(--edge-ink);
+    0 1px 0 var(--ink-edge);
   color: var(--ink);
 }
 .fg-env-preview .fg-env-mark,
@@ -799,7 +799,7 @@
 .fg-check-input:checked {
   background: var(--ink);
   border-color: var(--ink);
-  box-shadow: 0 1px 0 var(--edge-ink);
+  box-shadow: 0 1px 0 var(--ink-edge);
 }
 /* The tick is drawn in pixels: four 2px squares. */
 .fg-check-input:checked::after {
@@ -874,7 +874,7 @@
 }
 .fg-switch-input:checked::after {
   background: var(--inv);
-  box-shadow: 0 1px 0 var(--edge-ink);
+  box-shadow: 0 1px 0 var(--ink-edge);
   transform: translateX(12px);
 }
 .fg-switch-input:disabled {
@@ -2321,7 +2321,7 @@ section:has(+ .fg-band) > :last-child > li:last-child {
 .fg-stepsbar > li.fg-done > span {
   border-color: var(--ink);
   color: transparent;
-  box-shadow: 0 1px 0 var(--edge-ink);
+  box-shadow: 0 1px 0 var(--ink-edge);
 }
 /* The pixel tick of Trame: five 2px squares. */
 .fg-stepsbar > li.fg-done > span::after {
