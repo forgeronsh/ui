@@ -1,6 +1,6 @@
 // The notifications of an inbox, one row each: who (an avatar, or a pixel icon for the system),
 // the record and its title, bold while unread, one line of what happened, how long ago with the
-// ember LED of unread. One list stop on Tab; the arrows (and j / k) move the selection.
+// ink LED of unread. One list stop on Tab; the arrows (and j / k) move the selection.
 //
 // A root with parts. Without children, `InboxList` draws a row for each item; with children, they
 // are the rows, composed from the parts (the root still takes `items` for the keyboard):
@@ -68,7 +68,7 @@ function useInbox(part: string): Collection {
   return ctx;
 }
 
-/** Notification rows, newest first: unread in bold with the ember LED, the selected one marked. */
+/** Notification rows, newest first: unread in bold with the ink LED, the selected one marked. */
 export function InboxList({
   items,
   selectedId = null,
@@ -137,7 +137,7 @@ export function InboxList({
 export interface InboxListRowProps extends Part<Omit<ComponentProps<"li">, "id">> {
   /** The id of the item, as the list's `items` give it. */
   id: string;
-  /** Bold, with the ember LED in `InboxListTime`. */
+  /** Bold, with the ink LED in `InboxListTime`. */
   unread?: boolean;
   asChild?: boolean;
 }
@@ -193,7 +193,7 @@ export function InboxListTitle({
   );
 }
 
-/** How long ago, with the ember LED when unread. */
+/** How long ago, with the ink LED when unread. */
 export function InboxListTime({
   unread,
   dateTime,

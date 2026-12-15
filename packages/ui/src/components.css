@@ -36,28 +36,28 @@
 /* Table */
 .fg-table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
-  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-table {
   width: 100%;
   border-collapse: collapse;
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/20px var(--font-sans);
   color: var(--ink);
 }
 .fg-table th {
   height: 32px;
   padding: 0 var(--space-4);
   text-align: start;
-  font: 500 11px/16px var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/16px var(--font-sans);
   color: var(--ink-muted);
-  background: var(--bg-raised);
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 .fg-table td {
-  height: 44px;
+  height: 36px;
   padding: 0 var(--space-4);
   border-bottom: 1px solid var(--line);
 }
@@ -78,8 +78,11 @@
 .fg-table-click {
   cursor: pointer;
 }
+.fg-table-click {
+  transition: background-color var(--motion-fast);
+}
 .fg-table-click:hover {
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  background: var(--fill-1);
 }
 .fg-table-click:focus-visible {
   outline: 2px solid var(--focus);
@@ -96,10 +99,13 @@
   font: 400 14px/20px var(--font-sans);
   color: var(--ink);
 }
+/* A column is a well; its cards are slabs. */
 .fg-board-col {
-  background: var(--bg-raised);
+  background: var(--fill-1);
   border: 1px solid var(--line);
-  padding: var(--space-3);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-sink);
+  padding: var(--space-2);
 }
 .fg-board-title {
   display: flex;
@@ -107,8 +113,6 @@
   justify-content: space-between;
   margin: 0 0 var(--space-3);
   font: 500 12px/16px var(--font-sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--ink-muted);
 }
 .fg-board-count {
@@ -124,8 +128,10 @@
 }
 .fg-board-card {
   padding: var(--space-3);
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  box-shadow: 0 1px 0 var(--edge);
 }
 .fg-board-empty {
   margin: 0;
@@ -156,7 +162,7 @@
   grid-template-columns: 248px minmax(0, 1fr);
   min-height: 100vh;
   color: var(--ink);
-  font: 400 14px/22px var(--font-sans);
+  font: 400 13px/20px var(--font-sans);
 }
 .fg-shell-side {
   position: sticky;
@@ -220,22 +226,31 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  height: 32px;
-  padding: 0 var(--space-3);
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-2);
   color: var(--ink-muted);
   font-weight: 500;
   text-decoration: none;
   transition:
-    background-color 0.12s,
-    border-color 0.12s;
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
 }
 .fg-nav-link:hover {
-  background: var(--bg-raised);
+  background: var(--fill-2);
   color: var(--ink);
 }
+.fg-nav-link:active {
+  transform: translateY(1px);
+}
+/* The current page is a key resting in its row. */
 .fg-nav-link[aria-current="page"] {
-  background: var(--ink);
-  color: var(--bg);
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
+  color: var(--ink);
 }
 .fg-nav-badge {
   min-width: 20px;
@@ -243,6 +258,7 @@
   font: 500 11.5px/18px var(--font-mono);
   text-align: center;
   border: 1px solid currentColor;
+  border-radius: var(--radius-2);
 }
 
 /* A shell inside a frame: it fills its parent, and folds by the parent's width, not the window's. */
@@ -351,15 +367,17 @@
   align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
   border-left-width: 3px;
-  background: var(--bg-raised);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
   color: var(--ink);
 }
 .fg-notice-mark {
   flex: none;
-  font: 500 11px/22px var(--font-mono);
-  letter-spacing: 0.06em;
+  font: 500 10px/22px var(--font-pixel);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -410,6 +428,7 @@
   padding: var(--space-12) var(--space-6);
   text-align: center;
   border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-3);
   background: var(--bg-raised);
 }
 .fg-empty-title {
@@ -442,18 +461,20 @@
   width: 100%;
   max-width: 480px;
   padding: var(--space-6);
-  background: var(--bg-raised);
-  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-3);
   box-shadow: var(--shadow-pop);
   color: var(--ink);
-  font: 400 14px/22px var(--font-sans);
+  font: 400 13px/20px var(--font-sans);
+  animation: fg-pop-in var(--motion-base) var(--motion-ease);
 }
 .fg-dialog:focus {
   outline: none;
 }
 .fg-dialog-title {
   margin: 0;
-  font: 600 20px/28px var(--font-sans);
+  font: 600 17px/24px var(--font-sans);
   letter-spacing: -0.01em;
 }
 .fg-dialog-desc {
@@ -511,12 +532,13 @@
   width: 24px;
   height: 24px;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
 }
 .fg-dialog-x:hover {
-  border-color: var(--line-strong);
+  background: var(--fill-2);
   color: var(--ink);
 }
 .fg-dialog-x:focus-visible {
@@ -526,8 +548,10 @@
 
 /* CopyBlock: the reference CodeBlock (assets/design-system/components) */
 .fg-copy {
-  border: 1px solid var(--line);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--fill-1);
+  box-shadow: var(--shadow-sink);
   overflow: hidden;
 }
 .fg-copy-head {
@@ -544,19 +568,24 @@
 .fg-copy-btn {
   height: 24px;
   padding: 0 var(--space-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-none);
-  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink-muted);
   font: 500 12px/16px var(--font-sans);
   cursor: pointer;
   transition:
-    background-color 0.12s,
-    border-color 0.12s;
+    background-color var(--motion-fast),
+    color var(--motion-fast);
 }
 .fg-copy-btn:hover {
   color: var(--ink);
-  border-color: var(--line-strong);
+  background: var(--fill-1);
+}
+.fg-copy-btn:active {
+  box-shadow: none;
+  transform: translateY(1px);
 }
 .fg-copy-btn:focus-visible {
   outline: 2px solid var(--focus);
@@ -574,7 +603,7 @@
   color: var(--ink);
 }
 .fg-copy-prefix {
-  color: var(--accent);
+  color: var(--ink-dim);
   user-select: none;
 }
 
@@ -586,22 +615,21 @@
   overflow-x: auto;
 }
 .fg-tab {
-  height: 36px;
-  padding: 0 var(--space-3);
+  height: 34px;
+  padding: 0 10px;
   margin-bottom: -1px;
   background: transparent;
   color: var(--ink-muted);
   border: 0;
   border-bottom: 2px solid transparent;
-  font: 500 14px/20px var(--font-sans);
+  font: 500 13px/20px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color 0.12s,
-    border-color 0.12s;
+    color var(--motion-fast),
+    border-color var(--motion-slow) var(--motion-ease);
 }
 .fg-tab:hover {
-  background: var(--bg-raised);
   color: var(--ink);
 }
 .fg-tab[aria-selected="true"] {
@@ -620,9 +648,7 @@
   margin: 0;
   padding: var(--space-2) var(--space-3);
   color: var(--ink-muted);
-  font: 500 12px/16px var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 500 12px/16px var(--font-sans);
 }
 .fg-nav-label {
   display: inline-flex;
@@ -649,6 +675,7 @@
   background: transparent;
   color: var(--ink);
   border: 1px solid transparent;
+  border-radius: var(--radius-2);
   font: 500 14px/20px var(--font-sans);
   text-align: start;
   cursor: pointer;
@@ -693,8 +720,10 @@
   color: var(--ink-muted);
 }
 .fg-sgroup-card {
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-slab);
 }
 .fg-sgroup-danger .fg-sgroup-card,
 .fg-sgroup-danger .fg-srow + .fg-srow {
@@ -820,7 +849,7 @@
   }
 }
 .fg-arch-section {
-  font: 500 11px var(--font-mono);
+  font: 500 10px var(--font-pixel);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   fill: var(--ink-muted);
@@ -878,9 +907,7 @@
   font-family: var(--font-mono);
 }
 .fg-arch-kind {
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 12px;
   fill: var(--ink-muted);
 }
 .fg-arch-sub {
@@ -1001,28 +1028,34 @@ h6.fg-md-heading {
 }
 .fg-md-inline {
   padding: 1px 6px;
-  border: 1px solid var(--line);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   font: 400 0.9em/1.4 var(--font-mono);
+  box-shadow: var(--shadow-slab);
 }
 .fg-md-img {
   display: block;
   max-width: 100%;
   height: auto;
   margin: var(--space-2) 0;
-  border: 1px solid var(--line);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-md-noimage {
   display: inline-block;
   padding: var(--space-1) var(--space-2);
   border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-3);
   color: var(--ink-muted);
   font: 400 13px/20px var(--font-sans);
 }
 .fg-md-table {
   overflow-x: auto;
   border: 1px solid var(--line);
+  border-radius: var(--radius-3);
 }
 .fg-md-table table {
   width: 100%;
@@ -1054,10 +1087,10 @@ h6.fg-md-heading {
   width: 36px;
   height: 36px;
   border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
   color: var(--ink);
-  font: 600 13px/1 var(--font-mono);
-  text-transform: uppercase;
+  font: 600 13px/1 var(--font-sans);
 }
 .fg-toolicon-lg {
   width: 56px;
@@ -1070,10 +1103,12 @@ h6.fg-md-heading {
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 1px solid var(--line);
-  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   list-style: none;
   transition: border-color 0.12s;
+  box-shadow: var(--shadow-slab);
 }
 .fg-toolcard:hover,
 .fg-toolcard:focus-within {
@@ -1126,8 +1161,10 @@ h6.fg-md-heading {
 }
 .fg-details {
   margin: 0;
-  border: 1px solid var(--line);
-  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-details-row {
   padding: var(--space-3) var(--space-4);
@@ -1139,9 +1176,7 @@ h6.fg-md-heading {
 .fg-details dt {
   margin: 0 0 var(--space-1);
   color: var(--ink-muted);
-  font: 500 12px/16px var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 500 12px/16px var(--font-sans);
 }
 .fg-details dd {
   margin: 0;
@@ -1156,7 +1191,7 @@ h6.fg-md-heading {
   height: 18px;
   padding: 0 6px;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-1);
   font: 500 10.5px/14px var(--font-sans);
   letter-spacing: 0.02em;
   color: var(--ink-muted);
@@ -1178,8 +1213,10 @@ h6.fg-md-heading {
 .fg-grid-wrap {
   overflow: auto;
   max-width: 100%;
-  border: 1px solid var(--line);
-  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-grid-wrap:focus-visible {
   outline: 2px solid var(--focus);
@@ -1324,9 +1361,11 @@ button.fg-grid-sort:focus-visible {
   flex-direction: column;
   width: min(420px, 100%);
   max-height: 100%;
-  background: var(--bg-raised);
+  background: var(--surface);
   border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
   color: var(--ink);
+  box-shadow: var(--shadow-slab);
 }
 .fg-drawer:focus-visible {
   outline: 2px solid var(--focus);
@@ -1380,10 +1419,12 @@ button.fg-grid-sort:focus-visible {
   justify-content: center;
   gap: var(--space-3);
   min-height: 240px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   background-image: repeating-linear-gradient(-45deg, var(--line) 0 1px, transparent 1px 9px);
   color: var(--ink-muted);
+  box-shadow: var(--shadow-slab);
 }
 .fg-empty-hatch > * {
   margin: 0;
@@ -1417,4 +1458,17 @@ button.fg-grid-sort:focus-visible {
 .fg-empty-hatch .fg-empty-icon {
   padding: 8px;
   box-sizing: content-box;
+}
+
+/* What floats opens with one short movement (Trame: one easing, only on what the person touches). */
+@keyframes fg-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-dialog {
+    animation: none;
+  }
 }

@@ -3,7 +3,7 @@ import { cx } from "./cx";
 import { renderPart } from "./part";
 
 export interface ChipProps extends Omit<ComponentProps<"span">, "className" | "children"> {
-  /** Lit in ember: the selected or active one of a set. */
+  /** Lit in ink: the selected or active one of a set. */
   active?: boolean;
   className?: string;
   /** Hands the chip's props to the one child element instead of rendering a span. */

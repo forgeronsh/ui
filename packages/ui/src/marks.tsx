@@ -64,7 +64,7 @@ export interface ProgressProps extends Omit<
 }
 
 /**
- * How far a piece of work or a quota has gone: a sharp track filled from the left. Without `label`:
+ * How far a piece of work or a quota has gone: a sunken track filled in ink from the left. Without `label`:
  * shadcn's Progress (`value` from 0 to 100), D-156.
  */
 export function Progress(props: ProgressProps | ProgressRootProps) {

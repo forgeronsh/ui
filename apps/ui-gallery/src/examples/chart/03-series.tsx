@@ -6,7 +6,7 @@ import {
   type ChartConfig,
 } from "@forgeron/ui";
 
-// No colour in the config: the defaults apply, ember first, then the ink tones. StackedBar draws
+// No colour in the config: the defaults apply, ink first, then the ink tones. StackedBar draws
 // its own key (with each series' pattern), so no ChartLegend here.
 const chartConfig = {
   open: { label: "Open" },

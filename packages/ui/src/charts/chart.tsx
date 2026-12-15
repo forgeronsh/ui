@@ -26,7 +26,7 @@ import { cx } from "../cx";
 export interface ChartConfigEntry {
   label?: ReactNode;
   icon?: ComponentType;
-  /** Any CSS colour; default: ember first, then the ink tones, success, warning and danger. */
+  /** Any CSS colour; default: ink first, then the ink tones, success, warning and danger. */
   color?: string;
 }
 

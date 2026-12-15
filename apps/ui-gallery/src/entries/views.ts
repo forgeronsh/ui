@@ -23,7 +23,7 @@ const shared = {
     name: "today",
     type: "string",
     default: "the device's date",
-    description: "YYYY-MM-DD: marked in ember.",
+    description: "YYYY-MM-DD: marked in ink.",
   },
   selected: {
     name: "selected / defaultSelected",
@@ -110,7 +110,7 @@ export const entries: ReadonlyArray<Atom> = [
         name: "getMilestones",
         type: "(record) => { id, label, date, done? }[]",
         default: "record.milestones",
-        description: "Diamonds on the row; filled in ember once reached.",
+        description: "Diamonds on the row; filled in ink once reached.",
       },
       {
         name: "renderLabel / renderBar",

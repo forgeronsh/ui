@@ -2,7 +2,7 @@ import { Waffle } from "@forgeron/ui";
 
 const euros = (v: number) => `€${(v / 1000).toFixed(0)}k`;
 
-// The slice that matters in ember; the others share the greys, each with its own pattern.
+// The slice that matters in ink; the others share the greys, each with its own pattern.
 export default function Highlight() {
   return (
     <div style={{ width: "100%", maxWidth: 480 }}>

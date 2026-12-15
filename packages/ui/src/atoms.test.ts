@@ -165,11 +165,11 @@ describe("Logo", () => {
 });
 
 describe("Icon", () => {
-  it("draws the secondary pixels in ember, in a square box", () => {
+  it("draws the secondary pixels lighter, in a square box", () => {
     const out = html(h(Icon, { icon: CloudIcon, size: 24 }));
     expect(out).toMatch(/^<span class="fg-icon" style="width:24px;height:24px"><svg/);
     expect(out).toContain('viewBox="0 0 12 12"');
-    expect(out).toContain("fill:var(--accent)");
+    expect(out).toContain("fill:currentColor;opacity:0.45");
     expect(out).toContain('aria-hidden="true"');
   });
   it("is named with a title", () => {

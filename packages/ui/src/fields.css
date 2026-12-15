@@ -9,8 +9,8 @@
   box-sizing: border-box;
   min-width: 220px;
   min-height: 32px;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
   color: var(--ink);
   font: 400 14px/20px var(--font-sans);
@@ -66,6 +66,7 @@
   height: 24px;
   padding: 0 2px 0 8px;
   border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
   color: var(--ink);
   font: 400 12.5px/1 var(--font-sans);
 }
@@ -85,6 +86,7 @@
   height: 22px;
   padding: 0;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
@@ -116,9 +118,7 @@
 .fg-combo-status:not(:empty) {
   padding: 8px 12px;
   color: var(--ink-muted);
-  font: 400 12px/16px var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 400 12px/16px var(--font-sans);
 }
 .fg-combo-create {
   color: var(--accent);
@@ -161,7 +161,7 @@
   width: 14px;
   height: 14px;
   border: var(--border-width) solid var(--ink);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-1);
   background: var(--bg);
 }
 .fg-slider-thumb:hover,
@@ -252,7 +252,7 @@
   height: 32px;
   padding: 0;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
   font: 400 13px/1 var(--font-mono);
@@ -298,9 +298,7 @@
   display: flex;
   justify-content: space-between;
   color: var(--ink-muted);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 400 12px/1 var(--font-sans);
 }
 
 /* TimePicker */
@@ -309,9 +307,10 @@
   align-items: center;
   gap: 2px;
   box-sizing: border-box;
-  height: 32px;
+  height: 30px;
   padding: 0 0 0 var(--space-3);
-  border: var(--border-width) solid var(--ink-dim);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
   color: var(--ink);
   font: 400 14px/20px var(--font-mono);
@@ -341,6 +340,7 @@
   height: 22px;
   padding: 0 6px;
   border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink);
   font: 400 11px/1 var(--font-mono);
@@ -399,11 +399,10 @@
   height: 24px;
   padding: 0 8px;
   border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 400 12px/1 var(--font-sans);
   cursor: pointer;
 }
 .fg-range-preset:hover {
@@ -443,9 +442,10 @@
   display: inline-flex;
   align-items: stretch;
   box-sizing: border-box;
-  height: 32px;
+  height: 30px;
   min-width: 140px;
-  border: var(--border-width) solid var(--ink-dim);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
   color: var(--ink);
 }
@@ -543,7 +543,7 @@
   height: 24px;
   padding: 0;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   cursor: pointer;
 }
 .fg-color-cell:hover {
@@ -570,10 +570,12 @@
   width: 12px;
   height: 12px;
   border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-1);
 }
 .fg-color-inline {
   display: inline-block;
   border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-3);
 }
 
 /* OtpInput */
@@ -586,14 +588,14 @@
   width: 40px;
   height: 48px;
   padding: 0;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   color: var(--ink);
-  font: 500 20px/1 var(--font-mono);
+  font: 500 20px/1 var(--font-sans);
   text-align: center;
-  text-transform: uppercase;
   caret-color: var(--accent);
+  box-shadow: var(--shadow-slab);
 }
 .fg-otp-cell:hover {
   border-color: var(--ink-muted);
@@ -644,6 +646,7 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border: var(--border-width) dashed var(--line-strong);
+  border-radius: var(--radius-3);
   background: var(--bg);
   color: var(--ink-muted);
   font: 400 13px/18px var(--font-sans);
@@ -665,6 +668,7 @@
   padding: 0;
   list-style: none;
   border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-3);
 }
 .fg-file-row {
   display: flex;
@@ -706,9 +710,7 @@
 }
 .fg-popover-title {
   margin: 0;
-  font: 500 12px/16px var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/16px var(--font-sans);
 }
 .fg-popover:has(.fg-popover-arrow) {
   position: relative;
@@ -752,6 +754,7 @@
   margin: -4px -6px -4px 0;
   padding: 0;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
@@ -768,6 +771,7 @@
 /* Collapsible and Accordion */
 .fg-fold {
   border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-3);
   color: var(--ink);
 }
 .fg-fold-plain {
@@ -775,6 +779,7 @@
 }
 .fg-accordion {
   border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-3);
 }
 .fg-accordion > .fg-fold {
   border-width: 0;
@@ -852,6 +857,7 @@
   min-height: 0;
   overflow: hidden;
   border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-3);
 }
 .fg-split-row {
   flex-direction: row;
@@ -920,8 +926,10 @@
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: var(--border-width) solid var(--line-strong);
-  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-toolbar-v {
   flex-direction: column;
@@ -940,13 +948,11 @@
   height: 26px;
   padding: 0 8px;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
+  font: 400 12px/1 var(--font-sans);
   text-decoration: none;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .fg-tool-icon {
@@ -1002,8 +1008,8 @@
 }
 .fg-banner-mark {
   flex: none;
-  font: 500 11px/18px var(--font-mono);
-  letter-spacing: 0.06em;
+  font: 500 10px/18px var(--font-pixel);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -1029,6 +1035,7 @@
   height: 24px;
   padding: 0;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;

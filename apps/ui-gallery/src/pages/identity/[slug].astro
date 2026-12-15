@@ -12,7 +12,8 @@ export function getStaticPaths() {
 }
 
 const { page, prev, next } = Astro.props;
-const groups = { brand: colors.slice(0, 11), states: colors.slice(11) };
+const firstState = colors.findIndex((c) => c.name === "success");
+const groups = { brand: colors.slice(0, firstState), states: colors.slice(firstState) };
 const pixelSize = (px: string) => Number.parseInt(px, 10);
 const logos = [
   ["Logo, dark", "/brand/forgeron-logo-dark.svg"],
@@ -75,9 +76,9 @@ const logos = [
     page.slug === "colors" && (
       <>
         {(["brand", "states"] as const).map((key, gi) => (
-          <section class="id-block" aria-label={key === "brand" ? "Surfaces, ink and accent" : "States"}>
+          <section class="id-block" aria-label={key === "brand" ? "Surfaces, ink and relief" : "States and hues"}>
             <div class="spacer-sm t-mono dim">
-              <span>/{String(gi + 1).padStart(2, "0")} → {key === "brand" ? "Surfaces, ink, accent" : "States"}</span>
+              <span>/{String(gi + 1).padStart(2, "0")} → {key === "brand" ? "Surfaces, ink, relief" : "States, hues"}</span>
             </div>
             <ul class="id-colors">
               {groups[key].map((c) => (
@@ -148,7 +149,7 @@ const logos = [
                   <span class="t-mono dim id-scale-value">{value}</span>
                   <span class="id-scale-vis" aria-hidden="true">
                     {scale.title === "Spacing" && <span class="id-bar" style={`width:${value}`} />}
-                    {scale.title === "Shadow" && <span class="id-shadow" style={`box-shadow:${value}`} />}
+                    {scale.title === "Relief" && <span class="id-shadow" style={`box-shadow:${value}`} />}
                     {scale.title === "Motion" && <span class="id-motion" style={`--d:${value}`} />}
                   </span>
                   <span class="t-small">{t.usage.replace(/`/g, "")}</span>

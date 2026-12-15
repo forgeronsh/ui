@@ -21,7 +21,7 @@ import { cx } from "../cx";
 import { renderPart } from "../part";
 
 export interface PropertyRow {
-  /** Written on the left, in small mono capitals: "Status", "Assignee". */
+  /** Written on the left, in small text: "Status", "Assignee". */
   label: string;
   /** The value: a picker in its `chip` variant, a `PropertyText`, a link. */
   control: ReactNode;
@@ -152,7 +152,7 @@ export function PropertyPanelRow({
   });
 }
 
-/** The name of a property, in small mono capitals. `srOnly`: for assistive technology only. */
+/** The name of a property, in small text. `srOnly`: for assistive technology only. */
 export function PropertyPanelLabel({
   asChild,
   srOnly,

@@ -24,7 +24,7 @@
   height: 26px;
   padding: 0 8px;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: var(--bg);
   color: var(--ink-muted);
   font: 400 11px/1 var(--font-mono);
@@ -73,7 +73,9 @@
   gap: var(--space-2);
   padding: var(--space-3);
   border: 1px solid var(--line-strong);
-  background: var(--bg);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-adm-secret-head {
   display: flex;
@@ -107,10 +109,12 @@
   flex: 1;
   min-width: 140px;
   padding: 6px var(--space-2);
-  border: 1px solid var(--line);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   overflow-wrap: anywhere;
   font: 400 12px/18px var(--font-mono);
+  box-shadow: var(--shadow-slab);
 }
 .fg-adm-secret-masked {
   color: var(--ink-dim);
@@ -147,6 +151,7 @@
   gap: var(--space-2);
   padding: var(--space-2);
   border: 1px solid var(--danger);
+  border-radius: var(--radius-3);
   background: var(--danger-subtle);
 }
 .fg-adm-secret-confirm > span {
@@ -168,6 +173,7 @@
   margin: 0;
   padding: 5px 52px 5px 12px;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-3);
   font: 400 13px/20px var(--font-mono);
   letter-spacing: 0;
   white-space: pre;
@@ -184,9 +190,9 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 32px;
+  height: 30px;
   border-color: var(--ink-dim);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   color: transparent;
   caret-color: var(--ink);
@@ -238,7 +244,7 @@
   height: 22px;
   padding: 0 5px;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: var(--bg);
   color: var(--ink-dim);
   font: 500 10px/1 var(--font-mono);
@@ -274,9 +280,7 @@
   gap: 6px;
   padding: 6px 6px 2px;
   color: var(--ink-dim);
-  font: 500 10.5px/14px var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/14px var(--font-sans);
 }
 .fg-expr-option {
   display: flex;
@@ -285,6 +289,7 @@
   height: 28px;
   padding: 0 8px;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-2);
   color: var(--ink-muted);
   font: 400 12px/1 var(--font-mono);
   cursor: pointer;
@@ -334,8 +339,10 @@
 .fg-cond-nested {
   flex: 1;
   padding: 8px;
-  border: var(--border-width) solid var(--line-strong);
-  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-cond-row {
   display: grid;
@@ -346,24 +353,20 @@
 .fg-cond-join {
   display: flex;
   align-items: center;
-  height: 32px;
+  height: 30px;
 }
 .fg-cond-word {
   color: var(--ink-dim);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 400 12px/1 var(--font-sans);
 }
 .fg-cond-switch {
   height: 24px;
   padding: 0 8px;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: var(--bg);
   color: var(--ink);
-  font: 500 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font-sans);
   cursor: pointer;
 }
 .fg-cond-switch:hover {
@@ -411,14 +414,14 @@
 .fg-json-label {
   margin-bottom: 4px;
   color: var(--ink-dim);
-  font: 500 10.5px/14px var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/14px var(--font-sans);
 }
 .fg-json-box {
   position: relative;
-  border: var(--border-width) solid var(--line);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-json-pre {
   margin: 0;
@@ -460,6 +463,7 @@
 .fg-json-empty {
   padding: 10px 12px;
   border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-3);
   color: var(--ink-dim);
   font: 400 12px/16px var(--font-sans);
 }
@@ -484,9 +488,11 @@
   align-items: center;
   gap: var(--space-2);
   padding: 0 var(--space-2);
-  border: var(--border-width) solid var(--line-strong);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   color: var(--ink-muted);
+  box-shadow: var(--shadow-slab);
 }
 .fg-conv-emoji-search:focus-within {
   border-color: var(--ink-muted);
@@ -496,7 +502,7 @@
   min-width: 0;
   height: 28px;
   border: 0;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink);
   font: 400 13px/18px var(--font-sans);
@@ -515,7 +521,7 @@
   height: 28px;
   border: 0;
   border-bottom: 2px solid transparent;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   font-size: 15px;
   line-height: 1;
@@ -537,7 +543,7 @@
   place-items: center;
   height: 32px;
   border: 0;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   font-size: 18px;
   line-height: 1;
@@ -562,8 +568,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border: var(--border-width) solid var(--line-strong);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-conv-composer:focus-within {
   border-color: var(--ink-muted);
@@ -607,7 +615,7 @@
   min-height: 56px;
   padding: var(--space-3);
   border: 0;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-3);
   background: transparent;
   color: var(--ink);
   font: 400 13px/20px var(--font-sans);
@@ -667,6 +675,7 @@
   min-height: 180px;
   padding: var(--space-6) var(--space-4);
   border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-3);
   background: var(--bg);
   color: var(--ink-muted);
   font: 400 13px/18px var(--font-sans);
@@ -714,6 +723,7 @@
   display: grid;
   place-items: center;
   border: 1px dashed var(--accent);
+  border-radius: var(--radius-3);
   background-color: color-mix(in srgb, var(--bg) 82%, transparent);
   background-image: repeating-linear-gradient(
     -45deg,
@@ -728,9 +738,11 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line-strong);
-  background: var(--bg-raised);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   color: var(--ink);
   font: 500 13px/18px var(--font-sans);
+  box-shadow: var(--shadow-slab);
 }
 
 /* ---- from approval.css */
@@ -755,7 +767,9 @@
 .fg-sig-surface {
   position: relative;
   border: 1px solid var(--line-strong);
-  background: var(--bg-sunk);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-sig-canvas {
   display: block;
@@ -774,8 +788,7 @@
   top: 50%;
   left: 50%;
   color: var(--ink-dim);
-  font: 400 12px/16px var(--font-mono);
-  text-transform: uppercase;
+  font: 400 12px/16px var(--font-sans);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -808,10 +821,12 @@
   min-width: 0;
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line-strong);
-  background: var(--bg);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
+  box-shadow: var(--shadow-slab);
 }
 .fg-sig-font:hover {
   background: var(--bg-raised);
@@ -833,8 +848,7 @@
 }
 .fg-sig-fontname {
   color: var(--ink-dim);
-  font: 400 11px/16px var(--font-mono);
-  text-transform: uppercase;
+  font: 400 12px/16px var(--font-sans);
 }
 .fg-sig-problem {
   margin: 0;
@@ -844,8 +858,10 @@
   display: flex;
   justify-content: center;
   padding: var(--space-3);
-  border: 1px solid var(--line);
-  background: var(--bg-sunk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .fg-sig-preview img {
   max-width: 100%;
@@ -868,7 +884,8 @@
   z-index: 20;
   min-width: 220px;
   max-width: 320px;
-  border: var(--border-width) solid var(--line-strong);
+  border: 1px solid transparent;
+  border-radius: var(--radius-3);
   background: var(--bg);
   box-shadow: var(--shadow-pop);
 }

@@ -1,6 +1,6 @@
 import { createHighlighter, type ThemeRegistration } from "shiki";
 
-// Code in the lab palette: greys, components in ink, strings muted, one touch of ember on keywords.
+// Code in the lab palette: greys, components in ink, strings muted, one touch of ink on keywords.
 // Build time only.
 
 const lab: ThemeRegistration = {

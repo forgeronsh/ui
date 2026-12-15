@@ -1,5 +1,5 @@
 // The calendar of a list view, after the month grid of the Agenda prototype: Monday first, days of
-// other months hatched, weekends a shade raised, today's number on ember, at most a few records a
+// other months hatched, weekends a shade raised, today's number on ink, at most a few records a
 // day and "+n more". A week mode lists every record of seven days. Records move to another day
 // by drag and drop, or by Alt and the arrows.
 //
@@ -76,7 +76,7 @@ interface CalendarViewBase<T> extends RecordAccessors<T>, RecordFieldProps<T> {
   onModeChange?: (mode: CalendarMode) => void;
   /** The modes offered by the toolbar; both by default. */
   modes?: ReadonlyArray<CalendarMode>;
-  /** `YYYY-MM-DD`: marked in ember. Defaults to the device's date. */
+  /** `YYYY-MM-DD`: marked in ink. Defaults to the device's date. */
   today?: string;
   /** The current record. */
   selected?: string | null;

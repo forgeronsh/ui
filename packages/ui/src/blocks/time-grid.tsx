@@ -1,5 +1,5 @@
 // The time grid of an agenda, after the Agenda prototype: day, work week or week as columns of
-// hours, events laid out side by side where they overlap, an all-day row, one ember line for now,
+// hours, events laid out side by side where they overlap, an all-day row, one ink line for now,
 // hours of work left plain and the rest hatched. Drag on empty space to create, drag an event to
 // move it or its foot to resize it (15 minutes at a time); the keyboard does the same.
 // Records are read through accessors, so it holds meetings, shifts or bookings alike.
@@ -80,7 +80,7 @@ interface TimeGridBase<T> extends RecordAccessors<T> {
   onDateChange?: (date: string) => void;
   /** Columns per resource in place of per day: with a day view, the columns of one day. */
   resources?: ReadonlyArray<TimeGridResource>;
-  /** The local moment, `YYYY-MM-DDTHH:mm`, for the ember line. Defaults to the device's clock. */
+  /** The local moment, `YYYY-MM-DDTHH:mm`, for the ink line. Defaults to the device's clock. */
   now?: string;
   /** The hours drawn, `[from, to]`, from 0 to 24. Default `[0, 24]`. */
   hours?: readonly [number, number];

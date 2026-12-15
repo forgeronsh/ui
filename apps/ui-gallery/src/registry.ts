@@ -50,7 +50,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
         name: "variant",
         type: `"primary" | "secondary" | "ink" | "ghost" | "danger"`,
         default: `"secondary"`,
-        description: "Primary is filled in ember, black text; danger is destructive.",
+        description: "Primary is filled in ink, black text; danger is destructive.",
       },
       {
         name: "size",
@@ -78,7 +78,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
         default: '"ghost"',
         description: "Framed on hover, or always.",
       },
-      { name: "size", type: '"sm" | "md"', default: '"md"', description: "24 or 32 px." },
+      { name: "size", type: '"sm" | "md"', default: '"md"', description: "24 or 28 px." },
       { name: "href", type: "string", description: "Renders an anchor." },
       className,
     ],
@@ -87,7 +87,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "link",
     name: "Link",
-    summary: "A standalone text link in mono capitals, ember on hover.",
+    summary: "A standalone text link, underlined in a quiet line that darkens on hover.",
     imports: ["Link"],
     props: [
       { name: "href", type: "string", description: "Where it goes." },
@@ -102,7 +102,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "badge",
     name: "Badge",
-    summary: "A short mono label in capitals: a status, a role, a version.",
+    summary: "A short label on a small key: a status, a role, a version.",
     imports: ["Badge", "EnvTag"],
     props: [
       {
@@ -141,7 +141,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "chip",
     name: "Chip",
-    summary: "A small framed word, one of a set; the active one lights in ember.",
+    summary: "A small framed word, one of a set; the active one lights in ink.",
     imports: ["Chip"],
     props: [
       { name: "active", type: "boolean", description: "The selected one of the set." },
@@ -189,7 +189,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
     slug: "avatar",
     name: "Avatar",
     summary:
-      "A person's picture, else their initials, in a sharp square. Composed from parts, with a props shorthand.",
+      "A person's picture, else their pixel initials, on a small key. Composed from parts, with a props shorthand.",
     imports: ["Avatar", "AvatarImage", "AvatarFallback"],
     props: [
       {
@@ -254,7 +254,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "icon",
     name: "Icon",
-    summary: "A pixel icon of @forgeron/icons, its secondary pixels in ember.",
+    summary: "A pixel icon of @forgeron/icons, its secondary pixels in ink.",
     imports: ["Icon"],
     props: [
       { name: "icon", type: "IconDefinition", description: "e.g. CloudIcon." },
@@ -277,7 +277,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "input",
     name: "Input",
-    summary: "One line of text, or several with Textarea. 32 px, sharp corners.",
+    summary: "One line of text, or several with Textarea. 30 px, a sunken field.",
     imports: ["Input", "Textarea"],
     props: [
       { name: "mono", type: "boolean", description: "For what gets copied: domains, ids." },
@@ -351,7 +351,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
         name: "size",
         type: '"sm" | "md"',
         default: '"md"',
-        description: "The field at 32px, or 26px in a dense row or a popover.",
+        description: "The field at 30px, or 26px in a dense row or a popover.",
       },
       {
         name: "placeholder",
@@ -422,7 +422,7 @@ const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "checkbox",
     name: "Checkbox",
-    summary: "A square box that fills with ember when checked.",
+    summary: "A square box that fills with ink when checked.",
     imports: ["Checkbox"],
     props: [
       {
@@ -993,8 +993,7 @@ const pickers: ReadonlyArray<Atom> = [
   {
     slug: "priority-picker",
     name: "Priority picker",
-    summary:
-      "No priority to Urgent: bars, and an ember square for urgent. A preset of OptionPicker.",
+    summary: "No priority to Urgent: bars, and an ink square for urgent. A preset of OptionPicker.",
     imports: ["PriorityPicker"],
     props: pickerProps([
       { name: "value", type: "0 | 1 | 2 | 3 | 4", description: "None, urgent, high, medium, low." },

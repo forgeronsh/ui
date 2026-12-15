@@ -62,7 +62,7 @@ export const entries: ReadonlyArray<Atom> = [
   {
     slug: "inbox-list",
     name: "Inbox list",
-    summary: "Notification rows: unread in bold with the ember LED, arrows to move.",
+    summary: "Notification rows: unread in bold with the ink LED, arrows to move.",
     imports: [
       "InboxList",
       "InboxListRow",

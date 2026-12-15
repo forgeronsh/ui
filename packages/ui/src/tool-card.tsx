@@ -9,7 +9,7 @@ export interface ToolIconProps extends Omit<ComponentProps<"span">, "className" 
   className?: string;
 }
 
-/** A square monogram. Black and white, sharp corners: a tool has no logo of its own here. */
+/** A square monogram. Black and white, small radii: a tool has no logo of its own here. */
 export function ToolIcon({ name, size = "md", className, ...rest }: ToolIconProps) {
   const letters = name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2) || "?";
   return (

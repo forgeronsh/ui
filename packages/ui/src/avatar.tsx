@@ -35,7 +35,7 @@ export type AvatarRootProps = Part<ComponentProps<typeof Base.Root>> & {
 };
 
 /**
- * With `name`: the person's picture, else their initials, in a sharp square; decorative, the name is
+ * With `name`: the person's picture, else their initials, on a small key with pixel initials; decorative, the name is
  * always written next to it. Without: the root of shadcn's parts (`AvatarImage`, `AvatarFallback`).
  */
 export function Avatar(props: AvatarProps | AvatarRootProps) {
@@ -46,6 +46,11 @@ export function Avatar(props: AvatarProps | AvatarRootProps) {
   );
 }
 
+/** Initials are set in Forge Sans, whose pixels stay whole at multiples of 10px. */
+function pixelSize(size: number): number {
+  return Math.max(10, Math.floor(size / 20) * 10);
+}
+
 function AvatarInitials({ name, size = 24, className, src, style, ...rest }: AvatarProps) {
   return (
     <span
@@ -53,7 +58,7 @@ function AvatarInitials({ name, size = 24, className, src, style, ...rest }: Ava
       data-slot="avatar"
       {...rest}
       className={cx("fg-avatar", className)}
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.42), ...style }}
+      style={{ width: size, height: size, fontSize: pixelSize(size), ...style }}
     >
       {src ? <img src={src} alt="" width={size} height={size} /> : initials(name)}
     </span>

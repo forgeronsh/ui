@@ -26,7 +26,7 @@ export interface PlanCardProps extends Omit<PartProps<"article">, "title"> {
   /** In the pixel face. */
   name?: string;
   icon?: IconDefinition;
-  /** A word on the right of the name: in ember, or dashed when it is `Soon`. */
+  /** A word on the right of the name: in ink, or dashed when it is `Soon`. */
   tag?: string;
   /** Who runs it, where: one sentence. */
   where?: ReactNode;
@@ -38,7 +38,7 @@ export interface PlanCardProps extends Omit<PartProps<"article">, "title"> {
   groups?: ReadonlyArray<{ title: string; items: ReadonlyArray<string> }>;
   /** The button at the foot. */
   action?: { href: string; label: string; primary?: boolean; marker?: boolean };
-  /** The recommended plan: raised, its icon and price in ember. */
+  /** The recommended plan: raised, its icon and price in ink. */
   featured?: boolean;
   /** The drawing on top, over a dotted field (a canvas fills it). With no `name`, the parts. */
   children?: ReactNode;
@@ -115,7 +115,7 @@ export function PlanCardHead(props: PartProps<"div">) {
   return part("div", "plan-card-head", "fg-plan-head", props);
 }
 
-/** A word at the end of the head: in ember, or dashed with `soon`. */
+/** A word at the end of the head: in ink, or dashed with `soon`. */
 export function PlanCardTag({ soon, className, ...rest }: PartProps<"span"> & { soon?: boolean }) {
   return part("span", "plan-card-tag", cx("fg-plan-tag text-bit", soon && "fg-plan-tag-soon"), {
     ...rest,

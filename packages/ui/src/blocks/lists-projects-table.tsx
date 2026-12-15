@@ -930,7 +930,7 @@ const BLOCKS = 20;
 const share = (n: number, total: number) => (total > 0 ? Math.round((n / total) * 100) : 0);
 
 /**
- * The prototype's bar: twenty blocks, done in ember, started in amber, the rest in line grey.
+ * The prototype's bar: twenty blocks, done in ink, started in amber, the rest in line grey.
  * Hover, or focus and Enter, opens the detail: done, started and left, with their shares.
  */
 function ProgressBlocks({ project }: { project: ProjectItem }) {

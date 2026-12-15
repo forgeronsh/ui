@@ -93,7 +93,9 @@
   gap: 12px;
   padding: 6px 6px 6px 16px;
   border: 1px solid var(--line-strong);
-  background: var(--bg-sunk);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 @media (max-width: 900px) {
   .fg-hero {
@@ -420,6 +422,7 @@
   background: transparent;
   color: var(--ink-muted);
   border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-2);
 }
 .fg-plan-where {
   color: var(--ink-muted);
@@ -505,6 +508,7 @@
 .fg-cmp-cell .fg-cmp-soon {
   color: var(--ink-muted);
   border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-2);
   padding: 0 6px;
 }
 @media (max-width: 900px) {
@@ -545,7 +549,7 @@
 .fg-faq-n {
   color: var(--accent);
 }
-/* The toggle mark: a pixel plus that becomes a pixel minus in ember. The two icons swap in place,
+/* The toggle mark: a pixel plus that becomes a pixel minus in ink. The two icons swap in place,
    whole, with no rotation (pixels switch on or off). */
 .fg-faq-mark {
   display: grid;

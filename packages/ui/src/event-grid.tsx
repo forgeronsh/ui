@@ -1,6 +1,6 @@
 // Events on a grid of hours: one or several days as columns, or the columns of resources (people,
 // rooms, chairs) of a day. Events are laid out side by side where they overlap, an all-day row sits
-// above, one ember line marks now, hours of work stay plain and the rest is hatched. Drag on empty
+// above, one ink line marks now, hours of work stay plain and the rest is hatched. Drag on empty
 // space to create, drag an event to move it or its foot to resize it (a step at a time); the
 // keyboard does the same. Presentational: the days, the events and the date in focus are the
 // caller's. shadcn's composition: a root and parts, each with `className` and `...rest`, and
@@ -117,7 +117,7 @@ interface EventGridBase {
   renderEvent?: (event: EventGridEvent, info: EventGridEventInfo) => ReactNode;
   /** The inside of an all-day chip: its label by default. */
   renderAllDay?: (event: EventGridEvent) => ReactNode;
-  /** The local moment, `YYYY-MM-DDTHH:mm`, for the ember line. Defaults to the device's clock. */
+  /** The local moment, `YYYY-MM-DDTHH:mm`, for the ink line. Defaults to the device's clock. */
   now?: string;
   /** The hours drawn, `[from, to]`, from 0 to 24. Default `[0, 24]`. */
   hours?: readonly [number, number];
@@ -1068,7 +1068,7 @@ export function EventGridGhost({ column }: { column: EventGridColumnData }) {
   );
 }
 
-/** The ember line, in today's columns only. */
+/** The ink line, in today's columns only. */
 export function EventGridNow({ column }: { column: EventGridColumnData }) {
   const g = useEventGrid("EventGridNow");
   if (!(column.date === g.today && g.nowMinutes >= g.from && g.nowMinutes <= g.to)) return null;

@@ -47,4 +47,4 @@ Motion stops under `prefers-reduced-motion`.
 ## Notes
 
 - The files are kept as delivered, so that the next version of the kit replaces them whole: they are left out of the formatter, the linter and the spell check (the interface text is in French). The one change: an unclosed `<span class="cap">` in the Avatars specimen of the gallery, closed so the page parses.
-- Trame is not the language of `@forgeron/ui` yet: that one keeps the ember accent and square corners of `docs/design-system.md`.
+- Trame is the reference language of `@forgeron/ui`: its tokens (`assets/design-system/tokens.json`, described in `docs/design-system.md`) take Trame's values, and its components follow Trame's shapes and relief.

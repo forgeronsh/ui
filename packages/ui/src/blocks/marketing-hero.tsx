@@ -35,7 +35,7 @@ export interface HeroProps extends Omit<PartProps<"div">, "title" | "children"> 
    * unframed `CommandLine`), or your own element.
    */
   command?: ReactNode;
-  /** The primary action, in ember with its marker. */
+  /** The primary action, in ink with its marker. */
   action?: { href: string; label: string };
   /** The parts, when there is no `title`. */
   children?: ReactNode;

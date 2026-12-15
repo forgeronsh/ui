@@ -10,7 +10,7 @@
 .fg-sl-item {
   height: 32px;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: var(--bg);
   color: var(--ink);
   font: 400 12px/1 var(--font-mono);

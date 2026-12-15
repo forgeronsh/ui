@@ -13,7 +13,7 @@ export interface SparklineProps extends Omit<
   /** Width and height in px; whole chart pixels are two px. */
   width?: number;
   height?: number;
-  /** `accent` (default): the ember line of a figure that matters; `ink`: a quiet one. */
+  /** `accent` (default): the ink line of a figure that matters; `ink`: a quiet one. */
   tone?: "accent" | "ink";
   /** Names the trend ("Signups, last 12 weeks"); without it the line is decorative. */
   label?: string;

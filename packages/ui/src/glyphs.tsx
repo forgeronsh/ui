@@ -130,7 +130,7 @@ export interface GlyphProps extends Omit<SVGAttributes<SVGSVGElement>, "classNam
   className?: string;
 }
 
-/** The status of an issue, in its colour: in progress amber, in review green, done in ember. */
+/** The status of an issue, in its colour: in progress amber, in review green, done in ink. */
 export function StatusGlyph({ status, ...rest }: GlyphProps & { status: StatusKind }) {
   return (
     <Glyph
@@ -142,7 +142,7 @@ export function StatusGlyph({ status, ...rest }: GlyphProps & { status: StatusKi
   );
 }
 
-/** Priority bars; urgent is a filled square with an exclamation mark, in ember. */
+/** Priority bars; urgent is a filled square with an exclamation mark, in ink. */
 export function PriorityGlyph({ level, ...rest }: GlyphProps & { level: PriorityLevel }) {
   return (
     <Glyph

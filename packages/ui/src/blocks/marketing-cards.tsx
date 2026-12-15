@@ -42,7 +42,7 @@ export interface ArtCardProps extends Omit<PartProps<"article">, "title" | "as">
   art?: ReactNode;
   /** An icon above the title. */
   icon?: IconDefinition;
-  /** A word in ember above the title. */
+  /** A word in ink above the title. */
   eyebrow?: ReactNode;
   /** The title; without it and `text`, the children are the parts of the card. */
   title?: ReactNode;
@@ -90,7 +90,7 @@ export function ArtCardCopy(props: PartProps<"div">) {
   return part("div", "art-card-copy", "fg-artcard-copy", props);
 }
 
-/** A word in ember above the title. */
+/** A word in ink above the title. */
 export function ArtCardEyebrow(props: PartProps<"span">) {
   return part("span", "art-card-eyebrow", "text-eyebrow fg-artcard-eyebrow", props);
 }

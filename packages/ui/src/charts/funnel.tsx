@@ -19,7 +19,7 @@ export interface FunnelProps extends Omit<HTMLAttributes<HTMLElement>, "title" |
   items: ReadonlyArray<FunnelItem>;
   /** Writes a count. */
   format?: (value: number) => string;
-  /** The label of the stage drawn in ember: the one that matters. */
+  /** The label of the stage drawn in ink: the one that matters. */
   highlight?: string;
   /** What a stage counts, in the text alternative: `deals`. */
   unit?: string;

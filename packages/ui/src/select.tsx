@@ -18,7 +18,7 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 }
 
 /**
- * With `options`: a native select (keyboard and mobile behaviour for free), 32px, sharp corners.
+ * With `options`: a native select (keyboard and mobile behaviour for free), 30px, small radii.
  * Without: the root of shadcn's parts (`SelectTrigger`, `SelectValue`, `SelectContent`,
  * `SelectItem`…), D-156.
  */

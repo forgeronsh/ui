@@ -101,6 +101,10 @@ const FROM_SHADCN: Readonly<Record<string, string>> = {
   bg: "var(--background)",
   "bg-raised": "var(--muted)",
   "bg-sunk": "var(--sunk, var(--background))",
+  surface: "var(--card)",
+  "fill-1": "var(--muted)",
+  "fill-2": "var(--secondary)",
+  inv: "var(--primary-foreground)",
   line: "var(--border)",
   "line-strong": "var(--line-strong, var(--input))",
   ink: "var(--foreground)",
@@ -122,7 +126,9 @@ const FROM_SHADCN: Readonly<Record<string, string>> = {
   "shadow-pop": "var(--shadow-pop, 0 8px 24px rgb(0 0 0 / 0.25))",
   "font-sans": "var(--font-sans, ui-sans-serif, system-ui, sans-serif)",
   "font-mono": 'var(--font-mono, ui-monospace, "SFMono-Regular", monospace)',
-  "radius-none": "max(0px, calc(var(--radius, 0px) - 2px))",
+  "radius-1": "max(0px, calc(var(--radius, 5px) - 2px))",
+  "radius-2": "var(--radius, 5px)",
+  "radius-3": "calc(var(--radius, 5px) + 3px)",
 };
 
 /** The shadcn theme, Forgeron's values: what `forgeron-theme` writes into the host's CSS. */
@@ -135,13 +141,13 @@ export function shadcnTheme(tokens: ReadonlyMap<string, string>): Record<string,
   return {
     background: t("bg"),
     foreground: t("ink"),
-    card: t("bg-raised"),
+    card: t("surface"),
     "card-foreground": t("ink"),
-    popover: t("bg-raised"),
+    popover: t("surface"),
     "popover-foreground": t("ink"),
     primary: t("accent"),
     "primary-foreground": t("accent-ink"),
-    secondary: t("bg-raised"),
+    secondary: t("fill-2"),
     "secondary-foreground": t("ink"),
     muted: t("bg-raised"),
     "muted-foreground": t("ink-muted"),
@@ -640,7 +646,7 @@ export function buildRegistry(input: BuildInput): Registry {
       ]),
       "atom",
     ),
-    docs: `Forgeron components follow your shadcn theme. For the Forgeron look (ember on near-black, sharp corners): npx shadcn add ${input.base}${THEME_ITEM}.json`,
+    docs: `Forgeron components follow your shadcn theme. For the Forgeron look (Trame: black and white, no accent colour, small radii): npx shadcn add ${input.base}${THEME_ITEM}.json`,
   });
 
   const lightTheme = shadcnTheme(new Map([...dark, ...light]));
@@ -650,9 +656,9 @@ export function buildRegistry(input: BuildInput): Registry {
     type: "registry:theme",
     title: "Forgeron theme",
     description:
-      "The Forgeron palette in the shadcn variables: ember primary, near-black or paper background, square corners.",
+      "The Forgeron palette in the shadcn variables: ink primary, no accent colour, small radii.",
     cssVars: {
-      light: { ...lightTheme, radius: "0rem" },
+      light: { ...lightTheme, radius: "0.3125rem" },
       dark: shadcnTheme(dark),
     },
   });

@@ -18,7 +18,7 @@ const VARIANT_ALIASES = {
 
 interface ButtonBase {
   /**
-   * `primary`: filled in ember, one per view; `secondary` (default): outlined; `ink`: filled in
+   * `primary`: filled in ink, one per view; `secondary` (default): outlined; `ink`: filled in
    * `ink`, a strong action that is not the primary one; `ghost`: no outline; `danger`: destructive;
    * `link`: text only. shadcn's `default`, `outline` and `destructive` are read as `primary`,
    * `secondary` and `danger`.

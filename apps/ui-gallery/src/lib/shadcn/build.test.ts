@@ -37,7 +37,7 @@ describe("our tokens in the shadcn copy", () => {
     const css = `:root {\n  --bg: #000;\n  --ink: #fff;\n}\n:root[data-theme="light"] {\n  --bg: #eee;\n}`;
     expect(tokensOf(css).get("bg")).toBe("#000");
     expect(tokensOf(css, ':root[data-theme="light"]').get("bg")).toBe("#eee");
-    expect(() => shadcnTheme(tokensOf(css))).toThrow(/--bg-raised|--accent|--line/);
+    expect(() => shadcnTheme(tokensOf(css))).toThrow(/--surface|--bg-raised|--accent|--line/);
   });
 });
 

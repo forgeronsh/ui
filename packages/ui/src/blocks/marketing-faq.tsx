@@ -17,8 +17,8 @@ export interface FaqProps extends Omit<PartProps<"div">, "children"> {
 }
 
 /**
- * Questions as native disclosures: the number in ember, the question, and a pixel plus that
- * becomes a minus in ember when open (the two swap whole, no rotation).
+ * Questions as native disclosures: the number in ink, the question, and a pixel plus that
+ * becomes a minus in ink when open (the two swap whole, no rotation).
  */
 export function Faq({ items, openFirst = true, children, ...rest }: FaqProps) {
   return part("div", "faq", "fg-faq", {

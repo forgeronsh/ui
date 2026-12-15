@@ -23,23 +23,10 @@
 
 :root {
   color-scheme: dark;
-  --bg: #0a0a0a;
-  --bg-raised: #111111;
-  --bg-sunk: #050505;
-  --line: #1c1c1c;
-  --line-strong: #2e2e2e;
-  --ink: #ededed;
-  --ink-muted: #8f8f8f;
-  --ink-dim: #5e5e5e;
-  --accent: #ff4f1f;
-  --accent-ink: #0a0a0a;
-  --ok: #3ddc84;
-  --warn: #ffb020;
-
-  --font-bit: "Silkscreen", "Geist Mono", ui-monospace, monospace;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-forge: "Forgeron Sans", "Geist Mono", ui-monospace, monospace;
+  /* Colours and faces come from @forgeron/ui/tokens.css (Trame); only the lab's own names are set here. */
+  --ok: var(--success);
+  --warn: var(--warning);
+  --font-forge: var(--font-pixel);
 
   --s4: 16px;
   --s6: 24px;

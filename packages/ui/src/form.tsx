@@ -54,7 +54,7 @@ export function Field({ label, hint, error, className, children, ...rest }: Fiel
   );
 }
 
-/** Text input, 32px, sharp corners. `mono` for what gets copy-pasted (domains, identifiers). */
+/** Text input, 30px, a sunken field with small radii. `mono` for what gets copy-pasted (domains, identifiers). */
 export function Input({
   mono,
   className,

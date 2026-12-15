@@ -52,7 +52,7 @@ export interface StarProps extends Omit<
   className?: string;
 }
 
-/** One pixel star, decorative: ember when lit, a dim grey when not. */
+/** One pixel star, decorative: ink when lit, a dim grey when not. */
 export function Star({ fill = 1, size = 24, className, ...rest }: StarProps) {
   return (
     <svg

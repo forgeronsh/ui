@@ -4,11 +4,12 @@
 .fg-iconpick-square {
   display: inline-grid;
   place-items: center;
-  border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
-  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
+  box-shadow: var(--shadow-slab);
 }
 .fg-iconpick-square:hover,
 .fg-iconpick-square[data-popup-open] {
@@ -79,9 +80,7 @@
 .fg-iconpick-title,
 .fg-iconpick-section {
   color: var(--ink-dim);
-  font: 400 11px/16px var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 400 12px/16px var(--font-sans);
 }
 .fg-iconpick-title {
   color: var(--ink);
@@ -91,11 +90,10 @@
   margin-left: auto;
   padding: 0 8px;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 400 12px/1 var(--font-sans);
   cursor: pointer;
 }
 .fg-iconpick-remove:hover {
@@ -115,8 +113,8 @@
   min-width: 0;
   height: 26px;
   padding: 0 8px;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
   color: var(--ink);
   font: 400 13px/18px var(--font-sans);
@@ -139,7 +137,7 @@
   height: 18px;
   padding: 0;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-1);
   background: currentColor;
   cursor: pointer;
 }
@@ -171,6 +169,7 @@
   place-items: center;
   aspect-ratio: 1;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-2);
   color: var(--ink-muted);
   cursor: pointer;
 }
@@ -190,6 +189,7 @@
   height: 26px;
   margin: 2px 8px 0;
   border: var(--border-width) dashed var(--line-strong);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
   font: 400 11px/1 var(--font-mono);

@@ -56,7 +56,7 @@ export const entries: ReadonlyArray<Atom> = [
   {
     slug: "eyebrow",
     name: "Eyebrow",
-    summary: "The mono capitals above a section or a block.",
+    summary: "The pixel capitals above a section or a block.",
     imports: ["Eyebrow"],
     props: [className],
   },
@@ -71,7 +71,7 @@ export const entries: ReadonlyArray<Atom> = [
         type: "CommandLine (children are parts), CommandLinePrompt, CommandLineText, CommandLineCopy value",
         description: "Without parts, CommandLine draws the prompt and its text itself.",
       },
-      { name: "prompt", type: "string", default: '"$"', description: "Shown before, in ember." },
+      { name: "prompt", type: "string", default: '"$"', description: "Shown before, in ink." },
       {
         name: "framed",
         type: "boolean",

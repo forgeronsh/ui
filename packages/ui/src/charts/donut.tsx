@@ -47,7 +47,7 @@ export interface DonutProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   nameKey?: string;
   /** Writes a value. */
   format?: (value: number) => string;
-  /** The label of the slice drawn in ember; the others share the greys. */
+  /** The label of the slice drawn in ink; the others share the greys. */
   highlight?: string;
   /** Width of the ring in px. Default 160. */
   size?: number;

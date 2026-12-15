@@ -9,7 +9,7 @@ export interface PixelFigureProps extends Omit<ComponentProps<"span">, "children
   label?: string;
   /** Height of the drawing: `sm` 20px (a name), `md` 32px (a price), `lg` 56px (a figure), `xl` 70px (a step). */
   size?: "sm" | "md" | "lg" | "xl";
-  /** `accent` (default) in ember, `ink` in the text color, `inherit` from the parent. */
+  /** `accent` (default) in ink, `ink` in the text color, `inherit` from the parent. */
   tone?: "accent" | "ink" | "inherit";
 }
 

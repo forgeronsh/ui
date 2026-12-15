@@ -22,7 +22,7 @@ export interface SectionHeadProps extends Omit<
   ComponentProps<"header">,
   "className" | "title" | "children"
 > {
-  /** The section's coordinate, `/0.1`, drawn in the pixel face in ember. */
+  /** The section's coordinate, `/0.1`, drawn in the pixel face in ink. */
   index: string;
   /** The title in the pixel face, one string per line. */
   title: TitleLines;

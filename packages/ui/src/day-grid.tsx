@@ -1,5 +1,5 @@
 // A grid of days with things on them: a month of weeks, or one week, Monday first. Days of other
-// months hatched, weekends a shade raised, today's number on ember, at most a few items a day and
+// months hatched, weekends a shade raised, today's number on ink, at most a few items a day and
 // "+n more". Items move to another day by drag and drop, or by Alt and the arrows. Presentational:
 // the date in focus and the items are the caller's. shadcn's composition: a root and parts, each
 // with `className` and `...rest`, and `asChild` where it is one element.
@@ -63,7 +63,7 @@ interface DayGridBase {
   onDateChange?: (date: string) => void;
   /** `YYYY-MM`: days of other months are hatched. Leave out for a week. */
   month?: string;
-  /** `YYYY-MM-DD`: marked in ember. Defaults to the device's date. */
+  /** `YYYY-MM-DD`: marked in ink. Defaults to the device's date. */
   today?: string;
   /** What Page Up and Page Down step by, and whether a day's items are capped. Default `month`. */
   unit?: "month" | "week";

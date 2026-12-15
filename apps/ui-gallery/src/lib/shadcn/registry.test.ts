@@ -23,7 +23,7 @@ describe("the shadcn registry of the gallery", () => {
       "components/forgeron/cx.ts",
       "components/forgeron/forgeron.css",
     ]);
-    expect(registry.items.get(THEME_ITEM)?.cssVars?.dark?.primary).toBe("#ff4f1f");
+    expect(registry.items.get(THEME_ITEM)?.cssVars?.dark?.primary).toBe("#eeeeea");
     expect(registry.index.items).toHaveLength(registry.items.size);
   });
 

@@ -209,7 +209,7 @@ export const priorityOptions: ReadonlyArray<SelectMenuOption> = PRIORITY_OPTIONS
   value: String(o.value),
 }));
 
-/** No priority, Urgent, High, Medium, Low: bars, and an ember square for urgent. A preset of `OptionPicker`. */
+/** No priority, Urgent, High, Medium, Low: bars, and an ink square for urgent. A preset of `OptionPicker`. */
 export function PriorityPicker(props: PriorityPickerProps) {
   return (
     <OptionPicker

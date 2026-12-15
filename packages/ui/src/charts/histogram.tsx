@@ -1,5 +1,5 @@
 // A histogram: how values spread, as contiguous pixel columns of round-width bins, with quantiles
-// (p50, p95 by default) as labelled rules. A threshold can paint the tail in ember: the requests
+// (p50, p95 by default) as labelled rules. A threshold can paint the tail in ink: the requests
 // over the objective, the runs over their budget. Hover or the arrows read one bin.
 
 import { useId, type HTMLAttributes } from "react";
@@ -31,7 +31,7 @@ export interface HistogramProps extends Omit<HTMLAttributes<HTMLElement>, "title
   unit?: string;
   /** Quantiles drawn as rules. Default p50 and p95; `[]` for none. */
   marks?: ReadonlyArray<HistogramMark>;
-  /** Bins from this value up are drawn in ember: the tail past an objective. */
+  /** Bins from this value up are drawn in ink: the tail past an objective. */
   threshold?: number;
   /** Height of the plot in px. Default 140. */
   height?: number;

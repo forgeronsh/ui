@@ -1,7 +1,7 @@
 // The timeline of a list view, after the project timeline of the owner's Linear clone, drawn in the
-// lab language: a sticky column of names, a two-row axis in mono capitals, records as flat bars
+// lab language: a sticky column of names, a two-row axis in small text, records as flat bars
 // with a coloured edge, points for what only has a due date, pixel diamonds for milestones,
-// hatched weekends and one ember line for today. Zoom by weeks, months or quarters.
+// hatched weekends and one ink line for today. Zoom by weeks, months or quarters.
 //
 // Two ways to use it. With props it is the whole timeline. With children it is the root of the
 // parts:
@@ -215,7 +215,7 @@ export interface TimelineMilestone {
   label: string;
   /** `YYYY-MM-DD`. */
   date: string;
-  /** Reached: the diamond is filled in ember. */
+  /** Reached: the diamond is filled in ink. */
   done?: boolean;
 }
 
@@ -262,7 +262,7 @@ interface TimelineBase<T> extends RecordAccessors<T>, RecordFieldProps<T> {
   zoom?: TimelineZoom;
   defaultZoom?: TimelineZoom;
   onZoomChange?: (zoom: TimelineZoom) => void;
-  /** `YYYY-MM-DD`: the ember line. Defaults to the device's date. */
+  /** `YYYY-MM-DD`: the ink line. Defaults to the device's date. */
   today?: string;
   /** The current row; the arrows move it. */
   selected?: string | null;
@@ -1119,7 +1119,7 @@ export function TimelineBar<T>({
   return null;
 }
 
-/** A milestone of a record: a pixel diamond on its row, filled in ember once reached. */
+/** A milestone of a record: a pixel diamond on its row, filled in ink once reached. */
 export function TimelineDiamond({
   milestone: m,
   className,

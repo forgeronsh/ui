@@ -7,7 +7,7 @@ export interface MarkBadgeProps extends Omit<ComponentProps<"span">, "className"
    * Astro page, pass it in the `mark` slot.
    */
   mark?: ReactNode;
-  /** The words, in mono capitals. */
+  /** The words, in small text. */
   children: ReactNode;
   className?: string;
 }

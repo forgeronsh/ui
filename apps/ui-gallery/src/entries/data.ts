@@ -14,7 +14,7 @@ export const entries: ReadonlyArray<Atom> = [
       {
         name: "label",
         type: "ReactNode",
-        description: "What the figure counts, in mono capitals.",
+        description: "What the figure counts, in pixel capitals.",
       },
       { name: "value", type: "ReactNode", description: "The figure, already written." },
       { name: "hint", type: "ReactNode", description: "Context under it: last 7 days." },
@@ -25,7 +25,7 @@ export const entries: ReadonlyArray<Atom> = [
     slug: "table",
     name: "Table",
     summary:
-      "Typed columns, 44px rows; a clickable row opens on Enter. Composed from parts, with a props shorthand.",
+      "Typed columns, 36px rows; a clickable row opens on Enter. Composed from parts, with a props shorthand.",
     imports: [
       "Table",
       "TableHeader",
@@ -103,7 +103,7 @@ export const entries: ReadonlyArray<Atom> = [
         type: "(text, column) => void",
         description: "A double click on a cell gives its text.",
       },
-      { name: "selectedRow", type: "number", description: "The open row, marked in ember." },
+      { name: "selectedRow", type: "number", description: "The open row, marked in ink." },
       { name: "empty", type: "ReactNode", default: `"No rows"`, description: "No row." },
       className,
     ],

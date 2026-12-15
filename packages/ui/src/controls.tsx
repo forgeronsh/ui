@@ -17,7 +17,7 @@ export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 }
 
 /**
- * An on/off setting that applies at once: a sharp track whose square knob lights in ember. With
+ * An on/off setting that applies at once: a sunken track whose square key slides and fills it with ink. With
  * `label`, the native one; without, shadcn's Switch (Base UI: `checked`, `onCheckedChange`), D-156.
  */
 export function Switch(props: SwitchProps | SwitchRootProps) {

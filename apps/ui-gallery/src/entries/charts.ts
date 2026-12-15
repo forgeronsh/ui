@@ -53,7 +53,7 @@ export const entries: ReadonlyArray<Atom> = [
         name: "ChartContainer config",
         type: "{ [key]: { label?, color?, icon? } }",
         description:
-          "One entry per series. Sets --color-<key> (default: ember, then the ink tones, success, warning, danger); our charts read it through their dataKey, or by position.",
+          "One entry per series. Sets --color-<key> (default: ink, then the ink tones, success, warning, danger); our charts read it through their dataKey, or by position.",
       },
       {
         name: "ChartTooltip content",
@@ -89,7 +89,7 @@ export const entries: ReadonlyArray<Atom> = [
       {
         name: "highlight",
         type: "string",
-        description: "The label of the bar drawn in ember: this month, the leader.",
+        description: "The label of the bar drawn in ink: this month, the leader.",
       },
       dataKey,
       className,
@@ -132,7 +132,7 @@ export const entries: ReadonlyArray<Atom> = [
         name: "tone",
         type: `"accent" | "ink"`,
         default: `"accent"`,
-        description: "Ember for the figure that matters, grey for a quiet one.",
+        description: "Ink for the figure that matters, grey for a quiet one.",
       },
       {
         name: "label",
@@ -190,7 +190,7 @@ export const entries: ReadonlyArray<Atom> = [
         description: "The stages, first to last.",
       },
       format,
-      highlight("The label of the stage drawn in ember."),
+      highlight("The label of the stage drawn in ink."),
       {
         name: "unit",
         type: "string",
@@ -262,7 +262,7 @@ export const entries: ReadonlyArray<Atom> = [
         description: "The field of a row that names its slice (a config key).",
       },
       format,
-      highlight("The label of the slice drawn in ember; the others share the greys."),
+      highlight("The label of the slice drawn in ink; the others share the greys."),
       { name: "size", type: "number", default: "160", description: "Width of the ring, in px." },
       {
         name: "thickness",
@@ -366,7 +366,7 @@ export const entries: ReadonlyArray<Atom> = [
       },
       { name: "target", type: "number", description: "A dotted rule across the plot, labelled." },
       format,
-      highlight("The label of the column drawn in ember: this week."),
+      highlight("The label of the column drawn in ink: this week."),
       { name: "height", type: "number", default: "160", description: "Of the plot, in px." },
       dataKey,
       markers,
@@ -393,7 +393,7 @@ export const entries: ReadonlyArray<Atom> = [
           "Rows of any shape, as shadcn's Pie: `nameKey` names a slice, `dataKey` gives its value.",
       },
       format,
-      highlight("The label of the slice drawn in ember; the others share the greys."),
+      highlight("The label of the slice drawn in ink; the others share the greys."),
       {
         name: "cells",
         type: "number",
@@ -568,7 +568,7 @@ export const entries: ReadonlyArray<Atom> = [
     slug: "histogram",
     name: "Histogram",
     summary:
-      "How values spread: bins of a round width, quantile rules (p50, p95), the tail past a threshold in ember.",
+      "How values spread: bins of a round width, quantile rules (p50, p95), the tail past a threshold in ink.",
     imports: ["Histogram", "dashboardHistogram", "dashboardQuantile"],
     props: [
       title,
@@ -595,7 +595,7 @@ export const entries: ReadonlyArray<Atom> = [
       {
         name: "threshold",
         type: "number",
-        description: "Bins from it up are in ember, and the share over it is written.",
+        description: "Bins from it up are in ink, and the share over it is written.",
       },
       { name: "height", type: "number", default: "140", description: "Of the plot, in px." },
       className,

@@ -20,12 +20,12 @@ export const dashSeries = (k: number) => `fg-dash-s${((k % 6) + 6) % 6}`;
 /** The class that fills an SVG path with the colour of series `k`. */
 export const dashFill = (k: number) => `fg-dash-f${((k % 6) + 6) % 6}`;
 
-/** The series that are not in ember: the grey patterns a highlight leaves to the others. */
+/** The series that are not in ink: the grey patterns a highlight leaves to the others. */
 const GREYS = [1, 2, 4, 5];
 
 /**
- * The colour index of each item: the first is the lead (ember) by default; with `highlight`, that
- * one takes the lead and the others share the grey patterns, so it is the only one in ember.
+ * The colour index of each item: the first is the lead (ink) by default; with `highlight`, that
+ * one takes the lead and the others share the grey patterns, so it is the only one in ink.
  */
 export function dashSeriesIndexes(labels: ReadonlyArray<string>, highlight?: string): number[] {
   if (highlight === undefined || !labels.includes(highlight)) return labels.map((_, i) => i);

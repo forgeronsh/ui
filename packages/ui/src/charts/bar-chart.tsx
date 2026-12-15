@@ -13,7 +13,7 @@ export interface BarChartProps extends Omit<HTMLAttributes<HTMLElement>, "title"
   title: string;
   /** Formats the value shown at the end of each bar. */
   format?: (value: number) => string;
-  /** The label of the one bar to stand out, in ember: this month, the leader, the outlier. */
+  /** The label of the one bar to stand out, in ink: this month, the leader, the outlier. */
   highlight?: string;
   /** The series in a `ChartContainer` config that colours the bars and names them in the tooltip. */
   dataKey?: string;
@@ -21,7 +21,7 @@ export interface BarChartProps extends Omit<HTMLAttributes<HTMLElement>, "title"
 
 /**
  * Horizontal pixel bars (a solid cap on scan lines); every bar carries its label and value as text,
- * so the chart reads without colour. One bar may stand out in ember.
+ * so the chart reads without colour. One bar may stand out in ink.
  */
 export function BarChart({
   data,

@@ -58,9 +58,7 @@
 .fg-amenu-heading {
   padding: 8px 8px 4px;
   color: var(--ink-dim);
-  font: 500 10.5px/14px var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 12px/14px var(--font-sans);
 }
 
 /* ---------------------------------------------------------------- Command and CommandPalette */
@@ -101,9 +99,7 @@
 .fg-palette-group {
   padding: 8px 8px 4px;
   color: var(--ink-dim);
-  font: 500 10.5px/14px var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 12px/14px var(--font-sans);
 }
 .fg-palette-row:hover:not([data-highlighted]) {
   border-color: transparent;
@@ -140,7 +136,8 @@
   box-sizing: border-box;
   width: min(750px, 100%);
   padding: var(--space-3);
-  border: var(--border-width) solid var(--line-strong);
+  border: 1px solid transparent;
+  border-radius: var(--radius-3);
   background: var(--bg);
   box-shadow: var(--shadow-pop);
   color: var(--ink);
@@ -159,7 +156,7 @@
   position: absolute;
   width: 7px;
   height: 7px;
-  border: var(--border-width) solid var(--ink-dim);
+  border: var(--border-width) solid var(--line-strong);
   background: var(--bg);
 }
 .fg-modal::before {

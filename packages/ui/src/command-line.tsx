@@ -3,7 +3,7 @@ import { cx } from "./cx";
 import { hasPart, renderPart, type Part } from "./part";
 
 export interface CommandLineProps extends ComponentProps<"code"> {
-  /** Shown before the command in ember, not part of it; `$` by default. */
+  /** Shown before the command in ink, not part of it; `$` by default. */
   prompt?: string;
   /** `false`: inline in running text, without the frame. */
   framed?: boolean;
@@ -44,7 +44,7 @@ export function CommandLine({
   );
 }
 
-/** What comes before the command, in ember, not part of it. Decorative. */
+/** What comes before the command, in ink, not part of it. Decorative. */
 export function CommandLinePrompt({
   className,
   asChild,

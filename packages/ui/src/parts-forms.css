@@ -4,18 +4,23 @@
   display: inline-grid;
   flex: none;
   place-content: center;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   padding: 0;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
-  background: var(--bg-sunk);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--surface);
+  box-shadow: var(--shadow-sink);
   cursor: pointer;
+}
+.fg-checkbox:hover {
+  border-color: var(--ink-dim);
 }
 .fg-checkbox[data-checked],
 .fg-checkbox[data-indeterminate] {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 var(--edge-ink);
 }
 .fg-checkbox[data-disabled] {
   cursor: not-allowed;
@@ -28,18 +33,21 @@
 .fg-checkbox-indicator {
   display: block;
 }
+/* The tick is drawn in pixels, like the native checkbox's. */
 .fg-checkbox-indicator[data-checked] {
-  width: 8px;
-  height: 4px;
-  margin-top: -2px;
-  border-left: 2px solid var(--accent-ink);
-  border-bottom: 2px solid var(--accent-ink);
-  transform: rotate(-45deg);
+  width: 2px;
+  height: 2px;
+  margin: 0 6px 0 0;
+  background: var(--inv);
+  box-shadow:
+    2px 2px var(--inv),
+    4px 0 var(--inv),
+    6px -2px var(--inv);
 }
 .fg-checkbox-indicator[data-indeterminate] {
-  width: 8px;
+  width: 6px;
   height: 2px;
-  background: var(--accent-ink);
+  background: var(--inv);
 }
 .fg-checkbox[data-invalid] {
   border-color: var(--danger);
@@ -53,17 +61,19 @@
   width: 28px;
   height: 16px;
   padding: 0;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
-  background: var(--bg-sunk);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--fill-2);
+  box-shadow: var(--shadow-sink);
   cursor: pointer;
   transition:
-    background var(--motion-fast),
-    border-color var(--motion-fast);
+    background var(--motion-base),
+    border-color var(--motion-base);
 }
 .fg-sw[data-checked] {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
 }
 .fg-sw[data-disabled] {
   cursor: not-allowed;
@@ -75,27 +85,36 @@
 }
 .fg-sw-thumb {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 10px;
-  height: 10px;
-  background: var(--ink-muted);
-  transition: transform var(--motion-fast) steps(3, end);
+  top: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 1px 0 1px var(--edge);
+  transition:
+    transform var(--motion-base) var(--motion-ease),
+    background-color var(--motion-base);
 }
 .fg-sw-thumb[data-checked] {
-  background: var(--accent-ink);
+  background: var(--inv);
+  box-shadow: 0 1px 0 var(--edge-ink);
   transform: translateX(12px);
 }
-.fg-sw[data-disabled] .fg-sw-thumb {
-  background: var(--line-strong);
+.fg-sw[data-disabled] {
+  opacity: 0.45;
 }
 .fg-sw-sm {
   width: 22px;
   height: 12px;
+  border-radius: 3px;
 }
 .fg-sw-sm .fg-sw-thumb {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
 }
 .fg-sw-sm .fg-sw-thumb[data-checked] {
   transform: translateX(10px);
@@ -110,16 +129,18 @@
   display: inline-grid;
   flex: none;
   place-content: center;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   padding: 0;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
-  background: var(--bg-sunk);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sink);
   cursor: pointer;
 }
 .fg-radio-item[data-checked] {
-  border-color: var(--accent);
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 var(--edge);
 }
 .fg-radio-item[data-disabled] {
   cursor: not-allowed;
@@ -133,7 +154,8 @@
   display: block;
   width: 6px;
   height: 6px;
-  background: var(--accent);
+  border-radius: 1px;
+  background: var(--ink);
 }
 
 /* Slider (shadcn shape): the root is the wrapper. */
@@ -156,42 +178,49 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 32px;
-  min-width: 32px;
-  padding: 0 var(--space-3);
+  height: 28px;
+  min-width: 28px;
+  padding: 0 10px;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
-  font: 400 12px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 13px/1 var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
   transition:
     background var(--motion-fast),
-    color var(--motion-fast);
+    color var(--motion-fast),
+    transform var(--motion-fast) var(--motion-ease);
 }
 .fg-toggle-outline {
   border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
 }
 .fg-toggle-sm {
-  height: 28px;
-  min-width: 28px;
+  height: 24px;
+  min-width: 24px;
   padding: 0 var(--space-2);
+  font-size: 12px;
 }
 .fg-toggle-lg {
-  height: 40px;
-  min-width: 40px;
-  padding: 0 var(--space-4);
+  height: 34px;
+  min-width: 34px;
+  padding: 0 14px;
 }
 .fg-toggle:hover:not([data-pressed]):not([data-disabled]) {
   color: var(--ink);
-  background: var(--bg-raised);
+  background: var(--fill-2);
+}
+.fg-toggle:active {
+  transform: translateY(1px);
 }
 .fg-toggle[data-pressed] {
+  border-color: var(--ink);
   background: var(--ink);
-  color: var(--bg);
+  box-shadow: var(--shadow-key-ink);
+  color: var(--inv);
 }
 .fg-toggle[data-disabled] {
   opacity: 0.5;
@@ -207,4 +236,12 @@
 }
 .fg-toggle-group > .fg-toggle-outline + .fg-toggle-outline {
   margin-left: calc(var(--border-width) * -1);
+}
+.fg-toggle-group > .fg-toggle-outline:not(:first-child) {
+  border-top-left-radius: var(--radius-none);
+  border-bottom-left-radius: var(--radius-none);
+}
+.fg-toggle-group > .fg-toggle-outline:not(:last-child) {
+  border-top-right-radius: var(--radius-none);
+  border-bottom-right-radius: var(--radius-none);
 }

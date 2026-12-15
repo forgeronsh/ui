@@ -20,7 +20,7 @@ export interface ColumnChartProps extends Omit<HTMLAttributes<HTMLElement>, "tit
   target?: number;
   /** Writes a value in the readout, the axis and the table read aloud. */
   format?: (value: number) => string;
-  /** The label of the column drawn in ember (this week); default: none, every column in ink. */
+  /** The label of the column drawn in ink (this week); default: none, every column in ink. */
   highlight?: string;
   /** The height of the plot in px. Default 160. */
   height?: number;

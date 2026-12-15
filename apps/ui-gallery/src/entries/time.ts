@@ -80,7 +80,7 @@ export const entries: ReadonlyArray<Atom> = [
         name: "now",
         type: "string",
         default: "the device's clock",
-        description: "YYYY-MM-DDTHH:mm: places the ember line and today. Fix it in tests.",
+        description: "YYYY-MM-DDTHH:mm: places the ink line and today. Fix it in tests.",
       },
       {
         name: "hours",

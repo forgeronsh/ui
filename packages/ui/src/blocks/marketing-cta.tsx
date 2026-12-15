@@ -17,7 +17,7 @@ export interface CtaBandProps extends Omit<PartProps<"section">, "title" | "chil
   /** In the hero size of the pixel face, one string per line. */
   title?: TitleLines;
   lead?: ReactNode;
-  /** The primary action, in ember with its marker. */
+  /** The primary action, in ink with its marker. */
   action?: { href: string; label: string };
   /** The command, framed, in the second cell. */
   command?: string;

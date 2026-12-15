@@ -679,7 +679,7 @@ code {
   height: 6px;
   background: var(--accent);
 }
-/* A page in miniature: the nav, the hero in ember, the sections, the footer. */
+/* A page in miniature: the nav, the hero in ink, the sections, the footer. */
 .id-page {
   display: flex;
   flex-direction: column;

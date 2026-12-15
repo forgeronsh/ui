@@ -53,7 +53,7 @@ export interface ActivityComment extends ActivityBase {
   body: ReactNode;
   /** The comment it answers, shown above the body. */
   quote?: { author: string; text: ReactNode };
-  /** Framed in ember: the comment a link or a notification points at. */
+  /** Framed in ink: the comment a link or a notification points at. */
   highlighted?: boolean;
 }
 

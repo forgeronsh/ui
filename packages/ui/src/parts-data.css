@@ -32,10 +32,12 @@
   box-sizing: border-box;
   width: 100%;
   overflow: hidden;
-  border: var(--border-width) solid var(--line-strong);
-  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
   color: var(--ink);
   font: 400 13px/18px var(--font-sans);
+  box-shadow: var(--shadow-slab);
 }
 .fg-cmdk-group:not(:has([data-fg-cmd-item])) {
   display: none;

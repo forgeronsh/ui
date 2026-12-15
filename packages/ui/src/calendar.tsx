@@ -38,7 +38,7 @@ export interface CalendarProps extends Omit<
   /** Days before `min` or after `max` cannot be chosen. */
   min?: string;
   max?: string;
-  /** A span of days shown as chosen: both ends in ember, the days between in a band. */
+  /** A span of days shown as chosen: both ends in ink, the days between in a band. */
   range?: { from: string | null; to: string | null };
   /** Names the grid, e.g. "Due date". */
   label?: string;
@@ -323,7 +323,7 @@ export type CalendarDayProps = Part<Omit<ComponentProps<"button">, "children">> 
   children?: ReactNode;
 };
 
-/** One day: a button, named by its date, outlined when it is today, in ember when chosen. */
+/** One day: a button, named by its date, outlined when it is today, in ink when chosen. */
 export function CalendarDay({
   date,
   className,

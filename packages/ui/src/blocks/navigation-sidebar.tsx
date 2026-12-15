@@ -1,7 +1,7 @@
 // The left column of an app, after Tasks: the app switcher and its icon buttons on top, the
 // primary links (Inbox with its count), sections that fold under a mono heading, nested links
 // under a team, and a footer. Controlled by the current href: the matching link carries
-// `aria-current="page"` and the ember bar.
+// `aria-current="page"` and the ink bar.
 //
 // A preset of the `Sidebar` parts of shell.tsx. With props (`app`, `items`, `sections`…) it draws
 // the usual column; without `app` it is the root of the parts:
@@ -46,7 +46,7 @@ export interface AppSidebarLink {
   /** A letter in a framed square in place of the icon: a team. */
   initial?: string;
   /**
-   * An ember count after the label, only for what waits on the user (unread notifications), never
+   * An ink count after the label, only for what waits on the user (unread notifications), never
    * a total. Absent or 0 hides it.
    */
   count?: number;
@@ -354,7 +354,7 @@ export interface AppSidebarLinkProps extends Part<Omit<ComponentProps<"a">, "chi
   icon?: IconDefinition;
   /** A letter in a framed square in place of the icon: a team. */
   initial?: string;
-  /** An ember count, for what waits on the user only. 0 hides it. */
+  /** An ink count, for what waits on the user only. 0 hides it. */
   count?: number;
   /** Indented under a fold. */
   nested?: boolean;

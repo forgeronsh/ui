@@ -1,4 +1,4 @@
-// The banner of a page: a gallery of generated pixel patterns (drawn from the tokens, in ember, ink
+// The banner of a page: a gallery of generated pixel patterns (drawn from the tokens, in ink, ink
 // or grey), a picture uploaded or linked, a position you drag or set with the arrows, and a way to
 // remove it. `CoverArt` draws a cover anywhere; `CoverPicker` is the panel that chooses one.
 //
@@ -126,7 +126,7 @@ export interface CoverPickerProps {
   onChange?: (value: CoverValue | null) => void;
   /** The patterns offered. Default all of them. */
   patterns?: ReadonlyArray<StructureCoverPattern>;
-  /** The tones offered. Default ember, ink and grey. */
+  /** The tones offered. Default ink, ink and grey. */
   tones?: ReadonlyArray<CoverTone>;
   /** The upload tab. `false` leaves it out. Default `true`. */
   upload?: boolean;
@@ -147,7 +147,7 @@ export interface CoverPickerProps {
 }
 
 const TONES: ReadonlyArray<CoverTone> = ["accent", "ink", "muted"];
-const TONE_NAME: Record<CoverTone, string> = { accent: "Ember", ink: "Ink", muted: "Grey" };
+const TONE_NAME: Record<CoverTone, string> = { accent: "Accent", ink: "Ink", muted: "Grey" };
 
 type Tab = "gallery" | "upload" | "link";
 

@@ -14,18 +14,19 @@
   border: 0;
 }
 
-/* Focus: one solid ring, in ember, on everything interactive. */
+/* Focus: one solid ring, in ink, on everything interactive. */
 :where(.fg-btn, .fg-link, .fg-input, .fg-check-input, .fg-select):focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-offset);
 }
 
-/* LED: a 6px square; the square marker of buttons and pins with tone="current". */
+/* LED: a 6px square with a 1px radius (Trame draws no circles); the marker of pins with tone="current". */
 .fg-led {
   display: inline-block;
   flex: none;
   width: 6px;
   height: 6px;
+  border-radius: 1px;
   background: var(--ink-dim);
 }
 .fg-led-success {
@@ -44,72 +45,76 @@
   background: currentColor;
 }
 
-/* Button */
+/* Button: a key. Surface fill, a 1px edge below and a 1px light above; it goes down 1px when pressed. */
 .fg-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  height: 32px;
-  padding: 0 12px;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
-  background: transparent;
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 13px/1 var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background var(--motion-fast),
+    background-color var(--motion-fast),
     border-color var(--motion-fast),
-    color var(--motion-fast);
+    color var(--motion-fast),
+    box-shadow var(--motion-fast),
+    transform var(--motion-fast) var(--motion-ease);
 }
 .fg-btn:hover {
-  border-color: var(--ink);
+  background: var(--fill-1);
+}
+.fg-btn:active {
+  background: var(--fill-2);
+  box-shadow: none;
+  transform: translateY(1px);
 }
 .fg-btn-sm {
-  height: 30px;
-  padding: 0 10px;
-  font-size: 11px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 12px;
 }
 .fg-btn-lg {
-  height: 40px;
-  padding: 0 16px;
+  height: 34px;
+  padding: 0 14px;
 }
-.fg-btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-.fg-btn-primary:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--bg);
-}
+.fg-btn-primary,
 .fg-btn-ink {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--bg);
+  box-shadow: var(--shadow-key-ink);
+  color: var(--inv);
 }
+.fg-btn-primary:hover,
 .fg-btn-ink:hover {
-  background: var(--ink-muted);
-  border-color: var(--ink-muted);
+  background: color-mix(in srgb, var(--ink) 86%, var(--bg));
+}
+.fg-btn-primary:active,
+.fg-btn-ink:active {
+  background: color-mix(in srgb, var(--ink) 74%, var(--bg));
+  box-shadow: none;
 }
 .fg-btn-ghost {
   border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-muted);
 }
 .fg-btn-ghost:hover {
-  border-color: transparent;
-  background: var(--bg-raised);
+  background: var(--fill-2);
+  color: var(--ink);
 }
 .fg-btn-danger {
   color: var(--danger);
-  border-color: var(--danger);
 }
 .fg-btn-danger:hover {
   border-color: var(--danger);
@@ -119,147 +124,162 @@
   height: auto;
   padding: 0;
   border-color: transparent;
-  color: var(--accent);
-}
-.fg-btn-link:hover {
-  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
   text-decoration: underline;
+  text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
 }
+.fg-btn-link:hover {
+  background: transparent;
+  text-decoration-color: currentColor;
+}
+.fg-btn-link:active {
+  transform: none;
+}
 .fg-btn-icon {
-  width: 32px;
+  width: 28px;
   padding: 0;
+}
+.fg-btn-sm.fg-btn-icon {
+  width: 24px;
+}
+.fg-btn-lg.fg-btn-icon {
+  width: 34px;
 }
 .fg-btn:disabled,
 .fg-btn[aria-disabled="true"] {
   cursor: not-allowed;
-  background: transparent;
-  color: var(--ink-dim);
-  border-color: var(--line);
+  opacity: 0.45;
+  pointer-events: none;
 }
 .fg-btn-kbd {
-  padding: 0 var(--space-1);
-  border: var(--border-width) solid currentColor;
-  font-size: 11px;
-  line-height: 16px;
-  letter-spacing: 0;
-  opacity: 0.6;
+  display: inline-flex;
+  align-items: center;
+  min-width: 18px;
+  height: 18px;
+  margin-right: -4px;
+  padding: 0 4px;
+  border: var(--border-width) solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 4px;
+  font: 500 10.5px/1 var(--font-mono);
 }
 
-/* Link */
+/* Link: ink text, underlined in a quiet line that darkens on hover. */
 .fg-link {
   display: inline-flex;
-  gap: 8px;
+  gap: 6px;
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: color var(--motion-fast);
+  font: 500 13px/20px var(--font-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--motion-fast);
 }
 .fg-link:hover {
-  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
-/* Tag: [ Strong rest ] */
+/* Tag: a small filled label; its strong part in ink. */
 .fg-tag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-1);
+  background: var(--fill-2);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink-dim) 30%, transparent);
   color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font-sans);
   white-space: nowrap;
-}
-.fg-tag::before {
-  content: "[";
-  color: var(--ink-dim);
-}
-.fg-tag::after {
-  content: "]";
-  color: var(--ink-dim);
 }
 .fg-tag b {
   color: var(--ink);
   font-weight: 500;
 }
 
-/* Chip */
+/* Chip: a key holding a value. */
 .fg-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 24px;
-  padding: 0 8px;
+  height: 22px;
+  padding: 0 7px;
   border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 400 12.5px/1 var(--font-sans);
+  white-space: nowrap;
 }
 .fg-chip-active {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 
-/* Badge and EnvTag: mono capitals; identifiers (mono) keep their case. */
+/* Badge and EnvTag: small keys in Geist; identifiers (mono) keep their face. */
 .fg-badge,
 .fg-env {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 22px;
-  padding: 0 var(--space-2);
+  padding: 0 8px;
   border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 16px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 400 12px/16px var(--font-sans);
   white-space: nowrap;
 }
 .fg-badge-mono {
-  letter-spacing: 0.01em;
-  text-transform: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
 }
 .fg-badge-strong {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--bg);
+  box-shadow: var(--shadow-key-ink);
+  color: var(--inv);
+}
+.fg-badge-success,
+.fg-badge-warning,
+.fg-badge-danger {
+  border-color: transparent;
+  box-shadow: none;
 }
 .fg-badge-success {
   background: var(--success-subtle);
-  border-color: transparent;
   color: var(--success);
 }
 .fg-badge-warning {
   background: var(--warning-subtle);
-  border-color: transparent;
   color: var(--warning);
 }
 .fg-badge-danger {
   background: var(--danger-subtle);
-  border-color: transparent;
   color: var(--danger);
 }
 /* The channel of a version is told by shape, not by tint. */
 .fg-env-production {
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--bg);
+  box-shadow: var(--shadow-key-ink);
+  color: var(--inv);
 }
 .fg-env-preview {
   border-style: dashed;
+  box-shadow: none;
 }
 .fg-env-channel {
   border-color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px var(--ink),
+    0 1px 0 var(--edge-ink);
   color: var(--ink);
 }
 .fg-env-preview .fg-env-mark,
@@ -276,18 +296,20 @@
   color: var(--ink-muted);
 }
 
-/* Command: $ npx forgeron init */
+/* Command: $ npx forgeron init, in a well. */
 .fg-cmd {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  height: 40px;
-  padding: 0 14px;
+  height: 36px;
+  padding: 0 6px 0 12px;
   border: var(--border-width) solid var(--line-strong);
-  background: var(--bg-sunk);
+  border-radius: var(--radius-2);
+  background: var(--fill-1);
+  box-shadow: var(--shadow-sink);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 .fg-cmd-inline {
   color: var(--ink);
@@ -296,23 +318,27 @@
   line-height: 21px;
 }
 .fg-cmd-prompt {
-  color: var(--accent);
+  color: var(--ink-dim);
 }
 .fg-cmd-copy {
   margin-left: auto;
   padding: 0 var(--space-2);
   height: 24px;
   border: var(--border-width) solid var(--line-strong);
-  background: transparent;
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink-muted);
-  font: 500 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font-sans);
   cursor: pointer;
 }
 .fg-cmd-copy:hover {
   color: var(--ink);
-  border-color: var(--ink);
+  background: var(--fill-1);
+}
+.fg-cmd-copy:active {
+  box-shadow: none;
+  transform: translateY(1px);
 }
 
 /* Icon */
@@ -418,16 +444,22 @@
   height: 1em;
 }
 
-/* Avatar */
+/* Avatar: a key with pixel initials, never a circle. */
 .fg-avatar {
   display: inline-grid;
   flex: none;
   place-items: center;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--font-mono);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
+  color: var(--ink);
+  font-family: var(--font-pixel);
   font-weight: 500;
   line-height: 1;
+  text-transform: uppercase;
 }
 .fg-avatar img {
   display: block;
@@ -436,20 +468,22 @@
   object-fit: cover;
 }
 
-/* Stat: a mono label, the figure, a hint */
+/* Stat: a pixel label, the figure, a hint, on a slab. */
 .fg-stat {
   margin: 0;
   padding: var(--space-4);
-  border: var(--border-width) solid var(--line);
-  background: var(--bg);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
   color: var(--ink);
 }
 .fg-stat-label {
   color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
   line-height: 18px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .fg-stat-value {
@@ -587,9 +621,19 @@
   display: block;
   width: 100%;
   height: 14px;
-  background: linear-gradient(90deg, var(--line) 0%, var(--bg-raised) 50%, var(--line) 100%);
-  background-size: 200% 100%;
-  animation: fg-shimmer 1.4s ease-in-out infinite;
+  border-radius: 2px;
+  background-color: var(--fill-2);
+  /* The Trame shimmer: a 2px dither under a sweeping mask. */
+  background-image: conic-gradient(
+    var(--line-strong) 25%,
+    transparent 0 50%,
+    var(--line-strong) 0 75%,
+    transparent 0
+  );
+  background-size: 2px 2px;
+  mask-image: linear-gradient(100deg, #000 38%, rgb(0 0 0 / 0.2) 50%, #000 62%);
+  mask-size: 260% 100%;
+  animation: fg-shimmer 1.7s linear infinite;
 }
 .fg-skeleton-text {
   display: flex;
@@ -602,8 +646,11 @@
   gap: var(--space-4);
 }
 @keyframes fg-shimmer {
+  from {
+    mask-position: 130% 0;
+  }
   to {
-    background-position: -200% 0;
+    mask-position: -30% 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -613,7 +660,7 @@
   }
 }
 
-/* Field, Input, Checkbox, Select: outlines in ink-dim, at least 3:1 on bg. */
+/* Field, Input, Checkbox, Select: fields are sunken wells on the surface; focus inks the outline and adds a halo. */
 .fg-field {
   display: flex;
   flex-direction: column;
@@ -637,38 +684,52 @@
 .fg-input,
 .fg-select {
   box-sizing: border-box;
-  height: 32px;
-  padding: 0 var(--space-3);
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
-  background: var(--bg-sunk);
+  height: 30px;
+  padding: 0 9px;
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-sink);
   color: var(--ink);
-  font: 400 14px/20px var(--font-sans);
-  transition: border-color var(--motion-fast);
+  font: 400 13px/20px var(--font-sans);
+  transition:
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
 }
 .fg-input {
   width: 100%;
 }
 .fg-input::placeholder {
-  color: var(--ink-muted);
+  color: var(--ink-dim);
 }
 .fg-input:hover,
 .fg-select:hover {
-  border-color: var(--ink-muted);
+  border-color: var(--ink-dim);
+}
+.fg-input:focus,
+.fg-select:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+.fg-input:focus-visible,
+.fg-select:focus-visible {
+  outline: none;
 }
 .fg-input[aria-invalid="true"] {
   border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-subtle);
 }
 .fg-input:disabled,
 .fg-select:disabled {
   cursor: not-allowed;
   color: var(--ink-dim);
-  border-color: var(--line-strong);
-  background-color: var(--bg-raised);
+  border-color: var(--line);
+  background-color: var(--fill-1);
+  box-shadow: none;
 }
 .fg-input-mono {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 .fg-textarea {
   height: auto;
@@ -688,33 +749,53 @@
   display: grid;
   flex: none;
   place-content: center;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   margin: 0;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
-  background: var(--bg-sunk);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--surface);
+  box-shadow: var(--shadow-sink);
   cursor: pointer;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+.fg-check-input:hover {
+  border-color: var(--ink-dim);
 }
 .fg-check-input:checked {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 var(--edge-ink);
 }
+/* The tick is drawn in pixels: four 2px squares. */
 .fg-check-input:checked::after {
   content: "";
-  width: 8px;
-  height: 4px;
-  margin-top: -2px;
-  border-left: 2px solid var(--accent-ink);
-  border-bottom: 2px solid var(--accent-ink);
-  transform: rotate(-45deg);
+  width: 2px;
+  height: 2px;
+  margin: 0 6px 0 0;
+  background: var(--inv);
+  box-shadow:
+    2px 2px var(--inv),
+    4px 0 var(--inv),
+    6px -2px var(--inv);
+  animation: fg-tick var(--motion-base) steps(4) both;
+}
+@keyframes fg-tick {
+  from {
+    clip-path: inset(-6px 100% -6px 0);
+  }
+  to {
+    clip-path: inset(-6px -8px -6px 0);
+  }
 }
 .fg-check-input:disabled {
   cursor: not-allowed;
-  border-color: var(--line-strong);
+  opacity: 0.45;
 }
 
-/* Switch: a sharp track, a square knob; on, the track lights in ember. */
+/* Switch: a well with a square key that slides; on, the well fills with ink. */
 .fg-switch {
   display: inline-flex;
   align-items: center;
@@ -729,38 +810,44 @@
   width: 28px;
   height: 16px;
   margin: 0;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
-  background: var(--bg-sunk);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--fill-2);
+  box-shadow: var(--shadow-sink);
   cursor: pointer;
   transition:
-    background var(--motion-fast),
-    border-color var(--motion-fast);
+    background var(--motion-base),
+    border-color var(--motion-base);
 }
 .fg-switch-input::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 10px;
-  height: 10px;
-  background: var(--ink-muted);
-  transition: transform var(--motion-fast) steps(3, end);
+  top: 1px;
+  left: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 1px 0 1px var(--edge);
+  transition:
+    transform var(--motion-base) var(--motion-ease),
+    background-color var(--motion-base);
 }
 .fg-switch-input:checked {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
 }
 .fg-switch-input:checked::after {
-  background: var(--accent-ink);
+  background: var(--inv);
+  box-shadow: 0 1px 0 var(--edge-ink);
   transform: translateX(12px);
 }
 .fg-switch-input:disabled {
   cursor: not-allowed;
-  border-color: var(--line-strong);
-}
-.fg-switch-input:disabled::after {
-  background: var(--line-strong);
+  opacity: 0.45;
 }
 .fg-switch:has(.fg-switch-input:disabled),
 .fg-radio:has(.fg-radio-input:disabled) {
@@ -768,7 +855,7 @@
   color: var(--ink-dim);
 }
 
-/* Radio: square, like the checkbox; the chosen one holds a square, not a tick. */
+/* Radio: a square socket with a small radius; the chosen one holds a square pin. */
 .fg-radios {
   margin: 0;
   padding: 0;
@@ -802,28 +889,34 @@
   display: grid;
   flex: none;
   place-content: center;
-  width: 16px;
-  height: 16px;
-  margin: 2px 0 0;
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
-  background: var(--bg-sunk);
+  width: 14px;
+  height: 14px;
+  margin: 3px 0 0;
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sink);
   cursor: pointer;
+}
+.fg-radio-input:hover {
+  border-color: var(--ink-dim);
 }
 .fg-radio-input::after {
   content: "";
   width: 6px;
   height: 6px;
+  border-radius: 1px;
 }
 .fg-radio-input:checked {
-  border-color: var(--accent);
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 var(--edge);
 }
 .fg-radio-input:checked::after {
-  background: var(--accent);
+  background: var(--ink);
 }
 .fg-radio-input:disabled {
   cursor: not-allowed;
-  border-color: var(--line-strong);
+  opacity: 0.45;
 }
 .fg-radio-text {
   display: flex;
@@ -838,23 +931,38 @@
   outline-offset: var(--focus-offset);
 }
 
-/* Segmented: a row of mono segments; the chosen one is filled in ink. A ToggleGroup (parts-forms.css)
-   dressed with these rules. */
+/* Segmented: a well holding one key, the chosen segment. A ToggleGroup (parts-forms.css) dressed
+   with these rules. */
 .fg-seg {
   display: inline-flex;
-  border: var(--border-width) solid var(--line-strong);
-  background: var(--bg);
+  gap: 2px;
+  padding: 2px 2px 3px;
+  border-radius: 6px;
+  background: var(--fill-2);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 2px 0 rgb(0 0 0 / 0.05);
 }
 .fg-toggle.fg-seg-item {
   gap: 6px;
-  height: 30px;
+  height: 23px;
   min-width: 0;
-  padding: 0 var(--space-3);
-  border: 0;
-  font-size: 11px;
+  padding: 0 10px;
+  border: var(--border-width) solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-muted);
+  font: 500 12.5px/1 var(--font-sans);
 }
-.fg-seg-item + .fg-seg-item {
-  border-left: var(--border-width) solid var(--line-strong);
+.fg-toggle.fg-seg-item[data-pressed] {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
+  color: var(--ink);
+}
+.fg-toggle.fg-seg-item:active {
+  transform: translateY(1px);
 }
 .fg-toggle.fg-seg-item:hover:not([data-pressed]):not([data-disabled]) {
   background: transparent;
@@ -864,11 +972,11 @@
   outline-offset: -4px;
 }
 .fg-seg-icons .fg-toggle.fg-seg-item {
-  width: 30px;
+  width: 26px;
   padding: 0;
 }
 
-/* Kbd: one framed mono cap per key. */
+/* Kbd: one keycap per key, its edge drawn by a thicker bottom border. */
 .fg-kbds {
   display: inline-flex;
   gap: 2px;
@@ -882,13 +990,15 @@
   height: 18px;
   padding: 0 4px;
   border: var(--border-width) solid var(--line-strong);
+  border-radius: 4px;
   border-bottom-width: 2px;
-  background: var(--bg-raised);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 var(--hi);
   color: var(--ink-muted);
   font: 500 10.5px/1 var(--font-mono);
 }
 
-/* Progress: a sharp track filled from the left; unknown end, a block runs along it in steps. */
+/* Progress: a sunken track filled in ink from the left; unknown end, a block runs along it in steps. */
 .fg-progress {
   display: flex;
   flex-direction: column;
@@ -900,10 +1010,10 @@
   justify-content: space-between;
   gap: var(--space-4);
   color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
   line-height: 16px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .fg-progress-value {
@@ -913,13 +1023,16 @@
   position: relative;
   height: 8px;
   overflow: hidden;
-  border: var(--border-width) solid var(--line-strong);
-  background: var(--bg-sunk);
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius-1);
+  background: var(--fill-2);
+  box-shadow: var(--shadow-sink);
 }
 .fg-progress-fill {
   display: block;
   height: 100%;
-  background: var(--accent);
+  background: var(--ink);
+  transition: width var(--motion-slow) var(--motion-ease);
 }
 .fg-progress-success .fg-progress-fill {
   background: var(--success);
@@ -968,10 +1081,10 @@
   border-bottom: var(--border-width) solid var(--line);
   background-image: repeating-linear-gradient(-45deg, var(--line) 0 1px, transparent 1px 9px);
   color: var(--ink-dim);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
   line-height: 18px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .fg-sep-hatch span {
@@ -1009,11 +1122,11 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
@@ -1060,9 +1173,11 @@
   color: var(--bg);
 }
 .fg-tile-neutral {
-  background: var(--bg-sunk);
-  border: var(--border-width) solid var(--line-strong);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
   color: var(--ink-muted);
+  box-shadow: var(--shadow-slab);
 }
 .fg-swatch {
   display: inline-flex;
@@ -1090,18 +1205,20 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  background: var(--bg-sunk);
-  border: var(--border-width) solid var(--line-strong);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
   color: var(--ink-muted);
   font-family: var(--font-mono);
   font-weight: 500;
   line-height: 1;
+  box-shadow: var(--shadow-slab);
 }
 
 /* Search box: an InputGroup (parts-input-group.css) one line high, the query bare inside. */
 .fg-input-group.fg-search {
   flex-wrap: nowrap;
-  height: 32px;
+  height: 30px;
   padding: 0 var(--space-2) 0 var(--space-3);
 }
 .fg-search-input {
@@ -1191,7 +1308,7 @@ a.fg-crumb:focus-visible {
   background: var(--danger);
 }
 
-/* Calendar: a month of mono days; today outlined, the chosen day in ember. */
+/* Calendar: a month of mono days; today outlined, the chosen day in ink. */
 .fg-cal {
   width: 224px;
   color: var(--ink);
@@ -1204,9 +1321,7 @@ a.fg-crumb:focus-visible {
   margin-bottom: 4px;
 }
 .fg-cal-title {
-  font: 500 12px/1 var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font-sans);
 }
 .fg-cal-grid {
   width: 100%;
@@ -1231,7 +1346,7 @@ a.fg-crumb:focus-visible {
   height: 30px;
   padding: 0;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-muted);
   font: 400 12px/1 var(--font-mono);
@@ -1274,12 +1389,26 @@ a.fg-crumb:focus-visible {
 .fg-pop {
   min-width: 200px;
   max-width: 320px;
-  border: var(--border-width) solid var(--line-strong);
-  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-3);
+  background: var(--surface);
   box-shadow: var(--shadow-pop);
   color: var(--ink);
   font: 400 13px/18px var(--font-sans);
   outline: none;
+  transform-origin: var(--transform-origin, top left);
+  animation: fg-pop-open var(--motion-base) var(--motion-ease);
+}
+@keyframes fg-pop-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-pop {
+    animation: none;
+  }
 }
 .fg-pop-list {
   max-height: min(340px, var(--available-height, 60vh));
@@ -1292,11 +1421,12 @@ a.fg-crumb:focus-visible {
   align-items: center;
   gap: 8px;
   width: 100%;
-  height: 32px;
-  padding: 0 10px 0 8px;
+  height: 28px;
+  padding: 0 8px;
   border: var(--border-width) solid transparent;
+  border-radius: 4px;
   background: transparent;
-  color: var(--ink-muted);
+  color: var(--ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -1305,9 +1435,12 @@ a.fg-crumb:focus-visible {
 .fg-pop-row:hover,
 .fg-pop-row[data-highlighted],
 .fg-pop-row:focus-visible {
-  background: var(--bg-raised);
-  border-color: var(--line);
+  background: var(--fill-1);
   color: var(--ink);
+}
+.fg-pop-row:active {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  background: var(--fill-2);
 }
 .fg-pop-row[data-selected] {
   color: var(--ink);
@@ -1336,11 +1469,9 @@ a.fg-crumb:focus-visible {
   margin-left: auto;
 }
 .fg-pop-heading {
-  padding: 8px 8px 4px;
+  padding: 6px 8px 4px;
   color: var(--ink-dim);
-  font: 400 11px/16px var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font: 400 11.5px/16px var(--font-sans);
 }
 .fg-pop-sep {
   height: var(--border-width);
@@ -1392,10 +1523,10 @@ a.fg-crumb:focus-visible {
   align-items: center;
   gap: 8px;
   min-width: 180px;
-  height: 32px;
+  height: 30px;
   padding: 0 10px 0 var(--space-3);
-  border: var(--border-width) solid var(--ink-dim);
-  border-radius: var(--radius-none);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
   color: var(--ink);
   font: 400 14px/20px var(--font-sans);
@@ -1461,18 +1592,20 @@ a.fg-crumb:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 8px;
+  padding: 5px 8px;
+  border-radius: 4px;
   background: var(--ink);
-  color: var(--bg);
+  box-shadow: var(--shadow-key-ink);
+  color: var(--inv);
   font: 500 12px/16px var(--font-sans);
   pointer-events: none;
 }
 .fg-tooltip-kbd {
-  color: var(--ink-dim);
+  color: color-mix(in srgb, var(--inv) 60%, transparent);
   font: 500 11px/1 var(--font-mono);
 }
 
-/* Toasts: bottom right, stacked, framed; the action in ember. They appear whole. */
+/* Toasts: bottom right, stacked, floating; they rise in with one short movement. */
 .fg-toasts {
   position: fixed;
   right: 16px;
@@ -1490,12 +1623,25 @@ a.fg-crumb:focus-visible {
   gap: 8px;
   min-height: 40px;
   padding: 6px 6px 6px 12px;
-  border: var(--border-width) solid var(--line-strong);
+  border: 1px solid transparent;
+  border-radius: var(--radius-3);
   border-left: 2px solid var(--ink-dim);
-  background: var(--bg);
+  background: var(--surface);
   box-shadow: var(--shadow-pop);
   color: var(--ink);
   font: 400 13px/18px var(--font-sans);
+  animation: fg-toast-in var(--motion-slow) var(--motion-ease);
+}
+@keyframes fg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-toast {
+    animation: none;
+  }
 }
 .fg-toast-success {
   border-left-color: var(--success);
@@ -1526,10 +1672,11 @@ a.fg-crumb:focus-visible {
   padding: 6px;
   border: 0;
   background: transparent;
-  color: var(--accent);
-  font: 400 11px/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--ink);
+  font: 500 13px/1 var(--font-sans);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 .fg-toast-close {
@@ -1538,6 +1685,7 @@ a.fg-crumb:focus-visible {
   width: 24px;
   height: 24px;
   border: var(--border-width) solid transparent;
+  border-radius: var(--radius-2);
   background: transparent;
   color: var(--ink-dim);
   cursor: pointer;
@@ -1591,6 +1739,7 @@ a.fg-crumb:focus-visible {
   width: 16px;
   height: 16px;
   border: var(--border-width) dashed var(--ink-dim);
+  border-radius: var(--radius-1);
 }
 .fg-label-chip {
   display: inline-flex;
@@ -1606,7 +1755,8 @@ a.fg-crumb:focus-visible {
   place-items: center;
   width: 14px;
   height: 14px;
-  border: var(--border-width) solid var(--ink-dim);
+  border: var(--border-width) solid var(--line-strong);
+  border-radius: var(--radius-1);
   color: var(--ink);
 }
 .fg-pop-row[data-selected] .fg-check-box {
@@ -1752,6 +1902,7 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   height: 18px;
   padding: 0 6px;
   border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-1);
   color: var(--ink-muted);
   margin-left: 8px;
 }
@@ -1764,6 +1915,7 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   align-self: flex-start;
   padding: 4px 12px 4px 4px;
   border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
   color: var(--ink-muted);
 }
 .fg-mark-badge-mark {
@@ -1786,6 +1938,7 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   height: 28px;
   flex: none;
   border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
   color: var(--ink);
 }
@@ -1800,8 +1953,9 @@ section:has(+ .fg-band) > :last-child > li:last-child {
 .fg-stepper {
   display: inline-flex;
   align-items: stretch;
-  height: 32px;
+  height: 30px;
   border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
 }
 .fg-stepper button {
