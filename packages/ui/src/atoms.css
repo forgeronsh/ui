@@ -496,8 +496,6 @@
   font: 400 13px/20px var(--font-sans);
 }
 
-
-
 /* Field, Input, Checkbox, Select: fields are sunken wells on the surface; focus inks the outline and adds a halo. */
 .fg-field {
   display: flex;
@@ -1857,7 +1855,6 @@ section:has(+ .fg-band) > :last-child > li:last-child {
     opacity: calc(1 - var(--d, 0) * 0.8);
   }
 }
-
 
 /* Pills: filter views, the chosen one raised as a key (Trame `.pills`). */
 .fg-pills {

@@ -1,6 +1,5 @@
 /* shadcn parts of the "display" group (D-156). */
 
-
 /* Avatar parts: the same square, sized by data-size; the fallback shows while the image loads. */
 .fg-avatar-part {
   width: 24px;
@@ -86,4 +85,3 @@
 .fg-card-content:not(:first-child) {
   padding-top: 0;
 }
-

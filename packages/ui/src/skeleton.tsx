@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  type ComponentProps,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx";
 import { joinShimmer } from "./skeleton-shimmer";
 

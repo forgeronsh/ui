@@ -81,7 +81,7 @@ describe("Led", () => {
 describe("Badge and EnvTag", () => {
   it("tints a tag in its hue with a square dot, and sets identifiers in mono", () => {
     expect(html(h(Badge, { tone: "success", dot: true, children: "Live" }))).toBe(
-      '<span data-slot="badge" class="fg-badge fg-c-green"><span data-slot="led" class="fg-led fg-led-current" aria-hidden="true"></span>Live</span>',
+      '<span class="fg-badge fg-c-green"><span class="fg-led fg-led-current" aria-hidden="true"></span>Live</span>',
     );
     expect(html(h(Badge, { mono: true, children: "v1.4.0" }))).toContain(
       'class="fg-badge fg-c-gray fg-badge-mono"',

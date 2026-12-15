@@ -68,4 +68,3 @@ export function AlertTitle({ className, ...rest }: ComponentProps<"b">) {
 export function AlertDescription({ className, ...rest }: ComponentProps<"span">) {
   return <span data-slot="alert-description" className={className} {...rest} />;
 }
-
