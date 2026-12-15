@@ -2,9 +2,9 @@
 // state, the bold first words say what happened, the rest says what to do.
 
 import {
-  Alert02Icon,
-  CheckmarkCircle02Icon,
+  CheckmarkCircle01Icon,
   InformationCircleIcon,
+  WarningIcon,
   type IconDefinition,
 } from "@forgeron/icons";
 import type { ComponentProps, ReactNode } from "react";
@@ -32,9 +32,9 @@ const HUE = {
 
 const ICON = {
   info: InformationCircleIcon,
-  success: CheckmarkCircle02Icon,
-  warning: Alert02Icon,
-  danger: Alert02Icon,
+  success: CheckmarkCircle01Icon,
+  warning: WarningIcon,
+  danger: WarningIcon,
   neutral: InformationCircleIcon,
 } as const;
 

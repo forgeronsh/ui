@@ -837,26 +837,13 @@ export const entries: ReadonlyArray<Atom> = [
   {
     slug: "banner",
     name: "Banner",
-    summary: "A page-level notice with an action, dismissible. The state always comes with a word.",
+    summary:
+      "Trame's banner: a slab that stays while the situation lasts, one sentence and one action.",
     imports: ["Banner"],
     props: [
-      {
-        name: "tone",
-        type: '"info" | "success" | "warning" | "danger"',
-        default: '"info"',
-        description: "Warning and danger are announced at once.",
-      },
-      { name: "title", type: "ReactNode", description: "The short line." },
-      { name: "children", type: "ReactNode", description: "The detail." },
-      { name: "action", type: "ReactNode", description: "A button or link: the next thing to do." },
-      { name: "dismissible", type: "boolean", description: "Shows a dismiss button." },
-      {
-        name: "open / defaultOpen / onOpenChange",
-        type: "boolean / boolean / (open) => void",
-        default: "true",
-        description: "Controlled or not.",
-      },
-      { name: "onDismiss", type: "() => void", description: "Hears the dismissal." },
+      { name: "icon", type: "IconDefinition", description: "A pixel icon before the text." },
+      { name: "children", type: "ReactNode", description: "The sentence." },
+      { name: "action", type: "ReactNode", description: "A small button: the next thing to do." },
       className,
     ],
   },

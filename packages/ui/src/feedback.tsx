@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import type { IconDefinition } from "@forgeron/icons";
 import { cx } from "./cx";
 import { Icon } from "./icon";
-import { hasPart, renderPart } from "./part";
+import { renderPart } from "./part";
 
 type PartProps<T extends "div" | "p"> = ComponentProps<T> & { asChild?: boolean };
 

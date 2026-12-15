@@ -170,9 +170,13 @@
   flex: 1;
   min-width: 0;
 }
-.fg-toast-title {
+.fg-toast-title,
+.fg-toast-word {
   display: block;
   margin: 0;
+  font: inherit;
+}
+.fg-toast-title {
   font-weight: 600;
 }
 .fg-toast-text {
@@ -211,6 +215,13 @@
   gap: 8px;
   max-width: calc(100vw - 32px);
   outline: none;
+}
+.fg-toasts-inline {
+  position: static;
+  flex-flow: row wrap;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: none;
 }
 .fg-toasts .fg-toast {
   margin-bottom: 2px;

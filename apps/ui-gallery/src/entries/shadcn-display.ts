@@ -34,19 +34,21 @@ export const entries: ReadonlyArray<Atom> = [
     slug: "alert",
     name: "Alert",
     summary:
-      "A callout with a title and a description; an icon as first child gets its own column.",
+      "Trame's alert: a slab tinted in its hue, in the flow of the page. The bold first words say what happened.",
     imports: ["Alert", "AlertTitle", "AlertDescription"],
     props: [
       {
-        name: "variant (Alert)",
-        type: `"default" | "destructive"`,
-        default: `"default"`,
-        description: "Destructive turns the edge and the title to the danger colour.",
+        name: "tone",
+        type: `"info" | "success" | "warning" | "danger" | "neutral"`,
+        default: `"info"`,
+        description: "The hue and the icon. Warning and danger are announced at once.",
       },
+      { name: "title", type: "ReactNode", description: "The bold first words." },
+      { name: "icon", type: "IconDefinition | null", description: "Replaces the tone's icon." },
       {
         name: "parts",
         type: "AlertTitle, AlertDescription",
-        description: "Both take className and div props. Alert has role=alert.",
+        description: "The bold words and the rest of the sentence, in place of title.",
       },
     ],
   },

@@ -7,8 +7,8 @@ import {
   Calendar03Icon,
   Cancel01Icon,
   CancelCircleIcon,
-  CheckmarkCircle02Icon,
-  Tick02Icon,
+  CheckmarkCircle01Icon,
+  Tick01Icon,
 } from "@forgeron/icons";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 import { createContext, Fragment, useContext, useState } from "react";
@@ -180,14 +180,20 @@ export type ToastProps = Part<Omit<ComponentProps<typeof Base.Root>, "toast">> &
 };
 
 const TOAST_ICON = {
-  success: CheckmarkCircle02Icon,
+  success: CheckmarkCircle01Icon,
   danger: CancelCircleIcon,
   error: CancelCircleIcon,
 } as const;
 
 /** A toast with a title alone is the short one, in ink (Trame's `.toast--ink`). */
 function isShort(toast: ToastObject) {
-  return !toast.description && !toast.actionProps && toast.type !== "loading";
+  return (
+    !toast.description &&
+    !toast.actionProps &&
+    toast.type !== "loading" &&
+    toast.type !== "danger" &&
+    toast.type !== "error"
+  );
 }
 
 /**
@@ -197,12 +203,11 @@ function isShort(toast: ToastObject) {
  */
 export function Toast({ toast, className, children, ...rest }: ToastProps) {
   const short = isShort(toast);
-  const icon =
-    toast.type && toast.type in TOAST_ICON
+  const icon = short
+    ? Tick01Icon
+    : toast.type && toast.type in TOAST_ICON
       ? TOAST_ICON[toast.type as keyof typeof TOAST_ICON]
-      : short
-        ? Tick02Icon
-        : undefined;
+      : undefined;
   return (
     <Base.Root
       data-slot="toast"
@@ -224,7 +229,7 @@ export function Toast({ toast, className, children, ...rest }: ToastProps) {
             <Icon icon={icon} size={12} variant="mono" />
           ) : null}
           {short ? (
-            <Base.Title data-slot="toast-title" />
+            <Base.Title data-slot="toast-title" className="fg-toast-word" />
           ) : (
             <>
               <ToastContent>
@@ -303,6 +308,8 @@ export interface ToasterProps extends Omit<
   renderToast?: (toast: ToastObject) => ReactNode;
   /** Class of the viewport that holds the toasts. */
   viewportClassName?: string;
+  /** Holds the toasts where the Toaster is, in the flow, instead of floating bottom right (docs). */
+  inline?: boolean;
 }
 
 /**
@@ -314,16 +321,22 @@ export function Toaster({
   limit = 3,
   renderToast,
   viewportClassName,
+  inline,
   ...rest
 }: ToasterProps) {
+  const viewport = (
+    <Base.Viewport
+      data-slot="toaster"
+      {...rest}
+      className={cx("fg-toasts", inline && "fg-toasts-inline", viewportClassName)}
+    >
+      <ToastList render={renderToast} />
+    </Base.Viewport>
+  );
   return (
     <Base.Provider limit={limit}>
       {children}
-      <Base.Portal>
-        <Base.Viewport data-slot="toaster" {...rest} className={cx("fg-toasts", viewportClassName)}>
-          <ToastList render={renderToast} />
-        </Base.Viewport>
-      </Base.Portal>
+      {inline ? viewport : <Base.Portal>{viewport}</Base.Portal>}
     </Base.Provider>
   );
 }

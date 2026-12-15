@@ -103,23 +103,28 @@ const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "badge",
     name: "Badge",
-    summary: "A short label on a small key: a status, a role, a version.",
+    summary:
+      "Trame's tags: a tinted key to classify, the bordered badge for a ticket's labels, with a dot, an icon or a remove button.",
     imports: ["Badge", "EnvTag"],
     props: [
       {
-        name: "variant",
-        type: '"default" | "secondary" | "destructive" | "outline"',
-        description: "shadcn's names (D-156); replaces tone when given.",
-      },
-      { name: "asChild", type: "boolean", description: "The one child element becomes the badge." },
-      {
         name: "tone",
-        type: `"neutral" | "strong" | "success" | "warning" | "danger"`,
+        type: `"neutral" | "strong" | "success" | "warning" | "danger" | "info" | "violet"`,
         default: `"neutral"`,
-        description: "The colour of the state.",
+        description: "The hue: grey, ink, green, amber, red, blue, violet.",
       },
-      { name: "dot", type: "boolean", description: "A square LED before the text." },
-      { name: "mono", type: "boolean", description: "Keeps the case of an identifier." },
+      {
+        name: "variant",
+        type: `"tag" | "outline"`,
+        default: `"tag"`,
+        description: "The tinted tag, or the bordered badge whose hue goes to the dot.",
+      },
+      { name: "dot", type: "boolean", description: "A square dot in the tone's colour." },
+      { name: "icon", type: "IconDefinition", description: "A pixel icon before the text." },
+      { name: "onRemove", type: "() => void", description: "Shows a remove button." },
+      { name: "removeLabel", type: "string", default: `"Remove"`, description: "Its name." },
+      { name: "mono", type: "boolean", description: "Sets an identifier in mono." },
+      { name: "asChild", type: "boolean", description: "The one child element becomes the badge." },
       {
         name: "env (EnvTag)",
         type: `"production" | "channel" | "preview"`,
@@ -616,21 +621,6 @@ const coreAtoms: ReadonlyArray<Atom> = [
     ],
   },
   {
-    slug: "spinner",
-    name: "Spinner",
-    summary: "Eight pixels lighting in turn, and a word: the wait, when its shape is unknown.",
-    imports: ["Spinner"],
-    props: [
-      {
-        name: "label",
-        type: "string",
-        default: `"Loading"`,
-        description: "Shown and announced.",
-      },
-      className,
-    ],
-  },
-  {
     slug: "pixel-loader",
     name: "Pixel loader",
     summary:
@@ -763,7 +753,8 @@ const coreAtoms: ReadonlyArray<Atom> = [
   {
     slug: "skeleton",
     name: "Skeleton",
-    summary: "The shape of what is coming, in place of a spinner.",
+    summary:
+      "The shape of what is coming, crossed by Trame's dither shimmer: one wave for every skeleton of a group.",
     imports: ["Skeleton", "SkeletonText", "SkeletonGroup"],
     props: [
       {
@@ -830,25 +821,6 @@ const coreAtoms: ReadonlyArray<Atom> = [
   },
 
   {
-    slug: "notice",
-    name: "Notice",
-    summary:
-      "A message in the flow of the page; the state always comes with a word. Composed from parts, with a props shorthand.",
-    imports: ["Notice", "NoticeAction", "NoticeDescription", "NoticeTitle"],
-    props: [
-      {
-        name: "tone",
-        type: `"info" | "success" | "warning" | "danger"`,
-        default: `"info"`,
-        description: "Note, Done, Warning, Error.",
-      },
-      { name: "title", type: "ReactNode", description: "One line." },
-      { name: "action", type: "ReactNode", description: "The thing to do next." },
-      { name: "children", type: "ReactNode", description: "The detail." },
-      className,
-    ],
-  },
-  {
     slug: "empty-state",
     name: "Empty state",
     summary:
@@ -883,7 +855,6 @@ const coreAtoms: ReadonlyArray<Atom> = [
       "Toast",
       "Toaster",
       "ToastAction",
-      "ToastClose",
       "ToastContent",
       "ToastDescription",
       "ToastTitle",
@@ -901,7 +872,12 @@ const coreAtoms: ReadonlyArray<Atom> = [
         type: "({ title, description?, type?, actionProps?, timeout? }) => id",
         description: "Shows one.",
       },
-      { name: "type", type: '"success" | "danger"', description: "The mark on its left edge." },
+      {
+        name: "type",
+        type: '"success" | "danger" | "loading"',
+        description:
+          "Its icon; loading shows the pixel loader. A title alone is the short ink toast.",
+      },
       className,
     ],
   },
