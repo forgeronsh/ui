@@ -16,7 +16,6 @@ import {
   Link,
   Logo,
   PixelText,
-  PixelTitle,
   Tag,
   Title,
 } from "./index";
@@ -140,14 +139,6 @@ describe("Title and pixel text", () => {
     expect(html(h(PixelText, { text: "/0.1", label: "/0.1" }))).toContain(
       'role="img" aria-label="/0.1"',
     );
-  });
-  it("keeps the words of a pixel title readable by assistive technology", () => {
-    const out = html(h(PixelTitle, { text: "One tool,\nfive layers.", as: "h2" }));
-    expect(out).toMatch(
-      /^<h2 class="fg-pixel-title fg-pixel-title-h2"><span class="fg-sr">One tool, five layers\.<\/span>/,
-    );
-    expect(out.match(/<svg/g)).toHaveLength(4);
-    expect(out.match(/aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(2);
   });
 });
 
