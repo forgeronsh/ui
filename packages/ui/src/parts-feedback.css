@@ -78,6 +78,97 @@
   opacity: 1;
 }
 
+/* A badge that is a link or a button is pressed like a key: it goes down a pixel onto its edge. */
+a.fg-badge,
+a.fg-badge-outline,
+button.fg-badge,
+button.fg-badge-outline {
+  cursor: pointer;
+  transition:
+    transform var(--t1) var(--ease),
+    box-shadow var(--t1);
+}
+a.fg-badge:active,
+button.fg-badge:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 var(--hi);
+}
+a.fg-badge-outline:hover,
+button.fg-badge-outline:hover {
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+a.fg-badge-outline:active,
+button.fg-badge-outline:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* ───────── Chosen values in a field (Combobox chips, TagInput tags): Trame's tags in a .tokens
+   field, the same tinted key with its edge and light, popping in when added. Nested radius: a tag
+   sits 4px inside the field (3px of padding, 1px of border), so its corners follow the field's,
+   inner = outer - inset, never below 2px. */
+.fg-combo-chips {
+  --fg-chip-inset: 4px;
+  gap: 4px;
+  padding: 3px;
+}
+.fg-combo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 21px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, var(--c, var(--ink-3)) 30%, var(--surface));
+  border-radius: max(2px, calc(var(--r2) - var(--fg-chip-inset, 4px)));
+  background: var(--cw, var(--fill-2));
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--c, var(--ink-3)) 46%, var(--surface)),
+    inset 0 1px 0 var(--hi);
+  color: var(--c, var(--ink-2));
+  font: 500 12px/1 var(--ui);
+  white-space: nowrap;
+  animation: fg-pop-in var(--t2) var(--ease);
+}
+.fg-combo-chip[data-highlighted],
+.fg-combo-chip:focus-within {
+  border-color: color-mix(in srgb, var(--c, var(--ink-3)) 70%, var(--surface));
+}
+.fg-combo-chip .fg-combo-chip-x {
+  display: flex;
+  width: auto;
+  height: auto;
+  margin-right: -2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity var(--t1);
+}
+.fg-combo-chip .fg-combo-chip-x:hover,
+.fg-combo-chip .fg-combo-chip-x:focus-visible {
+  border: 0;
+  color: inherit;
+  opacity: 1;
+}
+.fg-combo-chip .fg-combo-chip-x .fg-icon {
+  width: 12px;
+  height: 12px;
+}
+@keyframes fg-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-combo-chip {
+    animation: none;
+  }
+}
+
 /* ───────── Badge, outline: the bordered badge on the surface (Trame .badge) ───────── */
 .fg-badge-outline {
   display: inline-flex;

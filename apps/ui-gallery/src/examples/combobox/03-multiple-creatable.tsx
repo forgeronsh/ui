@@ -2,14 +2,15 @@ import { Combobox, type ComboboxOption } from "@forgeron/ui";
 import { useState } from "react";
 
 const labels: ComboboxOption[] = [
-  { value: "bug", label: "bug" },
-  { value: "docs", label: "documentation" },
-  { value: "design", label: "design" },
-  { value: "infra", label: "infrastructure" },
+  { value: "design", label: "Design", tone: "violet" },
+  { value: "ux", label: "UX", tone: "success" },
+  { value: "bug", label: "Bug", tone: "danger" },
+  { value: "api", label: "API", tone: "info" },
+  { value: "docs", label: "Docs", tone: "warning" },
 ];
 
 export default function MultipleCreatable() {
-  const [chosen, setChosen] = useState<string[]>(["bug"]);
+  const [chosen, setChosen] = useState<string[]>(["design", "ux"]);
   const [options, setOptions] = useState(labels);
   return (
     <Combobox

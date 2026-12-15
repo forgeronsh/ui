@@ -8,6 +8,7 @@ import { ArrowDown01Icon, Cancel01Icon, PlusSignIcon, Tick02Icon } from "@forger
 import type { ClipboardEvent, ComponentProps, KeyboardEvent, ReactNode, RefObject } from "react";
 import { createContext, useContext, useRef, useState } from "react";
 import { asChildProps } from "./part";
+import { BADGE_HUE, type BadgeTone } from "./badge";
 import { cx } from "./cx";
 import { useControllableState } from "./hooks/use-controllable";
 import { Icon } from "./icon";
@@ -139,18 +140,25 @@ export type ComboboxChipProps = Part<ComponentProps<typeof Base.Chip>> & {
   showRemove?: boolean;
   /** Its `aria-label`; default “Remove”. */
   removeLabel?: string;
+  /** The tag's hue, as a `Badge`'s; grey by default. */
+  tone?: BadgeTone;
 };
 
 /** One chosen value of a `multiple` combobox, with its remove button. */
 export function ComboboxChip({
   showRemove = true,
   removeLabel,
+  tone = "neutral",
   className,
   children,
   ...rest
 }: ComboboxChipProps) {
   return (
-    <Base.Chip data-slot="combobox-chip" {...rest} className={cx("fg-combo-chip", className)}>
+    <Base.Chip
+      data-slot="combobox-chip"
+      {...rest}
+      className={cx("fg-combo-chip", BADGE_HUE[tone], className)}
+    >
       {children}
       {showRemove ? (
         <Base.ChipRemove className="fg-combo-chip-x" aria-label={removeLabel ?? "Remove"}>
@@ -302,6 +310,8 @@ export interface ComboboxOption {
   hint?: string;
   /** Any mark before the label: an avatar, a swatch, a glyph. */
   glyph?: ReactNode;
+  /** Once chosen in a `multiple` combobox, the tag's hue (as a `Badge`'s). */
+  tone?: BadgeTone;
   disabled?: boolean;
 }
 
@@ -511,7 +521,12 @@ function PropsCombobox(props: ComboboxProps) {
         {multiple ? (
           <ComboboxChips aria-label={`${label}, chosen`}>
             {chosen.map((c) => (
-              <ComboboxChip key={c.value} aria-label={c.label} removeLabel={`Remove ${c.label}`}>
+              <ComboboxChip
+                key={c.value}
+                aria-label={c.label}
+                removeLabel={`Remove ${c.label}`}
+                {...(c.tone ? { tone: c.tone } : {})}
+              >
                 <span>{c.label}</span>
               </ComboboxChip>
             ))}
@@ -727,7 +742,7 @@ export function TagInputTag({
       data-slot="tag-input-tag"
       title={bad ? "Not valid" : undefined}
       {...rest}
-      className={cx("fg-combo-chip", bad && "fg-combo-chip-bad", className)}
+      className={cx("fg-combo-chip", bad ? "fg-c-red" : "fg-c-gray", className)}
     >
       <span>{children ?? value}</span>
       {bad ? <span className="fg-sr">, not valid</span> : null}
