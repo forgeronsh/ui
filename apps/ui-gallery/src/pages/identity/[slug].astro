@@ -23,6 +23,13 @@ const logos = [
   ["Symbol, dark", "/brand/forgeron-symbol-standard-dark.svg"],
   ["Symbol, light", "/brand/forgeron-symbol-standard-light.svg"],
 ] as const;
+// The avatar of the accounts (X and the others): the anvil #ededed on #0a0a0a, square, cropped round
+// by the networks.
+const avatars = [
+  ["Avatar, 1024 px", "/brand/forgeron-avatar-1024.png"],
+  ["Avatar, 400 px", "/brand/forgeron-avatar-400.png"],
+  ["Avatar, round preview", "/brand/forgeron-avatar-round-preview.png"],
+] as const;
 ---
 
 <DocsLayout title={`${page.name} — Forgeron UI`} description={page.summary} current={`identity/${page.slug}`} page="identity">
@@ -38,19 +45,44 @@ const logos = [
         <section class="id-block" aria-label="The logo">
           <div class="spacer-sm t-mono dim"><span>/01 → Lockups</span></div>
           <div class="id-logos">
-            <div class="id-logo dots-bg"><Logo size={48} /></div>
-            <div class="id-logo id-light"><Logo size={48} /></div>
-            <div class="id-logo dots-bg"><Logo variant="symbol" size={72} /></div>
-            <div class="id-logo id-accent"><Logo variant="symbol" size={72} /></div>
+            <div class="id-logo id-brand"><Logo size={48} /></div>
+            <div class="id-logo id-brand-inv"><Logo size={48} /></div>
+            <div class="id-logo id-brand"><Logo variant="symbol" size={72} /></div>
+            <div class="id-logo id-brand-inv"><Logo variant="symbol" size={72} /></div>
           </div>
         </section>
+        <section class="id-block" aria-label="Avatar">
+          <div class="spacer-sm t-mono dim"><span>/02 → Avatar</span></div>
+          <div class="id-avatars">
+            <figure class="id-avatar">
+              <img src="/brand/forgeron-avatar-400.png" width="160" height="160" alt="The Forgeron avatar, square" />
+              <figcaption class="t-mono dim">square</figcaption>
+            </figure>
+            <figure class="id-avatar">
+              <img class="id-avatar-round" src="/brand/forgeron-avatar-400.png" width="160" height="160" alt="The Forgeron avatar, cropped round" />
+              <figcaption class="t-mono dim">round, as the networks show it</figcaption>
+            </figure>
+          </div>
+          <ul class="id-files">
+            {avatars.map(([name, href]) => (
+              <li>
+                <span>{name}</span>
+                <a class="fg-btn fg-btn-sm" href={href} download>
+                  PNG
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section class="id-block" aria-label="Files">
-          <div class="spacer-sm t-mono dim"><span>/02 → Files</span></div>
+          <div class="spacer-sm t-mono dim"><span>/03 → Files</span></div>
           <ul class="id-files">
             {logos.map(([name, href]) => (
               <li>
                 <span>{name}</span>
-                <a class="fg-btn fg-btn-sm" href={href} download>SVG</a>
+                <a class="fg-btn fg-btn-sm" href={href} download>
+                  SVG
+                </a>
               </li>
             ))}
           </ul>

@@ -576,16 +576,42 @@ code {
   background-color: var(--bg);
   color: var(--ink);
 }
-/* The logo draws in `ink`: each tile sets the ink it stands on. */
-.id-light {
-  --ink: #111111;
-  background: #f7f7f5;
-  color: #111111;
+/* The logo draws in `ink`: each tile sets the ink it stands on. The brand pair, the same in both
+   themes (the avatar's): anvil #ededed on #0a0a0a, and its inverse. */
+.id-brand {
+  --ink: #ededed;
+  background: #0a0a0a;
+  color: #ededed;
 }
-.id-accent {
-  --ink: var(--accent-ink);
-  background: var(--accent);
-  color: var(--accent-ink);
+.id-brand-inv {
+  --ink: #0a0a0a;
+  background: #ededed;
+  color: #0a0a0a;
+}
+.id-avatars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 32px 24px;
+}
+.id-avatars + .id-files {
+  margin-top: 12px;
+}
+.id-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.id-avatar img {
+  display: block;
+  border-radius: var(--r3);
+  box-shadow: 0 0 0 1px var(--line-2);
+  image-rendering: pixelated;
+}
+.id-avatar .id-avatar-round {
+  border-radius: 50%;
 }
 .id-files li {
   display: flex;
