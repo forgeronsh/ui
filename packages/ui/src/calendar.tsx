@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type ComponentProps,
+  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
   type RefObject,
@@ -243,6 +244,9 @@ export function CalendarGrid({ className, renderDay, onKeyDown, ...rest }: Calen
   const shown = parseIso(focus);
   const days = monthGrid(shown.getFullYear(), month);
   const weeks = Array.from({ length: 6 }, (_, w) => days.slice(w * 7, w * 7 + 7));
+  // A month that turns plays its days in, a few at a time (stepped); the first month shows at once.
+  const [first] = useState(title);
+  const turned = first !== title;
 
   const keys = (event: KeyboardEvent<HTMLTableElement>) => {
     onKeyDown?.(event);
@@ -282,11 +286,11 @@ export function CalendarGrid({ className, renderDay, onKeyDown, ...rest }: Calen
           ))}
         </tr>
       </thead>
-      <tbody>
-        {weeks.map((week) => (
+      <tbody key={title} data-turned={turned ? "" : undefined}>
+        {weeks.map((week, w) => (
           <tr key={week[0]}>
-            {week.map((iso) => (
-              <CalendarCell key={iso} date={iso}>
+            {week.map((iso, d) => (
+              <CalendarCell key={iso} date={iso} style={{ "--i": w * 7 + d } as CSSProperties}>
                 {renderDay ? renderDay(iso) : <CalendarDay date={iso} />}
               </CalendarCell>
             ))}

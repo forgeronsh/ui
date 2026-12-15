@@ -85,6 +85,14 @@ export const primitives: ReadonlyArray<Spec> = [
     entries: ["priority-picker"],
   },
   {
+    id: "p-estimate",
+    title: "Estimate and quarter",
+    summary:
+      "Linear's estimate triangle in pixels, filled from its base as the size grows; a quarter as one cell of four. Each select has its own primitive.",
+    reference: "Ref. Linear",
+    entries: ["estimate-picker", "quarter-picker"],
+  },
+  {
     id: "p-avatars",
     title: "Avatars",
     summary:

@@ -674,11 +674,27 @@
   font: 400 13px/1 var(--ui);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  /* the chosen day fills in a few steps, like a key going down */
   transition:
-    background-color var(--t1),
-    color var(--t1),
-    box-shadow var(--t1),
-    border-color var(--t1);
+    background-color var(--steps-fill),
+    color var(--steps-fill),
+    box-shadow var(--steps-fill),
+    border-color var(--steps-fill);
+}
+/* a month that turns plays its days in, row by row, in steps */
+.fg-cal-grid tbody[data-turned] td {
+  animation: fg-cal-turn var(--steps-fill) both;
+  animation-delay: calc(var(--i, 0) * 5ms);
+}
+@keyframes fg-cal-turn {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-cal-grid tbody[data-turned] td {
+    animation: none;
+  }
 }
 .fg-cal-day:hover:not(.fg-cal-on):not(:disabled) {
   background: var(--surface);

@@ -151,6 +151,7 @@ export {
   StatusGlyph,
   statusFrames,
   statusWalk,
+  sweepFrames,
   type StatusFrame,
 } from "./glyphs";
 export type { GlyphProps, PriorityLevel, SizeLevel, StatusKind } from "./glyphs";

@@ -13,6 +13,7 @@ import {
   StatusPicker,
   statusFrames,
   statusWalk,
+  sweepFrames,
 } from "./index";
 
 // The markup these cases pin, without the shadcn `data-slot` names (data-slot.test.ts checks them).
@@ -38,6 +39,15 @@ describe("glyphs", () => {
     expect(statusWalk("review", "todo")).toEqual(["progress", "todo"]);
     expect(statusWalk("todo", "canceled")).toEqual(["canceled"]);
     expect(statusWalk("done", "done")).toEqual([]);
+  });
+  it("sweeps a glyph in steps: out from the top, in from the base", () => {
+    const from = ["............", "............", "##..........", "##.........."];
+    const to = ["............", "............", "............", "##........##"];
+    const frames = sweepFrames(from, to, 2);
+    expect(frames.at(-1)).toEqual(to);
+    // the first step clears from the top row, right to left; the last one lands on `to`
+    expect(frames[0]?.[2]).toBe("#...........");
+    expect(frames[0]?.[3]).toBe("##..........");
   });
   it("erases the tick from its tip before the disc unfills", () => {
     const frames = statusFrames("done", "review");

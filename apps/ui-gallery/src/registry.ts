@@ -1089,6 +1089,41 @@ const entries: ReadonlyArray<Atom> = [
     ],
   },
   {
+    slug: "estimate-picker",
+    name: "Estimate picker",
+    summary:
+      "No estimate to XL: Linear's triangle, filled from its base; a change fills or empties it in steps. SizePicker, a preset of OptionPicker.",
+    imports: ["SizePicker"],
+    props: [
+      {
+        name: "value",
+        type: "0 | 1 | 2 | 3 | 4 | 5",
+        description: "No estimate, XS, S, M, L, XL.",
+      },
+      { name: "value / defaultValue", type: "see type", description: "Controlled or not." },
+      { name: "onChange", type: "(value) => void", description: "On a new choice." },
+      {
+        name: "points",
+        type: "number[]",
+        description: "Points shown next to each size, e.g. [0, 1, 2, 3, 5, 8].",
+      },
+      { name: "markOnly", type: "boolean", description: "The mark alone, for dense rows." },
+    ],
+  },
+  {
+    slug: "quarter-picker",
+    name: "Quarter picker",
+    summary:
+      "A quarter of a year, its cell lit in a square of four. QuarterPicker, a preset of OptionPicker.",
+    imports: ["QuarterPicker"],
+    props: [
+      { name: "years", type: "number[]", description: "The years offered." },
+      { name: "value / defaultValue", type: '"YYYY-Qn" | null', description: "Controlled or not." },
+      { name: "onChange", type: "(value) => void", description: "On a new choice." },
+      { name: "clearable", type: "boolean", description: "Offers no quarter." },
+    ],
+  },
+  {
     slug: "avatar",
     name: "Avatar",
     summary:

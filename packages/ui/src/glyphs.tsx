@@ -18,8 +18,6 @@ function grid(fn: (x: number, y: number) => Cell): Rows {
   return rows;
 }
 
-const edge = (x: number, y: number) =>
-  ((x === 1 || x === 10) && y >= 1 && y <= 10) || ((y === 1 || y === 10) && x >= 1 && x <= 10);
 const box = (x: number, y: number) => x >= 1 && x <= 10 && y >= 1 && y <= 10;
 
 export type StatusKind = "backlog" | "todo" | "progress" | "review" | "done" | "canceled";
@@ -195,13 +193,27 @@ const PRIORITY: Record<PriorityLevel, Rows> = {
 /** 0 none, then XS to XL: a square that grows from the bottom left. */
 export type SizeLevel = 0 | 1 | 2 | 3 | 4 | 5;
 
+/** Linear's estimate triangle, in pixels: apex up, base down; the size fills it from the base. */
+const inTri = (x: number, y: number) =>
+  y >= 1 && y <= 10 && Math.abs(x - 5.5) <= 0.5 + (y - 1) * 0.5;
+const triEdge = (x: number, y: number) =>
+  inTri(x, y) && (!inTri(x - 1, y) || !inTri(x + 1, y) || !inTri(x, y - 1) || !inTri(x, y + 1));
+const triangle = (level: number): Rows =>
+  grid((x, y) => {
+    if (!inTri(x, y)) return "";
+    // no estimate: the outline dotted, the same on both sides
+    if (level === 0) return triEdge(x, y) && (y + Math.min(x, 11 - x)) % 2 === 0 ? "o" : "";
+    if (y >= 11 - level * 2) return "#";
+    return triEdge(x, y) ? "o" : "";
+  });
+
 const SIZE: Record<SizeLevel, Rows> = {
-  0: grid((x, y) => (edge(x, y) && (x + y) % 2 === 0 ? "o" : "")),
-  1: grid((x, y) => (x >= 1 && x <= 2 && y >= 9 && y <= 10 ? "#" : edge(x, y) ? "o" : "")),
-  2: grid((x, y) => (x >= 1 && x <= 4 && y >= 7 && y <= 10 ? "#" : edge(x, y) ? "o" : "")),
-  3: grid((x, y) => (x >= 1 && x <= 6 && y >= 5 && y <= 10 ? "#" : edge(x, y) ? "o" : "")),
-  4: grid((x, y) => (x >= 1 && x <= 8 && y >= 3 && y <= 10 ? "#" : edge(x, y) ? "o" : "")),
-  5: grid((x, y) => (box(x, y) ? "#" : "")),
+  0: triangle(0),
+  1: triangle(1),
+  2: triangle(2),
+  3: triangle(3),
+  4: triangle(4),
+  5: triangle(5),
 };
 
 /** A quarter: four cells, the one of the quarter filled. */
@@ -419,11 +431,67 @@ export function StatusGlyph({
   );
 }
 
+/**
+ * The frames between two drawings of the same glyph, pixel art in steps: the pixels that go out
+ * leave from the top, those that come in arrive from the base, left to right, in `parts` steps.
+ */
+export function sweepFrames(from: Rows, to: Rows, parts = 3): Rows[] {
+  const cells: Array<readonly [number, number]> = [];
+  for (let y = 0; y < 12; y++)
+    for (let x = 0; x < 12; x++) if (from[y]?.[x] !== to[y]?.[x]) cells.push([x, y]);
+  const weight = (c: string | undefined) => (c === "#" ? 2 : c === "o" ? 1 : 0);
+  const out = cells
+    .filter(([x, y]) => weight(to[y]?.[x]) < weight(from[y]?.[x]))
+    .sort((p, q) => p[1] - q[1] || q[0] - p[0]);
+  const into = cells
+    .filter(([x, y]) => weight(to[y]?.[x]) >= weight(from[y]?.[x]))
+    .sort((p, q) => q[1] - p[1] || p[0] - q[0]);
+  const grid = from.map((row) => row.split(""));
+  const frames: Rows[] = [];
+  for (const phase of [out, into])
+    for (const chunk of chunks(phase, parts)) {
+      for (const [x, y] of chunk) {
+        const row = grid[y];
+        if (row) row[x] = to[y]?.[x] ?? ".";
+      }
+      frames.push(grid.map((row) => row.join("")));
+    }
+  return frames;
+}
+
+/** Plays `make(from, to)` one frame every FRAME_MS when `key` changes; null at rest. */
+function useStepFrames<K, F>(key: K, make: (from: K, to: K) => F[]): F | null {
+  const [frame, setFrame] = useState<F | null>(null);
+  const last = useRef(key);
+  useEffect(() => {
+    const from = last.current;
+    last.current = key;
+    if (Object.is(from, key)) return;
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
+    const frames = make(from, key);
+    const timers = frames.map((f, i) => setTimeout(() => setFrame(() => f), i * FRAME_MS));
+    timers.push(setTimeout(() => setFrame(null), frames.length * FRAME_MS));
+    return () => {
+      for (const t of timers) clearTimeout(t);
+      setFrame(null);
+    };
+    // `make` is a pure table lookup: only the key starts a change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return frame;
+}
+
+const priorityFrames = (a: PriorityLevel, b: PriorityLevel) =>
+  sweepFrames(PRIORITY[a], PRIORITY[b]);
+const sizeFrames = (a: SizeLevel, b: SizeLevel) => sweepFrames(SIZE[a], SIZE[b]);
+
 /** Priority bars; urgent is a filled square with an exclamation mark, in ink. */
 export function PriorityGlyph({ level, ...rest }: GlyphProps & { level: PriorityLevel }) {
+  const frame = useStepFrames(level, priorityFrames);
   return (
     <Glyph
-      rows={PRIORITY[level]}
+      rows={frame ?? PRIORITY[level]}
       data-slot="priority-glyph"
       {...rest}
       className={cx(level === 1 ? "fg-pr-urgent" : "fg-pr", rest.className)}
@@ -431,10 +499,12 @@ export function PriorityGlyph({ level, ...rest }: GlyphProps & { level: Priority
   );
 }
 
+/** An estimate: Linear's triangle, filled from its base as the size grows; a change fills or empties it in steps. */
 export function SizeGlyph({ level, ...rest }: GlyphProps & { level: SizeLevel }) {
+  const frame = useStepFrames(level, sizeFrames);
   return (
     <Glyph
-      rows={SIZE[level]}
+      rows={frame ?? SIZE[level]}
       data-slot="size-glyph"
       {...rest}
       className={cx("fg-pr", rest.className)}

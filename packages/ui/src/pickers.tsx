@@ -249,11 +249,11 @@ const sizePickerOptions = (points?: ReadonlyArray<number>): OptionPickerOption<S
     };
   });
 
-/** XS to XL (and no estimate) with their square; `points` adds “n pt” hints. */
+/** XS to XL (and no estimate) with their triangle; `points` adds “n pt” hints. */
 export const sizeOptions = (points?: ReadonlyArray<number>): SelectMenuOption[] =>
   sizePickerOptions(points).map((o) => ({ ...o, value: String(o.value) }));
 
-/** The size of a piece of work, XS to XL: a square that grows. A preset of `OptionPicker`. */
+/** The estimate of a piece of work, XS to XL: Linear's triangle, filled from its base. A preset of `OptionPicker`. */
 export function SizePicker({ points, ...props }: SizePickerProps) {
   return (
     <OptionPicker
