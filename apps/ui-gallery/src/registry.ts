@@ -1,68 +1,49 @@
-import { entries as adminBlocks } from "./entries/admin";
-import { entries as approvalBlocks } from "./entries/approval";
-import { entries as conversationBlocks } from "./entries/conversation";
-import { entries as dashboardBlocks } from "./entries/dashboard";
-import { entries as dataBlocks } from "./entries/data";
-import { entries as driveBlocks } from "./entries/drive";
-import { entries as editorBlocks } from "./entries/editor";
-import { entries as fieldEntries } from "./entries/fields";
-import { entries as filteringBlocks } from "./entries/filtering";
-import { entries as hookEntries } from "./entries/hooks";
-import { entries as iconPickerEntries } from "./entries/icon-picker";
-import { entries as layoutEntries } from "./entries/layout";
-import { entries as listBlocks } from "./entries/lists";
-import { entries as navigationBlocks } from "./entries/navigation";
-import { entries as recordBlocks } from "./entries/record";
-import { entries as recordsBlocks } from "./entries/records";
-import { entries as structureBlocks } from "./entries/structure";
-import { entries as movedMenus } from "./entries/primitives-menus";
-import { entries as movedFields } from "./entries/primitives-fields";
-import { entries as primitivesStatus } from "./entries/primitives-status";
-import { entries as primitivesTimeline } from "./entries/primitives-timeline";
-import { entries as primitivesTree } from "./entries/primitives-tree";
-import { entries as primitivesDiff } from "./entries/primitives-diff";
-import { entries as primitivesAccess } from "./entries/primitives-access";
-import { entries as primitivesSortable } from "./entries/primitives-sortable";
-import { entries as chartEntries } from "./entries/charts";
-import { entries as shadcnForms } from "./entries/shadcn-forms";
-import { entries as shadcnDisplay } from "./entries/shadcn-display";
-import { entries as shadcnDisclosure } from "./entries/shadcn-disclosure";
-import { entries as shadcnOverlays } from "./entries/shadcn-overlays";
-import { entries as shadcnData } from "./entries/shadcn-data";
-import { entries as timeBlocks } from "./entries/time";
-import { entries as viewBlocks } from "./entries/views";
-import { foldMerges } from "./merges";
-import type { Atom, PropRow } from "./types";
+// The entries of the gallery: what each one is, what to import and its props. The page of an entry
+// shows them with its examples (`src/examples/<slug>/`); catalog.ts places the entries in the specs.
 
-// What the gallery shows: identity, atoms, charts and blocks. Each one has a page, its examples in
-// `src/examples/<slug>/` (the first one is the demo of the index) and its props.
+import { blocks as blockSpecs, primitives as primitiveSpecs, type Spec } from "./catalog";
+import type { Atom } from "./types";
 
-const className: PropRow = { name: "className", type: "string", description: "Extra classes." };
-
-const coreAtoms: ReadonlyArray<Atom> = [
+const entries: ReadonlyArray<Atom> = [
   {
     slug: "button",
     name: "Button",
     summary: "An action, or a link that looks like one. One primary per view.",
-    imports: ["Button"],
+    imports: ["Button", "IconButton"],
     props: [
       {
         name: "variant",
-        type: `"primary" | "secondary" | "ink" | "ghost" | "danger"`,
-        default: `"secondary"`,
+        type: '"primary" | "secondary" | "ink" | "ghost" | "danger"',
+        default: '"secondary"',
         description:
           "Every variant is a key with relief: primary and ink are the ink key, secondary the surface key, ghost rises into a key on hover, danger is destructive.",
       },
       {
         name: "size",
-        type: `"sm" | "md" | "lg"`,
-        default: `"md"`,
+        type: '"sm" | "md" | "lg"',
+        default: '"md"',
         description: "24, 28 or 34 px, Trame's sizes.",
       },
-      { name: "marker", type: "boolean", description: "The square marker before the label." },
-      { name: "kbd", type: "string", description: "A shortcut on the right, e.g. ⌘K." },
-      { name: "href", type: "string", description: "Renders an anchor styled as a button." },
-      className,
+      {
+        name: "marker",
+        type: "boolean",
+        description: "The square marker before the label.",
+      },
+      {
+        name: "kbd",
+        type: "string",
+        description: "A shortcut on the right, e.g. ⌘K.",
+      },
+      {
+        name: "href",
+        type: "string",
+        description: "Renders an anchor styled as a button.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
@@ -71,208 +52,38 @@ const coreAtoms: ReadonlyArray<Atom> = [
     summary: "A square button that holds one pixel icon: every toolbar.",
     imports: ["IconButton"],
     props: [
-      { name: "icon", type: "IconDefinition", description: "The pixel icon." },
-      { name: "label", type: "string", description: "Its name: an icon alone has none." },
+      {
+        name: "icon",
+        type: "IconDefinition",
+        description: "The pixel icon.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Its name: an icon alone has none.",
+      },
       {
         name: "variant",
         type: '"ghost" | "boxed"',
         default: '"ghost"',
         description: "Framed on hover, or always.",
       },
-      { name: "size", type: '"sm" | "md"', default: '"md"', description: "24 or 28 px." },
-      { name: "href", type: "string", description: "Renders an anchor." },
-      className,
-    ],
-  },
-
-  {
-    slug: "link",
-    name: "Link",
-    summary: "A standalone text link, underlined in a quiet line that darkens on hover.",
-    imports: ["Link"],
-    props: [
-      { name: "href", type: "string", description: "Where it goes." },
-      {
-        name: "...rest",
-        type: "AnchorHTMLAttributes",
-        description: "target, rel, aria-current…",
-      },
-      className,
-    ],
-  },
-  {
-    slug: "badge",
-    name: "Badge",
-    summary: "A short label on a small key: a status, a role, a version.",
-    imports: ["Badge", "EnvTag"],
-    props: [
-      {
-        name: "variant",
-        type: '"default" | "secondary" | "destructive" | "outline"',
-        description: "shadcn's names (D-156); replaces tone when given.",
-      },
-      { name: "asChild", type: "boolean", description: "The one child element becomes the badge." },
-      {
-        name: "tone",
-        type: `"neutral" | "strong" | "success" | "warning" | "danger"`,
-        default: `"neutral"`,
-        description: "The colour of the state.",
-      },
-      { name: "dot", type: "boolean", description: "A square LED before the text." },
-      { name: "mono", type: "boolean", description: "Keeps the case of an identifier." },
-      {
-        name: "env (EnvTag)",
-        type: `"production" | "channel" | "preview"`,
-        description: "The channel of a version, told by shape.",
-      },
-      className,
-    ],
-  },
-  {
-    slug: "tag",
-    name: "Tag",
-    summary: "A bracketed mono label: section names, file metadata, versions.",
-    imports: ["Tag"],
-    props: [
-      { name: "strong", type: "ReactNode", description: "The part set in ink." },
-      { name: "children", type: "ReactNode", description: "The rest, in muted ink." },
-      className,
-    ],
-  },
-  {
-    slug: "chip",
-    name: "Chip",
-    summary: "A small framed word, one of a set; the active one lights in ink.",
-    imports: ["Chip"],
-    props: [
-      { name: "active", type: "boolean", description: "The selected one of the set." },
-      className,
-    ],
-  },
-  {
-    slug: "led",
-    name: "Led",
-    summary: "A 6 px square: a status next to its word, or the marker of the lab language.",
-    imports: ["Led"],
-    props: [
-      {
-        name: "tone",
-        type: `"neutral" | "success" | "warning" | "danger" | "accent" | "current"`,
-        default: `"neutral"`,
-        description: "Current takes the text colour.",
-      },
-      { name: "label", type: "string", description: "Names a LED that stands alone." },
-      className,
-    ],
-  },
-  {
-    slug: "kbd",
-    name: "Kbd",
-    summary:
-      "A keyboard shortcut, one framed cap per key. Composed from parts, with a props shorthand.",
-    imports: ["Kbd", "KbdGroup"],
-    props: [
-      {
-        name: "Kbd (no keys) / KbdGroup",
-        type: "children",
-        description:
-          "Without keys: one key cap from its children; KbdGroup groups several (D-156).",
-      },
-      {
-        name: "keys",
-        type: "string | string[]",
-        description: "One key, or one entry per key.",
-      },
-      className,
-    ],
-  },
-  {
-    slug: "avatar",
-    name: "Avatar",
-    summary:
-      "A person's picture, else their pixel initials, on a small key. Composed from parts, with a props shorthand.",
-    imports: ["Avatar", "AvatarImage", "AvatarFallback"],
-    props: [
-      {
-        name: "Avatar parts",
-        type: "Avatar (size: default | sm | lg), AvatarImage, AvatarFallback",
-        description: "Without name: the root of shadcn's parts, on Base UI (D-156).",
-      },
-      { name: "name", type: "string", description: "Name or email; the initials come from it." },
-      { name: "size", type: "number", default: "24", description: "In px." },
-      { name: "src", type: "string", description: "The picture, when there is one." },
-      className,
-    ],
-  },
-  {
-    slug: "avatar-group",
-    name: "Avatar group",
-    summary: "The people on a record, overlapping, the rest counted.",
-    imports: ["AvatarGroup", "AvatarGroupCount"],
-    props: [
-      {
-        name: "AvatarGroup parts",
-        type: "AvatarGroup (no names; Avatars as children), AvatarGroupCount size",
-        description: "AvatarGroup with names is built from them; AvatarGroupCount is the +3.",
-      },
-      { name: "names", type: "string[]", description: "Names or emails, in order." },
-      { name: "max", type: "number", default: "4", description: "Avatars before the +n square." },
-      { name: "size", type: "number", default: "24", description: "In px." },
-      { name: "label", type: "string", description: "Said once, e.g. 6 members." },
-      className,
-    ],
-  },
-  {
-    slug: "app-tile",
-    name: "App tile",
-    summary: "The square mark of an app: its icon on a flat tile.",
-    imports: ["AppTile"],
-    props: [
-      { name: "icon", type: "IconDefinition", description: "The app's icon." },
-      { name: "size", type: "20 | 32 | 48", default: "32", description: "In px." },
-      {
-        name: "tone",
-        type: '"accent" | "ink" | "neutral"',
-        default: '"accent"',
-        description: "An app, the workspace, not installed.",
-      },
-      { name: "label", type: "string", description: "Names a tile without its app's name." },
-      className,
-    ],
-  },
-  {
-    slug: "swatch",
-    name: "Swatch",
-    summary: "A small square of colour that tells a project or a label apart.",
-    imports: ["Swatch"],
-    props: [
-      { name: "color", type: "string", description: "Any CSS colour." },
-      { name: "children", type: "ReactNode", description: "The name next to it." },
-      className,
-    ],
-  },
-
-  {
-    slug: "icon",
-    name: "Icon",
-    summary: "A pixel icon of @forgeron/icons, its secondary pixels in ink.",
-    imports: ["Icon"],
-    props: [
-      { name: "icon", type: "IconDefinition", description: "e.g. CloudIcon." },
       {
         name: "size",
-        type: "number",
-        default: "24",
-        description: "A multiple of 12 keeps every pixel whole.",
+        type: '"sm" | "md"',
+        default: '"md"',
+        description: "24 or 28 px.",
       },
       {
-        name: "variant",
-        type: `"duo" | "mono"`,
-        default: `"duo"`,
-        description: "Two tones or one.",
+        name: "href",
+        type: "string",
+        description: "Renders an anchor.",
       },
-      { name: "title", type: "string", description: "Names the icon; else it is decorative." },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
@@ -281,13 +92,98 @@ const coreAtoms: ReadonlyArray<Atom> = [
     summary: "One line of text, or several with Textarea. 30 px, a sunken field.",
     imports: ["Input", "Textarea"],
     props: [
-      { name: "mono", type: "boolean", description: "For what gets copied: domains, ids." },
+      {
+        name: "mono",
+        type: "boolean",
+        description: "For what gets copied: domains, ids.",
+      },
       {
         name: "...rest",
         type: "InputHTMLAttributes",
         description: "Every attribute of the native element.",
       },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "field",
+    name: "Field",
+    summary: "A label, a control, a hint and an error, tied together.",
+    imports: ["Field", "Input"],
+    props: [
+      {
+        name: "label",
+        type: "ReactNode",
+        description: "Above the control.",
+      },
+      {
+        name: "hint",
+        type: "ReactNode",
+        description: "Help under the control.",
+      },
+      {
+        name: "error",
+        type: "ReactNode",
+        description: "What happened, then what to do.",
+      },
+      {
+        name: "children",
+        type: "(control) => ReactNode",
+        description: "Spread `control` on the input: id, aria-describedby, aria-invalid.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "input-group",
+    name: "Input group",
+    summary: "One frame around an input and what sits beside it: an icon, a unit, a button.",
+    imports: [
+      "InputGroup",
+      "InputGroupAddon",
+      "InputGroupInput",
+      "InputGroupTextarea",
+      "InputGroupButton",
+      "InputGroupText",
+      "SearchBox",
+    ],
+    props: [
+      {
+        name: "InputGroup",
+        type: "div",
+        description:
+          "The frame: it draws the border and the focus ring; the control inside is bare.",
+      },
+      {
+        name: "InputGroupAddon",
+        type: '"inline-start" | "inline-end" | "block-start" | "block-end"',
+        default: '"inline-start"',
+        description: "align: before or after the control, or on a line above or below it.",
+      },
+      {
+        name: "InputGroupInput / InputGroupTextarea",
+        type: "input / textarea",
+        description: "The control. SearchBox is a preset over these parts.",
+      },
+      {
+        name: "InputGroupButton",
+        type: '"xs" | "sm" | "icon-xs" | "icon-sm"',
+        default: '"xs"',
+        description: "A small Button for an addon (size, variant: ghost by default).",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Merged with the component's classes.",
+      },
     ],
   },
   {
@@ -296,13 +192,21 @@ const coreAtoms: ReadonlyArray<Atom> = [
     summary: "The magnifier, the query and the shortcut that reaches it.",
     imports: ["SearchBox"],
     props: [
-      { name: "shortcut", type: "string | string[]", description: "Keys shown at the end." },
+      {
+        name: "shortcut",
+        type: "string | string[]",
+        description: "Keys shown at the end.",
+      },
       {
         name: "...rest",
         type: "InputHTMLAttributes",
         description: "placeholder, value, onChange…",
       },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
@@ -333,15 +237,31 @@ const coreAtoms: ReadonlyArray<Atom> = [
         description:
           "shadcn's composition, on Base UI: Select without options takes value / defaultValue / onValueChange / items, the parts draw ours (D-156).",
       },
-      { name: "label", type: "string", description: "Names the control." },
-      { name: "showLabel", type: "boolean", description: "Writes the label above." },
+      {
+        name: "label",
+        type: "string",
+        description: "Names the control.",
+      },
+      {
+        name: "showLabel",
+        type: "boolean",
+        description: "Writes the label above.",
+      },
       {
         name: "options",
         type: "{ value, label, icon?, hint?, disabled? }[]",
         description: "The choices.",
       },
-      { name: "value / defaultValue", type: "string | null", description: "Controlled or not." },
-      { name: "onChange", type: "(value: string | null) => void", description: "On a new choice." },
+      {
+        name: "value / defaultValue",
+        type: "string | null",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value: string | null) => void",
+        description: "On a new choice.",
+      },
       {
         name: "variant",
         type: '"field" | "chip"',
@@ -360,7 +280,11 @@ const coreAtoms: ReadonlyArray<Atom> = [
         default: '"Choose…"',
         description: "While nothing is chosen.",
       },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
       {
         name: "statusOptions",
         type: "SelectMenuOption[]",
@@ -393,13 +317,112 @@ const coreAtoms: ReadonlyArray<Atom> = [
       },
       {
         name: "SelectTrigger variant",
-        type: `"field" | "chip"`,
-        default: `"field"`,
+        type: '"field" | "chip"',
+        default: '"field"',
         description: "chip: a property of a record, 26px, no caret.",
       },
     ],
   },
-
+  {
+    slug: "combobox",
+    name: "Combobox",
+    summary:
+      "Pick one or several among many by typing. Options can come from a server, and the text can become one. Composed from parts, with a props shorthand.",
+    imports: [
+      "Combobox",
+      "ComboboxChip",
+      "ComboboxChips",
+      "ComboboxChipsInput",
+      "ComboboxContent",
+      "ComboboxEmpty",
+      "ComboboxInput",
+      "ComboboxInputGroup",
+      "ComboboxItem",
+      "ComboboxList",
+      "ComboboxValue",
+      "type ComboboxOption",
+    ],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Names the control for assistive technology.",
+      },
+      {
+        name: "options",
+        type: "ComboboxOption[]",
+        description: "{ value, label, hint?, glyph?, disabled? }.",
+      },
+      {
+        name: "multiple",
+        type: "boolean",
+        default: "false",
+        description: "Several choices, shown as chips. Then value is string[].",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string | null (string[] with multiple)",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value) => void",
+        description: "On every change.",
+      },
+      {
+        name: "onInputChange",
+        type: "(query: string) => void",
+        description: "Hears every key: ask a server, pass the answer as options.",
+      },
+      {
+        name: "filter",
+        type: "boolean",
+        default: "true",
+        description: "false when options are already filtered by the caller.",
+      },
+      {
+        name: "loading",
+        type: "boolean",
+        description: "Says so in the list.",
+      },
+      {
+        name: "onCreate",
+        type: "(label) => ComboboxOption | void",
+        description: "Turns the text typed into a choice; adds a Create row.",
+      },
+      {
+        name: "emptyText / createLabel",
+        type: "string / (query) => string",
+        description: "The words of the empty and create rows.",
+      },
+      {
+        name: "clearable",
+        type: "boolean",
+        default: "true",
+        description: "A button that removes the choice (single only).",
+      },
+      {
+        name: "placeholder",
+        type: "string",
+        description: "In the text box.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Not editable.",
+      },
+      {
+        name: "id / aria-describedby / aria-invalid",
+        type: "string / string / boolean",
+        description: "From `Field`'s function form: the label, hint and error stay tied.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
   {
     slug: "native-select",
     name: "Native select",
@@ -411,13 +434,21 @@ const coreAtoms: ReadonlyArray<Atom> = [
         type: "{ value, label, disabled? }[]",
         description: "The choices.",
       },
-      { name: "placeholder", type: "ReactNode", description: "Shown while nothing is chosen." },
+      {
+        name: "placeholder",
+        type: "ReactNode",
+        description: "Shown while nothing is chosen.",
+      },
       {
         name: "...rest",
         type: "SelectHTMLAttributes",
         description: "value, onChange, disabled…",
       },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
@@ -432,13 +463,21 @@ const coreAtoms: ReadonlyArray<Atom> = [
         description:
           "Without label: shadcn's checkbox on Base UI, next to a <Label htmlFor> (D-156).",
       },
-      { name: "label", type: "ReactNode", description: "Always written next to the box." },
+      {
+        name: "label",
+        type: "ReactNode",
+        description: "Always written next to the box.",
+      },
       {
         name: "...rest",
         type: "InputHTMLAttributes",
         description: "checked, defaultChecked, onChange…",
       },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
@@ -453,88 +492,44 @@ const coreAtoms: ReadonlyArray<Atom> = [
         type: "value / defaultValue / onValueChange; item: value",
         description: "Without options: shadcn's composed radio group (D-156).",
       },
-      { name: "label", type: "ReactNode", description: "The question, said once (legend)." },
+      {
+        name: "label",
+        type: "ReactNode",
+        description: "The question, said once (legend).",
+      },
       {
         name: "options",
         type: "{ value, label, hint?, disabled? }[]",
         description: "The choices.",
       },
-      { name: "value / defaultValue", type: "string", description: "Controlled or not." },
-      { name: "onChange", type: "(value: string) => void", description: "On a new choice." },
       {
-        name: "direction",
-        type: `"column" | "row"`,
-        default: `"column"`,
-        description: "Stacked or side by side.",
+        name: "value / defaultValue",
+        type: "string",
+        description: "Controlled or not.",
       },
-      { name: "name", type: "string", description: "Made up when absent." },
-      className,
-    ],
-  },
-  {
-    slug: "calendar",
-    name: "Calendar",
-    summary:
-      "A month of days, Monday first, driven from the keyboard. Composed from parts, with a props shorthand.",
-    imports: [
-      "Calendar",
-      "CalendarGrid",
-      "CalendarHeader",
-      "CalendarNext",
-      "CalendarPrevious",
-      "CalendarTitle",
-    ],
-    props: [
-      { name: "value", type: "string", description: "The chosen day, YYYY-MM-DD." },
-      { name: "onChange", type: "(value: string) => void", description: "On a choice." },
-      { name: "today", type: "string", default: "the device's date", description: "Outlined." },
-      { name: "min / max", type: "string", description: "Days outside cannot be chosen." },
-      { name: "label", type: "string", default: '"Calendar"', description: "Names the grid." },
-      className,
-    ],
-  },
-  {
-    slug: "date-picker",
-    name: "Date picker",
-    summary:
-      "A date behind a chip: quick picks first, then the month. Composed from parts, with a props shorthand.",
-    imports: [
-      "DatePicker",
-      "DatePickerCalendar",
-      "DatePickerContent",
-      "DatePickerPresets",
-      "DatePickerTrigger",
-    ],
-    props: [
-      { name: "label", type: "string", description: "e.g. Due date." },
-      { name: "value / defaultValue", type: "string | null", description: "YYYY-MM-DD, or none." },
       {
         name: "onChange",
-        type: "(value: string | null) => void",
-        description: "On a choice or a removal.",
+        type: "(value: string) => void",
+        description: "On a new choice.",
       },
       {
-        name: "presets",
-        type: "{ label, value }[]",
-        default: "duePresets(today)",
-        description: "Quick picks; [] for none.",
+        name: "direction",
+        type: '"column" | "row"',
+        default: '"column"',
+        description: "Stacked or side by side.",
       },
       {
-        name: "clearable",
-        type: "boolean",
-        default: "true",
-        description: "Offers to remove the date.",
+        name: "name",
+        type: "string",
+        description: "Made up when absent.",
       },
       {
-        name: "variant",
-        type: '"chip" | "field"',
-        default: '"chip"',
-        description: "A record's property, or a form control.",
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
       },
-      className,
     ],
   },
-
   {
     slug: "switch",
     name: "Switch",
@@ -546,139 +541,66 @@ const coreAtoms: ReadonlyArray<Atom> = [
         type: 'checked / defaultChecked / onCheckedChange / size: "default" | "sm"',
         description: "Without label: shadcn's switch on Base UI (D-156).",
       },
-      { name: "label", type: "ReactNode", description: "Says what turns on." },
+      {
+        name: "label",
+        type: "ReactNode",
+        description: "Says what turns on.",
+      },
       {
         name: "...rest",
         type: "InputHTMLAttributes",
         description: "checked, defaultChecked, onChange, disabled…",
       },
-      className,
-    ],
-  },
-  {
-    slug: "segmented",
-    name: "Segmented",
-    summary:
-      "A switch between a few views or modes of the same thing. Composed from parts, with a props shorthand.",
-    imports: ["Segmented", "SegmentedItem"],
-    props: [
-      { name: "label", type: "string", description: "Names the group, e.g. View." },
       {
-        name: "options",
-        type: "{ value, label, ariaLabel? }[]",
-        description: "The segments.",
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
       },
-      { name: "value", type: "string", description: "The chosen one." },
-      { name: "onChange", type: "(value: string) => void", description: "On a click." },
-      { name: "iconOnly", type: "boolean", description: "Square segments for icons." },
-      className,
     ],
   },
   {
-    slug: "field",
-    name: "Field",
-    summary: "A label, a control, a hint and an error, tied together.",
-    imports: ["Field", "Input"],
+    slug: "tabs",
+    name: "Tabs",
+    summary:
+      "Views of one page; arrows, Home and End move between them. Composed from parts, with a props shorthand.",
+    imports: ["Tabs", "TabsList", "TabsTrigger", "TabsContent"],
     props: [
-      { name: "label", type: "ReactNode", description: "Above the control." },
-      { name: "hint", type: "ReactNode", description: "Help under the control." },
-      { name: "error", type: "ReactNode", description: "What happened, then what to do." },
+      {
+        name: "Tabs parts",
+        type: "Tabs (value / defaultValue / onValueChange), TabsList, TabsTrigger, TabsContent",
+        description:
+          "shadcn's composition: Tabs without tabs is the root, a value ties a trigger to its content (D-156).",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Names the tab list.",
+      },
+      {
+        name: "tabs",
+        type: "{ id, label }[]",
+        description: "The tabs.",
+      },
+      {
+        name: "value",
+        type: "string",
+        description: "The selected id.",
+      },
+      {
+        name: "onChange",
+        type: "(id: string) => void",
+        description: "On a new tab.",
+      },
       {
         name: "children",
-        type: "(control) => ReactNode",
-        description: "Spread `control` on the input: id, aria-describedby, aria-invalid.",
+        type: "ReactNode",
+        description: "The panel of the selected tab.",
       },
-      className,
-    ],
-  },
-  {
-    slug: "progress",
-    name: "Progress",
-    summary: "How far a piece of work or a quota has gone.",
-    imports: ["Progress"],
-    props: [
       {
-        name: "Progress (no label)",
-        type: "value: number (0–100)",
-        description: "Without label: shadcn's progress (D-156).",
-      },
-      { name: "label", type: "string", description: "Written above, said to screen readers." },
-      { name: "value", type: "number", description: "Absent: no known end." },
-      { name: "max", type: "number", default: "100", description: "The end." },
-      { name: "showValue", type: "boolean", description: "Writes the percentage." },
-      {
-        name: "tone",
-        type: `"accent" | "success" | "danger"`,
-        default: `"accent"`,
-        description: "Work, done, overrun.",
-      },
-      className,
-    ],
-  },
-  {
-    slug: "spinner",
-    name: "Spinner",
-    summary: "Eight pixels lighting in turn, and a word: the wait, when its shape is unknown.",
-    imports: ["Spinner"],
-    props: [
-      {
-        name: "label",
+        name: "className",
         type: "string",
-        default: `"Loading"`,
-        description: "Shown and announced.",
+        description: "Extra classes.",
       },
-      className,
-    ],
-  },
-  {
-    slug: "pixel-loader",
-    name: "Pixel loader",
-    summary:
-      "Trame's loaders: a 3x3 to 9x9 grid whose cells light up in steps, in one of ten patterns.",
-    imports: ["PixelLoader", "PIXEL_LOADER_PATTERNS", "pixelLoaderCells"],
-    props: [
-      {
-        name: "pattern",
-        type: '"wave" | "rings" | "fold" | "diagonal" | "sweep" | "orbit" | "radar" | "spiral" | "snake" | "rain"',
-        default: '"wave"',
-        description: "How the light moves across the grid.",
-      },
-      { name: "cells", type: "number", default: "3", description: "Cells per side, 2 to 9." },
-      {
-        name: "size",
-        type: '"sm" | "md" | "lg" | "xl"',
-        default: '"md"',
-        description: "Cell size 2, 3, 5 or 8 px; denser grids step down.",
-      },
-      {
-        name: "speed",
-        type: '"slow" | "normal" | "fast"',
-        default: '"normal"',
-        description: "2.2, 1.4 or 0.9 s per loop.",
-      },
-      {
-        name: "label",
-        type: "string",
-        description: "Announced as a status; without it the loader is decorative.",
-      },
-      className,
-    ],
-  },
-  {
-    slug: "count",
-    name: "Count",
-    summary: "A number on a small key: the size of a list, unread items, the matches of a filter.",
-    imports: ["Count"],
-    props: [
-      { name: "value", type: "number", description: "The number." },
-      { name: "max", type: "number", description: "Above it, the count reads max+." },
-      {
-        name: "tone",
-        type: '"default" | "ink"',
-        default: '"default"',
-        description: "Ink: the ink key, for a count that asks for attention.",
-      },
-      className,
     ],
   },
   {
@@ -697,9 +619,663 @@ const coreAtoms: ReadonlyArray<Atom> = [
         type: "string",
         description: "The chosen view; the first by default.",
       },
-      { name: "onChange", type: "(value) => void", description: "Hears every choice." },
-      { name: "label", type: "string", description: "Names the group for assistive technology." },
-      className,
+      {
+        name: "onChange",
+        type: "(value) => void",
+        description: "Hears every choice.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Names the group for assistive technology.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "segmented",
+    name: "Segmented",
+    summary:
+      "A switch between a few views or modes of the same thing. Composed from parts, with a props shorthand.",
+    imports: ["Segmented", "SegmentedItem"],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Names the group, e.g. View.",
+      },
+      {
+        name: "options",
+        type: "{ value, label, ariaLabel? }[]",
+        description: "The segments.",
+      },
+      {
+        name: "value",
+        type: "string",
+        description: "The chosen one.",
+      },
+      {
+        name: "onChange",
+        type: "(value: string) => void",
+        description: "On a click.",
+      },
+      {
+        name: "iconOnly",
+        type: "boolean",
+        description: "Square segments for icons.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "toggle-group",
+    name: "Toggle group",
+    summary: "A row of toggles, one or several pressed at once.",
+    imports: ["ToggleGroup", "ToggleGroupItem"],
+    props: [
+      {
+        name: "ToggleGroup",
+        type: "value / defaultValue: string[], onValueChange",
+        description: 'The pressed values. multiple (or type="multiple") lets several be pressed.',
+      },
+      {
+        name: "variant / size",
+        type: "as Toggle",
+        description: "On the group; the items inherit them.",
+      },
+      {
+        name: "ToggleGroupItem",
+        type: "value: string",
+        description: "One toggle; a Toggle with the group's look.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Merged with the component's classes.",
+      },
+    ],
+  },
+  {
+    slug: "toggle",
+    name: "Toggle",
+    summary: "A button that stays pressed, flat or outlined.",
+    imports: ["Toggle"],
+    props: [
+      {
+        name: "pressed / defaultPressed",
+        type: "boolean",
+        description: "Controlled or initial state.",
+      },
+      {
+        name: "onPressedChange",
+        type: "(pressed: boolean) => void",
+        description: "Fires on each change.",
+      },
+      {
+        name: "variant",
+        type: '"default" | "outline"',
+        default: '"default"',
+        description: "Flat or with a border.",
+      },
+      {
+        name: "size",
+        type: '"default" | "sm" | "lg"',
+        default: '"default"',
+        description: "32, 28 or 40px high.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Merged with the component's classes.",
+      },
+    ],
+  },
+  {
+    slug: "slider",
+    name: "Slider",
+    summary: "A value on a track, or a range between two, with ticks and a written value.",
+    imports: ["Slider"],
+    props: [
+      {
+        name: "Slider (no label)",
+        type: "value / defaultValue: number[], onValueChange, min, max, step",
+        description: "Without label: shadcn's slider on Base UI, one thumb per value (D-156).",
+      },
+      {
+        name: "label",
+        type: "string",
+        description:
+          "Names the slider; a range's thumbs read “from” and “to” for assistive technology.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "number | [number, number]",
+        description: "Controlled or not. An array makes it a range.",
+      },
+      {
+        name: "onChange",
+        type: "(value) => void",
+        description: "On every change.",
+      },
+      {
+        name: "onChangeEnd",
+        type: "(value) => void",
+        description: "Pointer released or key pressed: the moment to save.",
+      },
+      {
+        name: "min / max / step",
+        type: "number",
+        default: "0 / 100 / 1",
+        description: "The limits and the grain.",
+      },
+      {
+        name: "largeStep",
+        type: "number",
+        description: "Page Up and Page Down. Default ten steps.",
+      },
+      {
+        name: "marks",
+        type: "(number | { value, label? })[]",
+        description: "Ticks under the track.",
+      },
+      {
+        name: "showValue / formatValue",
+        type: "boolean / (n) => string",
+        description: "The value at the end of the label row, and how it is written.",
+      },
+      {
+        name: "minGap",
+        type: "number",
+        default: "0",
+        description: "Steps a thumb keeps from the next.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Not editable.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "badge",
+    name: "Badge",
+    summary: "A short label on a small key: a status, a role, a version.",
+    imports: ["Badge", "EnvTag", "Tag", "Chip"],
+    props: [
+      {
+        name: "variant",
+        type: '"default" | "secondary" | "destructive" | "outline"',
+        description: "shadcn's names (D-156); replaces tone when given.",
+      },
+      {
+        name: "asChild",
+        type: "boolean",
+        description: "The one child element becomes the badge.",
+      },
+      {
+        name: "tone",
+        type: '"neutral" | "strong" | "success" | "warning" | "danger"',
+        default: '"neutral"',
+        description: "The colour of the state.",
+      },
+      {
+        name: "dot",
+        type: "boolean",
+        description: "A square LED before the text.",
+      },
+      {
+        name: "mono",
+        type: "boolean",
+        description: "Keeps the case of an identifier.",
+      },
+      {
+        name: "env (EnvTag)",
+        type: '"production" | "channel" | "preview"',
+        description: "The channel of a version, told by shape.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "tag",
+    name: "Tag",
+    summary: "A bracketed mono label: section names, file metadata, versions.",
+    imports: ["Tag"],
+    props: [
+      {
+        name: "strong",
+        type: "ReactNode",
+        description: "The part set in ink.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "The rest, in muted ink.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "chip",
+    name: "Chip",
+    summary: "A small framed word, one of a set; the active one lights in ink.",
+    imports: ["Chip"],
+    props: [
+      {
+        name: "active",
+        type: "boolean",
+        description: "The selected one of the set.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "count",
+    name: "Count",
+    summary: "A number on a small key: the size of a list, unread items, the matches of a filter.",
+    imports: ["Count"],
+    props: [
+      {
+        name: "value",
+        type: "number",
+        description: "The number.",
+      },
+      {
+        name: "max",
+        type: "number",
+        description: "Above it, the count reads max+.",
+      },
+      {
+        name: "tone",
+        type: '"default" | "ink"',
+        default: '"default"',
+        description: "Ink: the ink key, for a count that asks for attention.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "status",
+    name: "Status",
+    summary:
+      "A state in a word: a tone indicator and its label; the states of a record named once. Composed from parts, with a props shorthand.",
+    imports: ["Status", "StatusIndicator", "StatusLabel", "StatusOf", "defineStatuses"],
+    props: [
+      {
+        name: "tone",
+        type: '"neutral" | "success" | "warning" | "danger" | "accent" | "strong"',
+        default: '"neutral"',
+        description: "The color of the indicator, as Led's; strong is drawn in the text color.",
+      },
+      {
+        name: "label",
+        type: "ReactNode",
+        description:
+          "With it, Status is the props-driven one: the dot and the word. Without, the root of the parts.",
+      },
+      {
+        name: "glyph",
+        type: "ReactNode",
+        description: "Props-driven form: a mark in place of the dot.",
+      },
+      {
+        name: "StatusIndicator",
+        type: "children?: ReactNode",
+        description:
+          "The Led of the root's tone; children replace it with any glyph. Decorative: the word is the state.",
+      },
+      {
+        name: "StatusLabel",
+        type: "span",
+        description: "The state in a word, what assistive technology reads.",
+      },
+      {
+        name: "asChild",
+        type: "boolean",
+        description: "The one child element becomes the root.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "On the root and on each part.",
+      },
+      {
+        name: "defineStatuses",
+        type: "({ key: { label, tone, glyph?, order? } }) => StatusSet",
+        description:
+          "Names the states once: items (options for SelectMenu and pickers), get, label, tone, has, keys; StatusKey<typeof set> is the key union.",
+      },
+      {
+        name: "StatusOf",
+        type: "{ set, value }",
+        description: "A state of a set: its indicator (glyph if any) and its word.",
+      },
+    ],
+  },
+  {
+    slug: "status-picker",
+    name: "Status picker",
+    summary: "Backlog to Done: the glyph tells the state, the digits choose it.",
+    imports: ["StatusPicker"],
+    props: [
+      {
+        name: "value",
+        type: "StatusKind",
+        description: "backlog, todo, progress, review, done, canceled.",
+      },
+      {
+        name: "statuses",
+        type: "StatusKind[]",
+        default: "all six",
+        description: "The states offered, in order.",
+      },
+      {
+        name: "names",
+        type: "Partial<Record<StatusKind, string>>",
+        description: "Other names for the states.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "see type",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value) => void",
+        description: "On a new choice.",
+      },
+      {
+        name: "variant",
+        type: '"chip" | "field"',
+        default: '"chip"',
+        description: "A record's property, or a form control.",
+      },
+      {
+        name: "markOnly",
+        type: "boolean",
+        description: "The mark alone, for dense rows.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "priority-picker",
+    name: "Priority picker",
+    summary: "No priority to Urgent: bars, and an ink square for urgent. A preset of OptionPicker.",
+    imports: ["PriorityPicker"],
+    props: [
+      {
+        name: "value",
+        type: "0 | 1 | 2 | 3 | 4",
+        description: "None, urgent, high, medium, low.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "see type",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value) => void",
+        description: "On a new choice.",
+      },
+      {
+        name: "variant",
+        type: '"chip" | "field"',
+        default: '"chip"',
+        description: "A record's property, or a form control.",
+      },
+      {
+        name: "markOnly",
+        type: "boolean",
+        description: "The mark alone, for dense rows.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "avatar",
+    name: "Avatar",
+    summary:
+      "A person's picture, else their pixel initials, on a small key. Composed from parts, with a props shorthand.",
+    imports: ["Avatar", "AvatarImage", "AvatarFallback"],
+    props: [
+      {
+        name: "Avatar parts",
+        type: "Avatar (size: default | sm | lg), AvatarImage, AvatarFallback",
+        description: "Without name: the root of shadcn's parts, on Base UI (D-156).",
+      },
+      {
+        name: "name",
+        type: "string",
+        description: "Name or email; the initials come from it.",
+      },
+      {
+        name: "size",
+        type: "number",
+        default: "24",
+        description: "In px.",
+      },
+      {
+        name: "src",
+        type: "string",
+        description: "The picture, when there is one.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "avatar-group",
+    name: "Avatar group",
+    summary: "The people on a record, overlapping, the rest counted.",
+    imports: ["AvatarGroup", "AvatarGroupCount"],
+    props: [
+      {
+        name: "AvatarGroup parts",
+        type: "AvatarGroup (no names; Avatars as children), AvatarGroupCount size",
+        description: "AvatarGroup with names is built from them; AvatarGroupCount is the +3.",
+      },
+      {
+        name: "names",
+        type: "string[]",
+        description: "Names or emails, in order.",
+      },
+      {
+        name: "max",
+        type: "number",
+        default: "4",
+        description: "Avatars before the +n square.",
+      },
+      {
+        name: "size",
+        type: "number",
+        default: "24",
+        description: "In px.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Said once, e.g. 6 members.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "kbd",
+    name: "Kbd",
+    summary:
+      "A keyboard shortcut, one framed cap per key. Composed from parts, with a props shorthand.",
+    imports: ["Kbd", "KbdGroup"],
+    props: [
+      {
+        name: "Kbd (no keys) / KbdGroup",
+        type: "children",
+        description:
+          "Without keys: one key cap from its children; KbdGroup groups several (D-156).",
+      },
+      {
+        name: "keys",
+        type: "string | string[]",
+        description: "One key, or one entry per key.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "tooltip",
+    name: "Tooltip",
+    summary:
+      "A few words on hover or focus of a control. Not shown on touch. Composed from parts, with a props shorthand.",
+    imports: ["Tooltip", "TooltipProvider", "TooltipTrigger", "TooltipContent"],
+    props: [
+      {
+        name: "Tooltip parts",
+        type: "TooltipProvider, Tooltip, TooltipTrigger (asChild), TooltipContent (side)",
+        description: "shadcn's composition: Tooltip without content is the root (D-156).",
+      },
+      {
+        name: "content",
+        type: "ReactNode",
+        description: "What the control does.",
+      },
+      {
+        name: "kbd",
+        type: "string",
+        description: "Its shortcut.",
+      },
+      {
+        name: "side",
+        type: '"top" | "bottom" | "left" | "right"',
+        default: '"top"',
+        description: "Where it opens.",
+      },
+      {
+        name: "children",
+        type: "ReactElement",
+        description: "The control, which takes a ref.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "progress",
+    name: "Progress",
+    summary: "How far a piece of work or a quota has gone.",
+    imports: ["Progress"],
+    props: [
+      {
+        name: "Progress (no label)",
+        type: "value: number (0–100)",
+        description: "Without label: shadcn's progress (D-156).",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Written above, said to screen readers.",
+      },
+      {
+        name: "value",
+        type: "number",
+        description: "Absent: no known end.",
+      },
+      {
+        name: "max",
+        type: "number",
+        default: "100",
+        description: "The end.",
+      },
+      {
+        name: "showValue",
+        type: "boolean",
+        description: "Writes the percentage.",
+      },
+      {
+        name: "tone",
+        type: '"accent" | "success" | "danger"',
+        default: '"accent"',
+        description: "Work, done, overrun.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "steps-bar",
+    name: "Steps bar",
+    summary: "Numbered keys joined by dotted rules: the current step in ink, done ones ticked.",
+    imports: ["StepsBar"],
+    props: [
+      {
+        name: "steps",
+        type: "ReactNode[]",
+        description: "The label of each step.",
+      },
+      {
+        name: "current",
+        type: "number",
+        description: "The index of the current step, from 0; past the end, every step is done.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
@@ -708,8 +1284,17 @@ const coreAtoms: ReadonlyArray<Atom> = [
     summary: "A small squared frame that fills clockwise, for progress inside a row or a badge.",
     imports: ["ProgressRing"],
     props: [
-      { name: "value", type: "number", description: "Between 0 and max." },
-      { name: "max", type: "number", default: "100", description: "The end." },
+      {
+        name: "value",
+        type: "number",
+        description: "Between 0 and max.",
+      },
+      {
+        name: "max",
+        type: "number",
+        default: "100",
+        description: "The end.",
+      },
       {
         name: "tone",
         type: '"ink" | "success" | "warning" | "danger"',
@@ -727,22 +1312,44 @@ const coreAtoms: ReadonlyArray<Atom> = [
         type: "string",
         description: "Makes it a progress bar for assistive technology; without it, decorative.",
       },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
-    slug: "steps-bar",
-    name: "Steps bar",
-    summary: "Numbered keys joined by dotted rules: the current step in ink, done ones ticked.",
-    imports: ["StepsBar"],
+    slug: "skeleton",
+    name: "Skeleton",
+    summary: "The shape of what is coming, in place of a spinner.",
+    imports: ["Skeleton", "SkeletonText", "SkeletonGroup"],
     props: [
-      { name: "steps", type: "ReactNode[]", description: "The label of each step." },
       {
-        name: "current",
-        type: "number",
-        description: "The index of the current step, from 0; past the end, every step is done.",
+        name: "className / style",
+        type: "HTMLAttributes<span>",
+        description: "Size it with your classes, as in shadcn; width and height win when given.",
       },
-      className,
+      {
+        name: "width / height",
+        type: "number | string",
+        description: "Skeleton: its box.",
+      },
+      {
+        name: "lines",
+        type: "number",
+        description: "SkeletonText: how many lines.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "SkeletonGroup: the wait, said once.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
@@ -757,121 +1364,73 @@ const coreAtoms: ReadonlyArray<Atom> = [
         default: "true",
         description: "While false the text is plain.",
       },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
-    slug: "skeleton",
-    name: "Skeleton",
-    summary: "The shape of what is coming, in place of a spinner.",
-    imports: ["Skeleton", "SkeletonText", "SkeletonGroup"],
+    slug: "spinner",
+    name: "Spinner",
+    summary: "Eight pixels lighting in turn, and a word: the wait, when its shape is unknown.",
+    imports: ["Spinner"],
     props: [
       {
-        name: "className / style",
-        type: "HTMLAttributes<span>",
-        description: "Size it with your classes, as in shadcn; width and height win when given.",
+        name: "label",
+        type: "string",
+        default: '"Loading"',
+        description: "Shown and announced.",
       },
-      { name: "width / height", type: "number | string", description: "Skeleton: its box." },
-      { name: "lines", type: "number", description: "SkeletonText: how many lines." },
-      { name: "label", type: "string", description: "SkeletonGroup: the wait, said once." },
-      className,
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
-    slug: "separator",
-    name: "Separator",
-    summary: "A line between two groups, or the hatched band that opens a section.",
-    imports: ["Separator"],
-    props: [
-      { name: "decorative", type: "boolean", description: "role=none, as shadcn's (D-156)." },
-      {
-        name: "orientation",
-        type: `"horizontal" | "vertical"`,
-        default: `"horizontal"`,
-        description: "Vertical between items of a row.",
-      },
-      {
-        name: "variant",
-        type: `"line" | "hatch"`,
-        default: `"line"`,
-        description: "Hatch is the section band.",
-      },
-      { name: "children", type: "ReactNode", description: "The label on a hatch band." },
-      className,
-    ],
-  },
-  {
-    slug: "breadcrumb",
-    name: "Breadcrumb",
+    slug: "pixel-loader",
+    name: "Pixel loader",
     summary:
-      "Where the page sits: its parents as links, the page last. Composed from parts, with a props shorthand.",
-    imports: [
-      "Breadcrumb",
-      "BreadcrumbList",
-      "BreadcrumbItem",
-      "BreadcrumbLink",
-      "BreadcrumbPage",
-      "BreadcrumbSeparator",
-      "BreadcrumbEllipsis",
-    ],
+      "Trame's loaders: a 3x3 to 9x9 grid whose cells light up in steps, in one of ten patterns.",
+    imports: ["PixelLoader", "PIXEL_LOADER_PATTERNS", "pixelLoaderCells"],
     props: [
       {
-        name: "Breadcrumb parts (no items)",
-        type: "BreadcrumbList, BreadcrumbItem, BreadcrumbLink (asChild), BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis",
-        description: "Without items, shadcn's composed breadcrumb (D-156).",
+        name: "pattern",
+        type: '"wave" | "rings" | "fold" | "diagonal" | "sweep" | "orbit" | "radar" | "spiral" | "snake" | "rain"',
+        default: '"wave"',
+        description: "How the light moves across the grid.",
       },
       {
-        name: "items",
-        type: "{ label, href?, icon? }[]",
-        description: "Parents first; the last one is the page.",
+        name: "cells",
+        type: "number",
+        default: "3",
+        description: "Cells per side, 2 to 9.",
       },
-      className,
-    ],
-  },
-
-  {
-    slug: "notice",
-    name: "Notice",
-    summary:
-      "A message in the flow of the page; the state always comes with a word. Composed from parts, with a props shorthand.",
-    imports: ["Notice", "NoticeAction", "NoticeDescription", "NoticeTitle"],
-    props: [
       {
-        name: "tone",
-        type: `"info" | "success" | "warning" | "danger"`,
-        default: `"info"`,
-        description: "Note, Done, Warning, Error.",
+        name: "size",
+        type: '"sm" | "md" | "lg" | "xl"',
+        default: '"md"',
+        description: "Cell size 2, 3, 5 or 8 px; denser grids step down.",
       },
-      { name: "title", type: "ReactNode", description: "One line." },
-      { name: "action", type: "ReactNode", description: "The thing to do next." },
-      { name: "children", type: "ReactNode", description: "The detail." },
-      className,
-    ],
-  },
-  {
-    slug: "empty-state",
-    name: "Empty state",
-    summary:
-      "What a list shows with nothing in it, and what to do about it. Composed from parts, with a props shorthand.",
-    imports: [
-      "EmptyState",
-      "EmptyStateActions",
-      "EmptyStateDescription",
-      "EmptyStateIcon",
-      "EmptyStateTitle",
-    ],
-    props: [
-      { name: "title", type: "ReactNode", description: "One line." },
-      { name: "description", type: "ReactNode", description: "The way out, links allowed." },
-      { name: "icon", type: "IconDefinition", description: "Above the title." },
       {
-        name: "variant",
-        type: '"plain" | "hatch"',
-        default: '"plain"',
-        description: "A dashed frame, or the hatched field.",
+        name: "speed",
+        type: '"slow" | "normal" | "fast"',
+        default: '"normal"',
+        description: "2.2, 1.4 or 0.9 s per loop.",
       },
-      { name: "action", type: "ReactNode", description: "The one thing to do." },
-      className,
+      {
+        name: "label",
+        type: "string",
+        description: "Announced as a status; without it the loader is decorative.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
@@ -901,54 +1460,1495 @@ const coreAtoms: ReadonlyArray<Atom> = [
         type: "({ title, description?, type?, actionProps?, timeout? }) => id",
         description: "Shows one.",
       },
-      { name: "type", type: '"success" | "danger"', description: "The mark on its left edge." },
-      className,
+      {
+        name: "type",
+        type: '"success" | "danger"',
+        description: "The mark on its left edge.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
   {
-    slug: "tooltip",
-    name: "Tooltip",
-    summary:
-      "A few words on hover or focus of a control. Not shown on touch. Composed from parts, with a props shorthand.",
-    imports: ["Tooltip", "TooltipProvider", "TooltipTrigger", "TooltipContent"],
+    slug: "banner",
+    name: "Banner",
+    summary: "A page-level notice with an action, dismissible. The state always comes with a word.",
+    imports: ["Banner"],
     props: [
       {
-        name: "Tooltip parts",
-        type: "TooltipProvider, Tooltip, TooltipTrigger (asChild), TooltipContent (side)",
-        description: "shadcn's composition: Tooltip without content is the root (D-156).",
+        name: "tone",
+        type: '"info" | "success" | "warning" | "danger"',
+        default: '"info"',
+        description: "Warning and danger are announced at once.",
       },
-      { name: "content", type: "ReactNode", description: "What the control does." },
-      { name: "kbd", type: "string", description: "Its shortcut." },
       {
-        name: "side",
-        type: '"top" | "bottom" | "left" | "right"',
-        default: '"top"',
-        description: "Where it opens.",
+        name: "title",
+        type: "ReactNode",
+        description: "The short line.",
       },
-      { name: "children", type: "ReactElement", description: "The control, which takes a ref." },
-      className,
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "The detail.",
+      },
+      {
+        name: "action",
+        type: "ReactNode",
+        description: "A button or link: the next thing to do.",
+      },
+      {
+        name: "dismissible",
+        type: "boolean",
+        description: "Shows a dismiss button.",
+      },
+      {
+        name: "open / defaultOpen / onOpenChange",
+        type: "boolean / boolean / (open) => void",
+        default: "true",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onDismiss",
+        type: "() => void",
+        description: "Hears the dismissal.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
-
   {
-    slug: "tabs",
-    name: "Tabs",
+    slug: "alert",
+    name: "Alert",
     summary:
-      "Views of one page; arrows, Home and End move between them. Composed from parts, with a props shorthand.",
-    imports: ["Tabs", "TabsList", "TabsTrigger", "TabsContent"],
+      "A callout with a title and a description; an icon as first child gets its own column.",
+    imports: ["Alert", "AlertTitle", "AlertDescription"],
     props: [
       {
-        name: "Tabs parts",
-        type: "Tabs (value / defaultValue / onValueChange), TabsList, TabsTrigger, TabsContent",
+        name: "variant (Alert)",
+        type: '"default" | "destructive"',
+        default: '"default"',
+        description: "Destructive turns the edge and the title to the danger colour.",
+      },
+      {
+        name: "parts",
+        type: "AlertTitle, AlertDescription",
+        description: "Both take className and div props. Alert has role=alert.",
+      },
+    ],
+  },
+  {
+    slug: "notice",
+    name: "Notice",
+    summary:
+      "A message in the flow of the page; the state always comes with a word. Composed from parts, with a props shorthand.",
+    imports: ["Notice", "NoticeAction", "NoticeDescription", "NoticeTitle"],
+    props: [
+      {
+        name: "tone",
+        type: '"info" | "success" | "warning" | "danger"',
+        default: '"info"',
+        description: "Note, Done, Warning, Error.",
+      },
+      {
+        name: "title",
+        type: "ReactNode",
+        description: "One line.",
+      },
+      {
+        name: "action",
+        type: "ReactNode",
+        description: "The thing to do next.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "The detail.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "breadcrumb",
+    name: "Breadcrumb",
+    summary:
+      "Where the page sits: its parents as links, the page last. Composed from parts, with a props shorthand.",
+    imports: [
+      "Breadcrumb",
+      "BreadcrumbList",
+      "BreadcrumbItem",
+      "BreadcrumbLink",
+      "BreadcrumbPage",
+      "BreadcrumbSeparator",
+      "BreadcrumbEllipsis",
+    ],
+    props: [
+      {
+        name: "Breadcrumb parts (no items)",
+        type: "BreadcrumbList, BreadcrumbItem, BreadcrumbLink (asChild), BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis",
+        description: "Without items, shadcn's composed breadcrumb (D-156).",
+      },
+      {
+        name: "items",
+        type: "{ label, href?, icon? }[]",
+        description: "Parents first; the last one is the page.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "pagination",
+    name: "Pagination",
+    summary:
+      "Page links in a nav: previous, numbers, ellipsis, next. The current page is outlined.",
+    imports: [
+      "Pagination",
+      "PaginationContent",
+      "PaginationItem",
+      "PaginationLink",
+      "PaginationPrevious",
+      "PaginationNext",
+      "PaginationEllipsis",
+    ],
+    props: [
+      {
+        name: "PaginationLink isActive",
+        type: "boolean",
+        description: 'The current page: outlined, `aria-current="page"`.',
+      },
+      {
+        name: "PaginationLink size",
+        type: '"icon" | "default" | "sm" | "lg"',
+        default: '"icon"',
+        description: "The size of the button the link is drawn as.",
+      },
+      {
+        name: "PaginationLink asChild",
+        type: "boolean",
+        description: "Draws your router's link instead of an `a`.",
+      },
+      {
+        name: "PaginationPrevious / PaginationNext text",
+        type: "ReactNode",
+        default: '"Previous" / "Next"',
+        description: "The label next to the arrow.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "On every part.",
+      },
+    ],
+  },
+  {
+    slug: "led",
+    name: "Led",
+    summary: "A 6 px square: a status next to its word, or the marker of the lab language.",
+    imports: ["Led"],
+    props: [
+      {
+        name: "tone",
+        type: '"neutral" | "success" | "warning" | "danger" | "accent" | "current"',
+        default: '"neutral"',
+        description: "Current takes the text colour.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Names a LED that stands alone.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "label-picker",
+    name: "Label picker",
+    summary: "Several labels at once, each with its colour.",
+    imports: ["LabelPicker"],
+    props: [
+      {
+        name: "labels",
+        type: "{ value, label, color }[]",
+        description: "The labels offered.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string[]",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value: string[]) => void",
+        description: "On each tick.",
+      },
+      {
+        name: "variant",
+        type: '"chip" | "field"',
+        default: '"chip"',
+        description: "A record's property, or a form control.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "person-picker",
+    name: "Person picker",
+    summary: "An assignee, an author, an owner: you first, typing a name jumps to it.",
+    imports: ["PersonPicker"],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        default: '"Assignee"',
+        description: "Assignee, Author, Owner.",
+      },
+      {
+        name: "people",
+        type: "{ id, name, hint?, src? }[]",
+        description: "The people offered.",
+      },
+      {
+        name: "me",
+        type: "string",
+        description: "The viewer: listed first, marked (you).",
+      },
+      {
+        name: "noneLabel",
+        type: "string",
+        description: "The entry for nobody, e.g. No assignee.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "see type",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value) => void",
+        description: "On a new choice.",
+      },
+      {
+        name: "variant",
+        type: '"chip" | "field"',
+        default: '"chip"',
+        description: "A record's property, or a form control.",
+      },
+      {
+        name: "markOnly",
+        type: "boolean",
+        description: "The mark alone, for dense rows.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "dropdown-menu",
+    name: "Dropdown menu",
+    summary:
+      "A menu from a button, composed as in shadcn: items, labels, checkboxes, radios, shortcuts.",
+    imports: [
+      "DropdownMenu",
+      "DropdownMenuTrigger",
+      "DropdownMenuContent",
+      "DropdownMenuItem",
+      "DropdownMenuLabel",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut",
+      "DropdownMenuGroup",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuRadioGroup",
+      "DropdownMenuRadioItem",
+      "DropdownMenuSub",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuSubContent",
+      "Menu",
+      "ActionMenu",
+      "ContextMenu",
+      "ContextMenuTrigger",
+      "ContextMenuContent",
+      "ContextMenuItem",
+      "ContextMenuLabel",
+      "ContextMenuSeparator",
+      "ContextMenuShortcut",
+      "ContextMenuGroup",
+      "ContextMenuCheckboxItem",
+      "ContextMenuRadioGroup",
+      "ContextMenuRadioItem",
+      "ContextMenuSub",
+      "ContextMenuSubTrigger",
+      "ContextMenuSubContent",
+    ],
+    props: [
+      {
+        name: "DropdownMenu",
+        type: "open / defaultOpen / onOpenChange / modal",
+        description: "The root.",
+      },
+      {
+        name: "DropdownMenuContent",
+        type: '{ side?, align?: "start" | "center" | "end", sideOffset? }',
+        default: '"bottom", "start", 4',
+        description: "The menu, in a portal. Arrows and typeahead move; Escape returns focus.",
+      },
+      {
+        name: "DropdownMenuItem",
+        type: '{ variant?: "default" | "destructive", inset?, onClick, disabled }',
+        description: "One action.",
+      },
+      {
+        name: "DropdownMenuCheckboxItem / RadioGroup / RadioItem",
+        type: "checked, onCheckedChange / value, onValueChange",
+        description: "Choices that stay; a tick marks them.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "menu",
+    name: "Menu",
+    summary:
+      "A button that opens links, actions and one-of-many choices. Composed from parts, with a props shorthand.",
+    imports: [
+      "Menu",
+      "DropdownMenuTrigger",
+      "DropdownMenuContent",
+      "DropdownMenuItem",
+      "DropdownMenuLabel",
+      "DropdownMenuSeparator",
+    ],
+    props: [
+      {
+        name: "no entries",
+        type: "open / defaultOpen / onOpenChange",
+        description: "Without entries, Menu is the root of the DropdownMenu parts (D-156).",
+      },
+      {
+        name: "entries",
+        type: "MenuEntry[]",
         description:
-          "shadcn's composition: Tabs without tabs is the root, a value ties a trigger to its content (D-156).",
+          "{ kind: link | action | radio | heading | text | separator, label, … }; consecutive radios form one choice.",
       },
-      { name: "label", type: "string", description: "Names the tab list." },
-      { name: "tabs", type: "{ id, label }[]", description: "The tabs." },
-      { name: "value", type: "string", description: "The selected id." },
-      { name: "onChange", type: "(id: string) => void", description: "On a new tab." },
-      { name: "children", type: "ReactNode", description: "The panel of the selected tab." },
-      className,
+      {
+        name: "trigger",
+        type: "ReactNode",
+        description: "What the button shows.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Names the button and the menu.",
+      },
+      {
+        name: "placement / align",
+        type: "below | above / start | center | end",
+        default: "below / start",
+        description: "Where it opens against the button.",
+      },
+    ],
+  },
+  {
+    slug: "action-menu",
+    name: "Action menu",
+    summary:
+      "The actions on a record behind “…” or a right click, with submenus. Composed from parts, with a props shorthand.",
+    imports: [
+      "ActionMenu",
+      "DropdownMenuContent",
+      "DropdownMenuItem",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut",
+      "DropdownMenuSub",
+      "DropdownMenuSubContent",
+      "DropdownMenuSubTrigger",
+      "DropdownMenuTrigger",
+      "ContextMenu",
+      "ContextMenuTrigger",
+      "ContextMenuContent",
+      "ContextMenuItem",
+      "ContextMenuLabel",
+      "ContextMenuSeparator",
+      "ContextMenuShortcut",
+      "ContextMenuGroup",
+      "ContextMenuCheckboxItem",
+      "ContextMenuRadioGroup",
+      "ContextMenuRadioItem",
+      "ContextMenuSub",
+      "ContextMenuSubTrigger",
+      "ContextMenuSubContent",
+    ],
+    props: [
+      {
+        name: "ContextMenu parts",
+        type: "ContextMenuTrigger, ContextMenuContent, ContextMenuItem (variant, inset), ContextMenuLabel, ContextMenuSeparator…",
+        description: "Without items, ContextMenu is shadcn's root, as the dropdown menu (D-156).",
+      },
+      {
+        name: "items",
+        type: "ActionMenuEntry[]",
+        description:
+          "{ id, label, icon?, glyph?, kbd?, danger?, checked?, items? }, { separator: true }, { heading }.",
+      },
+      {
+        name: "onSelect",
+        type: "(id: string) => void",
+        description: "The row chosen, in the menu or a submenu.",
+      },
+      {
+        name: "trigger",
+        type: "ReactElement",
+        description: "ActionMenu: the control that opens it, e.g. an IconButton.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "ContextMenu: the area that opens it on right click.",
+      },
+      {
+        name: "open / onOpenChange",
+        type: "boolean / (open) => void",
+        description: "Optional.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Names the menu, e.g. Actions on OPS-40.",
+      },
+      {
+        name: "no items",
+        type: "open / defaultOpen / onOpenChange",
+        description:
+          "Without items, ActionMenu is the root of the DropdownMenu parts: DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSub… (D-156).",
+      },
+    ],
+  },
+  {
+    slug: "date-picker",
+    name: "Date picker",
+    summary:
+      "A date behind a chip: quick picks first, then the month. Composed from parts, with a props shorthand.",
+    imports: [
+      "DatePicker",
+      "DatePickerCalendar",
+      "DatePickerContent",
+      "DatePickerPresets",
+      "DatePickerTrigger",
+      "DateRangePicker",
+      "DateRangePickerCalendar",
+      "DateRangePickerContent",
+      "DateRangePickerFooter",
+      "DateRangePickerPresets",
+      "DateRangePickerTrigger",
+      "type DateRange",
+    ],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "e.g. Due date.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string | null",
+        description: "YYYY-MM-DD, or none.",
+      },
+      {
+        name: "onChange",
+        type: "(value: string | null) => void",
+        description: "On a choice or a removal.",
+      },
+      {
+        name: "presets",
+        type: "{ label, value }[]",
+        default: "duePresets(today)",
+        description: "Quick picks; [] for none.",
+      },
+      {
+        name: "clearable",
+        type: "boolean",
+        default: "true",
+        description: "Offers to remove the date.",
+      },
+      {
+        name: "variant",
+        type: '"chip" | "field"',
+        default: '"chip"',
+        description: "A record's property, or a form control.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "calendar",
+    name: "Calendar",
+    summary:
+      "A month of days, Monday first, driven from the keyboard. Composed from parts, with a props shorthand.",
+    imports: [
+      "Calendar",
+      "CalendarGrid",
+      "CalendarHeader",
+      "CalendarNext",
+      "CalendarPrevious",
+      "CalendarTitle",
+    ],
+    props: [
+      {
+        name: "value",
+        type: "string",
+        description: "The chosen day, YYYY-MM-DD.",
+      },
+      {
+        name: "onChange",
+        type: "(value: string) => void",
+        description: "On a choice.",
+      },
+      {
+        name: "today",
+        type: "string",
+        default: "the device's date",
+        description: "Outlined.",
+      },
+      {
+        name: "min / max",
+        type: "string",
+        description: "Days outside cannot be chosen.",
+      },
+      {
+        name: "label",
+        type: "string",
+        default: '"Calendar"',
+        description: "Names the grid.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "due-date",
+    name: "Due date",
+    summary: "Tomorrow, end of week, next week, in two weeks, or a day of the month.",
+    imports: ["DatePicker"],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Due date, Start date…",
+      },
+      {
+        name: "presets",
+        type: "{ label, value }[]",
+        default: "duePresets(today)",
+        description: "The quick picks.",
+      },
+      {
+        name: "clearable",
+        type: "boolean",
+        default: "true",
+        description: "Offers to remove the date.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "see type",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value) => void",
+        description: "On a new choice.",
+      },
+      {
+        name: "variant",
+        type: '"chip" | "field"',
+        default: '"chip"',
+        description: "A record's property, or a form control.",
+      },
+      {
+        name: "markOnly",
+        type: "boolean",
+        description: "The mark alone, for dense rows.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "tag-input",
+    name: "Tag input",
+    summary:
+      "Tags typed in: a separator or Enter ends one, a paste is split, Backspace removes the last.",
+    imports: ["TagInput", "TagInputList", "TagInputTags", "TagInputTag", "TagInputField"],
+    props: [
+      {
+        name: "TagInput parts",
+        type: "TagInput (no label; value / defaultValue / onChange, separators, validate, max, allowDuplicates, disabled), TagInputList, TagInputTags, TagInputTag value, TagInputField",
+        description:
+          "TagInput with a label is built from them; compose your own as shadcn would. It is free text: to choose among options, use the ComboboxChips parts. useTagInput reads the tags.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Names the field for assistive technology.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string[]",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value: string[]) => void",
+        description: "On every change.",
+      },
+      {
+        name: "separators",
+        type: "RegExp",
+        default: "/[\\s,;]+/",
+        description: "What ends a tag, typed or pasted. Use /[,;\\n]+/ for tags with spaces.",
+      },
+      {
+        name: "validate",
+        type: "(tag) => boolean",
+        description: "A tag that fails is marked and announced, and kept.",
+      },
+      {
+        name: "max",
+        type: "number",
+        description: "At most this many tags.",
+      },
+      {
+        name: "allowDuplicates",
+        type: "boolean",
+        default: "false",
+        description: "The same tag twice.",
+      },
+      {
+        name: "placeholder",
+        type: "string",
+        description: "Shown while there is no tag.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Not editable.",
+      },
+      {
+        name: "id / aria-describedby / aria-invalid",
+        type: "string / string / boolean",
+        description: "From `Field`'s function form: the label, hint and error stay tied.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "accordion",
+    name: "Accordion",
+    summary:
+      "Collapsibles stacked: one open at a time, or several. Up and Down move between headers. Composed from parts, with a props shorthand.",
+    imports: ["Accordion", "AccordionItem", "AccordionTrigger", "AccordionContent"],
+    props: [
+      {
+        name: "Accordion parts (no items)",
+        type: 'type: "single" | "multiple", collapsible, value / defaultValue, onValueChange',
+        description:
+          "Without items, shadcn's composed accordion on Base UI: AccordionItem, AccordionTrigger, AccordionContent (D-156).",
+      },
+      {
+        name: "items",
+        type: "AccordionItem[]",
+        description: "{ value, title, hint?, content, disabled? }.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string[]",
+        description: "Controlled or not. The values of the open sections.",
+      },
+      {
+        name: "onChange",
+        type: "(value: string[]) => void",
+        description: "On every change.",
+      },
+      {
+        name: "multiple",
+        type: "boolean",
+        default: "false",
+        description: "Several open at once.",
+      },
+      {
+        name: "headingLevel",
+        type: "1–6",
+        default: "3",
+        description: "The level of the headings.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Not editable.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "collapsible",
+    name: "Collapsible",
+    summary:
+      "One section that folds. Short stepped motion, none under reduced motion. Composed from parts, with a props shorthand.",
+    imports: ["Collapsible", "CollapsibleTrigger", "CollapsibleContent"],
+    props: [
+      {
+        name: "Collapsible parts (no title)",
+        type: "open / defaultOpen / onOpenChange; CollapsibleTrigger asChild",
+        description: "Without title, shadcn's composed collapsible (D-156).",
+      },
+      {
+        name: "title",
+        type: "ReactNode",
+        description: "The button that folds and unfolds.",
+      },
+      {
+        name: "hint",
+        type: "ReactNode",
+        description: "Mono text at the end of the header.",
+      },
+      {
+        name: "open / defaultOpen / onOpenChange",
+        type: "boolean / boolean / (open) => void",
+        description: "Controlled or not.",
+      },
+      {
+        name: "keepMounted",
+        type: "boolean",
+        description: "Keeps the content in the page while folded.",
+      },
+      {
+        name: "variant",
+        type: '"framed" | "plain"',
+        default: '"framed"',
+        description: "A frame, or a line only.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Not editable.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "otp-input",
+    name: "OTP input",
+    summary:
+      "A one-time code in cells: typing moves on, a paste fills them all, Backspace goes back. Composed from parts, with a props shorthand.",
+    imports: ["InputOTP", "InputOTPGroup", "InputOTPSlot", "InputOTPSeparator", "OtpInput"],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description:
+          "Names the group; each cell reads “character 3 of 6” for assistive technology.",
+      },
+      {
+        name: "length",
+        type: "number",
+        default: "6",
+        description: "How many characters.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(value: string) => void",
+        description: "On every change.",
+      },
+      {
+        name: "onComplete",
+        type: "(value: string) => void",
+        description: "Once, when the last cell is filled.",
+      },
+      {
+        name: "type",
+        type: '"numeric" | "alphanumeric"',
+        default: '"numeric"',
+        description: "Digits only, or letters too.",
+      },
+      {
+        name: "mask",
+        type: "boolean",
+        description: "Dots instead of characters.",
+      },
+      {
+        name: "group",
+        type: "number",
+        description: "A gap every n cells.",
+      },
+      {
+        name: "autoFocus",
+        type: "boolean",
+        description: "Focus on the first cell.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Not editable.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "command-line",
+    name: "CommandLine",
+    summary: "A command to type, $ npx forgeron init, framed or inline.",
+    imports: ["CommandLine", "CommandLinePrompt", "CommandLineText", "CommandLineCopy"],
+    props: [
+      {
+        name: "CommandLine parts",
+        type: "CommandLine (children are parts), CommandLinePrompt, CommandLineText, CommandLineCopy value",
+        description: "Without parts, CommandLine draws the prompt and its text itself.",
+      },
+      {
+        name: "prompt",
+        type: "string",
+        default: '"$"',
+        description: "Shown before, in ink.",
+      },
+      {
+        name: "framed",
+        type: "boolean",
+        default: "true",
+        description: "false: inline in running text.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Added to the element.",
+      },
+    ],
+  },
+  {
+    slug: "tree",
+    name: "Tree",
+    summary:
+      "A tree for any node (pages, folders, teams): arrows, selection, lazy children, drag to reorder, Alt + arrows, F2 rename. Composed from Tree, TreeItem and TreeGroup, with an `items` props shorthand.",
+    imports: [
+      "Tree",
+      "TreeItem",
+      "TreeItemContent",
+      "TreeItemIndicator",
+      "TreeGroup",
+      "structureMove",
+      "structureShift",
+    ],
+    props: [
+      {
+        name: "Tree (root)",
+        type: "ul",
+        description:
+          "Without `items`, `Tree` is the root of the parts below. With `items`, it is the props shorthand (`items` and the rows after the parts). `render={<div />}` draws another element.",
+      },
+      {
+        name: "TreeItem",
+        type: "{ id, textValue?, disabled?, hasChildren?, level?, setSize?, position?, pickOnClick?, render? }",
+        description:
+          "One node; `id` names it for the tree (not the DOM id). `textValue` is what typeahead matches. `hasChildren` says it for children that load on opening; `level`, `setSize` and `position` for a flat list. Takes any li prop: drag handlers, data attributes.",
+      },
+      {
+        name: "TreeItemContent",
+        type: "{ indicator?, asChild? } & div props",
+        description:
+          "The row: indented by level, the chevron before your content, a click that focuses and selects. `preventDefault()` in `onClick` skips the pick. Takes any div prop.",
+      },
+      {
+        name: "TreeItemIndicator",
+        type: "span",
+        description: "The chevron, drawn by TreeItemContent; give children for your own mark.",
+      },
+      {
+        name: "TreeGroup",
+        type: "ul",
+        description: "The children of an item: drawn while the item is open.",
+      },
+      {
+        name: "useTree / useTreeItem",
+        type: "() => { expanded, selected, toggle, select, focus… }",
+        description: "The state and actions, for a part of your own inside the tree.",
+      },
+      {
+        name: "items",
+        type: "TreeNode<D>[]",
+        description:
+          "{ id, label, icon?, count?, badge?, children?, hasChildren?, disabled?, readOnly?, data? }. hasChildren without children: loaded on first opening.",
+      },
+      {
+        name: "expanded / defaultExpanded / onExpandedChange",
+        type: "string[]",
+        description: "The open nodes.",
+      },
+      {
+        name: "selected / defaultSelected / onSelectedChange",
+        type: "string[]",
+        description: "The selection. ⌘ click toggles, ⇧ click and ⇧ arrows extend, Space toggles.",
+      },
+      {
+        name: "selectionMode",
+        type: '"single" | "multiple" | "none"',
+        default: '"single"',
+        description: "none: focus only.",
+      },
+      {
+        name: "onActivate",
+        type: "(id) => void",
+        description: "Enter or a double click.",
+      },
+      {
+        name: "onLoadChildren",
+        type: "(id) => void | Promise",
+        description:
+          "First opening of a node with hasChildren and no children; a promise shows the wait.",
+      },
+      {
+        name: "renderItem",
+        type: "(node, state) => ReactNode",
+        description:
+          "What a row shows in place of its label: state is { level, expanded, selected, focused, query }. The icon, count and rename stay.",
+      },
+      {
+        name: "onMove",
+        type: "(move) => void",
+        description:
+          "{ ids, parentId, index, items }: a drag or Alt + arrows moved nodes. It turns both on; keep items from the move. The drop line shows before, inside (dashed) or after; a closed node opens after 700 ms under the pointer.",
+      },
+      {
+        name: "canDrop",
+        type: "(ids, targetId, zone) => boolean",
+        description: "Refuses a drop. A node is never dropped into itself.",
+      },
+      {
+        name: "onRename / renaming / onRenamingChange",
+        type: "(id, label) => void; string | null",
+        description:
+          "F2 edits the label in place: Enter commits, Escape cancels. Set renaming from a menu action.",
+      },
+      {
+        name: "menu / onAction",
+        type: "(ids) => ActionMenuEntry[]; (actionId, ids) => void",
+        description: "The actions of the selection behind a right click. Give useActions(…).menu.",
+      },
+      {
+        name: "filter",
+        type: "string",
+        description:
+          "Keeps the nodes whose label holds the text, marks it and opens the way to them.",
+      },
+      {
+        name: "empty",
+        type: "ReactNode",
+        description: "Shown when nothing is left.",
+      },
+      {
+        name: "label",
+        type: "string",
+        default: '"Tree"',
+        description: "Names the tree.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "drop-zone",
+    name: "Drop zone",
+    summary:
+      "Where files land: a framed area with its button, or an overlay over a whole view. Composed from parts, with a props shorthand.",
+    imports: [
+      "DropZone",
+      "DropZoneIcon",
+      "DropZoneTitle",
+      "DropZoneDescription",
+      "DropZoneTrigger",
+      "DropZoneOverlay",
+      "acceptsFile",
+    ],
+    props: [
+      {
+        name: "onFiles",
+        type: "(files: File[]) => void",
+        description: "The files that match.",
+      },
+      {
+        name: "onReject",
+        type: "(files: File[]) => void",
+        description: "The ones left out.",
+      },
+      {
+        name: "accept",
+        type: "string",
+        description: "As on an input: .pdf,image/*.",
+      },
+      {
+        name: "multiple",
+        type: "boolean",
+        default: "true",
+        description: "Several files.",
+      },
+      {
+        name: "title / description / buttonLabel",
+        type: "ReactNode; ReactNode; string",
+        default: '"Drop files here"; —; "Choose files"',
+        description: "The words of the framed zone.",
+      },
+      {
+        name: "children / overlayLabel",
+        type: "ReactNode",
+        description:
+          "A view to cover: invisible until files are dragged over, then the hatched overlay.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "No drop, no chooser.",
+      },
+      {
+        name: "DropZone parts",
+        type: "DropZone (no onFiles: onDropFiles, variant), DropZoneIcon, DropZoneTitle, DropZoneDescription, DropZoneTrigger, DropZoneOverlay",
+        description:
+          "DropZone with onFiles is built from them; useDropZone() gives { active, disabled, open } (D-157).",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "file-input",
+    name: "File input",
+    summary:
+      "A button and a drop target, the list of chosen files with a remove button each, and the limits. Composed from parts, with a props shorthand.",
+    imports: [
+      "FileInput",
+      "FileInputDrop",
+      "FileInputTrigger",
+      "FileInputList",
+      "FileInputHint",
+      "FileInputLimits",
+      "formatFileSize",
+    ],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Names the field for assistive technology.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "File[]",
+        description: "Controlled or not.",
+      },
+      {
+        name: "onChange",
+        type: "(files: File[]) => void",
+        description: "On every change.",
+      },
+      {
+        name: "accept",
+        type: "string",
+        description: "`image/*,.pdf`. Checked on a drop too.",
+      },
+      {
+        name: "multiple",
+        type: "boolean",
+        default: "false",
+        description: "Several files; else a new one replaces the old.",
+      },
+      {
+        name: "maxSize / maxFiles",
+        type: "number",
+        description: "Bytes, and a count.",
+      },
+      {
+        name: "onReject",
+        type: "(rejections) => void",
+        description: '{ file, reason: "type" | "size" | "count" }[]: tell the person.',
+      },
+      {
+        name: "hint",
+        type: "string",
+        description: "The line in the drop target.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Not editable.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "toolbar",
+    name: "Toolbar",
+    summary:
+      "A row of tools that is one tab stop: arrows move between them, Home and End go to the ends.",
+    imports: ["Toolbar", "ToolbarButton", "ToolbarGroup", "ToolbarSeparator", "ToolbarLink"],
+    props: [
+      {
+        name: "Toolbar label",
+        type: "string",
+        description: "Names the toolbar.",
+      },
+      {
+        name: "Toolbar orientation / loop",
+        type: '"horizontal" | "vertical" / boolean',
+        default: '"horizontal" / true',
+        description: "Direction of the arrows; wrap around.",
+      },
+      {
+        name: "ToolbarButton label",
+        type: "string",
+        description: "Its name; the text when there is no icon.",
+      },
+      {
+        name: "ToolbarButton icon / kbd",
+        type: "IconDefinition / string",
+        description: "A pixel icon; a shortcut after the label.",
+      },
+      {
+        name: "ToolbarButton pressed / onClick",
+        type: "boolean / () => void",
+        description: "pressed makes it a toggle (aria-pressed).",
+      },
+      {
+        name: "ToolbarGroup label",
+        type: "string",
+        description: "Names tools that belong together.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "hover-card",
+    name: "Hover card",
+    summary: "A card that opens when the pointer rests on a link or the link takes focus.",
+    imports: ["HoverCard", "HoverCardTrigger", "HoverCardContent"],
+    props: [
+      {
+        name: "HoverCard open / defaultOpen / onOpenChange",
+        type: "boolean / boolean / (open) => void",
+        description: "Controlled or not.",
+      },
+      {
+        name: "HoverCard openDelay / closeDelay",
+        type: "number",
+        default: "700 / 300",
+        description: "Milliseconds before it opens and before it closes.",
+      },
+      {
+        name: "HoverCardTrigger asChild",
+        type: "boolean",
+        description: "Draws your own link.",
+      },
+      {
+        name: "HoverCardContent side / align / sideOffset",
+        type: '"top" | "bottom" | "left" | "right" / "start" | "center" | "end" / number',
+        default: '"bottom" / "center" / 4',
+        description: "Where the card opens.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "On every part.",
+      },
+    ],
+  },
+  {
+    slug: "eyebrow",
+    name: "Eyebrow",
+    summary: "The pixel capitals above a section or a block.",
+    imports: ["Eyebrow"],
+    props: [
+      {
+        name: "className",
+        type: "string",
+        description: "Added to the element.",
+      },
+    ],
+  },
+  {
+    slug: "label",
+    name: "Label",
+    summary: "The label of a control, as shadcn writes it: a <label> in the field-label look.",
+    imports: ["Label"],
+    props: [
+      {
+        name: "htmlFor",
+        type: "string",
+        description: "The id of the control it names.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Added to the element.",
+      },
+    ],
+  },
+  {
+    slug: "stepper",
+    name: "Stepper",
+    summary:
+      "A whole number between a minus and a plus button. Composed from StepperDecrement, StepperField and StepperIncrement, with a props shorthand.",
+    imports: ["Stepper", "StepperDecrement", "StepperField", "StepperIncrement"],
+    props: [
+      {
+        name: "label",
+        type: "string",
+        description: "Names the field; the buttons read Fewer / More.",
+      },
+      {
+        name: "value",
+        type: "number",
+        description: "The starting value, 0 to 9999.",
+      },
+      {
+        name: "...rest",
+        type: "HTMLAttributes<HTMLSpanElement>",
+        description: "On the root, e.g. data-*.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "table",
+    name: "Table",
+    summary:
+      "Typed columns, 36px rows; a clickable row opens on Enter. Composed from parts, with a props shorthand.",
+    imports: [
+      "Table",
+      "TableHeader",
+      "TableBody",
+      "TableFooter",
+      "TableRow",
+      "TableHead",
+      "TableCell",
+      "TableCaption",
+    ],
+    props: [
+      {
+        name: "Table parts (no columns)",
+        type: "TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption",
+        description:
+          "Without columns, Table is shadcn's root and takes its parts; className on each (D-156).",
+      },
+      {
+        name: "columns",
+        type: "{ key, header, align?, mono?, render? }[]",
+        description: "row[key] by default; render for anything else.",
+      },
+      {
+        name: "rows",
+        type: "Row[]",
+        description: "The data.",
+      },
+      {
+        name: "rowKey",
+        type: "(row) => Key",
+        description: "Identifies a row.",
+      },
+      {
+        name: "onRowClick",
+        type: "(row) => void",
+        description: "Makes each row a focusable button: click, Enter or Space.",
+      },
+      {
+        name: "empty",
+        type: "ReactNode",
+        default: '"Nothing to show"',
+        description: "Shown when there is no row.",
+      },
+      {
+        name: "label",
+        type: "string",
+        description: "Names the table when no heading does.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
+  },
+  {
+    slug: "command-palette",
+    name: "Command palette",
+    summary:
+      "⌘K: search pages, records and actions, arrows and Enter to run. Composed from parts, with a props shorthand.",
+    imports: [
+      "CommandPalette",
+      "CommandEmpty",
+      "CommandGroup",
+      "CommandInput",
+      "CommandItem",
+      "CommandList",
+      "CommandSeparator",
+      "CommandShortcut",
+      "filterCommands",
+    ],
+    props: [
+      {
+        name: "Command parts",
+        type: "CommandDialog, Command, CommandInput (end), CommandList, CommandGroup, CommandItem…",
+        description:
+          "CommandPalette is built from them: compose your own as shadcn's docs do (D-157).",
+      },
+      {
+        name: "no groups",
+        type: "CommandDialogProps",
+        description:
+          "Without groups, CommandPalette is the root of the Command parts, in a dialog (D-157).",
+      },
+      {
+        name: "open / onOpenChange",
+        type: "boolean / (open) => void",
+        description: "Controlled.",
+      },
+      {
+        name: "groups",
+        type: "{ label, items: { id, label, icon?, glyph?, hint?, kbd?, keywords? }[] }[]",
+        description: "The results, by group; filtered on label, hint and keywords.",
+      },
+      {
+        name: "onSelect",
+        type: "(id: string) => void",
+        description: "The row run; then closes.",
+      },
+      {
+        name: "placeholder",
+        type: "string",
+        default: '"Search or run a command…"',
+        description: "In the field.",
+      },
+      {
+        name: "shortcut",
+        type: "string | string[]",
+        default: '["⌘", "K"]',
+        description: "The key that opens it, at the end of the field.",
+      },
+      {
+        name: "emptyText",
+        type: "(query) => ReactNode",
+        description: "When nothing matches; No results for “…” by default.",
+      },
+    ],
+  },
+  {
+    slug: "command",
+    name: "Command",
+    summary: "A search field over a list of rows: type to filter, arrows and Enter to run.",
+    imports: [
+      "Command",
+      "CommandDialog",
+      "CommandInput",
+      "CommandList",
+      "CommandEmpty",
+      "CommandGroup",
+      "CommandItem",
+      "CommandSeparator",
+      "CommandShortcut",
+      "CommandPalette",
+      "filterCommands",
+    ],
+    props: [
+      {
+        name: "shouldFilter (Command)",
+        type: "boolean",
+        default: "true",
+        description: "false shows every row, whatever the query.",
+      },
+      {
+        name: "heading (CommandGroup)",
+        type: "ReactNode",
+        description: "The mono heading above its rows; the group hides when none matches.",
+      },
+      {
+        name: "value, onSelect, disabled, keywords (CommandItem)",
+        type: "string, (value) => void, boolean, string[]",
+        description: "value is the text of the row by default; keywords find it too.",
+      },
+      {
+        name: "open, onOpenChange, title, description (CommandDialog)",
+        type: "boolean, (open) => void, string, string",
+        description: "The command in a dialog; title and description are read, not drawn.",
+      },
     ],
   },
   {
@@ -967,6 +2967,21 @@ const coreAtoms: ReadonlyArray<Atom> = [
       "DialogClose",
       "DialogPopup",
       "DialogViewport",
+      "Modal",
+      "ModalContent",
+      "ModalHeader",
+      "ModalContext",
+      "ModalTitle",
+      "ModalClose",
+      "AlertDialog",
+      "AlertDialogTrigger",
+      "AlertDialogContent",
+      "AlertDialogHeader",
+      "AlertDialogFooter",
+      "AlertDialogTitle",
+      "AlertDialogDescription",
+      "AlertDialogAction",
+      "AlertDialogCancel",
     ],
     props: [
       {
@@ -992,289 +3007,218 @@ const coreAtoms: ReadonlyArray<Atom> = [
         description:
           "Title and description at the top; the buttons at the bottom right, main one last.",
       },
-      className,
-    ],
-  },
-  {
-    slug: "dropdown-menu",
-    name: "Dropdown menu",
-    summary:
-      "A menu from a button, composed as in shadcn: items, labels, checkboxes, radios, shortcuts.",
-    imports: [
-      "DropdownMenu",
-      "DropdownMenuTrigger",
-      "DropdownMenuContent",
-      "DropdownMenuItem",
-      "DropdownMenuLabel",
-      "DropdownMenuSeparator",
-      "DropdownMenuShortcut",
-      "DropdownMenuGroup",
-      "DropdownMenuCheckboxItem",
-      "DropdownMenuRadioGroup",
-      "DropdownMenuRadioItem",
-      "DropdownMenuSub",
-      "DropdownMenuSubTrigger",
-      "DropdownMenuSubContent",
-    ],
-    props: [
       {
-        name: "DropdownMenu",
-        type: "open / defaultOpen / onOpenChange / modal",
-        description: "The root.",
-      },
-      {
-        name: "DropdownMenuContent",
-        type: '{ side?, align?: "start" | "center" | "end", sideOffset? }',
-        default: '"bottom", "start", 4',
-        description: "The menu, in a portal. Arrows and typeahead move; Escape returns focus.",
-      },
-      {
-        name: "DropdownMenuItem",
-        type: '{ variant?: "default" | "destructive", inset?, onClick, disabled }',
-        description: "One action.",
-      },
-      {
-        name: "DropdownMenuCheckboxItem / RadioGroup / RadioItem",
-        type: "checked, onCheckedChange / value, onValueChange",
-        description: "Choices that stay; a tick marks them.",
-      },
-      className,
-    ],
-  },
-  {
-    slug: "stepper",
-    name: "Stepper",
-    summary:
-      "A whole number between a minus and a plus button. Composed from StepperDecrement, StepperField and StepperIncrement, with a props shorthand.",
-    imports: ["Stepper", "StepperDecrement", "StepperField", "StepperIncrement"],
-    props: [
-      {
-        name: "label",
+        name: "className",
         type: "string",
-        description: "Names the field; the buttons read Fewer / More.",
+        description: "Extra classes.",
       },
-      { name: "value", type: "number", description: "The starting value, 0 to 9999." },
-      {
-        name: "...rest",
-        type: "HTMLAttributes<HTMLSpanElement>",
-        description: "On the root, e.g. data-*.",
-      },
-      className,
     ],
   },
-  ...fieldEntries,
-  // The shadcn components new in each group (D-156).
-  ...shadcnForms,
-  ...shadcnDisplay,
-  ...shadcnDisclosure,
-  ...shadcnOverlays,
-  ...shadcnData,
-  // Moved from the blocks into the primitives (D-157).
-  ...movedMenus,
-  ...movedFields,
-  ...primitivesStatus,
-  ...primitivesTimeline,
-  ...primitivesTree,
-  ...primitivesDiff,
-  ...iconPickerEntries,
-  ...primitivesAccess,
-  ...primitivesSortable,
-];
-
-const pickerProps = (extra: ReadonlyArray<PropRow> = []): ReadonlyArray<PropRow> => [
-  ...extra,
-  { name: "value / defaultValue", type: "see type", description: "Controlled or not." },
-  { name: "onChange", type: "(value) => void", description: "On a new choice." },
   {
-    name: "variant",
-    type: `"chip" | "field"`,
-    default: `"chip"`,
-    description: "A record's property, or a form control.",
-  },
-  { name: "markOnly", type: "boolean", description: "The mark alone, for dense rows." },
-  className,
-];
-
-/** The pickers of a record's properties, after Tasks. */
-const pickers: ReadonlyArray<Atom> = [
-  {
-    slug: "status-picker",
-    name: "Status picker",
-    summary: "Backlog to Done: the glyph tells the state, the digits choose it.",
-    imports: ["StatusPicker"],
-    props: pickerProps([
+    slug: "alert-dialog",
+    name: "Alert dialog",
+    summary: "A modal that asks to confirm a destructive or irreversible action.",
+    imports: [
+      "AlertDialog",
+      "AlertDialogTrigger",
+      "AlertDialogContent",
+      "AlertDialogHeader",
+      "AlertDialogFooter",
+      "AlertDialogTitle",
+      "AlertDialogDescription",
+      "AlertDialogAction",
+      "AlertDialogCancel",
+    ],
+    props: [
       {
-        name: "value",
-        type: "StatusKind",
-        description: "backlog, todo, progress, review, done, canceled.",
+        name: "open / defaultOpen / onOpenChange (AlertDialog)",
+        type: "boolean / boolean / (open) => void",
+        description: "Controlled or not. A click outside does not close it; Escape cancels.",
       },
       {
-        name: "statuses",
-        type: "StatusKind[]",
-        default: "all six",
-        description: "The states offered, in order.",
+        name: "AlertDialogAction",
+        type: "button props, asChild",
+        description: "The confirming button, in the primary look; closes the dialog.",
       },
       {
-        name: "names",
-        type: "Partial<Record<StatusKind, string>>",
-        description: "Other names for the states.",
+        name: "AlertDialogCancel",
+        type: "button props, asChild",
+        description: "The cancelling button, outlined; closes the dialog.",
       },
-    ]),
+    ],
   },
   {
-    slug: "priority-picker",
-    name: "Priority picker",
-    summary: "No priority to Urgent: bars, and an ink square for urgent. A preset of OptionPicker.",
-    imports: ["PriorityPicker"],
-    props: pickerProps([
-      { name: "value", type: "0 | 1 | 2 | 3 | 4", description: "None, urgent, high, medium, low." },
-    ]),
-  },
-  {
-    slug: "size-picker",
-    name: "Size picker",
-    summary: "The size of a piece of work, XS to XL, with its points. A preset of OptionPicker.",
-    imports: ["SizePicker"],
-    props: pickerProps([
-      { name: "value", type: "0 | 1 | 2 | 3 | 4 | 5", description: "None, then XS to XL." },
-      { name: "points", type: "number[]", description: "Points per size, shown as hints." },
-    ]),
-  },
-  {
-    slug: "due-date",
-    name: "Due date",
-    summary: "Tomorrow, end of week, next week, in two weeks, or a day of the month.",
-    imports: ["DatePicker"],
-    props: pickerProps([
-      { name: "label", type: "string", description: "Due date, Start date…" },
+    slug: "sheet",
+    name: "Sheet",
+    summary:
+      "A panel that slides in from an edge of the screen, over a scrim, as shadcn composes it.",
+    imports: [
+      "Sheet",
+      "SheetTrigger",
+      "SheetContent",
+      "SheetHeader",
+      "SheetFooter",
+      "SheetTitle",
+      "SheetDescription",
+      "SheetClose",
+    ],
+    props: [
       {
-        name: "presets",
-        type: "{ label, value }[]",
-        default: "duePresets(today)",
-        description: "The quick picks.",
+        name: "side (SheetContent)",
+        type: '"top" | "right" | "bottom" | "left"',
+        default: '"right"',
+        description: "The edge it slides in from.",
       },
       {
-        name: "clearable",
+        name: "showCloseButton (SheetContent)",
         type: "boolean",
         default: "true",
-        description: "Offers to remove the date.",
+        description: "The close button in the corner.",
       },
-    ]),
+      {
+        name: "asChild (SheetTrigger, SheetClose)",
+        type: "boolean",
+        description: "Draws your own element, a Button, as the trigger.",
+      },
+      {
+        name: "open / defaultOpen / onOpenChange (Sheet)",
+        type: "boolean / boolean / (open) => void",
+        description: "Controlled or not. Focus is trapped; Escape closes it.",
+      },
+    ],
   },
   {
-    slug: "quarter-picker",
-    name: "Quarter picker",
-    summary: "Q1 to Q4 of the years offered; four cells mark which one. A preset of OptionPicker.",
-    imports: ["QuarterPicker"],
-    props: pickerProps([
-      { name: "years", type: "number[]", description: "e.g. [2026, 2027]." },
-      { name: "value", type: "string | null", description: "2026-Q4." },
-      { name: "clearable", type: "boolean", description: "Offers No quarter." },
-    ]),
-  },
-  {
-    slug: "person-picker",
-    name: "Person picker",
-    summary: "An assignee, an author, an owner: you first, typing a name jumps to it.",
-    imports: ["PersonPicker"],
-    props: pickerProps([
+    slug: "popover",
+    name: "Popover",
+    summary:
+      "A panel that opens from a button and holds anything. Built on Base UI. Composed from parts, with a props shorthand.",
+    imports: [
+      "Popover",
+      "PopoverTrigger",
+      "PopoverContent",
+      "PopoverArrow",
+      "PopoverTitle",
+      "PopoverDescription",
+      "PopoverClose",
+    ],
+    props: [
+      {
+        name: "Popover parts",
+        type: "Popover (open / defaultOpen / onOpenChange), PopoverTrigger (asChild), PopoverContent (side, align, sideOffset, anchor), PopoverArrow, PopoverTitle, PopoverDescription, PopoverClose",
+        description: "shadcn's composition: Popover without trigger is the root (D-156).",
+      },
+      {
+        name: "trigger",
+        type: "ReactElement",
+        description: "The control that opens it: one element that takes a ref.",
+      },
       {
         name: "label",
         type: "string",
-        default: `"Assignee"`,
-        description: "Assignee, Author, Owner.",
+        description: "Names the panel.",
       },
-      { name: "people", type: "{ id, name, hint?, src? }[]", description: "The people offered." },
-      { name: "me", type: "string", description: "The viewer: listed first, marked (you)." },
-      { name: "noneLabel", type: "string", description: "The entry for nobody, e.g. No assignee." },
-    ]),
+      {
+        name: "title / description",
+        type: "ReactNode",
+        description: "A heading and one line inside.",
+      },
+      {
+        name: "children",
+        type: "ReactNode",
+        description: "The content.",
+      },
+      {
+        name: "open / defaultOpen / onOpenChange",
+        type: "boolean / boolean / (open) => void",
+        description: "Controlled or not.",
+      },
+      {
+        name: "side / align",
+        type: "top | bottom | left | right / start | center | end",
+        default: "bottom / start",
+        description: "Placement.",
+      },
+      {
+        name: "width",
+        type: "number",
+        description: "px; the content's own by default.",
+      },
+      {
+        name: "showClose",
+        type: "boolean",
+        default: "false",
+        description: "A close button in the corner.",
+      },
+      {
+        name: "modal",
+        type: 'boolean | "trap-focus"',
+        default: "false",
+        description: "Lock the page, or keep Tab inside.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
+    ],
   },
   {
-    slug: "label-picker",
-    name: "Label picker",
-    summary: "Several labels at once, each with its colour.",
-    imports: ["LabelPicker"],
+    slug: "empty-state",
+    name: "Empty state",
+    summary:
+      "What a list shows with nothing in it, and what to do about it. Composed from parts, with a props shorthand.",
+    imports: [
+      "EmptyState",
+      "EmptyStateActions",
+      "EmptyStateDescription",
+      "EmptyStateIcon",
+      "EmptyStateTitle",
+    ],
     props: [
-      { name: "labels", type: "{ value, label, color }[]", description: "The labels offered." },
-      { name: "value / defaultValue", type: "string[]", description: "Controlled or not." },
-      { name: "onChange", type: "(value: string[]) => void", description: "On each tick." },
+      {
+        name: "title",
+        type: "ReactNode",
+        description: "One line.",
+      },
+      {
+        name: "description",
+        type: "ReactNode",
+        description: "The way out, links allowed.",
+      },
+      {
+        name: "icon",
+        type: "IconDefinition",
+        description: "Above the title.",
+      },
       {
         name: "variant",
-        type: '"chip" | "field"',
-        default: '"chip"',
-        description: "A record's property, or a form control.",
+        type: '"plain" | "hatch"',
+        default: '"plain"',
+        description: "A dashed frame, or the hatched field.",
       },
-      className,
+      {
+        name: "action",
+        type: "ReactNode",
+        description: "The one thing to do.",
+      },
+      {
+        name: "className",
+        type: "string",
+        description: "Extra classes.",
+      },
     ],
   },
 ];
 
-/** The selection bar is generic (any selection), filed with the primitives (UI-39). */
-const SELECTION_BAR = "selection-bar";
+// The two groups of the gallery, in the order of the Trame gallery (catalog.ts).
 
-/**
- * The primitives: the atoms above, then the generic items that used to be filed as blocks (UI-39):
- * stat, table, data-grid, pager, detail-list, board, tool-card, settings-group, drawer, app-shell and
- * the selection bar.
- */
-const allAtoms: ReadonlyArray<Atom> = [
-  ...coreAtoms,
-  ...layoutEntries,
-  ...dataBlocks,
-  ...driveBlocks.filter((b) => b.slug === SELECTION_BAR),
-];
+const inOrder = (specs: ReadonlyArray<Spec>): Atom[] =>
+  specs.flatMap((s) => s.entries).flatMap((slug) => entries.filter((e) => e.slug === slug));
 
-/** Composites of atoms, ready: the pickers, then the groups built after Tasks. */
-const allBlocks: ReadonlyArray<Atom> = [
-  ...pickers,
-  ...listBlocks,
-  ...viewBlocks,
-  ...filteringBlocks,
-  ...recordBlocks,
-  ...recordsBlocks,
-  ...navigationBlocks,
-  ...driveBlocks.filter((b) => b.slug !== SELECTION_BAR),
-  ...timeBlocks,
-  ...conversationBlocks,
-  ...dashboardBlocks,
-  ...editorBlocks,
-  ...adminBlocks,
-  ...structureBlocks,
-  ...approvalBlocks,
-];
+/** The primitives: the basic parts, standalone. */
+export const atoms: ReadonlyArray<Atom> = inOrder(primitiveSpecs);
+/** The blocks: assemblies of the primitives. */
+export const blocks: ReadonlyArray<Atom> = inOrder(blockSpecs);
 
-/** The 15 merged entries leave the lists, their parent carries them as presets (merges.ts). */
-/** Blocks that are specific to one use (UI-38 revised): served, but outside the stable list. None today: the five were stabilised. */
-const INCUBATING: ReadonlySet<string> = new Set<string>();
-
-const pool = [...allAtoms, ...allBlocks];
-export const atoms: ReadonlyArray<Atom> = foldMerges(allAtoms, pool);
-export const blocks: ReadonlyArray<Atom> = foldMerges(
-  allBlocks.filter((b) => !INCUBATING.has(b.slug)),
-  pool,
-);
-
-/** The hooks: the state the components share, the keyboard, the actions of a screen. */
-export const hooks: ReadonlyArray<Atom> = hookEntries;
-
-/** Which group a page belongs to. */
-/** The Charts category (D-157): the chart parts and every chart type. */
-export const charts: ReadonlyArray<Atom> = chartEntries;
-
-/**
- * Blocks outside semver (UI-37): no product imports them yet but three prototypes show the need.
- * Served under `/r/incubating/`; one leaves when a product imports it (then it is a pattern) or at its
- * review date (then it is archived).
- */
-export const incubating: ReadonlyArray<Atom> = allBlocks.filter((b) => INCUBATING.has(b.slug));
-
-export const groupOf = (slug: string): "Atoms" | "Blocks" | "Incubating" | "Hooks" | "Charts" =>
-  incubating.some((b) => b.slug === slug)
-    ? "Incubating"
-    : blocks.some((b) => b.slug === slug)
-      ? "Blocks"
-      : hooks.some((h) => h.slug === slug)
-        ? "Hooks"
-        : charts.some((c) => c.slug === slug)
-          ? "Charts"
-          : "Atoms";
+export const groupOf = (slug: string): "Primitives" | "Blocks" =>
+  blocks.some((b) => b.slug === slug) ? "Blocks" : "Primitives";

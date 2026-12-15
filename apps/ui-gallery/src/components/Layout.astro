@@ -8,7 +8,7 @@ import Nav from "./Nav.astro";
 interface Props {
   title: string;
   description: string;
-  page: "home" | "identity" | "docs" | "blocks" | "charts" | "recipes";
+  page: "home" | "identity" | "docs" | "blocks";
 }
 const { title, description, page } = Astro.props;
 ---
@@ -31,6 +31,13 @@ const { title, description, page } = Astro.props;
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Silkscreen&display=swap"
     />
+    <!-- The saved theme, before the first paint: none follows the system. -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem("fg-gallery-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <!-- From page to page the content is swapped without a full load; the sidebar stays. -->
     <ClientRouter />
   </head>
@@ -42,10 +49,11 @@ const { title, description, page } = Astro.props;
     </main>
     <footer class="rail foot t-mono dim">
       <span>@forgeron/ui · Apache-2.0</span>
-      <span>React · lab design language</span>
+      <span>React · Trame style · light and dark</span>
       <span>ui.forgeron.sh</span>
     </footer>
     <script>
+      import "../lib/view";
       import "../lib/frames";
       import "../lib/sidebar";
     </script>

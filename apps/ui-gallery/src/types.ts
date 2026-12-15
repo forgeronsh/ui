@@ -15,6 +15,4 @@ export interface Atom {
   /** The names to import from `@forgeron/ui`. */
   imports: ReadonlyArray<string>;
   props: ReadonlyArray<PropRow>;
-  /** The entries merged into this one (UI-39): documented in its page, installed with it. */
-  presets?: ReadonlyArray<Atom>;
 }
