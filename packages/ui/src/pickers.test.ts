@@ -22,9 +22,9 @@ describe("glyphs", () => {
     const out = html(h(StatusGlyph, { status: "progress" }));
     expect(out).toMatch(/^<svg class="fg-glyph fg-st-progress" viewBox="0 0 12 12"/);
     expect(out).toContain('aria-hidden="true"');
-    expect(out).toContain('opacity="0.35"');
+    expect(html(h(StatusGlyph, { status: "review" }))).toContain('opacity="0.38"');
   });
-  it("sets urgent apart in ember", () => {
+  it("sets urgent apart", () => {
     expect(html(h(PriorityGlyph, { level: 1 }))).toContain("fg-pr-urgent");
     expect(html(h(PriorityGlyph, { level: 3 }))).toContain('class="fg-glyph fg-pr"');
   });

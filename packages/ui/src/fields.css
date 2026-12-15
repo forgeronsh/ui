@@ -2,31 +2,49 @@
    NumberInput, MoneyInput, ColorPicker, OtpInput, FileInput, Popover, Collapsible, Accordion,
    SplitPane, Toolbar, Banner. Sharp corners, tokens only, no fades, no blur. */
 
-/* Combobox and TagInput: a field that wraps chips and a text box. */
+/* Combobox, multi-select and TagInput: Trame's .input .tokens. The frame is a well (trame-fields.css);
+   chosen values are small keys resting in it. Nested radii: the frame holding chips takes --r3, its
+   chips sit 5px inside (1px border + 4px padding), so they take --r3 - 5px = 3px (--r1). */
 .fg-combo {
   display: flex;
-  align-items: center;
   box-sizing: border-box;
+  align-items: center;
   min-width: 220px;
-  min-height: 32px;
-  border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-2);
-  background: var(--bg-sunk);
+  min-height: 30px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r2);
+  background: var(--surface);
+  box-shadow: var(--field-raise);
   color: var(--ink);
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/1.45 var(--ui);
+  transition:
+    border-color var(--t1),
+    box-shadow var(--t1),
+    background-color var(--t1);
+}
+.fg-combo:has(.fg-combo-chips) {
+  border-radius: var(--r3);
+  /* chips sit 5px inside (1px border + 4px padding) */
+  --r-in: max(var(--r-min, 2px), calc(var(--r3) - 5px));
 }
 .fg-combo:hover {
-  border-color: var(--ink-muted);
+  border-color: var(--ink-3);
 }
 .fg-combo:focus-within {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: var(--focus-offset);
+  border-color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--field-focus);
+  outline: 0;
+}
+.fg-combo:has([aria-invalid="true"]) {
+  border-color: var(--bad);
+  box-shadow: var(--field-error);
 }
 .fg-combo-disabled {
-  cursor: not-allowed;
-  color: var(--ink-dim);
-  border-color: var(--line-strong);
-  background: var(--bg-raised);
+  border-color: var(--line);
+  background: var(--fill-1);
+  box-shadow: none;
+  color: var(--ink-3);
 }
 .fg-combo-chips {
   display: flex;
@@ -36,14 +54,14 @@
   gap: 4px;
   min-width: 0;
   margin: 0;
-  padding: 3px 6px;
+  padding: 4px 5px;
   list-style: none;
 }
 .fg-combo-input {
   flex: 1;
   min-width: 80px;
-  height: 24px;
-  padding: 0 8px;
+  height: 20px;
+  padding: 0 9px;
   border: 0;
   background: transparent;
   color: inherit;
@@ -51,60 +69,95 @@
   outline: none;
 }
 .fg-combo-chips .fg-combo-input {
-  padding: 0 2px;
+  padding: 0 4px;
 }
 .fg-combo > .fg-combo-input {
-  height: 30px;
+  height: 28px;
+}
+.fg-combo .fg-combo-input:focus-visible {
+  outline: none;
 }
 .fg-combo-input::placeholder {
-  color: var(--ink-muted);
+  color: var(--ink-3);
 }
+@keyframes fg-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+    filter: blur(4px);
+  }
+}
+/* a chosen value: Trame's .tag, raised into a key */
 .fg-combo-chip {
   display: inline-flex;
+  box-sizing: border-box;
   align-items: center;
-  gap: 2px;
-  height: 24px;
-  padding: 0 2px 0 8px;
-  border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-2);
-  color: var(--ink);
-  font: 400 12.5px/1 var(--font-sans);
+  gap: 5px;
+  height: 20px;
+  padding: 0 3px 0 6px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-in, var(--r1));
+  background: var(--surface);
+  box-shadow: var(--key);
+  color: var(--ink-2);
+  font: 500 12px/1 var(--ui);
+  white-space: nowrap;
+  animation: fg-chip-in var(--t2) var(--ease);
 }
 .fg-combo-chip[data-highlighted] {
-  border-color: var(--accent);
+  border-color: var(--ink-3);
+  color: var(--ink);
 }
 .fg-combo-chip-bad {
-  border-color: var(--danger);
-  background: var(--danger-subtle);
-  color: var(--danger);
+  border-color: color-mix(in srgb, var(--bad) 45%, var(--line-2));
+  background: var(--bad-wash);
+  color: var(--bad);
 }
 .fg-combo-chip-x,
 .fg-combo-btn {
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 14px;
+  height: 14px;
   padding: 0;
-  border: var(--border-width) solid transparent;
-  border-radius: var(--radius-2);
+  border: 0;
+  border-radius: 2px;
   background: transparent;
-  color: var(--ink-muted);
+  color: inherit;
+  opacity: 0.7;
   cursor: pointer;
 }
 .fg-combo-btn {
-  width: 28px;
-  height: 28px;
-  margin-right: 1px;
+  width: 24px;
+  height: 24px;
+  margin-right: 2px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--r2) - 2px);
+  color: var(--ink-3);
+  opacity: 1;
+  transition:
+    background-color var(--t1),
+    box-shadow var(--t1),
+    border-color var(--t1);
 }
-.fg-combo-chip-x:hover,
+.fg-combo-chip-x:hover {
+  opacity: 1;
+}
 .fg-combo-btn:hover {
-  border-color: var(--line-strong);
+  border-color: var(--line-2);
+  background: var(--surface);
+  box-shadow: var(--key);
   color: var(--ink);
 }
 .fg-combo-chip-x:focus-visible,
 .fg-combo-btn:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: -2px;
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-combo-chip {
+    animation: none;
+  }
 }
 .fg-tagin-item {
   display: contents;
@@ -117,11 +170,11 @@
 .fg-combo-empty:not(:empty),
 .fg-combo-status:not(:empty) {
   padding: 8px 12px;
-  color: var(--ink-muted);
-  font: 400 12px/16px var(--font-sans);
+  color: var(--ink-3);
+  font: 400 12px/16px var(--ui);
 }
 .fg-combo-create {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 /* Slider */
@@ -940,14 +993,17 @@
 
 /* Toolbar */
 .fg-toolbar {
+  --nest-r: var(--r3);
+  --nest-pad: 4px;
+  --r-in: max(var(--r-min), calc(var(--nest-r) - var(--nest-pad)));
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r3);
   background: var(--surface);
-  box-shadow: var(--shadow-slab);
+  box-shadow: var(--elev-slab);
 }
 .fg-toolbar-v {
   flex-direction: column;
@@ -957,6 +1013,7 @@
   display: inline-flex;
   gap: 0;
 }
+/* Trame's toolbar buttons: flat at rest, a flat key on hover, pushed in when held, ink when on. */
 .fg-tool {
   display: inline-flex;
   align-items: center;
@@ -965,44 +1022,56 @@
   min-width: 26px;
   height: 26px;
   padding: 0 8px;
-  border: var(--border-width) solid transparent;
-  border-radius: var(--radius-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-in);
   background: transparent;
-  color: var(--ink-muted);
-  font: 400 12px/1 var(--font-sans);
+  color: var(--ink-2);
+  font-size: 12px;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color var(--t1),
+    color var(--t1),
+    box-shadow var(--t1),
+    transform var(--t1);
 }
 .fg-tool-icon {
   width: 26px;
   padding: 0;
 }
-.fg-tool:hover:not([data-disabled]) {
-  border-color: var(--line-strong);
+.fg-tool:hover:not([data-disabled], .fg-tool-on) {
+  background: var(--surface);
+  box-shadow: var(--elev-flat);
   color: var(--ink);
 }
+.fg-tool:active:not([data-disabled], .fg-tool-on) {
+  background: var(--fill-1);
+  box-shadow: var(--elev-press);
+  transform: translateY(1px);
+}
 .fg-tool:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 .fg-tool[data-disabled] {
   cursor: not-allowed;
-  color: var(--ink-dim);
+  color: var(--ink-3);
 }
-.fg-tool-on,
-.fg-tool-on:hover:not([data-disabled]) {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg);
+.fg-tool-on {
+  border-color: var(--ink-rim);
+  background: var(--ink-face);
+  box-shadow: var(--elev-key-ink);
+  color: var(--inv);
 }
 .fg-tool-kbd {
   color: var(--ink-dim);
 }
 .fg-tool-sep {
-  align-self: stretch;
+  align-self: center;
   width: 1px;
-  margin: 3px 4px;
-  background: var(--line-strong);
+  height: 16px;
+  margin: 0 3px;
+  background: var(--line);
 }
 .fg-toolbar-v .fg-tool-sep {
   width: auto;

@@ -261,7 +261,7 @@
     position: absolute;
     inset: 48px 0 0;
     z-index: 24;
-    background: var(--scrim);
+    background: var(--elev-scrim);
   }
 }
 
@@ -304,7 +304,7 @@
     position: fixed;
     inset: 48px 0 0;
     z-index: 24;
-    background: var(--scrim);
+    background: var(--elev-scrim);
   }
 }
 
@@ -338,7 +338,7 @@
   align-items: flex-start;
   justify-content: center;
   padding: 12vh var(--space-4) var(--space-4);
-  background: var(--scrim);
+  background: var(--elev-scrim);
   overflow-y: auto;
 }
 .fg-dialog {
@@ -347,11 +347,11 @@
   max-width: 480px;
   padding: var(--space-6);
   background: var(--surface);
-  border: 1px solid transparent;
-  border-radius: var(--radius-3);
-  box-shadow: var(--shadow-pop);
+  border: 0;
+  border-radius: var(--r3);
+  box-shadow: var(--elev-overlay);
   color: var(--ink);
-  font: 400 13px/20px var(--font-sans);
+  font: 400 13px/20px var(--ui);
   animation: fg-pop-in var(--motion-base) var(--motion-ease);
 }
 .fg-dialog:focus {
@@ -383,7 +383,7 @@
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: var(--scrim);
+  background: var(--elev-scrim);
 }
 .fg-dialog-popup {
   position: fixed;
@@ -475,7 +475,7 @@
   color: var(--ink);
 }
 .fg-copy-btn:active {
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06);
+  box-shadow: var(--elev-press);
   transform: translateY(1px);
 }
 .fg-copy-btn:focus-visible {

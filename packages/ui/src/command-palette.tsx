@@ -75,7 +75,7 @@ export interface CommandPaletteProps extends Omit<
   /** Names the dialog for assistive technology. */
   label?: string;
   placeholder?: string;
-  /** The shortcut that opens the palette, shown at the end of the field. */
+  /** The shortcut that opens the palette, shown in the footer next to Close. */
   shortcut?: string | ReadonlyArray<string>;
   /** What to say when nothing matches; `No results for “query”` by default. */
   emptyText?: (query: string) => ReactNode;
@@ -149,7 +149,7 @@ function PaletteBody({ groups, placeholder, shortcut, run, emptyText }: BodyProp
         placeholder={placeholder}
         value={query}
         onValueChange={setQuery}
-        end={<Kbd keys={shortcut} />}
+        end={<Kbd keys="Esc" />}
       />
       <CommandList>
         <CommandEmpty>
@@ -169,6 +169,17 @@ function PaletteBody({ groups, placeholder, shortcut, run, emptyText }: BodyProp
           </CommandGroup>
         ))}
       </CommandList>
+      <div className="fg-palette-foot" aria-hidden="true">
+        <span>
+          <Kbd keys={["↑", "↓"]} /> Navigate
+        </span>
+        <span>
+          <Kbd keys="↵" /> Open
+        </span>
+        <span>
+          <Kbd keys={shortcut} /> Close
+        </span>
+      </div>
     </>
   );
 }
