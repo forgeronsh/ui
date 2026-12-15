@@ -2,8 +2,9 @@
 // issue, its priority, its size, a quarter. Taken from the Tasks prototype. "#" is the main tone,
 // "o" the secondary one (38%, as Trame).
 
-import { useEffect, useRef, useState, type SVGAttributes } from "react";
+import type { SVGAttributes } from "react";
 import { cx } from "./cx";
+import { motionPath, useGlyphMotion, type GlyphMotionSpec } from "./glyph-motion";
 
 type Cell = "#" | "o" | "";
 type Rows = ReadonlyArray<string>;
@@ -261,20 +262,6 @@ export interface GlyphProps extends Omit<SVGAttributes<SVGSVGElement>, "classNam
 /** The order a status walks through when it changes, as in Trame (fx.js, Trame.status). */
 const WALK: ReadonlyArray<StatusKind> = ["backlog", "todo", "progress", "review", "done"];
 
-/** Every cell that some status lights, so that one set of pixels can morph between them. */
-const CELLS: ReadonlyArray<readonly [number, number]> = (() => {
-  const on: Array<readonly [number, number]> = [];
-  for (let y = 0; y < 12; y++)
-    for (let x = 0; x < 12; x++)
-      if (Object.values(STATUS).some((rows) => rows[y]?.[x] !== ".")) on.push([x, y]);
-  return on;
-})();
-
-function cellOpacity(rows: Rows, x: number, y: number): number {
-  const c = rows[y]?.[x];
-  return c === "#" ? 1 : c === "o" ? 0.38 : 0;
-}
-
 /** The statuses shown one after the other to go from one status to another. */
 export function statusWalk(from: StatusKind, to: StatusKind): StatusKind[] {
   const a = WALK.indexOf(from);
@@ -290,7 +277,9 @@ export function statusWalk(from: StatusKind, to: StatusKind): StatusKind[] {
   return path;
 }
 
-/** The pixels of done's tick: holes in the disc, from its start (left) to its tip (top right). */
+type Cells = Array<readonly [number, number]>;
+
+/** The pixels of done's tick: holes in done's disc that the other discs fill. */
 const isTick = (x: number, y: number) =>
   STATUS.done[y]?.[x] === "." && STATUS.review[y]?.[x] === "#";
 
@@ -300,11 +289,6 @@ const turn = (x: number, y: number) => {
   return a < 0 ? a + 1 : a;
 };
 
-export interface StatusFrame {
-  status: StatusKind;
-  rows: Rows;
-}
-
 function chunks<T>(list: T[], parts: number): T[][] {
   const size = Math.max(1, Math.ceil(list.length / parts));
   const out: T[][] = [];
@@ -312,186 +296,167 @@ function chunks<T>(list: T[], parts: number): T[][] {
   return out;
 }
 
-/**
- * The frames of a change of status, pixel art in steps: between each pair of statuses on the walk,
- * the disc fills clockwise or unfills against the clock, and done's tick is drawn from its start to
- * its tip (or erased from its tip back to its start) after the fill, or before the unfill.
- */
-export function statusFrames(from: StatusKind, to: StatusKind): StatusFrame[] {
-  const walk = statusWalk(from, to);
-  const per = walk.length > 2 ? 2 : 3;
-  const frames: StatusFrame[] = [];
-  let grid = STATUS[from].map((row) => row.split(""));
-  let prev = from;
-  for (const next of walk) {
-    const target = STATUS[next];
-    const changed = CELLS.filter(([x, y]) => grid[y]?.[x] !== target[y]?.[x]);
-    const tick = changed.filter(([x, y]) => isTick(x, y));
-    const rest = changed.filter(([x, y]) => !isTick(x, y));
-    const darker = rest
-      .filter(([x, y]) => (target[y]?.[x] ?? ".") === ".")
-      .sort((p, q) => turn(q[0], q[1]) - turn(p[0], p[1]));
-    const lighter = rest
-      .filter(([x, y]) => (target[y]?.[x] ?? ".") !== ".")
-      .sort((p, q) => turn(p[0], p[1]) - turn(q[0], q[1]));
-    const sweep = [...darker, ...lighter];
-    // erasing goes from the tip (right) back to the start; drawing from the start to the tip
-    const tickOrder = tick.sort((p, q) => (prev === "done" ? q[0] - p[0] : p[0] - q[0]));
-    // the tick keeps done's colour while it is erased; the disc keeps the colour it had while it
-    // fills up to done, and turns green as the tick is drawn
-    const phases: Array<[Array<readonly [number, number]>, StatusKind]> =
-      prev === "done"
-        ? [
-            [tickOrder, prev],
-            [sweep, next],
-          ]
-        : next === "done"
-          ? [
-              [sweep, prev],
-              [tickOrder, next],
-            ]
-          : [[sweep, next]];
-    for (const [phase, tone] of phases) {
-      for (const chunk of chunks(phase, per)) {
-        for (const [x, y] of chunk) {
-          const row = grid[y];
-          if (row) row[x] = target[y]?.[x] ?? ".";
-        }
-        frames.push({ status: tone, rows: grid.map((row) => row.join("")) });
-      }
+const weight = (c: string | undefined) => (c === "#" ? 2 : c === "o" ? 1 : 0);
+
+/** The cells that differ between two drawings, split into those that go darker and those that light up. */
+function diff(from: Rows, to: Rows): { out: Cells; into: Cells } {
+  const out: Cells = [];
+  const into: Cells = [];
+  for (let y = 0; y < 12; y++)
+    for (let x = 0; x < 12; x++) {
+      const a = from[y]?.[x];
+      const b = to[y]?.[x];
+      if (a === b) continue;
+      (weight(b) < weight(a) ? out : into).push([x, y]);
     }
-    grid = target.map((row) => row.split(""));
-    prev = next;
-  }
-  return frames;
+  return { out, into };
 }
 
-/** One step of a change of status: short and even, a clack per frame. */
-const FRAME_MS = 34;
-
-/**
- * The status of an issue, in its colour: in progress amber, in review blue, done green.
- * When `status` changes, the glyph plays its change in pixel steps (statusFrames): the disc fills
- * or unfills, the tick is drawn or erased, through every status in between. No bounce at the end.
- * With reduced motion it changes at once.
- */
-export function StatusGlyph({
-  status,
-  className,
-  size = 12,
-  ...rest
-}: GlyphProps & { status: StatusKind }) {
-  const [frame, setFrame] = useState<StatusFrame | null>(null);
-  const last = useRef(status);
-  useEffect(() => {
-    const from = last.current;
-    last.current = status;
-    if (from === status) return;
-    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    const frames = statusFrames(from, status);
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    frames.forEach((f, i) => {
-      timers.push(setTimeout(() => setFrame(f), i * FRAME_MS));
-    });
-    timers.push(setTimeout(() => setFrame(null), frames.length * FRAME_MS));
-    return () => {
-      for (const t of timers) clearTimeout(t);
-      setFrame(null);
-    };
-  }, [status]);
-  const shown = frame?.status ?? status;
-  const rows = frame?.rows ?? STATUS[status];
-  return (
-    <svg
-      data-slot="status-glyph"
-      {...rest}
-      className={cx("fg-glyph fg-status-glyph", `fg-st-${shown}`, className)}
-      viewBox="0 0 12 12"
-      width={size}
-      height={size}
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-    >
-      {CELLS.map(([x, y]) => {
-        const o = cellOpacity(rows, x, y);
-        return o ? (
-          <rect
-            key={`${x}-${y}`}
-            x={x}
-            y={y}
-            width={1}
-            height={1}
-            fill="currentColor"
-            opacity={o}
-          />
-        ) : null;
-      })}
-    </svg>
-  );
+/** Applies ordered groups of cells to `from`, one frame per group, ending exactly on `to`. */
+function play(from: Rows, to: Rows, groups: Cells[]): Rows[] {
+  const grid = from.map((row) => row.padEnd(12, ".").split(""));
+  const frames: Rows[] = [];
+  for (const group of groups) {
+    if (group.length === 0) continue;
+    for (const [x, y] of group) {
+      const row = grid[y];
+      if (row) row[x] = to[y]?.[x] ?? ".";
+    }
+    frames.push(grid.map((row) => row.join("")));
+  }
+  const end = frames.at(-1);
+  if (!end || end.join("") !== to.map((r) => r.padEnd(12, ".")).join("")) frames.push(to);
+  return frames;
 }
 
 /**
  * The frames between two drawings of the same glyph, pixel art in steps: the pixels that go out
  * leave from the top, those that come in arrive from the base, left to right, in `parts` steps.
+ * The last frame is `to`.
  */
 export function sweepFrames(from: Rows, to: Rows, parts = 3): Rows[] {
-  const cells: Array<readonly [number, number]> = [];
-  for (let y = 0; y < 12; y++)
-    for (let x = 0; x < 12; x++) if (from[y]?.[x] !== to[y]?.[x]) cells.push([x, y]);
-  const weight = (c: string | undefined) => (c === "#" ? 2 : c === "o" ? 1 : 0);
-  const out = cells
-    .filter(([x, y]) => weight(to[y]?.[x]) < weight(from[y]?.[x]))
-    .sort((p, q) => p[1] - q[1] || q[0] - p[0]);
-  const into = cells
-    .filter(([x, y]) => weight(to[y]?.[x]) >= weight(from[y]?.[x]))
-    .sort((p, q) => q[1] - p[1] || p[0] - q[0]);
-  const grid = from.map((row) => row.split(""));
-  const frames: Rows[] = [];
-  for (const phase of [out, into])
-    for (const chunk of chunks(phase, parts)) {
-      for (const [x, y] of chunk) {
-        const row = grid[y];
-        if (row) row[x] = to[y]?.[x] ?? ".";
-      }
-      frames.push(grid.map((row) => row.join("")));
+  const { out, into } = diff(from, to);
+  out.sort((p, q) => p[1] - q[1] || q[0] - p[0]);
+  into.sort((p, q) => q[1] - p[1] || p[0] - q[0]);
+  return play(from, to, [...chunks(out, parts), ...chunks(into, parts)]);
+}
+
+export interface StatusFrame {
+  status: StatusKind;
+  rows: Rows;
+}
+
+/**
+ * The frames from a status to its neighbour on the walk (or to canceled), computed once: the disc
+ * fills clockwise or unfills against the clock in three steps, and done's tick is erased from its
+ * tip back to its start before the disc unfills, or drawn from its start to its tip after it fills.
+ * The tick keeps done's green while it goes; the disc keeps its colour while it fills up to done.
+ * The last frame is the neighbour at rest.
+ */
+function statusPair(a: StatusKind, b: StatusKind): StatusFrame[] {
+  const from = STATUS[a];
+  const to = STATUS[b];
+  const { out, into } = diff(from, to);
+  const ticks = (cells: Cells) => cells.filter(([x, y]) => isTick(x, y));
+  const disc = (cells: Cells) => cells.filter(([x, y]) => !isTick(x, y));
+  const sweepOut = disc(out).sort((p, q) => turn(q[0], q[1]) - turn(p[0], p[1]));
+  const sweepIn = disc(into).sort((p, q) => turn(p[0], p[1]) - turn(q[0], q[1]));
+  const sweep = [...chunks(sweepOut, 3), ...chunks(sweepIn, 3)];
+  const tick = [...ticks(out), ...ticks(into)];
+  if (a === "done" && b !== "canceled") {
+    // erase the tick from its tip (right) back to its start, then unfill
+    const erase = chunks(
+      [...tick].sort((p, q) => q[0] - p[0]),
+      3,
+    );
+    const frames = play(from, to, [...erase, ...sweep]);
+    return frames.map((rows, i) => ({ status: i < erase.length ? a : b, rows }));
+  }
+  if (b === "done" && a !== "canceled") {
+    // fill, then draw the tick from its start to its tip
+    const draw = chunks(
+      [...tick].sort((p, q) => p[0] - q[0]),
+      3,
+    );
+    const frames = play(from, to, [...sweep, ...draw]);
+    const filled = frames.length - draw.length;
+    return frames.map((rows, i) => ({ status: i < filled ? a : b, rows }));
+  }
+  return sweepFrames(from, to).map((rows) => ({ status: b, rows }));
+}
+
+const memo = <K extends string | number, F>(make: (a: K, b: K) => F[]) => {
+  const cache = new Map<string, F[]>();
+  return (a: K, b: K): F[] => {
+    const key = `${a}>${b}`;
+    let frames = cache.get(key);
+    if (!frames) {
+      frames = make(a, b);
+      cache.set(key, frames);
     }
-  return frames;
+    return frames;
+  };
+};
+
+const STATUS_MOTION: GlyphMotionSpec<StatusKind, StatusFrame> = {
+  rest: (s) => ({ status: s, rows: STATUS[s] }),
+  pair: memo(statusPair),
+  next: (from, target) => statusWalk(from, target)[0] ?? from,
+};
+
+/** Every frame shown when a status changes from `from` to `to` with nothing else in between. */
+export function statusFrames(from: StatusKind, to: StatusKind): StatusFrame[] {
+  return motionPath(from, to, STATUS_MOTION).slice(1);
 }
 
-/** Plays `make(from, to)` one frame every FRAME_MS when `key` changes; null at rest. */
-function useStepFrames<K, F>(key: K, make: (from: K, to: K) => F[]): F | null {
-  const [frame, setFrame] = useState<F | null>(null);
-  const last = useRef(key);
-  useEffect(() => {
-    const from = last.current;
-    last.current = key;
-    if (Object.is(from, key)) return;
-    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches)
-      return;
-    const frames = make(from, key);
-    const timers = frames.map((f, i) => setTimeout(() => setFrame(() => f), i * FRAME_MS));
-    timers.push(setTimeout(() => setFrame(null), frames.length * FRAME_MS));
-    return () => {
-      for (const t of timers) clearTimeout(t);
-      setFrame(null);
-    };
-    // `make` is a pure table lookup: only the key starts a change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
-  return frame;
+/** One step of a change: even, a clack per frame, slow enough to read. */
+const FRAME_MS = 55;
+
+/**
+ * The status of an issue, in its colour: in progress amber, in review blue, done green.
+ * When `status` changes, the glyph plays the frames computed for each pair of statuses on the way
+ * (glyph-motion.ts): the disc fills or unfills, the tick is drawn or erased. A new status during a
+ * change carries on, or walks back down the same frames first: no other frame can show.
+ * With reduced motion it changes at once.
+ */
+export function StatusGlyph({ status, ...rest }: GlyphProps & { status: StatusKind }) {
+  const frame = useGlyphMotion(status, STATUS_MOTION, FRAME_MS);
+  return (
+    <Glyph
+      rows={frame.rows}
+      data-slot="status-glyph"
+      {...rest}
+      className={cx("fg-status-glyph", `fg-st-${frame.status}`, rest.className)}
+    />
+  );
 }
 
-const priorityFrames = (a: PriorityLevel, b: PriorityLevel) =>
-  sweepFrames(PRIORITY[a], PRIORITY[b]);
-const sizeFrames = (a: SizeLevel, b: SizeLevel) => sweepFrames(SIZE[a], SIZE[b]);
+const BLANK: Rows = Array.from({ length: 12 }, () => "............");
+
+/** Bars rise and fall in place; to or from urgent (or no priority) the old mark clears from the
+ *  top, then the new one draws up from its base. */
+const PRIORITY_MOTION: GlyphMotionSpec<PriorityLevel, Rows> = {
+  rest: (l) => PRIORITY[l],
+  pair: memo((a: PriorityLevel, b: PriorityLevel) =>
+    a === 1 || b === 1 || a === 0 || b === 0
+      ? [...sweepFrames(PRIORITY[a], BLANK, 2), ...sweepFrames(BLANK, PRIORITY[b], 3)]
+      : sweepFrames(PRIORITY[a], PRIORITY[b]),
+  ),
+  next: (_from, target) => target,
+};
+
+const SIZE_MOTION: GlyphMotionSpec<SizeLevel, Rows> = {
+  rest: (l) => SIZE[l],
+  pair: memo((a: SizeLevel, b: SizeLevel) => sweepFrames(SIZE[a], SIZE[b])),
+  next: (_from, target) => target,
+};
 
 /** Priority bars; urgent is a filled square with an exclamation mark, in ink. */
 export function PriorityGlyph({ level, ...rest }: GlyphProps & { level: PriorityLevel }) {
-  const frame = useStepFrames(level, priorityFrames);
+  const rows = useGlyphMotion(level, PRIORITY_MOTION, FRAME_MS);
   return (
     <Glyph
-      rows={frame ?? PRIORITY[level]}
+      rows={rows}
       data-slot="priority-glyph"
       {...rest}
       className={cx(level === 1 ? "fg-pr-urgent" : "fg-pr", rest.className)}
@@ -501,14 +466,9 @@ export function PriorityGlyph({ level, ...rest }: GlyphProps & { level: Priority
 
 /** An estimate: Linear's triangle, filled from its base as the size grows; a change fills or empties it in steps. */
 export function SizeGlyph({ level, ...rest }: GlyphProps & { level: SizeLevel }) {
-  const frame = useStepFrames(level, sizeFrames);
+  const rows = useGlyphMotion(level, SIZE_MOTION, FRAME_MS);
   return (
-    <Glyph
-      rows={frame ?? SIZE[level]}
-      data-slot="size-glyph"
-      {...rest}
-      className={cx("fg-pr", rest.className)}
-    />
+    <Glyph rows={rows} data-slot="size-glyph" {...rest} className={cx("fg-pr", rest.className)} />
   );
 }
 

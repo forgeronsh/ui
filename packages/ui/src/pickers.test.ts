@@ -30,7 +30,7 @@ describe("glyphs", () => {
   });
   it("fills more as the status advances: half, three quarters, full", () => {
     const lit = (status: "progress" | "review" | "done") =>
-      html(h(StatusGlyph, { status })).split('opacity="1"').length - 1;
+      html(h(StatusGlyph, { status })).split("h1v1h-1z").length - 1;
     expect(lit("review")).toBeGreaterThan(lit("progress"));
     expect(lit("done")).toBeGreaterThan(lit("review"));
   });
