@@ -4,14 +4,49 @@ Forgeron is the platform where companies forge, version and host their internal 
 
 ## Principles
 
-The design language is Trame (`packages/trame`, version 7), the reference since December 2026. It replaced the "lab" language of the old landing (near-black, ember accent, square corners).
+The design language is Trame (`packages/trame`, version 7), the reference since December 2026. It replaced the "lab" language of the old landing (near-black, ember accent, square corners). Five rules come first; every component follows them.
 
-1. **Black and white, no accent.** `ink` marks every emphasis: the primary button, the selected item, the focus ring, a checked box. The `accent` token is kept for existing code and equals `ink`.
-2. **Colour is information.** `success`, `warning`, `danger` and `info` appear only for a state and always with a word; `violet` is a hue for labels, never a state.
-3. **Relief, not blur.** What you press is a *key* (1px edge below, 1px light above, `shadow-key`) and goes down 1px when pressed; cards and panels are *slabs* (`shadow-slab`, 2px edge); what you fill is a *well* (`shadow-sink`, 1px shade inside the top); only what floats adds a soft drop (`shadow-pop`).
-4. **Small radii, no circles.** `radius-1` (3px) for small marks, `radius-2` (5px) for keys and fields, `radius-3` (8px) for slabs and floats. Radios, avatars and LEDs are squares with a small radius.
-5. **Pixels are whole.** Forge Sans steps by 10px (one pixel is 0.1em), pixel icons by 12px, ticks and loaders are drawn in pixels, canvases with `image-rendering: pixelated`.
-6. **Made for developers.** Code, identifiers and versions are first-class citizens, in Geist Mono.
+1. **Slight 3D on almost everything.** Nearly every piece has a little relief: keys you press, wells you fill, slabs that hold, floats above the page. Not every element: running text, rules, labels in a row and icons stay flat. Relief comes from one scale (below), the same in light and dark.
+2. **Nested radii are concentric.** A rounded piece inside a rounded container takes the container's radius minus the gap between their edges, never under 2px: `inner = max(2px, outer - gap)`.
+3. **Very minimal.** Black and white with no accent; `ink` marks every emphasis (the primary button, the selected item, the focus ring, a checked box). Colour is information: `success`, `warning`, `danger`, `info` only for a state and always with a word; `violet` is a hue for labels, never a state.
+4. **Pixel icons, whole pixels.** Icons are pixel icons (`@forgeron/icons`, 12px steps), Forge Sans steps by 10px, ticks and canvases are drawn in pixels with `image-rendering: pixelated`. Small radii (3, 5, 8px), no circles: radios, avatars and LEDs are squares with a small radius.
+5. **Pixel grid loaders only.** Every small animation of waiting (a loading state, a spinner, a blink) is a `PixelLoader` grid (3x3, 4x4, 5x5…). Nothing else spins or blinks, and icons do not animate.
+
+Code, identifiers and versions are first-class citizens, in Geist Mono.
+
+### Elevation
+
+`packages/ui/src/elevation.css` holds the scale. Each level is a `--elev-*` token built from a few per-theme values (`--elev-edge` the edge under a key, `--elev-hi` the light inside its top, `--elev-shade` the shade inside a well, `--elev-lip` the light under a well, `--elev-rim` the outline of what floats, `--elev-drop` its soft drop).
+
+| Level              | Token                              | For                                                       |
+| ------------------ | ---------------------------------- | --------------------------------------------------------- |
+| well               | `--elev-well`, `--elev-well-focus` | fields, search, input groups, tracks, code: sunken        |
+| flat               | `--elev-flat`                      | a row, nav item or ghost button on hover                  |
+| key                | `--elev-key`, `--elev-key-ink`     | buttons, badges (also inside selectors), chips, avatars   |
+| press              | `--elev-press`                     | a key held down (with `translateY(1px)`)                  |
+| slab               | `--elev-slab`                      | cards, panels, toolbars, accordions                       |
+| float              | `--elev-float`                     | menus, popovers, selects, hover cards                     |
+| overlay            | `--elev-overlay`                   | dialogs, sheets, the command palette                      |
+
+Trame's names (`--key`, `--key-flat`, `--slab`, `--pop`, `--sink`, `--raise`) and the older `--shadow-*` names are aliases of these levels. A focused field keeps its well and adds the ring (`--elev-well-focus`); a pressed key loses its edge and takes the shade (`--elev-press`).
+
+### Nested radii
+
+A container that holds rounded pieces gets the class `fg-nest`, or declares `--r-in` in its own rule as below, with `--nest-r`, its own radius, and `--nest-pad`, the space from its outer edge to the pieces (its border included). It computes `--r-in`, which the pieces inherit and use as their `border-radius`:
+
+```css
+/* the container: its radius, the gap to the pieces, and the inner radius they inherit */
+.fg-multiselect {
+  --nest-r: var(--r2);
+  --nest-pad: 4px;
+  --r-in: max(var(--r-min), calc(var(--nest-r) - var(--nest-pad)));
+}
+.fg-multiselect .fg-chip {
+  border-radius: var(--r-in);
+}
+```
+
+Examples: chips inside a multi-select, rows inside a menu or popover, keys inside a segmented control or a stepper's tray, a toolbar's buttons.
 
 ## Tone and content
 
