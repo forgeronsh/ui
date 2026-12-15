@@ -144,7 +144,7 @@ export { Menu } from "./menu";
 export type { MenuEntry, MenuProps } from "./menu";
 export { Avatar, avatarHue } from "./avatar";
 export type { AvatarHue, AvatarProps } from "./avatar";
-export { PriorityGlyph, QuarterGlyph, SizeGlyph, StatusGlyph } from "./glyphs";
+export { PriorityGlyph, QuarterGlyph, SizeGlyph, StatusGlyph, statusWalk } from "./glyphs";
 export type { GlyphProps, PriorityLevel, SizeLevel, StatusKind } from "./glyphs";
 export {
   LabelPicker,

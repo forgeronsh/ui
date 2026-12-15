@@ -11,6 +11,7 @@ import {
   SizePicker,
   StatusGlyph,
   StatusPicker,
+  statusWalk,
 } from "./index";
 
 // The markup these cases pin, without the shadcn `data-slot` names (data-slot.test.ts checks them).
@@ -20,9 +21,22 @@ const html = (...args: Parameters<typeof renderToStaticMarkup>) =>
 describe("glyphs", () => {
   it("draws on the 12-pixel grid, decorative, in the colour of its meaning", () => {
     const out = html(h(StatusGlyph, { status: "progress" }));
-    expect(out).toMatch(/^<svg class="fg-glyph fg-st-progress" viewBox="0 0 12 12"/);
+    expect(out).toMatch(
+      /^<svg class="fg-glyph fg-status-glyph fg-st-progress" viewBox="0 0 12 12"/,
+    );
     expect(out).toContain('aria-hidden="true"');
-    expect(html(h(StatusGlyph, { status: "review" }))).toContain('opacity="0.38"');
+  });
+  it("fills more as the status advances: half, three quarters, full", () => {
+    const lit = (status: "progress" | "review" | "done") =>
+      html(h(StatusGlyph, { status })).split('opacity="1"').length - 1;
+    expect(lit("review")).toBeGreaterThan(lit("progress"));
+    expect(lit("done")).toBeGreaterThan(lit("review"));
+  });
+  it("walks through the statuses in between", () => {
+    expect(statusWalk("backlog", "done")).toEqual(["todo", "progress", "review", "done"]);
+    expect(statusWalk("review", "todo")).toEqual(["progress", "todo"]);
+    expect(statusWalk("todo", "canceled")).toEqual(["canceled"]);
+    expect(statusWalk("done", "done")).toEqual([]);
   });
   it("sets urgent apart", () => {
     expect(html(h(PriorityGlyph, { level: 1 }))).toContain("fg-pr-urgent");

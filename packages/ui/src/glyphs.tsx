@@ -2,7 +2,7 @@
 // issue, its priority, its size, a quarter. Taken from the Tasks prototype. "#" is the main tone,
 // "o" the secondary one (38%, as Trame).
 
-import type { SVGAttributes } from "react";
+import { useEffect, useRef, useState, type SVGAttributes } from "react";
 import { cx } from "./cx";
 
 type Cell = "#" | "o" | "";
@@ -68,18 +68,20 @@ const STATUS: Record<StatusKind, Rows> = {
     "..##..####..",
     "....####....",
   ],
+  // In review: three quarters filled (Linear's progression, in pixels): half for in progress, three
+  // quarters for in review, full with its tick for done.
   review: [
     "....####....",
-    "..##....##..",
-    ".#........#.",
-    ".#........#.",
-    "#....oo....#",
-    "#...oooo...#",
-    "#...oooo...#",
-    "#....oo....#",
-    ".#........#.",
-    ".#........#.",
-    "..##....##..",
+    "..##..####..",
+    ".#....#####.",
+    ".#....#####.",
+    "#.....######",
+    "#.....######",
+    "############",
+    "############",
+    ".##########.",
+    ".##########.",
+    "..########..",
     "....####....",
   ],
   done: [
@@ -243,15 +245,104 @@ export interface GlyphProps extends Omit<SVGAttributes<SVGSVGElement>, "classNam
   className?: string;
 }
 
-/** The status of an issue, in its colour: in progress amber, in review green, done in ink. */
-export function StatusGlyph({ status, ...rest }: GlyphProps & { status: StatusKind }) {
+/** The order a status walks through when it changes, as in Trame (fx.js, Trame.status). */
+const WALK: ReadonlyArray<StatusKind> = ["backlog", "todo", "progress", "review", "done"];
+
+/** Every cell that some status lights, so that one set of pixels can morph between them. */
+const CELLS: ReadonlyArray<readonly [number, number]> = (() => {
+  const on: Array<readonly [number, number]> = [];
+  for (let y = 0; y < 12; y++)
+    for (let x = 0; x < 12; x++)
+      if (Object.values(STATUS).some((rows) => rows[y]?.[x] !== ".")) on.push([x, y]);
+  return on;
+})();
+
+/** A 4 by 4 Bayer matrix: the order in which the pixels of a step switch, as an ordered dither. */
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+
+function cellOpacity(rows: Rows, x: number, y: number): number {
+  const c = rows[y]?.[x];
+  return c === "#" ? 1 : c === "o" ? 0.38 : 0;
+}
+
+/** The statuses shown one after the other to go from one status to another. */
+export function statusWalk(from: StatusKind, to: StatusKind): StatusKind[] {
+  const a = WALK.indexOf(from);
+  const b = WALK.indexOf(to);
+  if (from === to) return [];
+  if (a < 0 || b < 0) return [to];
+  const path: StatusKind[] = [];
+  for (let k = a; k !== b;) {
+    k += b > a ? 1 : -1;
+    const next = WALK[k];
+    if (next) path.push(next);
+  }
+  return path;
+}
+
+const STEP_MS = 110;
+
+/**
+ * The status of an issue, in its colour: in progress amber, in review blue, done green.
+ * When `status` changes, the glyph walks through the statuses in between (backlog, todo, in
+ * progress, in review, done), each step a pixel dissolve in dither order, then lands with a
+ * one-pixel hop. With reduced motion it changes at once.
+ */
+export function StatusGlyph({
+  status,
+  className,
+  size = 12,
+  ...rest
+}: GlyphProps & { status: StatusKind }) {
+  const [shown, setShown] = useState(status);
+  const [hop, setHop] = useState(0);
+  const last = useRef(status);
+  useEffect(() => {
+    const from = last.current;
+    last.current = status;
+    if (from === status) return;
+    const path = statusWalk(from, status);
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    path.forEach((step, i) => {
+      timers.push(setTimeout(() => setShown(step), i * STEP_MS));
+    });
+    timers.push(setTimeout(() => setHop((n) => n + 1), path.length * STEP_MS));
+    return () => {
+      for (const t of timers) clearTimeout(t);
+      setShown(status);
+    };
+  }, [status]);
+  const rows = STATUS[shown];
   return (
-    <Glyph
-      rows={STATUS[status]}
+    <svg
       data-slot="status-glyph"
       {...rest}
-      className={cx(`fg-st-${status}`, rest.className)}
-    />
+      key={hop ? `hop-${hop}` : undefined}
+      className={cx(
+        "fg-glyph fg-status-glyph",
+        `fg-st-${shown}`,
+        hop > 0 && "fg-glyph-hop",
+        className,
+      )}
+      viewBox="0 0 12 12"
+      width={size}
+      height={size}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+    >
+      {CELLS.map(([x, y]) => (
+        <rect
+          key={`${x}-${y}`}
+          x={x}
+          y={y}
+          width={1}
+          height={1}
+          fill="currentColor"
+          opacity={cellOpacity(rows, x, y)}
+          style={{ transitionDelay: `${((BAYER[(y % 4) * 4 + (x % 4)] ?? 0) * 4).toFixed(0)}ms` }}
+        />
+      ))}
+    </svg>
   );
 }
 
