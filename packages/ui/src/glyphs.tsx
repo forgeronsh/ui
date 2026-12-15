@@ -360,8 +360,8 @@ const FRAME_MS = 34;
 /**
  * The status of an issue, in its colour: in progress amber, in review blue, done green.
  * When `status` changes, the glyph plays its change in pixel steps (statusFrames): the disc fills
- * or unfills, the tick is drawn or erased, through every status in between, then lands with a
- * one-pixel hop. With reduced motion it changes at once.
+ * or unfills, the tick is drawn or erased, through every status in between. No bounce at the end.
+ * With reduced motion it changes at once.
  */
 export function StatusGlyph({
   status,
@@ -370,7 +370,6 @@ export function StatusGlyph({
   ...rest
 }: GlyphProps & { status: StatusKind }) {
   const [frame, setFrame] = useState<StatusFrame | null>(null);
-  const [hop, setHop] = useState(0);
   const last = useRef(status);
   useEffect(() => {
     const from = last.current;
@@ -383,12 +382,7 @@ export function StatusGlyph({
     frames.forEach((f, i) => {
       timers.push(setTimeout(() => setFrame(f), i * FRAME_MS));
     });
-    timers.push(
-      setTimeout(() => {
-        setFrame(null);
-        setHop((n) => n + 1);
-      }, frames.length * FRAME_MS),
-    );
+    timers.push(setTimeout(() => setFrame(null), frames.length * FRAME_MS));
     return () => {
       for (const t of timers) clearTimeout(t);
       setFrame(null);
@@ -400,13 +394,7 @@ export function StatusGlyph({
     <svg
       data-slot="status-glyph"
       {...rest}
-      key={hop ? `hop-${hop}` : undefined}
-      className={cx(
-        "fg-glyph fg-status-glyph",
-        `fg-st-${shown}`,
-        hop > 0 && "fg-glyph-hop",
-        className,
-      )}
+      className={cx("fg-glyph fg-status-glyph", `fg-st-${shown}`, className)}
       viewBox="0 0 12 12"
       width={size}
       height={size}

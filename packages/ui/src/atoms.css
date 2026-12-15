@@ -1118,26 +1118,7 @@ a.fg-crumb:active {
 .fg-st-done {
   color: var(--ok);
 }
-/* A status glyph that changes plays its change in pixel steps (StatusGlyph), then a one-pixel hop. */
-.fg-glyph-hop {
-  animation: fg-glyph-hop 0.2s steps(1, end);
-}
-@keyframes fg-glyph-hop {
-  0% {
-    transform: translateY(-2px);
-  }
-  45% {
-    transform: translateY(-1px);
-  }
-  80%,
-  100% {
-    transform: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .fg-glyph-hop {
-    animation: none;
-  }
 }
 .fg-pr,
 .fg-pr-urgent {

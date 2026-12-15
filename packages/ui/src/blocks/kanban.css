@@ -68,9 +68,6 @@
   transform: translateY(1px);
   box-shadow: var(--elev-key);
 }
-.fg-kb-card[data-settle] {
-  animation: fg-kb-settle var(--t3) var(--ease);
-}
 .fg-kb-card-top {
   display: flex;
   align-items: center;
@@ -156,10 +153,9 @@
   justify-content: center;
   flex: none;
 }
-@keyframes fg-kb-settle {
-  from {
-    transform: scale(1.03) rotate(-1deg);
-  }
+.fg-kb-card[data-settle] {
+  /* a card lands in place, without a bounce: it settles out of a light blur */
+  animation: var(--motion-enter);
 }
 @keyframes fg-kb-fade {
   from {
@@ -177,8 +173,5 @@
     animation: none;
     -webkit-mask: none;
     mask: none;
-  }
-  .fg-kb-card[data-settle] {
-    animation: none;
   }
 }

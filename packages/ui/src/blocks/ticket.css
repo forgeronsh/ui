@@ -205,7 +205,7 @@
   color: var(--ink);
 }
 .fg-tl-i[data-new] {
-  animation: fg-tl-in var(--t2) var(--ease);
+  animation: var(--motion-enter);
 }
 .fg-tl-ic {
   width: 20px;
@@ -320,12 +320,6 @@
   color: var(--ink);
   box-shadow: var(--elev-press);
   transform: translateY(1px);
-}
-@keyframes fg-tl-in {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .fg-tl-i[data-new] {
