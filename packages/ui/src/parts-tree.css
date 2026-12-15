@@ -28,15 +28,20 @@
   user-select: none;
 }
 .fg-tree-row:hover {
-  background: var(--bg-raised);
+  background: var(--surface);
+  box-shadow: var(--shadow-key-flat);
   color: var(--ink);
 }
 .fg-tree-item:focus-visible > .fg-tree-row {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: calc(-1 * var(--focus-width));
 }
-.fg-tree-current {
-  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+/* The current row is a key resting in the tree (Trame `.tree-i.on`). */
+.fg-tree-current,
+.fg-tree-current:hover {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink);
   font-weight: 500;
 }
@@ -49,6 +54,7 @@
 }
 .fg-tree-off:hover {
   background: transparent;
+  box-shadow: none;
   color: var(--ink-dim);
 }
 .fg-tree-twisty {

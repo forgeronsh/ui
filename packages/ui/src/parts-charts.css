@@ -1232,6 +1232,7 @@ button.fg-dash-legend-item[aria-pressed="true"] {
   min-width: 14px;
   height: 14px;
   padding: 0 3px;
+  border-radius: 2px;
   background: var(--ink);
   color: var(--bg);
   font: 500 10px/1 var(--font-mono);

@@ -2,7 +2,8 @@
 // The registry served under `/r/` (D-156): the package sources read at build time by Vite, the gallery
 // entries, the icon catalog. Only the `/r/` endpoints import this module, so none of it reaches a page.
 // Vitest caches this module with its globs expanded: a new file of packages/ui may be missing from the
-// registry test until the cache is reset, by editing this file (touched after the parts of every block).
+// registry test until the cache is reset, by editing this file (touched after the parts of every block,
+// and after the Trame marks and pixel loader).
 import * as icons from "@forgeron/icons";
 import { atoms, blocks, charts, groupOf, hooks, incubating } from "../../registry";
 import { buildRegistry, shadcnImports, type Entry, type Registry } from "./build";

@@ -45,7 +45,8 @@
   background: currentColor;
 }
 
-/* Button: a key. Surface fill, a 1px edge below and a 1px light above; it goes down 1px when pressed. */
+/* Button: a key with 2px of edge. Every variant has relief: the secondary and danger keys at rest,
+   the primary in ink, the ghost once the pointer is on it. Pressed, it goes down 2px onto its edge. */
 .fg-btn {
   display: inline-flex;
   align-items: center;
@@ -56,7 +57,7 @@
   border: var(--border-width) solid var(--line-strong);
   border-radius: var(--radius-2);
   background: var(--surface);
-  box-shadow: var(--shadow-key);
+  box-shadow: var(--shadow-btn);
   color: var(--ink);
   font: 500 13px/1 var(--font-sans);
   text-decoration: none;
@@ -72,10 +73,11 @@
 .fg-btn:hover {
   background: var(--fill-1);
 }
-.fg-btn:active {
+.fg-btn:active,
+.fg-btn[aria-pressed="true"] {
   background: var(--fill-2);
-  box-shadow: none;
-  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 var(--lo);
+  transform: translateY(2px);
 }
 .fg-btn-sm {
   height: 24px;
@@ -89,35 +91,44 @@
 }
 .fg-btn-primary,
 .fg-btn-ink {
-  background: var(--ink);
-  border-color: var(--ink);
-  box-shadow: var(--shadow-key-ink);
+  border-color: var(--ink-face);
+  background: var(--ink-face);
+  box-shadow: var(--shadow-btn-ink);
   color: var(--inv);
 }
 .fg-btn-primary:hover,
 .fg-btn-ink:hover {
-  background: color-mix(in srgb, var(--ink) 86%, var(--bg));
+  background: color-mix(in srgb, var(--ink-face) 86%, var(--bg));
 }
 .fg-btn-primary:active,
 .fg-btn-ink:active {
-  background: color-mix(in srgb, var(--ink) 74%, var(--bg));
-  box-shadow: none;
+  background: color-mix(in srgb, var(--ink-face) 76%, var(--bg));
+  box-shadow: inset 0 1px 0 var(--lo-ink);
 }
+/* Ghost: flat at rest, it rises into a key under the pointer and goes down when pressed. */
 .fg-btn-ghost {
   border-color: transparent;
   background: transparent;
   box-shadow: none;
   color: var(--ink-muted);
 }
-.fg-btn-ghost:hover {
-  background: var(--fill-2);
+.fg-btn-ghost:hover,
+.fg-btn-ghost[aria-expanded="true"] {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-btn);
   color: var(--ink);
+}
+.fg-btn-ghost:active {
+  border-color: var(--line-strong);
+  background: var(--fill-2);
+  box-shadow: inset 0 1px 0 var(--lo);
 }
 .fg-btn-danger {
   color: var(--danger);
 }
 .fg-btn-danger:hover {
-  border-color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line-strong));
   background: var(--danger-subtle);
 }
 .fg-btn-link {
@@ -131,11 +142,11 @@
   text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
 }
-.fg-btn-link:hover {
-  background: transparent;
-  text-decoration-color: currentColor;
-}
+.fg-btn-link:hover,
 .fg-btn-link:active {
+  background: transparent;
+  box-shadow: none;
+  text-decoration-color: currentColor;
   transform: none;
 }
 .fg-btn-icon {
@@ -148,6 +159,7 @@
 .fg-btn-lg.fg-btn-icon {
   width: 34px;
 }
+/* Disabled keeps its shape and relief, faded. */
 .fg-btn:disabled,
 .fg-btn[aria-disabled="true"] {
   cursor: not-allowed;
@@ -161,7 +173,8 @@
   height: 18px;
   margin-right: -4px;
   padding: 0 4px;
-  border: var(--border-width) solid color-mix(in srgb, currentColor 35%, transparent);
+  border: var(--border-width) solid color-mix(in srgb, currentColor 30%, transparent);
+  border-bottom-width: 2px;
   border-radius: 4px;
   font: 500 10.5px/1 var(--font-mono);
 }
@@ -220,7 +233,8 @@
   box-shadow: 0 0 0 1px var(--ink);
 }
 
-/* Badge and EnvTag: small keys in Geist; identifiers (mono) keep their face. */
+/* Badge and EnvTag: Trame's badge, a small key in Geist. A state is told by a square dot in its colour
+   and a word, never by tinting the whole badge. Identifiers (mono) keep their face. */
 .fg-badge,
 .fg-env {
   display: inline-flex;
@@ -233,41 +247,59 @@
   background: var(--surface);
   box-shadow: var(--shadow-key);
   color: var(--ink-muted);
-  font: 400 12px/16px var(--font-sans);
+  font: 400 12px/1 var(--font-sans);
   white-space: nowrap;
+}
+.fg-badge .fg-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
 }
 .fg-badge-mono {
   font-family: var(--font-mono);
   font-size: 11.5px;
 }
 .fg-badge-strong {
-  background: var(--ink);
-  border-color: var(--ink);
+  border-color: var(--ink-face);
+  background: var(--ink-face);
   box-shadow: var(--shadow-key-ink);
   color: var(--inv);
 }
 .fg-badge-success,
 .fg-badge-warning,
 .fg-badge-danger {
-  border-color: transparent;
-  box-shadow: none;
+  --fg-badge-dot: var(--ink-dim);
+  color: var(--ink);
 }
 .fg-badge-success {
-  background: var(--success-subtle);
-  color: var(--success);
+  --fg-badge-dot: var(--success);
 }
 .fg-badge-warning {
-  background: var(--warning-subtle);
-  color: var(--warning);
+  --fg-badge-dot: var(--warning);
 }
 .fg-badge-danger {
-  background: var(--danger-subtle);
-  color: var(--danger);
+  --fg-badge-dot: var(--danger);
+}
+.fg-badge-success .fg-led,
+.fg-badge-warning .fg-led,
+.fg-badge-danger .fg-led {
+  background: var(--fg-badge-dot);
+}
+/* Without its own dot, a state badge still shows one. */
+.fg-badge-success:not(:has(> .fg-led))::before,
+.fg-badge-warning:not(:has(> .fg-led))::before,
+.fg-badge-danger:not(:has(> .fg-led))::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--fg-badge-dot);
 }
 /* The channel of a version is told by shape, not by tint. */
 .fg-env-production {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--ink-face);
+  border-color: var(--ink-face);
   box-shadow: var(--shadow-key-ink);
   color: var(--inv);
 }
@@ -1095,16 +1127,15 @@
 /* Select: the native chevron is replaced by a pixel one, with room for it; the placeholder reads muted. */
 .fg-select {
   appearance: none;
+  background-color: var(--surface);
+  box-shadow: var(--shadow-key);
   min-width: 160px;
   padding-right: 32px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' shape-rendering='crispEdges'%3E%3Cpath fill='%238f8f8f' d='M0 0h2v2H0zM8 0h2v2H8zM2 2h2v2H2zM6 2h2v2H6zM4 4h2v2H4z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' shape-rendering='crispEdges'%3E%3Cpath fill='%2386867f' d='M0 0h2v2H0zM8 0h2v2H8zM2 2h2v2H2zM6 2h2v2H6zM4 4h2v2H4z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 10px 6px;
   cursor: pointer;
-}
-:root[data-theme="light"] .fg-select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' shape-rendering='crispEdges'%3E%3Cpath fill='%235c5c58' d='M0 0h2v2H0zM8 0h2v2H8zM2 2h2v2H2zM6 2h2v2H6zM4 4h2v2H4z'/%3E%3C/svg%3E");
 }
 .fg-select:has(option[value=""]:checked) {
   color: var(--ink-muted);
@@ -1117,7 +1148,8 @@
   cursor: not-allowed;
 }
 
-/* Icon button: a Button (ghost, icon) with one pixel icon in a square, framed on hover (ghost) or always (boxed). */
+/* Icon button: a Button (ghost, icon) with one pixel icon in a square. Ghost: it rises into a key under
+   the pointer, like the ghost button; boxed: a key at rest. */
 .fg-btn.fg-iconbtn {
   display: inline-grid;
   flex: none;
@@ -1128,36 +1160,38 @@
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-2);
   background: transparent;
+  box-shadow: none;
   color: var(--ink-muted);
   cursor: pointer;
-  transition:
-    border-color var(--motion-fast),
-    color var(--motion-fast);
 }
-.fg-btn.fg-iconbtn:hover {
-  background: transparent;
+.fg-btn.fg-iconbtn:hover,
+.fg-btn.fg-iconbtn[data-popup-open] {
   border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-btn);
   color: var(--ink);
+}
+.fg-btn.fg-iconbtn:active {
+  background: var(--fill-2);
+  box-shadow: inset 0 1px 0 var(--lo);
 }
 .fg-btn.fg-iconbtn-boxed {
   border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-btn);
   color: var(--ink);
 }
 .fg-btn.fg-iconbtn-boxed:hover {
-  border-color: var(--ink);
+  background: var(--fill-1);
 }
 .fg-btn.fg-iconbtn-sm {
   width: 24px;
   height: 24px;
+  border-radius: 4px;
 }
 .fg-btn.fg-iconbtn:disabled {
   cursor: not-allowed;
   color: var(--ink-dim);
-  border-color: transparent;
-}
-.fg-btn.fg-iconbtn[data-popup-open] {
-  border-color: var(--line-strong);
-  color: var(--ink);
 }
 
 /* App tile, swatch, avatar group */
@@ -1165,8 +1199,10 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  background: var(--accent);
-  color: var(--accent-ink);
+  border-radius: var(--radius-2);
+  background: var(--ink-face);
+  box-shadow: var(--shadow-key-ink);
+  color: var(--inv);
 }
 .fg-tile-ink {
   background: var(--ink);
@@ -1296,6 +1332,7 @@ a.fg-crumb:focus-visible {
 }
 .fg-progress-seg {
   flex: 1;
+  border-radius: 1px;
   background: var(--line-strong);
 }
 .fg-progress-seg.fg-progress-on {
@@ -1436,10 +1473,13 @@ a.fg-crumb:focus-visible {
 .fg-pop-row[data-highlighted],
 .fg-pop-row:focus-visible {
   background: var(--fill-1);
+  box-shadow: var(--shadow-key-flat);
   color: var(--ink);
 }
 .fg-pop-row:active {
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    inset 0 1px 0 var(--lo);
   background: var(--fill-2);
 }
 .fg-pop-row[data-selected] {
@@ -1447,6 +1487,8 @@ a.fg-crumb:focus-visible {
 }
 .fg-pop-row[data-disabled] {
   cursor: not-allowed;
+  background: transparent;
+  box-shadow: none;
   color: var(--ink-dim);
 }
 .fg-pop-label {
@@ -1527,14 +1569,25 @@ a.fg-crumb:focus-visible {
   padding: 0 10px 0 var(--space-3);
   border: var(--border-width) solid var(--line-strong);
   border-radius: var(--radius-2);
-  background: var(--bg-sunk);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink);
-  font: 400 14px/20px var(--font-sans);
+  font: 400 13px/20px var(--font-sans);
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color var(--motion-fast),
+    box-shadow var(--motion-fast),
+    transform var(--motion-fast) var(--motion-ease);
 }
-.fg-selm-trigger:hover {
-  border-color: var(--ink-muted);
+/* Trame: what opens a list is a key, what you type into is a well. */
+.fg-selm-trigger:hover,
+.fg-selm-trigger[data-popup-open] {
+  background: var(--fill-1);
+}
+.fg-selm-trigger:active {
+  box-shadow: inset 0 1px 0 var(--lo);
+  transform: translateY(1px);
 }
 .fg-selm-trigger:focus-visible {
   outline: var(--focus-width) solid var(--focus);
@@ -1994,4 +2047,321 @@ section:has(+ .fg-band) > :last-child > li:last-child {
 .fg-stepper input::-webkit-outer-spin-button {
   appearance: none;
   margin: 0;
+}
+
+/* PixelLoader (Trame): an n by n grid, each cell lit at its moment (--d) of the loop, then fading in
+   steps. The cell size steps down as the grid gets denser, so a loader keeps about the same box. */
+.fg-pxl {
+  --u: 3px;
+  --dur: 1.4s;
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: repeat(var(--n, 3), var(--u));
+  grid-auto-rows: var(--u);
+  gap: 1px;
+  vertical-align: middle;
+}
+.fg-pxl > i {
+  border-radius: 0.5px;
+  background: currentColor;
+  opacity: 0.14;
+  animation: fg-pxl var(--dur) steps(1, end) infinite;
+  animation-delay: calc((var(--d, 0) - 1) * var(--dur));
+}
+.fg-pxl > i.fg-pxl-off {
+  animation: none;
+}
+.fg-pxl[data-n="4"],
+.fg-pxl[data-n="5"],
+.fg-pxl[data-n="6"],
+.fg-pxl[data-n="7"],
+.fg-pxl[data-n="8"],
+.fg-pxl[data-n="9"],
+.fg-pxl-sm {
+  --u: 2px;
+}
+.fg-pxl-lg {
+  --u: 5px;
+}
+.fg-pxl-lg[data-n="4"] {
+  --u: 4px;
+}
+.fg-pxl-lg[data-n="5"] {
+  --u: 3px;
+}
+.fg-pxl-lg[data-n="6"],
+.fg-pxl-lg[data-n="7"],
+.fg-pxl-lg[data-n="8"],
+.fg-pxl-lg[data-n="9"] {
+  --u: 2px;
+}
+.fg-pxl-xl {
+  --u: 8px;
+  gap: 2px;
+}
+.fg-pxl-xl[data-n="4"] {
+  --u: 6px;
+}
+.fg-pxl-xl[data-n="5"] {
+  --u: 5px;
+}
+.fg-pxl-xl[data-n="6"],
+.fg-pxl-xl[data-n="7"],
+.fg-pxl-xl[data-n="8"],
+.fg-pxl-xl[data-n="9"] {
+  --u: 3px;
+  gap: 1px;
+}
+.fg-pxl-slow {
+  --dur: 2.2s;
+}
+.fg-pxl-fast {
+  --dur: 0.9s;
+}
+@keyframes fg-pxl {
+  0% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.66;
+  }
+  24% {
+    opacity: 0.4;
+  }
+  36% {
+    opacity: 0.24;
+  }
+  48%,
+  100% {
+    opacity: 0.14;
+  }
+}
+.fg-btn > .fg-pxl {
+  margin: 0 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-pxl > i {
+    animation: none;
+    opacity: calc(1 - var(--d, 0) * 0.8);
+  }
+}
+
+/* Count: a number on a small key (Trame `.count`). */
+.fg-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 17px;
+  padding: 0 4px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--fill-2);
+  color: var(--ink-muted);
+  font: 500 10.5px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-key);
+}
+.fg-count-ink {
+  border-color: var(--ink-face);
+  background: var(--ink-face);
+  color: var(--inv);
+  box-shadow: var(--shadow-key-ink);
+}
+
+/* Pills: filter views, the chosen one raised as a key (Trame `.pills`). */
+.fg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.fg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-2);
+  background: none;
+  color: var(--ink-muted);
+  font: 500 13px/1 var(--font-sans);
+  cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--motion-ease),
+    box-shadow var(--motion-fast) var(--motion-ease),
+    color var(--motion-fast) var(--motion-ease),
+    transform var(--motion-fast) var(--motion-ease);
+}
+.fg-pill:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-key-flat);
+}
+.fg-pill.fg-on {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-key);
+}
+.fg-pill:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.fg-pill:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.fg-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ProgressRing: a squared frame that fills clockwise (Trame `.ring`). */
+.fg-ring {
+  --fg-ring-c: var(--ink);
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  padding: 3px;
+  border-radius: 3px;
+  background: conic-gradient(var(--fg-ring-c) var(--v, 0%), var(--fill-2) 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  vertical-align: middle;
+}
+.fg-ring-sm {
+  width: 12px;
+  height: 12px;
+  padding: 2.5px;
+}
+.fg-ring-lg {
+  width: 20px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 5px;
+}
+.fg-ring-success {
+  --fg-ring-c: var(--success);
+}
+.fg-ring-warning {
+  --fg-ring-c: var(--warning);
+}
+.fg-ring-danger {
+  --fg-ring-c: var(--danger);
+}
+
+/* StepsBar: numbered keys joined by dotted rules (Trame `.stepsbar`). */
+.fg-stepsbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 13px/1 var(--font-sans);
+}
+.fg-stepsbar > li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  transition: color var(--motion-base) var(--motion-ease);
+}
+.fg-stepsbar > li:last-child {
+  flex: none;
+}
+.fg-stepsbar > li::after {
+  content: "";
+  flex: 1;
+  min-width: 10px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-strong) 50%, transparent 0) 0 0 / 4px 1px;
+}
+.fg-stepsbar > li:last-child::after {
+  display: none;
+}
+.fg-stepsbar > li > span {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--surface);
+  font: 500 11px/1 var(--font-mono);
+  box-shadow: var(--shadow-key);
+  transition:
+    background-color var(--motion-base) var(--motion-ease),
+    border-color var(--motion-base) var(--motion-ease),
+    color var(--motion-base) var(--motion-ease);
+}
+.fg-stepsbar > li.fg-on {
+  color: var(--ink);
+}
+.fg-stepsbar > li.fg-on > span {
+  border-color: var(--ink-face);
+  background: var(--ink-face);
+  color: var(--inv);
+  box-shadow: var(--shadow-key-ink);
+}
+.fg-stepsbar > li.fg-done {
+  color: var(--ink-muted);
+}
+.fg-stepsbar > li.fg-done > span {
+  border-color: var(--ink);
+  color: transparent;
+  box-shadow: 0 1px 0 var(--edge-ink);
+}
+/* The pixel tick of Trame: five 2px squares. */
+.fg-stepsbar > li.fg-done > span::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 5px;
+  width: 2px;
+  height: 2px;
+  background: var(--ink);
+  box-shadow:
+    2px 2px var(--ink),
+    4px 0 var(--ink),
+    6px -2px var(--ink);
+}
+.fg-stepsbar > li.fg-done::after {
+  background: var(--ink);
+}
+
+/* Shimmer: a light running across text (Trame `.shim`). */
+.fg-shim {
+  background: linear-gradient(100deg, var(--ink-dim) 38%, var(--ink) 50%, var(--ink-dim) 62%) 0 0 /
+    260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fg-shim 1.9s linear infinite;
+}
+@keyframes fg-shim {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-shim {
+    animation: none;
+    background: none;
+    color: var(--ink-muted);
+  }
 }

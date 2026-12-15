@@ -236,10 +236,13 @@
   transition:
     background-color var(--motion-fast),
     border-color var(--motion-fast),
-    color var(--motion-fast);
+    box-shadow var(--motion-fast),
+    color var(--motion-fast),
+    transform var(--motion-fast) var(--motion-ease);
 }
 .fg-nav-link:hover {
-  background: var(--fill-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-key-flat);
   color: var(--ink);
 }
 .fg-nav-link:active {
@@ -685,7 +688,8 @@
 }
 .fg-menu-trigger:hover,
 .fg-menu-trigger[aria-expanded="true"] {
-  background: var(--bg-raised);
+  background: var(--surface);
+  box-shadow: var(--shadow-key-flat);
 }
 .fg-menu-list {
   min-width: max(200px, var(--anchor-width, 0px));

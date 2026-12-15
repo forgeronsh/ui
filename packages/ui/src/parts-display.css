@@ -1,14 +1,24 @@
 /* shadcn parts of the "display" group (D-156). */
 
-/* Badge: shadcn's secondary, a quiet raised label. */
+/* Badge: shadcn's secondary, a quiet filled key. */
 .fg-badge-secondary {
-  background: var(--bg-raised);
-  border-color: var(--line);
+  background: var(--fill-2);
+  border-color: var(--line-strong);
   color: var(--ink);
 }
+a.fg-badge {
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast),
+    transform var(--motion-fast) var(--motion-ease);
+}
 a.fg-badge:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--fill-1);
+  color: var(--ink);
+}
+a.fg-badge:active {
+  box-shadow: none;
+  transform: translateY(1px);
 }
 
 /* Avatar parts: the same square, sized by data-size; the fallback shows while the image loads. */

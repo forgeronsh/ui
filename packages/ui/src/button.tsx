@@ -18,8 +18,9 @@ const VARIANT_ALIASES = {
 
 interface ButtonBase {
   /**
-   * `primary`: filled in ink, one per view; `secondary` (default): outlined; `ink`: filled in
-   * `ink`, a strong action that is not the primary one; `ghost`: no outline; `danger`: destructive;
+   * Every variant is a key with relief. `primary`: the ink key, one per view; `secondary` (default):
+   * the surface key; `ink`: the ink key for a strong action that is not the primary one; `ghost`: flat
+   * until the pointer raises it into a key; `danger`: destructive;
    * `link`: text only. shadcn's `default`, `outline` and `destructive` are read as `primary`,
    * `secondary` and `danger`.
    */
@@ -31,7 +32,7 @@ interface ButtonBase {
     | "danger"
     | "link"
     | keyof typeof VARIANT_ALIASES;
-  /** `sm` 30px, `md` 32px (the app's density, also `default`), `lg` 40px (the site), `icon` a 32px square. */
+  /** `sm` 24px, `md` 28px (the app's density, also `default`), `lg` 34px, `icon` a 28px square (Trame's sizes). */
   size?: "sm" | "md" | "lg" | "icon" | "default";
   /** The square marker of the lab language before the label ("■ Get started"). */
   marker?: boolean;

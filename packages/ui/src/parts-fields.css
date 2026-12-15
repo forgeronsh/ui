@@ -165,6 +165,7 @@
 }
 .fg-expr-box {
   position: relative;
+  border-radius: var(--radius-2);
   background: var(--bg-sunk);
 }
 .fg-expr-mirror,
@@ -869,8 +870,13 @@
   /* The image is dark ink on a clear ground: in the dark theme it is lit to read. */
   filter: var(--fg-sig-filter, none);
 }
-:root:not([data-theme="light"]) .fg-sig-preview img {
+:root[data-theme="dark"] .fg-sig-preview img {
   filter: invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fg-sig-preview img {
+    filter: invert(1);
+  }
 }
 @media (max-width: 720px) {
   .fg-sig-fonts {

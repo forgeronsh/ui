@@ -211,14 +211,15 @@
 }
 .fg-toggle:hover:not([data-pressed]):not([data-disabled]) {
   color: var(--ink);
-  background: var(--fill-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-key-flat);
 }
 .fg-toggle:active {
   transform: translateY(1px);
 }
 .fg-toggle[data-pressed] {
-  border-color: var(--ink);
-  background: var(--ink);
+  border-color: var(--ink-face);
+  background: var(--ink-face);
   box-shadow: var(--shadow-key-ink);
   color: var(--inv);
 }
