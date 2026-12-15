@@ -1,5 +1,5 @@
-// shadcn's Pagination (D-156): a nav of page links. The links are drawn as buttons (`fg-btn`), the
-// current page outlined. `PaginationLink` is an `a`; `asChild` draws your router's link instead.
+// shadcn's Pagination (D-156) drawn as Trame's pager: flat page numbers, the current one an ink
+// key, chevrons for the steps. `PaginationLink` is an `a`; `asChild` draws your router's link instead.
 
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@forgeron/icons";
 import {
@@ -41,9 +41,9 @@ export function PaginationItem(props: ComponentProps<"li">) {
 }
 
 export type PaginationLinkProps = ComponentProps<"a"> & {
-  /** The current page: outlined, `aria-current="page"`. */
+  /** The current page: an ink key, `aria-current="page"`. */
   isActive?: boolean;
-  /** `icon` (default, a square for a page number), `default`/`md`, `sm`, `lg`. */
+  /** Kept for shadcn's API; every page is Trame's 26px key whatever the size. */
   size?: "icon" | "default" | "md" | "sm" | "lg";
   asChild?: boolean;
 };
@@ -51,18 +51,13 @@ export type PaginationLinkProps = ComponentProps<"a"> & {
 /** One page. */
 export function PaginationLink({
   isActive,
-  size = "icon",
+  size: _size,
   asChild,
   className,
   children,
   ...rest
 }: PaginationLinkProps) {
-  const classes = cx(
-    "fg-btn",
-    isActive ? "fg-btn-secondary" : "fg-btn-ghost",
-    size !== "md" && size !== "default" && `fg-btn-${size}`,
-    className,
-  );
+  const classes = cx("fg-page", isActive && "fg-page-on", className);
   const props = { "aria-current": isActive ? ("page" as const) : undefined, ...rest };
   if (asChild && isValidElement(children)) {
     const child = children as ReactElement<{ className?: string }>;
@@ -83,7 +78,7 @@ export function PaginationLink({
 type Step = Omit<PaginationLinkProps, "size"> & { text?: ReactNode };
 
 /** The link to the previous page. */
-export function PaginationPrevious({ className, text = "Previous", ...rest }: Step) {
+export function PaginationPrevious({ className, text, ...rest }: Step) {
   return (
     <PaginationLink
       aria-label="Go to previous page"
@@ -93,13 +88,13 @@ export function PaginationPrevious({ className, text = "Previous", ...rest }: St
       className={cx("fg-pagination-step", className)}
     >
       <Icon icon={ArrowLeft01Icon} size={12} variant="mono" />
-      <span className="fg-pagination-text">{text}</span>
+      {text ? <span className="fg-pagination-text">{text}</span> : null}
     </PaginationLink>
   );
 }
 
 /** The link to the next page. */
-export function PaginationNext({ className, text = "Next", ...rest }: Step) {
+export function PaginationNext({ className, text, ...rest }: Step) {
   return (
     <PaginationLink
       aria-label="Go to next page"
@@ -108,7 +103,7 @@ export function PaginationNext({ className, text = "Next", ...rest }: Step) {
       {...rest}
       className={cx("fg-pagination-step", className)}
     >
-      <span className="fg-pagination-text">{text}</span>
+      {text ? <span className="fg-pagination-text">{text}</span> : null}
       <Icon icon={ArrowRight01Icon} size={12} variant="mono" />
     </PaginationLink>
   );

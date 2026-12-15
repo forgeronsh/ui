@@ -133,6 +133,7 @@
         "@base-ui/react": "1.9.0",
         "@forgeron/font": "workspace:*",
         "@forgeron/icons": "workspace:*",
+        "@forgeron/shaders": "workspace:*",
       },
       "devDependencies": {
         "@types/react": "19.3.0",

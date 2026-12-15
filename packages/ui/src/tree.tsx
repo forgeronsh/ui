@@ -1023,7 +1023,9 @@ function TreeFromItems<D = unknown>({
                 title="Read-only"
               />
             ) : null}
-            {node.count !== undefined ? <span className="fg-tree-count">{node.count}</span> : null}
+            {node.count !== undefined ? (
+              <span className="fg-count fg-tree-count">{node.count}</span>
+            ) : null}
             {node.badge ? <span className="fg-tree-badge">{node.badge}</span> : null}
           </TreeItemContent>
           {isOpen ? (
