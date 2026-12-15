@@ -69,15 +69,6 @@ export function structureIds<N extends StructureTreeLike<N>>(nodes: ReadonlyArra
   return nodes.flatMap((n) => [n.id, ...(n.children ? structureIds(n.children) : [])]);
 }
 
-/** The ids under `id`, itself excluded. */
-export function structureDescendants<N extends StructureTreeLike<N>>(
-  nodes: ReadonlyArray<N>,
-  id: string,
-): string[] {
-  const node = structureFind(nodes, id);
-  return node?.children ? structureIds(node.children) : [];
-}
-
 /** Adds or removes `id` from a list of ids; `on` forces the direction. */
 export function structureToggle(
   list: ReadonlyArray<string>,
@@ -148,14 +139,6 @@ export function structureMove<N extends StructureTreeLike<N>>(
 }
 
 export type StructureDropZone = "before" | "inside" | "after";
-
-/** The pointer at `y` over a row of `height`: the top fourth is before, the bottom after, else inside. */
-export function structureDropZone(y: number, height: number, canNest: boolean): StructureDropZone {
-  if (!(height > 0)) return canNest ? "inside" : "after";
-  const ratio = y / height;
-  if (!canNest) return ratio < 0.5 ? "before" : "after";
-  return ratio < 0.25 ? "before" : ratio > 0.75 ? "after" : "inside";
-}
 
 /** The placement a drop on `targetId` in `zone` means, among the visible rows. */
 export function structureDropPlacement<N extends StructureTreeLike<N>>(

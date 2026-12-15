@@ -15,7 +15,6 @@ const live = new Set<HTMLElement>();
 const frames: string[] = [];
 let started = false;
 let tick = 0;
-let timer: ReturnType<typeof setInterval> | undefined;
 
 function build(f: number, sc: CanvasRenderingContext2D, bc: CanvasRenderingContext2D): string {
   const t = f / FRAMES;
@@ -89,7 +88,7 @@ function start() {
       setTimeout(gen, 0);
     } else {
       tick = 0;
-      timer = setInterval(paint, STEP);
+      setInterval(paint, STEP);
     }
   };
   setTimeout(gen, 60);
@@ -103,13 +102,4 @@ export function joinShimmer(el: HTMLElement): () => void {
   return () => {
     live.delete(el);
   };
-}
-
-/** For tests: stops the loop and forgets the frames. */
-export function resetShimmer() {
-  if (timer) clearInterval(timer);
-  timer = undefined;
-  started = false;
-  frames.length = 0;
-  live.clear();
 }

@@ -1,6 +1,6 @@
 // The public API of @forgeron/ui: the primitives of the Trame kit.
 export { Badge, EnvTag } from "./badge";
-export type { BadgeProps, EnvTagProps } from "./badge";
+export type { BadgeProps, BadgeTone, EnvTagProps } from "./badge";
 export { Button } from "./button";
 export type { ButtonProps } from "./button";
 export { cn, cx } from "./cx";
@@ -332,7 +332,7 @@ export {
   CardTitle,
   type CardProps,
 } from "./card";
-export { Alert, AlertDescription, AlertTitle, type AlertProps } from "./alert";
+export { Alert, AlertDescription, AlertTitle, type AlertProps, type AlertTone } from "./alert";
 export {
   acceptsFile,
   DropZone,

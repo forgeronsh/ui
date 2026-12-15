@@ -32,17 +32,6 @@ export function moveItem<T>(list: ReadonlyArray<T>, from: number, to: number): T
   return next;
 }
 
-/** A copy of `list` with the item whose id is `id` moved to index `to` (kept in the list). */
-export function moveById<T>(
-  list: ReadonlyArray<T>,
-  getId: (item: T) => string,
-  id: string,
-  to: number,
-): T[] {
-  const from = list.findIndex((item) => getId(item) === id);
-  return moveItem(list, from, clampIndex(to, list.length));
-}
-
 /**
  * The index an item lands on when it is dropped in `slot`, a gap of the list counted before the
  * item that has that index (the last gap is the length). A card that leaves above its slot makes
