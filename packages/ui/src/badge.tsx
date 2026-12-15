@@ -1,60 +1,92 @@
 import { useRender } from "@base-ui/react/use-render";
+import { Cancel01Icon, type IconDefinition } from "@forgeron/icons";
 import { isValidElement, type ComponentProps, type ReactNode } from "react";
 import { cx } from "./cx";
+import { Icon } from "./icon";
 import { Led } from "./led";
 
+/** Trame's hues: a tag is tinted in its own colour, with a border, an edge and light in that hue. */
+export type BadgeTone = "neutral" | "strong" | "success" | "warning" | "danger" | "info" | "violet";
+
 export interface BadgeProps extends Omit<ComponentProps<"span">, "children"> {
-  tone?: "neutral" | "strong" | "success" | "warning" | "danger";
-  /** shadcn's name for the look; takes the place of `tone` when given. */
-  variant?: "default" | "secondary" | "destructive" | "outline";
-  /** A square LED before the text, in the tone's color (states). */
+  /**
+   * The hue. `neutral` grey, `strong` the ink key (new, leading), `success` green, `warning` amber,
+   * `danger` red, `info` blue, `violet` violet.
+   */
+  tone?: BadgeTone;
+  /**
+   * `tag` (default): Trame's tinted tag, to classify. `outline`: Trame's bordered badge on the
+   * surface, the label of a ticket; its hue goes to the dot only.
+   */
+  variant?: "tag" | "outline";
+  /** A square dot before the text, in the tone's colour. */
   dot?: boolean;
-  /** An identifier (v1.4.0, crm.contacts.list): its case is kept, where a badge is set in capitals. */
+  /** A pixel icon before the text. */
+  icon?: IconDefinition;
+  /** Shows a remove button at the end; called when it is pressed. */
+  onRemove?: () => void;
+  /** The remove button's name, said to assistive technology. */
+  removeLabel?: string;
+  /** An identifier (v1.4.0, crm.contacts.list), set in mono. */
   mono?: boolean;
-  /** shadcn's `asChild`: the one child element (a link) becomes the badge. */
+  /** The one child element (a link) becomes the badge. */
   asChild?: boolean;
   className?: string;
   children?: ReactNode;
 }
 
-const VARIANT_CLASS = {
-  default: "fg-badge-strong",
-  secondary: "fg-badge-secondary",
-  destructive: "fg-badge-danger",
-  outline: undefined,
+const HUE = {
+  neutral: "fg-c-gray",
+  strong: undefined,
+  success: "fg-c-green",
+  warning: "fg-c-amber",
+  danger: "fg-c-red",
+  info: "fg-c-blue",
+  violet: "fg-c-vio",
 } as const;
 
-/** Short mono label in capitals: interface, status, role. Takes `tone` or shadcn's `variant`. */
+/** Trame's tag (`.tag`) and bordered badge (`.badge`): a short label on a key, in its own hue. */
 export function Badge({
   tone = "neutral",
-  variant,
+  variant = "tag",
   dot,
+  icon,
+  onRemove,
+  removeLabel = "Remove",
   mono,
   asChild,
   className,
   children,
   ...rest
 }: BadgeProps) {
-  const look = variant
-    ? VARIANT_CLASS[variant]
-    : tone !== "neutral"
-      ? `fg-badge-${tone}`
-      : undefined;
   const child = asChild && isValidElement(children);
+  const outline = variant === "outline";
   return useRender({
     defaultTagName: "span",
     render: child ? children : undefined,
     props: {
       "data-slot": "badge",
       ...rest,
-      className: cx("fg-badge", look, mono && "fg-badge-mono", className),
+      className: cx(
+        outline ? "fg-badge-outline" : "fg-badge",
+        !outline && tone === "strong" && "fg-badge-ink",
+        HUE[tone],
+        mono && "fg-badge-mono",
+        className,
+      ),
       ...(child
         ? {}
         : {
             children: (
               <>
                 {dot ? <Led tone="current" /> : null}
+                {icon ? <Icon icon={icon} size={12} variant="mono" /> : null}
                 {children}
+                {onRemove ? (
+                  <button type="button" aria-label={removeLabel} onClick={onRemove}>
+                    <Icon icon={Cancel01Icon} size={12} variant="mono" />
+                  </button>
+                ) : null}
               </>
             ),
           }),

@@ -110,7 +110,7 @@ export type { SelectContentProps, SelectRootProps, SelectTriggerProps } from "./
 export type { SelectOption, SelectProps } from "./select";
 export { AppShell, Nav, Sidebar } from "./shell";
 export type { AppShellProps, NavItem, NavProps, SidebarProps } from "./shell";
-export { EmptyState, Notice, Spinner } from "./feedback";
+export { EmptyState } from "./feedback";
 export { PIXEL_LOADER_PATTERNS, PixelLoader, pixelLoaderCells } from "./pixel-loader";
 export type { PixelLoaderPattern, PixelLoaderProps } from "./pixel-loader";
 export { Count, Pills, ProgressRing, Shimmer, StepsBar } from "./trame-marks";
@@ -122,7 +122,7 @@ export type {
   ShimmerProps,
   StepsBarProps,
 } from "./trame-marks";
-export type { EmptyStateProps, NoticeProps, SpinnerProps } from "./feedback";
+export type { EmptyStateProps } from "./feedback";
 export { Skeleton, SkeletonGroup, SkeletonText } from "./skeleton";
 export type { SkeletonGroupProps, SkeletonProps, SkeletonTextProps } from "./skeleton";
 export { Checkbox, Field, Input, Textarea } from "./form";

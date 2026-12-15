@@ -25,15 +25,18 @@ import {
 describe("Badge", () => {
   it("keeps tone, dot and mono", () => {
     const out = html(h(Badge, { tone: "success", dot: true, mono: true }, "Live"));
-    expect(out).toContain("fg-badge-success");
+    expect(out).toContain("fg-c-green");
     expect(out).toContain("fg-badge-mono");
     expect(out).toContain("fg-led");
   });
-  it("maps shadcn's variants", () => {
-    expect(html(h(Badge, { variant: "destructive" }, "x"))).toContain("fg-badge-danger");
-    expect(html(h(Badge, { variant: "default" }, "x"))).toContain("fg-badge-strong");
-    expect(html(h(Badge, { variant: "secondary" }, "x"))).toContain("fg-badge-secondary");
-    expect(html(h(Badge, { variant: "outline" }, "x"))).not.toContain("fg-badge-");
+  it("draws the ink tag, the outline badge and a remove button", () => {
+    expect(html(h(Badge, { tone: "strong" }, "x"))).toContain("fg-badge fg-badge-ink");
+    expect(html(h(Badge, { variant: "outline", tone: "violet" }, "x"))).toContain(
+      "fg-badge-outline fg-c-vio",
+    );
+    expect(html(h(Badge, { onRemove: () => {}, removeLabel: "Remove B2B" }, "B2B"))).toContain(
+      'aria-label="Remove B2B"',
+    );
   });
   it("renders its child with asChild", () => {
     const out = html(
@@ -104,17 +107,15 @@ describe("Card", () => {
 });
 
 describe("Alert", () => {
-  it("has the alert role and a destructive variant", () => {
+  it("tints in its tone, and alerts at once on danger", () => {
     const out = html(
-      h(
-        Alert,
-        { variant: "destructive" },
-        h(AlertTitle, null, "T"),
-        h(AlertDescription, null, "D"),
-      ),
+      h(Alert, { tone: "danger" }, h(AlertTitle, null, "T"), h(AlertDescription, null, "D")),
     );
     expect(out).toContain('role="alert"');
-    expect(out).toContain("fg-alert-destructive");
+    expect(out).toContain("fg-alert fg-c-red");
     expect(out).toContain("fg-alert-title");
+    expect(html(h(Alert, { title: "Not published." }, "Triggers wait."))).toContain(
+      'role="status"',
+    );
   });
 });

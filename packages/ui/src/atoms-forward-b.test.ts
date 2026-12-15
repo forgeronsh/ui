@@ -9,11 +9,6 @@ import {
   EmptyStateDescription,
   EmptyStateIcon,
   EmptyStateTitle,
-  Notice,
-  NoticeAction,
-  NoticeDescription,
-  NoticeTitle,
-  Spinner,
 } from "./feedback";
 import { Markdown } from "./markdown";
 import {
@@ -42,9 +37,7 @@ describe("atoms forward className and rest", () => {
     ["command-line", () => html(h(CommandLine, { ...extra, children: "ls" }))],
     ["markdown", () => html(h(Markdown, { source: "hi", images: {}, ...extra }))],
     ["page", () => html(h(Page, { title: "T", ...extra }))],
-    ["notice", () => html(h(Notice, { title: "N", ...extra }))],
     ["empty-state", () => html(h(EmptyState, { title: "E", ...extra }))],
-    ["spinner", () => html(h(Spinner, extra))],
   ];
   for (const [slot, render] of cases) {
     it(`forwards on ${slot}`, () => {
@@ -84,21 +77,6 @@ describe("parts forms", () => {
     expect(out).toContain("fg-empty-title");
   });
 
-  it("Notice", () => {
-    const out = html(
-      h(
-        Notice,
-        { tone: "danger" },
-        h(NoticeTitle, null, "T"),
-        h(NoticeDescription, null, "D"),
-        h(NoticeAction, null, "A"),
-      ),
-    );
-    expect(out).toContain('role="alert"');
-    expect(out).toContain('data-slot="notice-title"');
-    expect(out).toContain('data-slot="notice-description"');
-    expect(out.indexOf("notice-action")).toBeGreaterThan(out.indexOf("fg-notice-body"));
-  });
 
   it("Page", () => {
     const out = html(

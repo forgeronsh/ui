@@ -21,7 +21,7 @@ import {
   type ReactNode,
 } from "react";
 import { cx } from "../cx";
-import { Spinner } from "../feedback";
+import { PixelLoader } from "../pixel-loader";
 import { useControllableState } from "../hooks/use-controllable";
 import { Icon } from "../icon";
 import { Tree, TreeGroup, TreeItem, TreeItemContent } from "../tree";
@@ -288,7 +288,7 @@ export function FolderTreeItem({ node, className, ...rest }: FolderTreeItemProps
             className="fg-ftree-loading"
             style={{ paddingLeft: `calc(${level} * var(--fg-tree-indent, 16px) + 24px)` }}
           >
-            <Spinner label="Loading" />
+            <PixelLoader label="Loading" />
           </div>
         ) : (
           <LevelCtx.Provider value={level + 1}>

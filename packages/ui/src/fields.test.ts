@@ -339,14 +339,13 @@ describe("layout parts", () => {
     await act(async () => b!.click());
     expect(spy).toHaveBeenLastCalledWith(["b"]);
   });
-  it("dismisses a banner and announces danger at once", async () => {
+  it("draws a banner as one sentence and its action", async () => {
     const page = await mount(
-      h(Banner, { tone: "danger", title: "Payment failed.", dismissible: true }),
+      h(Banner, { action: h("button", null, "Add a card") }, "12 days of trial left."),
     );
-    expect(page.querySelector(".fg-banner")?.getAttribute("role")).toBe("alert");
-    expect(page.textContent).toContain("Error");
-    await act(async () => page.querySelector<HTMLElement>('[aria-label="Dismiss"]')!.click());
-    expect(page.querySelector(".fg-banner")).toBeNull();
+    expect(page.querySelector(".fg-banner")?.getAttribute("role")).toBe("status");
+    expect(page.querySelector(".fg-banner-text")?.textContent).toBe("12 days of trial left.");
+    expect(page.querySelector(".fg-banner > button")?.textContent).toBe("Add a card");
   });
   it("makes a toolbar one tab stop whose toggles say whether they are on", async () => {
     const page = await mount(

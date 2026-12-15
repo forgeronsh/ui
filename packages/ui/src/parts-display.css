@@ -1,25 +1,5 @@
 /* shadcn parts of the "display" group (D-156). */
 
-/* Badge: shadcn's secondary, a quiet filled key. */
-.fg-badge-secondary {
-  background: var(--fill-2);
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
-a.fg-badge {
-  transition:
-    background-color var(--motion-fast),
-    color var(--motion-fast),
-    transform var(--motion-fast) var(--motion-ease);
-}
-a.fg-badge:hover {
-  background: var(--fill-1);
-  color: var(--ink);
-}
-a.fg-badge:active {
-  box-shadow: none;
-  transform: translateY(1px);
-}
 
 /* Avatar parts: the same square, sized by data-size; the fallback shows while the image loads. */
 .fg-avatar-part {
@@ -107,46 +87,3 @@ a.fg-badge:active {
   padding-top: 0;
 }
 
-/* Alert */
-.fg-alert {
-  display: grid;
-  grid-template-columns: 0 1fr;
-  align-items: start;
-  gap: 2px var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-left-width: 3px;
-  border-left-color: var(--line-strong);
-  border-radius: var(--radius-3);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  box-shadow: var(--shadow-slab);
-}
-.fg-alert:has(> svg) {
-  grid-template-columns: 16px 1fr;
-}
-.fg-alert > svg {
-  grid-row: span 2;
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
-}
-.fg-alert > :not(svg) {
-  grid-column: 2;
-}
-.fg-alert-title {
-  font-weight: 600;
-}
-.fg-alert-description {
-  color: var(--ink-muted);
-  font-size: 0.875em;
-}
-.fg-alert-destructive {
-  border-left-color: var(--danger);
-  background: var(--danger-subtle);
-  color: var(--danger);
-}
-.fg-alert-destructive .fg-alert-description {
-  color: var(--ink);
-}

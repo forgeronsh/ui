@@ -12,12 +12,10 @@ import {
   Field,
   Input,
   Nav,
-  Notice,
   Sidebar,
   Skeleton,
   SkeletonGroup,
   SkeletonText,
-  Spinner,
   Tabs,
 } from "./index";
 
@@ -89,13 +87,7 @@ describe("AppShell", () => {
   });
 });
 
-describe("Notice, EmptyState, Spinner", () => {
-  it("says the state with a word, and alerts on danger", () => {
-    const out = html(h(Notice, { tone: "danger", title: "Could not load" }, "Try again."));
-    expect(out).toContain('role="alert"');
-    expect(out).toContain("Error");
-    expect(html(h(Notice, {}, "x"))).toContain('role="status"');
-  });
+describe("EmptyState", () => {
   it("shows the way out of an empty list", () => {
     const out = html(
       h(EmptyState, { title: "No tool yet", description: "Deploy one.", action: "Go" }),
@@ -103,9 +95,6 @@ describe("Notice, EmptyState, Spinner", () => {
     expect(out).toContain("No tool yet");
     expect(out).toContain("Deploy one.");
     expect(out).toContain("Go");
-  });
-  it("names the wait", () => {
-    expect(html(h(Spinner, { label: "Loading members" }))).toContain("Loading members");
   });
 });
 
@@ -120,8 +109,8 @@ describe("Skeleton", () => {
   it("sizes a block", () => {
     expect(html(h(Skeleton, { width: 120, height: 32 }))).toContain("width:120px;height:32px");
   });
-  it("shortens the last line of a paragraph", () => {
-    expect(html(h(SkeletonText, { lines: 3 }))).toContain("width:60%");
+  it("shortens the first line of a paragraph", () => {
+    expect(html(h(SkeletonText, { lines: 3 }))).toMatch(/^<span[^>]*><span[^>]*width:60%/);
   });
 });
 

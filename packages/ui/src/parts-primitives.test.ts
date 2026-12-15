@@ -34,7 +34,7 @@ import {
   TimezonePickerInput,
 } from "./parts-primitives";
 import { CopyBlock } from "./copy-block";
-import { EmptyState, Notice, Spinner } from "./feedback";
+import { EmptyState } from "./feedback";
 import { Markdown } from "./markdown";
 import { Page } from "./page";
 import { PixelFigure } from "./pixel-figure";
@@ -65,9 +65,7 @@ describe("data-slot can be overridden by the caller", () => {
   it.each([
     ["CommandLine", h(CommandLine, { "data-slot": "x" } as never, "ls")],
     ["CopyBlock", h(CopyBlock, { "data-slot": "x", value: "v", label: "l" } as never)],
-    ["Notice", h(Notice, { "data-slot": "x" } as never, "a")],
     ["EmptyState", h(EmptyState, { "data-slot": "x", title: "t" } as never)],
-    ["Spinner", h(Spinner, { "data-slot": "x" } as never)],
     ["Markdown", h(Markdown, { "data-slot": "x", children: "a" } as never)],
     ["Page", h(Page, { "data-slot": "x" } as never, "a")],
     ["PixelText", h(PixelText, { "data-slot": "x", text: "a" } as never)],

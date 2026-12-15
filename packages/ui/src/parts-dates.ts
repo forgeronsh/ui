@@ -27,7 +27,6 @@ export {
   DatePickerTrigger,
   Toast,
   ToastAction,
-  ToastClose,
   ToastContent,
   ToastDescription,
   ToastTitle,
