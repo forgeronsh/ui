@@ -5,6 +5,9 @@ import {
   Count,
   Pills,
   ProgressRing,
+  ringCells,
+  ringLit,
+  ringSteps,
   Shimmer,
   StepsBar,
   progressPercent,
@@ -72,6 +75,20 @@ describe("ProgressRing", () => {
   });
   it("is hidden without a label", () => {
     expect(renderToStaticMarkup(h(ProgressRing, { value: 10 }))).toContain('aria-hidden="true"');
+  });
+  it("lights its cells clockwise from twelve o'clock, corners left out", () => {
+    const cells = ringCells(7);
+    expect(cells).toHaveLength(20);
+    expect(cells[0]).toEqual([3, 0]);
+    expect(cells[1]).toEqual([4, 0]);
+    expect(cells.some(([x, y]) => (x === 0 || x === 6) && (y === 0 || y === 6))).toBe(false);
+    expect(ringLit(50, 20)).toBe(10);
+    expect(ringLit(140, 20)).toBe(20);
+  });
+  it("goes straight from one fill to another in at most four steps", () => {
+    expect(ringSteps(0, 20)).toEqual([5, 10, 15, 20]);
+    expect(ringSteps(12, 10)).toEqual([11, 10]);
+    expect(ringSteps(4, 4)).toEqual([]);
   });
 });
 

@@ -1124,6 +1124,130 @@ const entries: ReadonlyArray<Atom> = [
     ],
   },
   {
+    slug: "cycle-picker",
+    name: "Cycle picker",
+    summary:
+      "A cycle, Linear's way: its pixel ring lit as far as it has run, the dates as hint, the current one named. CyclePicker, a preset of OptionPicker.",
+    imports: ["CyclePicker"],
+    props: [
+      { name: "cycles", type: "Cycle[]", description: "id, number, name?, start and end (ISO)." },
+      {
+        name: "today",
+        type: "string",
+        description: "The day that says which cycle is current; today by default.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string | null",
+        description: "The id, controlled or not.",
+      },
+      { name: "onChange", type: "(value) => void", description: "On a new choice." },
+      { name: "clearable", type: "boolean", description: "Offers no cycle." },
+    ],
+  },
+  {
+    slug: "project-picker",
+    name: "Project picker",
+    summary: "A project with Linear's box in its colour. ProjectPicker, a preset of OptionPicker.",
+    imports: ["ProjectPicker"],
+    props: [
+      { name: "projects", type: "Project[]", description: "id, name, color?, hint?." },
+      {
+        name: "value / defaultValue",
+        type: "string | null",
+        description: "The id, controlled or not.",
+      },
+      { name: "onChange", type: "(value) => void", description: "On a new choice." },
+      { name: "clearable", type: "boolean", description: "Offers no project." },
+    ],
+  },
+  {
+    slug: "milestone-picker",
+    name: "Milestone picker",
+    summary:
+      "A milestone: Linear's diamond filled from its base as it is done, a change fills it in steps; progress and target date as hint.",
+    imports: ["MilestonePicker"],
+    props: [
+      {
+        name: "milestones",
+        type: "Milestone[]",
+        description: "id, name, progress (0 to 100), target?.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string | null",
+        description: "The id, controlled or not.",
+      },
+      { name: "onChange", type: "(value) => void", description: "On a new choice." },
+      { name: "clearable", type: "boolean", description: "Offers no milestone." },
+    ],
+  },
+  {
+    slug: "rating-picker",
+    name: "Rating picker",
+    summary: "Attio's rating: no rating to five pixel stars, the digits choose.",
+    imports: ["RatingPicker"],
+    props: [
+      { name: "max", type: "number", default: "5", description: "The most stars." },
+      {
+        name: "value / defaultValue",
+        type: "number",
+        description: "The stars, controlled or not.",
+      },
+      { name: "onChange", type: "(value) => void", description: "On a new choice." },
+      { name: "markOnly", type: "boolean", description: "The stars alone, for dense rows." },
+    ],
+  },
+  {
+    slug: "record-picker",
+    name: "Record picker",
+    summary:
+      "A link to another record, Attio's relation: a company, a deal, a contact, with its logo or initials and its domain.",
+    imports: ["RecordPicker"],
+    props: [
+      { name: "label", type: "string", description: "What the records are: Company, Deal." },
+      { name: "records", type: "RecordRef[]", description: "id, name, hint?, src?." },
+      {
+        name: "noneLabel",
+        type: "string",
+        description: "The entry for none; absent, one must be chosen.",
+      },
+      {
+        name: "value / defaultValue",
+        type: "string | null",
+        description: "The id, controlled or not.",
+      },
+      { name: "onChange", type: "(value) => void", description: "On a new choice." },
+    ],
+  },
+  {
+    slug: "money-input",
+    name: "Money input",
+    summary:
+      "An amount and its currency, as in Attio: the currency a chip with its symbol, the amount with thousands and decimals once the field is left.",
+    imports: ["MoneyInput"],
+    props: [
+      {
+        name: "value / defaultValue",
+        type: "{ amount: number | null; currency: string }",
+        description: "Controlled or not.",
+      },
+      { name: "onChange", type: "(value) => void", description: "On a new amount or currency." },
+      {
+        name: "currencies",
+        type: "string[]",
+        default: '["EUR", "USD", "GBP", "CHF"]',
+        description: "ISO codes offered.",
+      },
+      {
+        name: "locale",
+        type: "string",
+        description: "How the amount reads; the browser's by default.",
+      },
+      { name: "label", type: "string", default: '"Amount"', description: "Names the field." },
+    ],
+  },
+  {
     slug: "avatar",
     name: "Avatar",
     summary:
@@ -1334,7 +1458,8 @@ const entries: ReadonlyArray<Atom> = [
   {
     slug: "progress-ring",
     name: "Progress ring",
-    summary: "A small squared frame that fills clockwise, for progress inside a row or a badge.",
+    summary:
+      "Trame's ring in pixels: two-pixel cells lit clockwise from twelve o'clock; a new value lights or dims them in a few steps, straight to the new fill.",
     imports: ["ProgressRing"],
     props: [
       {

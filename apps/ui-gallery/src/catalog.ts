@@ -93,6 +93,21 @@ export const primitives: ReadonlyArray<Spec> = [
     entries: ["estimate-picker", "quarter-picker"],
   },
   {
+    id: "p-records",
+    title: "Cycles, projects and records",
+    summary:
+      "The other properties of a record in Linear and Attio, one primitive each: a cycle with its ring, a project with its box, a milestone with its diamond, a rating in stars, a link to another record, an amount in a currency.",
+    reference: "Ref. Linear · Attio",
+    entries: [
+      "cycle-picker",
+      "project-picker",
+      "milestone-picker",
+      "rating-picker",
+      "record-picker",
+      "money-input",
+    ],
+  },
+  {
     id: "p-avatars",
     title: "Avatars",
     summary:

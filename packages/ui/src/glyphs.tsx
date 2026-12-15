@@ -480,3 +480,111 @@ export function QuarterGlyph({ quarter: q, ...rest }: GlyphProps & { quarter: 1 
     />
   );
 }
+
+/* ---------------------------------------------------------------- project, milestone, rating */
+
+/** A project's box, in pixels: a square with its lid, the lid in the main tone, the body quiet. */
+const PROJECT: Rows = grid((x, y) => {
+  if (!box(x, y)) return "";
+  if (y <= 3) return y === 3 && (x === 1 || x === 10) ? "" : "#";
+  if (y === 4) return "";
+  if (y >= 6 && y <= 7 && x >= 4 && x <= 7) return "#";
+  return x === 1 || x === 10 || y === 10 || (x > 1 && x < 10) ? "o" : "";
+});
+
+/** A project: Linear's box, in the project's colour when it has one (`color`, any CSS colour). */
+export function ProjectGlyph({ color, style, ...rest }: GlyphProps & { color?: string }) {
+  return (
+    <Glyph
+      rows={PROJECT}
+      data-slot="project-glyph"
+      {...rest}
+      {...(color || style ? { style: { ...style, ...(color ? { color } : {}) } } : {})}
+      className={cx("fg-pr", rest.className)}
+    />
+  );
+}
+
+const inDiamond = (x: number, y: number) => Math.abs(x - 5.5) + Math.abs(y - 5.5) <= 5;
+
+/** 0 to 4: a milestone's diamond, outlined when nothing is done, filled from its base by quarters. */
+export type MilestoneLevel = 0 | 1 | 2 | 3 | 4;
+
+const diamond = (level: MilestoneLevel): Rows =>
+  grid((x, y) => {
+    if (!inDiamond(x, y)) return "";
+    const edge =
+      !inDiamond(x - 1, y) || !inDiamond(x + 1, y) || !inDiamond(x, y - 1) || !inDiamond(x, y + 1);
+    if (level > 0 && y >= 11 - level * 2.5) return "#";
+    return edge ? (level === 4 ? "#" : "o") : "";
+  });
+
+const MILESTONE: Record<MilestoneLevel, Rows> = {
+  0: diamond(0),
+  1: diamond(1),
+  2: diamond(2),
+  3: diamond(3),
+  4: diamond(4),
+};
+
+const MILESTONE_MOTION: GlyphMotionSpec<MilestoneLevel, Rows> = {
+  rest: (l) => MILESTONE[l],
+  pair: memo((a: MilestoneLevel, b: MilestoneLevel) => sweepFrames(MILESTONE[a], MILESTONE[b])),
+  next: (_from, target) => target,
+};
+
+/** The quarter of a milestone's progress (0 to 100) its diamond shows. */
+export const milestoneLevel = (progress: number): MilestoneLevel =>
+  Math.min(4, Math.max(0, Math.floor(progress / 25))) as MilestoneLevel;
+
+/** A milestone: Linear's diamond, filled from its base as its issues are done; a change fills it in steps. */
+export function MilestoneGlyph({ progress, ...rest }: GlyphProps & { progress: number }) {
+  const rows = useGlyphMotion(milestoneLevel(progress), MILESTONE_MOTION, FRAME_MS);
+  return (
+    <Glyph
+      rows={rows}
+      data-slot="milestone-glyph"
+      {...rest}
+      className={cx("fg-pr", rest.className)}
+    />
+  );
+}
+
+/** A five-point star in pixels. */
+const STAR: Rows = [
+  ".....##.....",
+  ".....##.....",
+  "....####....",
+  "############",
+  ".##########.",
+  "..########..",
+  "...######...",
+  "...######...",
+  "..###..###..",
+  "..##....##..",
+  ".##......##.",
+  "............",
+];
+const STAR_OFF: Rows = STAR.map((row) => row.replaceAll("#", "o"));
+
+/** A rating, 0 to `max` stars: the lit ones in amber, the rest quiet. */
+export function RatingGlyph({
+  value,
+  max = 5,
+  size = 12,
+  className,
+  ...rest
+}: GlyphProps & { value: number; max?: number }) {
+  return (
+    <span data-slot="rating-glyph" {...(rest as object)} className={cx("fg-rating", className)}>
+      {Array.from({ length: max }, (_, i) => (
+        <Glyph
+          key={i}
+          rows={i < value ? STAR : STAR_OFF}
+          size={size}
+          className={i < value ? "fg-rating-on" : "fg-pr"}
+        />
+      ))}
+    </span>
+  );
+}

@@ -102,7 +102,17 @@ export type { SelectOption, SelectProps } from "./select";
 export { EmptyState } from "./feedback";
 export { PIXEL_LOADER_PATTERNS, PixelLoader, pixelLoaderCells } from "./pixel-loader";
 export type { PixelLoaderPattern, PixelLoaderProps } from "./pixel-loader";
-export { Count, PixelBar, Pills, ProgressRing, Shimmer, StepsBar } from "./trame-marks";
+export {
+  Count,
+  PixelBar,
+  Pills,
+  ProgressRing,
+  ringCells,
+  ringLit,
+  ringSteps,
+  Shimmer,
+  StepsBar,
+} from "./trame-marks";
 export type {
   CountProps,
   PillOption,
@@ -145,18 +155,32 @@ export type { MenuEntry, MenuProps } from "./menu";
 export { Avatar, avatarHue } from "./avatar";
 export type { AvatarHue, AvatarProps } from "./avatar";
 export {
+  MilestoneGlyph,
+  milestoneLevel,
   PriorityGlyph,
+  ProjectGlyph,
   QuarterGlyph,
+  RatingGlyph,
   SizeGlyph,
   StatusGlyph,
   statusFrames,
   sweepFrames,
   type StatusFrame,
 } from "./glyphs";
-export type { GlyphProps, PriorityLevel, SizeLevel, StatusKind } from "./glyphs";
+export type { GlyphProps, MilestoneLevel, PriorityLevel, SizeLevel, StatusKind } from "./glyphs";
 export {
+  cycleElapsed,
+  cycleOptions,
+  CyclePicker,
+  formatAmount,
   LabelPicker,
+  MilestonePicker,
+  MoneyInput,
   OptionPicker,
+  parseAmount,
+  ProjectPicker,
+  RatingPicker,
+  RecordPicker,
   PersonPicker,
   PRIORITY_NAMES,
   PriorityPicker,
@@ -167,8 +191,19 @@ export {
   StatusPicker,
 } from "./pickers";
 export type {
+  Cycle,
+  CyclePickerProps,
   LabelOption,
   LabelPickerProps,
+  Milestone,
+  MilestonePickerProps,
+  Money,
+  MoneyInputProps,
+  Project,
+  ProjectPickerProps,
+  RatingPickerProps,
+  RecordPickerProps,
+  RecordRef,
   OptionPickerOption,
   OptionPickerProps,
   Person,

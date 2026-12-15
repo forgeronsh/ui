@@ -1570,36 +1570,21 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   cursor: not-allowed;
 }
 
-/* ProgressRing: a squared frame that fills clockwise (Trame `.ring`). */
+/* ProgressRing: Trame's `.ring` in pixels, a square frame of two-pixel cells lit clockwise. */
 .fg-ring {
   --fg-ring-c: var(--ink);
-  display: inline-block;
+  display: inline-flex;
   flex: none;
-  box-sizing: border-box;
-  width: 14px;
-  height: 14px;
-  padding: 3px;
-  border-radius: 3px;
-  background: conic-gradient(var(--fg-ring-c) var(--v, 0%), var(--fill-2) 0);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
   vertical-align: middle;
 }
-.fg-ring-sm {
-  width: 12px;
-  height: 12px;
-  padding: 2.5px;
+.fg-ring > svg {
+  display: block;
 }
-.fg-ring-lg {
-  width: 20px;
-  height: 20px;
-  padding: 4px;
-  border-radius: 5px;
+.fg-ring-fill {
+  fill: var(--fg-ring-c);
+}
+.fg-ring-track {
+  fill: var(--line-2);
 }
 .fg-ring-success {
   --fg-ring-c: var(--success);
@@ -1751,4 +1736,28 @@ section:has(+ .fg-band) > :last-child > li:last-child {
 }
 .fg-pxbar-danger {
   --c: var(--bad);
+}
+
+/* RatingGlyph: a row of pixel stars, the lit ones in amber. */
+.fg-rating {
+  display: inline-flex;
+  flex: none;
+  gap: 1px;
+}
+.fg-rating-on {
+  color: var(--amber);
+}
+
+/* MoneyInput: the currency symbol as a mark, the amount aligned to the right in mono figures. */
+.fg-money-symbol {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  min-width: 12px;
+  color: var(--ink-muted);
+  font: 500 12px/1 var(--font-mono);
+}
+.fg-money-amount {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }

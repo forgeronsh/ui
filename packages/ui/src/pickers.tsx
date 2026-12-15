@@ -4,17 +4,24 @@
 // so a caller can compose `Select`'s parts, `SelectMenu` or `Combobox` with them (D-156).
 
 import { Avatar } from "./avatar";
+import { formatShort, parseIso } from "./dates";
 import {
+  MilestoneGlyph,
   PriorityGlyph,
+  ProjectGlyph,
   QuarterGlyph,
+  RatingGlyph,
   SizeGlyph,
   StatusGlyph,
   type PriorityLevel,
   type SizeLevel,
   type StatusKind,
 } from "./glyphs";
-import type { ComponentProps, ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
+import { useControllableState } from "./hooks/use-controllable";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group";
 import { SelectMenu, type SelectMenuOption } from "./overlays";
+import { ProgressRing } from "./trame-marks";
 import {
   Select,
   SelectContent,
@@ -450,5 +457,333 @@ export function LabelPicker({
         ))}
       </SelectContent>
     </Select>
+  );
+}
+
+/* ---------------------------------------------------------------- cycle */
+
+/** A cycle of work, Linear's sprint: two weeks from `start` to `end` (ISO dates, both included). */
+export interface Cycle {
+  id: string;
+  number: number;
+  /** Shown in place of "Cycle 12". */
+  name?: string;
+  start: string;
+  end: string;
+}
+
+const DAY = 86_400_000;
+
+/** How far into a cycle `today` is, 0 to 100: 0 before it starts, 100 once it has ended. */
+export function cycleElapsed(cycle: Cycle, today: string): number {
+  const start = parseIso(cycle.start).getTime();
+  const days = (parseIso(cycle.end).getTime() - start) / DAY + 1;
+  const done = (parseIso(today).getTime() - start) / DAY;
+  return Math.round(Math.min(Math.max(done / days, 0), 1) * 100);
+}
+
+export interface CyclePickerProps extends PickerBase<string | null> {
+  cycles: ReadonlyArray<Cycle>;
+  /** The day that says which cycle is current, ISO; today by default. */
+  today?: string;
+  /** Offers "No cycle". */
+  clearable?: boolean;
+}
+
+const isoToday = () => new Date().toISOString().slice(0, 10);
+
+/** The cycles with their ring, lit as far as each has run; `value` is the id. */
+export const cycleOptions = (
+  cycles: ReadonlyArray<Cycle>,
+  today = isoToday(),
+): OptionPickerOption<string>[] =>
+  cycles.map((c) => {
+    const elapsed = cycleElapsed(c, today);
+    const dates = `${formatShort(c.start)} – ${formatShort(c.end)}`;
+    return {
+      value: c.id,
+      label: c.name ?? `Cycle ${c.number}`,
+      glyph: <ProgressRing value={elapsed} size="sm" />,
+      hint: elapsed > 0 && elapsed < 100 ? `Current · ${dates}` : dates,
+    };
+  });
+
+/** A cycle, Linear's way: its ring lit as far as it has run, the dates as hint, the current one named. */
+export function CyclePicker({ cycles, today, clearable, ...props }: CyclePickerProps) {
+  const options: OptionPickerOption<string | null>[] = cycleOptions(cycles, today);
+  return (
+    <OptionPicker
+      label="Cycle"
+      placeholder="Cycle"
+      options={clearable ? [{ value: null, label: "No cycle" }, ...options] : options}
+      fallback={null}
+      data-slot="cycle-picker"
+      {...props}
+    />
+  );
+}
+
+/* ---------------------------------------------------------------- project */
+
+export interface Project {
+  id: string;
+  name: string;
+  /** Any CSS colour for its box; ink by default. */
+  color?: string;
+  /** A lead, a team: shown at the end of the row. */
+  hint?: string;
+}
+
+export interface ProjectPickerProps extends PickerBase<string | null> {
+  projects: ReadonlyArray<Project>;
+  /** Offers "No project". */
+  clearable?: boolean;
+}
+
+/** A project, with Linear's box in its colour; `value` is the id. */
+export function ProjectPicker({ projects, clearable, ...props }: ProjectPickerProps) {
+  const options: OptionPickerOption<string | null>[] = projects.map((p) => ({
+    value: p.id,
+    label: p.name,
+    glyph: <ProjectGlyph {...(p.color ? { color: p.color } : {})} />,
+    ...(p.hint ? { hint: p.hint } : {}),
+  }));
+  return (
+    <OptionPicker
+      label="Project"
+      placeholder="Project"
+      options={clearable ? [{ value: null, label: "No project" }, ...options] : options}
+      fallback={null}
+      data-slot="project-picker"
+      {...props}
+    />
+  );
+}
+
+/* ---------------------------------------------------------------- milestone */
+
+export interface Milestone {
+  id: string;
+  name: string;
+  /** 0 to 100: how much of it is done. */
+  progress: number;
+  /** Its target date, ISO. */
+  target?: string;
+}
+
+export interface MilestonePickerProps extends PickerBase<string | null> {
+  milestones: ReadonlyArray<Milestone>;
+  /** Offers "No milestone". */
+  clearable?: boolean;
+}
+
+/** A milestone of a project: Linear's diamond filled as far as it is done, its target date as hint. */
+export function MilestonePicker({ milestones, clearable, ...props }: MilestonePickerProps) {
+  const options: OptionPickerOption<string | null>[] = milestones.map((m) => ({
+    value: m.id,
+    label: m.name,
+    glyph: <MilestoneGlyph progress={m.progress} />,
+    hint: m.target ? `${m.progress}% · ${formatShort(m.target)}` : `${m.progress}%`,
+  }));
+  return (
+    <OptionPicker
+      label="Milestone"
+      placeholder="Milestone"
+      options={clearable ? [{ value: null, label: "No milestone" }, ...options] : options}
+      fallback={null}
+      data-slot="milestone-picker"
+      {...props}
+    />
+  );
+}
+
+/* ---------------------------------------------------------------- rating */
+
+export interface RatingPickerProps extends PickerBase<number> {
+  /** The most stars; 5 by default. */
+  max?: number;
+}
+
+/** Attio's rating: 1 to `max` stars or none, the digit typed is the number of stars. `value` is the number of stars. */
+export function RatingPicker({ max = 5, ...props }: RatingPickerProps) {
+  // 1 to max first, so that the digit is the number of stars; no rating last
+  const options: OptionPickerOption<number>[] = [
+    ...Array.from({ length: max }, (_, i) => i + 1),
+    0,
+  ].map((n) => ({
+    value: n,
+    label: n === 0 ? "No rating" : n === 1 ? "1 star" : `${n} stars`,
+    glyph: <RatingGlyph value={n} max={max} size={10} />,
+  }));
+  return (
+    <OptionPicker
+      label="Rating"
+      options={options}
+      numbered
+      fallback={0}
+      data-slot="rating-picker"
+      {...props}
+    />
+  );
+}
+
+/* ---------------------------------------------------------------- record */
+
+/** A record another one points to, as in Attio: a company, a deal, a contact. */
+export interface RecordRef {
+  id: string;
+  name: string;
+  /** A domain, a stage: shown at the end of the row. */
+  hint?: string;
+  /** A logo, else the initials. */
+  src?: string;
+}
+
+export interface RecordPickerProps extends PickerBase<string | null> {
+  /** What the records are: "Company", "Deal", "Contact". */
+  label: string;
+  records: ReadonlyArray<RecordRef>;
+  /** The entry for none, e.g. "No company"; absent, one must be chosen. */
+  noneLabel?: string;
+}
+
+/** A link to another record, Attio's relation: its logo or initials, its domain as hint. Typing a name jumps to it. */
+export function RecordPicker({ label, records, noneLabel, ...props }: RecordPickerProps) {
+  const options: OptionPickerOption<string | null>[] = records.map((r) => ({
+    value: r.id,
+    label: r.name,
+    glyph: <Avatar name={r.name} size={16} {...(r.src ? { src: r.src } : {})} />,
+    ...(r.hint ? { hint: r.hint } : {}),
+  }));
+  return (
+    <OptionPicker
+      label={label}
+      placeholder={noneLabel ?? label}
+      options={
+        noneLabel
+          ? [{ value: null, label: noneLabel, glyph: <span className="fg-av-none" /> }, ...options]
+          : options
+      }
+      fallback={null}
+      data-slot="record-picker"
+      {...props}
+    />
+  );
+}
+
+/* ---------------------------------------------------------------- money */
+
+/** An amount in a currency: `amount` null while the field is empty. */
+export interface Money {
+  amount: number | null;
+  /** An ISO 4217 code: EUR, USD. */
+  currency: string;
+}
+
+export interface MoneyInputProps extends Omit<
+  ComponentProps<"input">,
+  "value" | "defaultValue" | "onChange" | "className" | "type" | "size"
+> {
+  value?: Money;
+  defaultValue?: Money;
+  onChange?: (value: Money) => void;
+  /** The currencies offered, ISO codes; EUR, USD, GBP, CHF by default. */
+  currencies?: ReadonlyArray<string>;
+  /** How the amount reads once typed; the browser's by default. */
+  locale?: string;
+  /** Names the field for assistive technology. Default "Amount". */
+  label?: string;
+  className?: string;
+}
+
+const symbolOf = (currency: string, locale?: string) =>
+  new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol" })
+    .formatToParts(0)
+    .find((p) => p.type === "currency")?.value ?? currency;
+
+const digitsOf = (currency: string) =>
+  new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions()
+    .maximumFractionDigits ?? 2;
+
+/** The amount a person typed: spaces and thousands marks dropped, a comma or a dot for the decimals. */
+export function parseAmount(text: string): number | null {
+  const clean = text.replace(/[\s\u00a0\u202f']/g, "");
+  if (clean === "") return null;
+  const decimal = Math.max(clean.lastIndexOf(","), clean.lastIndexOf("."));
+  const whole = decimal < 0 ? clean : clean.slice(0, decimal).replace(/[.,]/g, "");
+  const part = decimal < 0 ? "" : clean.slice(decimal + 1);
+  const n = Number(`${whole}.${part || "0"}`);
+  return Number.isFinite(n) ? n : null;
+}
+
+/** An amount as it reads once typed, with the currency's decimals. */
+export function formatAmount(amount: number | null, currency: string, locale?: string): string {
+  if (amount === null) return "";
+  const digits = digitsOf(currency);
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(amount);
+}
+
+/**
+ * An amount and its currency, as in Attio's currency field: the currency is a chip with its
+ * symbol, the amount reads with thousands and decimals once the field is left.
+ */
+export function MoneyInput({
+  value,
+  defaultValue,
+  onChange,
+  currencies = ["EUR", "USD", "GBP", "CHF"],
+  locale,
+  label = "Amount",
+  className,
+  onBlur,
+  onFocus,
+  ...rest
+}: MoneyInputProps) {
+  const [money, setMoney] = useControllableState<Money>({
+    value,
+    defaultValue: defaultValue ?? { amount: null, currency: currencies[0] ?? "EUR" },
+    onChange,
+  });
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <InputGroup data-slot="money-input" className={className}>
+      <InputGroupAddon>
+        <SelectMenu
+          label="Currency"
+          variant="chip"
+          value={money.currency}
+          onChange={(c) => c && setMoney({ ...money, currency: c })}
+          options={currencies.map((c) => {
+            const symbol = symbolOf(c, locale);
+            return {
+              value: c,
+              label: c,
+              // a currency with no symbol of its own (CHF) shows its code once
+              ...(symbol !== c ? { glyph: <span className="fg-money-symbol">{symbol}</span> } : {}),
+            };
+          })}
+        />
+      </InputGroupAddon>
+      <InputGroupInput
+        inputMode="decimal"
+        aria-label={label}
+        {...rest}
+        value={draft ?? formatAmount(money.amount, money.currency, locale)}
+        onFocus={(event) => {
+          setDraft(money.amount === null ? "" : String(money.amount));
+          onFocus?.(event);
+        }}
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={(event) => {
+          if (draft !== null) setMoney({ ...money, amount: parseAmount(draft) });
+          setDraft(null);
+          onBlur?.(event);
+        }}
+        className="fg-money-amount"
+      />
+    </InputGroup>
   );
 }

@@ -1,6 +1,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { useControllableState } from "./hooks/use-controllable";
 import { cx } from "./cx";
+import { useGlyphMotion, type GlyphMotionSpec } from "./glyph-motion";
 
 /* The small marks of Trame (packages/trame/src/kit.css): a count key, filter pills, a ring, a steps bar
    and shimmering text. Each keeps Trame's relief: a key on the surface, an ink key when it leads. */
@@ -111,7 +112,49 @@ export interface ProgressRingProps extends Omit<
   className?: string;
 }
 
-/** Trame's ring: a small squared frame that fills clockwise, for progress inside a row or a badge. */
+/** The cells of a pixel ring on an n-cell grid, clockwise from twelve o'clock: the edge without its corners. */
+export function ringCells(n: number): Array<readonly [number, number]> {
+  const top: Array<readonly [number, number]> = [];
+  const right: Array<readonly [number, number]> = [];
+  const bottom: Array<readonly [number, number]> = [];
+  const left: Array<readonly [number, number]> = [];
+  for (let i = 1; i < n - 1; i++) {
+    top.push([i, 0]);
+    right.push([n - 1, i]);
+    bottom.push([n - 1 - i, n - 1]);
+    left.push([0, n - 1 - i]);
+  }
+  // start at the middle of the top edge
+  const half = Math.floor(top.length / 2);
+  return [...top.slice(half), ...right, ...bottom, ...left, ...top.slice(0, half)];
+}
+
+const RING_GRID = { sm: 6, md: 7, lg: 10 } as const;
+
+/** How many cells of the ring are lit, for a percentage. */
+export const ringLit = (percent: number, cells: number) =>
+  Math.round((Math.min(Math.max(percent, 0), 100) / 100) * cells);
+
+/** The counts shown between two fills: straight from one to the other, in up to four even steps. */
+export function ringSteps(a: number, b: number): number[] {
+  const steps = Math.min(Math.abs(b - a), 4);
+  return Array.from({ length: steps }, (_, i) => Math.round(a + ((b - a) * (i + 1)) / steps));
+}
+
+const RING_MOTION: GlyphMotionSpec<number, number> = {
+  rest: (k) => k,
+  pair: ringSteps,
+  next: (_from, target) => target,
+};
+
+const cellPath = (cells: ReadonlyArray<readonly [number, number]>) =>
+  cells.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join("");
+
+/**
+ * Trame's ring in pixels: a small square frame, two-pixel cells, whose cells light up clockwise
+ * from twelve o'clock, for progress inside a row or a badge. A new value lights or dims the cells
+ * in a few even steps, straight from the old fill to the new one; at once with reduced motion.
+ */
 export function ProgressRing({
   value,
   max = 100,
@@ -123,6 +166,9 @@ export function ProgressRing({
   ...rest
 }: ProgressRingProps) {
   const percent = progressPercent(value, max);
+  const n = RING_GRID[size];
+  const cells = ringCells(n);
+  const lit = useGlyphMotion(ringLit(percent, cells.length), RING_MOTION, 55);
   const a11y =
     label !== undefined
       ? {
@@ -140,7 +186,12 @@ export function ProgressRing({
       {...rest}
       className={cx("fg-ring", `fg-ring-${tone}`, size !== "md" && `fg-ring-${size}`, className)}
       style={{ ...style, "--v": `${percent}%` } as CSSProperties}
-    />
+    >
+      <svg viewBox={`0 0 ${n} ${n}`} width={n * 2} height={n * 2} shapeRendering="crispEdges">
+        <path className="fg-ring-track" d={cellPath(cells.slice(lit))} />
+        <path className="fg-ring-fill" d={cellPath(cells.slice(0, lit))} />
+      </svg>
+    </span>
   );
 }
 
