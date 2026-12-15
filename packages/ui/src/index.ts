@@ -99,7 +99,7 @@ export {
 } from "./select";
 export type { SelectContentProps, SelectRootProps, SelectTriggerProps } from "./select";
 export type { SelectOption, SelectProps } from "./select";
-export { EmptyState, Notice, Spinner } from "./feedback";
+export { EmptyState } from "./feedback";
 export { PIXEL_LOADER_PATTERNS, PixelLoader, pixelLoaderCells } from "./pixel-loader";
 export type { PixelLoaderPattern, PixelLoaderProps } from "./pixel-loader";
 export { Count, Pills, ProgressRing, Shimmer, StepsBar } from "./trame-marks";
@@ -111,7 +111,7 @@ export type {
   ShimmerProps,
   StepsBarProps,
 } from "./trame-marks";
-export type { EmptyStateProps, NoticeProps, SpinnerProps } from "./feedback";
+export type { EmptyStateProps } from "./feedback";
 export { Skeleton, SkeletonGroup, SkeletonText } from "./skeleton";
 export type { SkeletonGroupProps, SkeletonProps, SkeletonTextProps } from "./skeleton";
 export { Checkbox, Field, Input, Textarea } from "./form";
@@ -218,9 +218,6 @@ export {
   EmptyStateDescription,
   EmptyStateIcon,
   EmptyStateTitle,
-  NoticeAction,
-  NoticeDescription,
-  NoticeTitle,
 } from "./feedback";
 export type { EmptyStateIconProps, EmptyStatePartsProps } from "./feedback";
 export {
@@ -274,7 +271,6 @@ export {
   DatePickerTrigger,
   Toast,
   ToastAction,
-  ToastClose,
   ToastContent,
   ToastDescription,
   ToastTitle,
