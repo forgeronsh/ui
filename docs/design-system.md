@@ -6,7 +6,7 @@ Forgeron is the platform where companies forge, version and host their internal 
 
 The design language is Trame (`packages/trame`, version 7), the reference since December 2026. It replaced the "lab" language of the old landing (near-black, ember accent, square corners). Five rules come first; every component follows them.
 
-1. **Slight 3D on almost everything.** Nearly every piece has a little relief: keys you press, wells you fill, slabs that hold, floats above the page. Not every element: running text, rules, labels in a row and icons stay flat. Relief comes from one scale (below), the same in light and dark.
+1. **Slight 3D on almost everything.** Nearly every piece has a little relief: keys you press, wells you fill, slabs that hold, floats above the page. Not every element: running text, rules, labels in a row and icons stay flat. Things come **out** of the page, they never sink into it: fields, search, steppers and segmented controls are raised like keys, and the only hollow look is a key held down, pushed in below its neighbours (Trame's button group is the model). Relief comes from one scale (below), the same in light and dark.
 2. **Nested radii are concentric.** A rounded piece inside a rounded container takes the container's radius minus the gap between their edges, never under 2px: `inner = max(2px, outer - gap)`.
 3. **Very minimal.** Black and white with no accent; `ink` marks every emphasis (the primary button, the selected item, the focus ring, a checked box). Colour is information: `success`, `warning`, `danger`, `info` only for a state and always with a word; `violet` is a hue for labels, never a state.
 4. **Pixel icons, whole pixels.** Icons are pixel icons (`@forgeron/icons`, 12px steps), Forge Sans steps by 10px, ticks and canvases are drawn in pixels with `image-rendering: pixelated`. Small radii (3, 5, 8px), no circles: radios, avatars and LEDs are squares with a small radius.
@@ -16,19 +16,19 @@ Code, identifiers and versions are first-class citizens, in Geist Mono.
 
 ### Elevation
 
-`packages/ui/src/elevation.css` holds the scale. Each level is a `--elev-*` token built from a few per-theme values (`--elev-edge` the edge under a key, `--elev-hi` the light inside its top, `--elev-shade` the shade inside a well, `--elev-lip` the light under a well, `--elev-rim` the outline of what floats, `--elev-drop` its soft drop).
+`packages/ui/src/elevation.css` holds the scale. Each level is a `--elev-*` token built from a few per-theme values (`--elev-edge` the edge under a key, `--elev-edge-soft` the softer edge under a field, `--elev-hi` the light inside its top, `--elev-shade` the shade inside a pressed key, `--elev-rim` the outline of what floats, `--elev-drop` its soft drop).
 
-| Level              | Token                              | For                                                       |
-| ------------------ | ---------------------------------- | --------------------------------------------------------- |
-| well               | `--elev-well`, `--elev-well-focus` | fields, search, input groups, tracks, code: sunken        |
-| flat               | `--elev-flat`                      | a row, nav item or ghost button on hover                  |
-| key                | `--elev-key`, `--elev-key-ink`     | buttons, badges (also inside selectors), chips, avatars   |
-| press              | `--elev-press`                     | a key held down (with `translateY(1px)`)                  |
-| slab               | `--elev-slab`                      | cards, panels, toolbars, accordions                       |
-| float              | `--elev-float`                     | menus, popovers, selects, hover cards                     |
-| overlay            | `--elev-overlay`                   | dialogs, sheets, the command palette                      |
+| Level   | Token                                | For                                                         |
+| ------- | ------------------------------------ | ----------------------------------------------------------- |
+| field   | `--elev-field`, `--elev-field-focus` | fields, search, input groups, tracks, code: raised a little |
+| flat    | `--elev-flat`                        | a row, nav item or ghost button on hover                    |
+| key     | `--elev-key`, `--elev-key-ink`       | buttons, badges (also inside selectors), chips, avatars     |
+| press   | `--elev-press`                       | a key held down (with `translateY(1px)`): the only hollow   |
+| slab    | `--elev-slab`                        | cards, panels, toolbars, accordions                         |
+| float   | `--elev-float`                       | menus, popovers, selects, hover cards                       |
+| overlay | `--elev-overlay`                     | dialogs, sheets, the command palette                        |
 
-Trame's names (`--key`, `--key-flat`, `--slab`, `--pop`, `--sink`, `--raise`) and the older `--shadow-*` names are aliases of these levels. A focused field keeps its well and adds the ring (`--elev-well-focus`); a pressed key loses its edge and takes the shade (`--elev-press`).
+Trame's names (`--key`, `--key-flat`, `--slab`, `--pop`, `--sink`, `--raise`) and the older `--shadow-*` names are aliases of these levels; `--sink` and `--elev-well` give the raised field, Trame's sunken fields are gone. A focused field keeps its relief and adds the ring (`--elev-field-focus`); a pressed key loses its edge and takes the shade (`--elev-press`). Behind an overlay, `--elev-scrim` is Trame's dithered veil.
 
 ### Nested radii
 

@@ -82,7 +82,7 @@
 .fg-btn[aria-pressed="true"] {
   background: var(--fill-2);
   transform: translateY(1px);
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06);
+  box-shadow: var(--elev-press);
 }
 .fg-btn-primary,
 .fg-btn-ink {
@@ -355,7 +355,7 @@
   color: var(--ink);
 }
 .fg-cmd-copy:active {
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.06);
+  box-shadow: var(--elev-press);
   transform: translateY(1px);
 }
 
@@ -927,6 +927,9 @@ a.fg-crumb:active {
   }
 }
 .fg-pop-list {
+  --nest-r: var(--r3);
+  --nest-pad: 4px;
+  --r-in: max(var(--r-min), calc(var(--nest-r) - var(--nest-pad)));
   max-height: min(340px, var(--available-height, 60vh));
   overflow: auto;
   padding: 4px;
@@ -940,7 +943,7 @@ a.fg-crumb:active {
   height: 28px;
   padding: 0 8px;
   border: var(--border-width) solid transparent;
-  border-radius: 4px;
+  border-radius: var(--r-in, 4px);
   background: transparent;
   color: var(--ink);
   font: inherit;
@@ -1327,35 +1330,33 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   text-transform: uppercase;
 }
 
-/* Stepper: Trame's. A sunken tray holding two small keys and the number between them. */
+/* Stepper: a group of keys, as Trame's button group. Minus, the number, plus side by side, all
+   raised; the key you press goes down into the group while the others stay up. */
 .fg-stepper {
   display: inline-flex;
   align-items: stretch;
-  gap: 2px;
-  height: 30px;
-  padding: 2px 2px 3px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--r2);
-  background: var(--fill-2);
-  box-shadow: var(--sink);
-  transition:
-    border-color var(--t1),
-    box-shadow var(--t1);
+  height: 28px;
 }
-.fg-stepper:focus-within {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 3px var(--ring);
+.fg-stepper > * {
+  position: relative;
+  margin-left: -1px;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--surface);
+}
+.fg-stepper > :first-child {
+  margin-left: 0;
+  border-radius: var(--r2) 0 0 var(--r2);
+}
+.fg-stepper > :last-child {
+  border-radius: 0 var(--r2) var(--r2) 0;
 }
 .fg-stepper button {
   display: grid;
   place-items: center;
-  width: 26px;
+  width: 28px;
   padding: 0;
-  border: 1px solid var(--line-2);
-  border-radius: 4px;
-  background: var(--surface);
-  box-shadow: var(--key);
+  box-shadow: var(--elev-key);
   color: var(--ink-2);
   cursor: pointer;
   transition:
@@ -1365,25 +1366,26 @@ section:has(+ .fg-band) > :last-child > li:last-child {
     box-shadow var(--t1);
 }
 .fg-stepper button:hover {
-  background: var(--surface);
-  box-shadow: var(--key-flat);
+  z-index: 1;
+  background: var(--fill-1);
   color: var(--ink);
 }
 .fg-stepper button:active {
+  z-index: 1;
   background: var(--fill-1);
-  box-shadow: none;
+  box-shadow: var(--elev-press);
   transform: translateY(1px);
 }
-.fg-stepper button:focus-visible,
-.fg-stepper input:focus-visible {
-  outline: 0;
+.fg-stepper button:focus-visible {
+  z-index: 2;
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
 }
 .fg-stepper input {
   flex: 1;
   width: 52px;
   min-width: 0;
-  border: 0;
-  background: none;
+  box-shadow: var(--elev-field);
   color: var(--ink);
   font: inherit;
   font-variant-numeric: tabular-nums;
@@ -1391,6 +1393,11 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   outline: 0;
   appearance: textfield;
   -moz-appearance: textfield;
+}
+.fg-stepper input:focus-visible {
+  z-index: 2;
+  border-color: var(--ink);
+  box-shadow: var(--elev-field-focus);
 }
 .fg-stepper input::-webkit-inner-spin-button,
 .fg-stepper input::-webkit-outer-spin-button {
