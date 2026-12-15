@@ -13,7 +13,7 @@ The React components of the design system, and its tokens (generated from `asset
 | `Board`                                        | Columns of cards; layout only, moving cards is up to the caller                                          |
 | `Stat`                                         | One figure with label and hint                                                                           |
 | `BarChart`                                     | Horizontal bars; each bar carries its label and value as text                                            |
-| `Select`                                       | Native `<select>` with small radii, options array and optional placeholder                             |
+| `Select`                                       | Native `<select>` with small radii, options array and optional placeholder                               |
 | `AppShell`                                     | Sidebar, content, skip link; the sidebar collapses behind a menu button on a phone                       |
 | `Sidebar`, `Nav`                               | The `surface` column (header, body, footer) and its list of links; `aria-current` marks the page         |
 | `Dialog`                                       | Modal: focus goes in, Tab stays inside, Escape closes, focus returns                                     |
@@ -22,11 +22,11 @@ The React components of the design system, and its tokens (generated from `asset
 | `Skeleton`, `SkeletonText`, `SkeletonGroup`    | The shape of what is coming, in place of a spinner; the group announces the wait once, with a word       |
 | `CopyBlock`                                    | The text to copy in mono, and a button that copies it                                                    |
 | `Menu`                                         | A button that opens a menu of links, actions and choices; arrows, Home, End, Escape and click outside    |
-| `Avatar`                                       | Pixel initials on a small key, decorative                                                                   |
+| `Avatar`                                       | Pixel initials on a small key, decorative                                                                |
 | `SettingsGroup`, `SettingsRow`                 | A titled card of rows: label and description left, control right, a chevron on a link row; a danger tone |
 | `Tabs`                                         | Tabs with a panel; arrow keys, Home and End move between them                                            |
 | `Switch`, `RadioGroup`, `Segmented`            | An on/off setting; one choice among a few (fieldset, square radios); a switch between views              |
-| `Kbd`, `Progress`, `Separator`                 | Keyboard caps; a sunken progress track, in blocks or with no known end; a line, or the hatched band       |
+| `Kbd`, `Progress`, `Separator`                 | Keyboard caps; a sunken progress track, in blocks or with no known end; a line, or the hatched band      |
 | `IconButton`, `AppTile`, `Swatch`              | A square button with one pixel icon; the square mark of an app; a square of colour next to a name        |
 | `AvatarGroup`, `SearchBox`, `Breadcrumb`       | Overlapping avatars and a `+n`; the magnifier, the query and its shortcut; the parents of the page       |
 | `Calendar`                                     | A month, Monday first, driven from the keyboard; dates as `YYYY-MM-DD`                                   |
@@ -121,7 +121,7 @@ Dashboard and analytics blocks, app-agnostic (nothing knows what is measured: th
 | `Waterfall`, `dashboardWaterfall`                      | From a start to an end through its changes; subtotals; a rise scan lines, a fall a checker; the scale is cut (and says so) when changes are small |
 | `Dumbbell`, `dashboardExtent`                          | Before and after on one scale, a row each; the segment in the tone of the change, the change written with arrow and sign; sorts by change         |
 | `DivergingBar`                                         | Values around a central zero, left or right; named sides (Under budget, Over budget); the tone follows which side is good news                    |
-| `Histogram`, `dashboardHistogram`                      | The spread of raw values in round-width bins; p50 and p95 rules; the tail past a threshold in ink, with its share                               |
+| `Histogram`, `dashboardHistogram`                      | The spread of raw values in round-width bins; p50 and p95 rules; the tail past a threshold in ink, with its share                                 |
 | `markers` on `LineChart`, `ColumnChart`, `StatusStrip` | Events at points: a numbered flag and rule over the point, a key under the axis, the event in the readout                                         |
 | `WidgetGrid`, `dashboardPlace`, `dashboardSync`        | 12 columns of widgets, layout as plain data; edit mode: drag, resize corner, arrows (Shift resizes), push-down collisions; one column when narrow |
 | `WidgetFrame`                                          | Title, subtitle, menu, loading (skeleton), error with retry, empty, full size in a dialog, drag handle slot                                       |
