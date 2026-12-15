@@ -23,20 +23,18 @@ a.fg-badge:active {
 
 /* Avatar parts: the same square, sized by data-size; the fallback shows while the image loads. */
 .fg-avatar-part {
-  width: 24px;
-  height: 24px;
-  overflow: hidden;
-  font-size: 10px;
+  width: 22px;
+  padding: 0;
 }
 .fg-avatar-part[data-size="sm"] {
-  width: 20px;
-  height: 20px;
-  font-size: 9px;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
 }
 .fg-avatar-part[data-size="lg"] {
-  width: 40px;
-  height: 40px;
-  font-size: 14px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
 }
 .fg-avatar-image {
   display: block;

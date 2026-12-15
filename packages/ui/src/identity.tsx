@@ -159,13 +159,13 @@ export interface AvatarGroupCountProps extends Omit<ComponentProps<"span">, "cla
 }
 
 /** The square that counts the people not shown: `+3`. */
-export function AvatarGroupCount({ size = 24, className, style, ...rest }: AvatarGroupCountProps) {
+export function AvatarGroupCount({ size = 22, className, style, ...rest }: AvatarGroupCountProps) {
   return (
     <span
       data-slot="avatar-group-count"
       {...rest}
       className={cx("fg-avatars-more", className)}
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.4), ...style }}
+      style={{ minWidth: size, height: size, ...style }}
     />
   );
 }
@@ -173,7 +173,7 @@ export function AvatarGroupCount({ size = 24, className, style, ...rest }: Avata
 function AvatarGroupNames({
   names,
   max = 4,
-  size = 24,
+  size = 22,
   label,
   className,
   ...rest

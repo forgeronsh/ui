@@ -235,13 +235,24 @@
   gap: 6px;
   height: 22px;
   padding: 0 7px;
-  border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-2);
+  max-width: 100%;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r2);
   background: var(--surface);
-  box-shadow: var(--shadow-key);
+  box-shadow: var(--key);
   color: var(--ink);
-  font: 400 12.5px/1 var(--font-sans);
+  font-size: 12.5px;
   white-space: nowrap;
+}
+.fg-chip:has(> .fg-avatar:first-child) {
+  padding-left: 3px;
+}
+.fg-chip > .fg-avatar {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 2px;
+  border-radius: var(--r1);
+  font-size: 9px;
 }
 .fg-chip-active {
   border-color: var(--ink);
@@ -491,22 +502,67 @@
   height: 1em;
 }
 
-/* Avatar: a key with pixel initials, never a circle. */
+/* Trame's hues: a colour and its wash, read by the marks through --c and --cw. */
+.fg-hue-gray {
+  --c: var(--ink-2);
+  --cw: var(--fill-2);
+}
+.fg-hue-red {
+  --c: var(--bad);
+  --cw: var(--bad-wash);
+}
+.fg-hue-amber {
+  --c: var(--warn);
+  --cw: var(--warn-wash);
+}
+.fg-hue-green {
+  --c: var(--ok);
+  --cw: var(--ok-wash);
+}
+.fg-hue-blue {
+  --c: var(--info);
+  --cw: var(--info-wash);
+}
+.fg-hue-vio {
+  --c: var(--vio);
+  --cw: var(--vio-wash);
+}
+
+/* Avatar: Trame's. A badge-high key, the initials in the person's hue, never a circle. */
 .fg-avatar {
+  position: relative;
   display: inline-grid;
   flex: none;
   place-items: center;
-  box-sizing: border-box;
+  width: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
   overflow: hidden;
-  border: var(--border-width) solid var(--line-strong);
-  border-radius: var(--radius-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r2);
   background: var(--surface);
-  box-shadow: var(--shadow-key);
-  color: var(--ink);
-  font-family: var(--font-pixel);
-  font-weight: 500;
-  line-height: 1;
-  text-transform: uppercase;
+  box-shadow: var(--key);
+  color: var(--c, var(--ink-2));
+  font: 500 11.5px/1 var(--ui);
+  letter-spacing: 0.01em;
+}
+.fg-avatar[data-size="sm"] {
+  padding: 0 2px;
+  border-radius: var(--r1);
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.fg-avatar[data-size="lg"] {
+  padding: 0 6px;
+  border-radius: var(--r3);
+  font-size: 15px;
+}
+.fg-avatar.fg-hue-gray {
+  background: var(--fill-1);
+}
+.fg-avatar-pic {
+  padding: 0;
 }
 .fg-avatar img {
   display: block;
@@ -740,30 +796,35 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
-  color: var(--ink-muted);
-  font-family: var(--font-pixel);
-  font-size: 10px;
-  line-height: 16px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.fg-progress-value {
   color: var(--ink);
 }
+.fg-progress-value {
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+/* Trame's meter: a 6px sunken track, dithered, filled in ink from the left. */
 .fg-progress-track {
   position: relative;
-  height: 8px;
+  height: 6px;
   overflow: hidden;
-  border: var(--border-width) solid var(--line);
-  border-radius: var(--radius-1);
-  background: var(--fill-2);
-  box-shadow: var(--shadow-sink);
+  border-radius: 1px;
+  background-color: var(--fill-2);
+  background-image: conic-gradient(
+    var(--line-2) 25%,
+    transparent 0 50%,
+    var(--line-2) 0 75%,
+    transparent 0
+  );
+  background-size: 2px 2px;
+  box-shadow: var(--sink);
 }
 .fg-progress-fill {
   display: block;
   height: 100%;
-  background: var(--ink);
-  transition: width var(--motion-slow) var(--motion-ease);
+  background: var(--c, var(--ink));
+  transition: width var(--t3) var(--ease);
 }
 .fg-progress-success .fg-progress-fill {
   background: var(--success);
@@ -906,24 +967,26 @@
 .fg-avatars {
   display: inline-flex;
   align-items: center;
-  padding-left: 4px;
+  padding-left: 2px;
 }
 .fg-avatars > * {
-  margin-left: -4px;
-  box-shadow: 0 0 0 2px var(--bg);
+  margin-left: -2px;
+  box-shadow:
+    0 1px 0 var(--edge),
+    0 0 0 2px var(--bg);
 }
 .fg-avatars-more {
   display: inline-grid;
   flex: none;
   place-items: center;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-3);
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  line-height: 1;
-  box-shadow: var(--shadow-slab);
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r2);
+  background: var(--fill-1);
+  color: var(--ink-2);
+  font: 500 11.5px/1 var(--ui);
 }
 
 /* Search box: an InputGroup (parts-input-group.css) one line high, the query bare inside. */
@@ -1012,26 +1075,40 @@ a.fg-crumb:active {
 }
 
 /* Progress in blocks */
-.fg-progress-segmented {
-  display: flex;
+/* Trame's pixel bar: one 6x10 cell per step, dithered when empty, ink on its edge when done. */
+.fg-progress-track.fg-progress-segmented {
+  display: inline-flex;
   gap: 2px;
+  width: auto;
   height: 10px;
+  overflow: visible;
   border: 0;
   background: transparent;
+  box-shadow: none;
 }
 .fg-progress-seg {
-  flex: 1;
-  border-radius: 1px;
-  background: var(--line-strong);
+  flex: none;
+  width: 6px;
+  height: 10px;
+  background-color: var(--fill-2);
+  background-image: conic-gradient(
+    var(--line-2) 25%,
+    transparent 0 50%,
+    var(--line-2) 0 75%,
+    transparent 0
+  );
+  background-size: 2px 2px;
+  transition: background-color var(--t2);
 }
 .fg-progress-seg.fg-progress-on {
-  background: var(--accent);
+  background: var(--c, var(--ink));
+  box-shadow: 0 1px 0 var(--edge-ink);
 }
 .fg-progress-success .fg-progress-on {
-  background: var(--success);
+  --c: var(--ok);
 }
 .fg-progress-danger .fg-progress-on {
-  background: var(--danger);
+  --c: var(--bad);
 }
 
 /* Popups: one frame for selects, pickers and menus; rows of 32px. No fade: they appear whole. */
@@ -1154,22 +1231,64 @@ a.fg-crumb:active {
 .fg-selm-popup {
   min-width: max(200px, var(--anchor-width));
 }
-/* Tooltip: ink on a dark field, a few words, its shortcut. */
+/* Tooltip: Trame's tip. An ink key with a small arrow, a few words, then the shortcut. */
 .fg-tooltip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 5px 8px;
   border-radius: 4px;
   background: var(--ink);
-  box-shadow: var(--shadow-key-ink);
+  box-shadow: var(--key-ink);
   color: var(--inv);
-  font: 500 12px/16px var(--font-sans);
+  font-size: 12px;
+  white-space: nowrap;
   pointer-events: none;
 }
-.fg-tooltip-kbd {
-  color: color-mix(in srgb, var(--inv) 60%, transparent);
-  font: 500 11px/1 var(--font-mono);
+.fg-tooltip::after {
+  content: "";
+  position: absolute;
+  border: 4px solid transparent;
+}
+.fg-tooltip[data-side="top"]::after {
+  top: 100%;
+  left: 50%;
+  margin-left: -4px;
+  border-top-color: var(--ink);
+}
+.fg-tooltip[data-side="bottom"]::after {
+  bottom: 100%;
+  left: 50%;
+  margin-left: -4px;
+  border-bottom-color: var(--ink);
+}
+.fg-tooltip[data-side="left"]::after {
+  top: 50%;
+  left: 100%;
+  margin-top: -4px;
+  border-left-color: var(--ink);
+}
+.fg-tooltip[data-side="right"]::after {
+  top: 50%;
+  right: 100%;
+  margin-top: -4px;
+  border-right-color: var(--ink);
+}
+.fg-tooltip-kbd,
+.fg-tooltip .fg-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid color-mix(in srgb, var(--inv) 35%, transparent);
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: 500 10.5px/1 var(--mono);
 }
 
 /* Toasts: bottom right, stacked, floating; they rise in with one short movement. */

@@ -141,8 +141,8 @@ export { Tabs } from "./tabs";
 export type { TabItem, TabsProps } from "./tabs";
 export { Menu } from "./menu";
 export type { MenuEntry, MenuProps } from "./menu";
-export { Avatar } from "./avatar";
-export type { AvatarProps } from "./avatar";
+export { Avatar, avatarHue } from "./avatar";
+export type { AvatarHue, AvatarProps } from "./avatar";
 export { PriorityGlyph, QuarterGlyph, SizeGlyph, StatusGlyph } from "./glyphs";
 export type { GlyphProps, PriorityLevel, SizeLevel, StatusKind } from "./glyphs";
 export {
