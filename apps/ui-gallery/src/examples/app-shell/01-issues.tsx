@@ -29,6 +29,7 @@ import {
   Icon,
   IconButton,
   Pills,
+  PixelBar,
   PriorityGlyph,
   ProgressRing,
   StatusGlyph,
@@ -105,7 +106,7 @@ export default function Issues() {
     <div className="fg-app" style={{ width: "100%" }}>
       <aside className="fg-side" aria-label="Navigation">
         <div className="fg-ws">
-          <Avatar name="Atelier Nord" size={20} />
+          <Avatar name="Atelier Nord" size={20} variant="ink" />
           <span className="fg-ws-name">Atelier Nord</span>
           <Icon icon={ArrowDown01Icon} size={12} variant="mono" style={{ color: "var(--ink-3)" }} />
           <span className="fg-ws-tools">
@@ -164,11 +165,7 @@ export default function Issues() {
         <div className="fg-trial">
           <div className="fg-trial-h">
             Getting started
-            <span className="fg-pxbar" aria-label="4 of 6 steps">
-              {[0, 1, 2, 3, 4, 5].map((i) => (
-                <i key={i} className={i < 4 ? "fg-on" : undefined} />
-              ))}
-            </span>
+            <PixelBar value={4} max={6} label="4 of 6 steps" />
           </div>
           <span className="fg-trial-p">Two steps left: invite the team and connect the repository.</span>
         </div>
@@ -240,7 +237,7 @@ export default function Issues() {
                       {issue.owner ? (
                         <Avatar name={issue.owner} size={16} />
                       ) : (
-                        <span className="fg-av-empty" aria-hidden="true" />
+                        <Avatar name="" size={16} variant="empty" />
                       )}
                       {issue.date}
                     </span>

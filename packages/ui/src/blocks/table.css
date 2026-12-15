@@ -2,22 +2,6 @@
    filters as sentences, columns typed by an icon, a footer with totals. Ported from kit.css (block:
    data table, the v2 sort hooks and the v3 relief). */
 
-/* The frame of a block that is not a whole app: a raised panel holding bars and a table or a board. */
-.fg-frame {
-  position: relative;
-  border: 1px solid var(--line-2);
-  border-radius: var(--r3);
-  background: var(--surface);
-  box-shadow: var(--elev-slab);
-  overflow: hidden;
-  text-align: left;
-  width: 100%;
-}
-.fg-frame-title {
-  margin-right: 6px;
-  font: 500 15px/1.3 var(--ui);
-}
-
 .fg-table-wrap {
   overflow: auto;
   border: 1px solid var(--line-2);
@@ -148,15 +132,6 @@
 .fg-cell-name {
   font-weight: 500;
 }
-.fg-faint {
-  color: var(--ink-3);
-}
-.fg-state {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-}
 
 /* A filter or a sort as a sentence: each segment is its own button. */
 .fg-fchip {
@@ -195,12 +170,16 @@
 .fg-fchip > .fg-op {
   color: var(--ink-3);
 }
-.fg-state > .fg-led[class*="fg-c-"] {
-  background: var(--c);
-}
 .fg-cell-link {
   color: var(--info);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--info) 35%, transparent);
   text-underline-offset: 2px;
+}
+/* A table laid straight on its block, without a frame of its own. */
+.fg-table-bare {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
 }

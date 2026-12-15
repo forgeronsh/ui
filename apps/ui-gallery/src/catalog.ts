@@ -288,7 +288,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Editable title and description, sub-tickets, an activity feed with the detail of changes, a comment box, a properties panel on the right.",
     reference: "Ref. Linear, Attio",
-    entries: [],
+    entries: ["ticket"],
   },
   {
     id: "b-palette",
@@ -312,7 +312,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Sections on the left, a centred reading column. Each line pairs a label, a help sentence and one control. The danger zone closes the page.",
     reference: "Ref. Linear, Attio, Notion",
-    entries: [],
+    entries: ["settings"],
   },
   {
     id: "b-members",
@@ -320,7 +320,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Search, tabs by kind of account, a role changed in the line. A pending invitation carries its own menu.",
     reference: "Ref. Attio, Notion",
-    entries: [],
+    entries: ["members"],
   },
   {
     id: "b-plans",
@@ -328,7 +328,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Usage first, then the choice of plan. The current plan is framed in ink, without ribbon or colour.",
     reference: "Ref. ElevenLabs, Attio",
-    entries: [],
+    entries: ["plans"],
   },
   {
     id: "b-generation",

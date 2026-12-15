@@ -127,7 +127,7 @@ export default function Board() {
     >
       <div className="fg-kb-card-top">
         {card.id}
-        {card.owner ? <Avatar name={card.owner} size={16} /> : <span className="fg-av-empty" aria-hidden="true" />}
+        {card.owner ? <Avatar name={card.owner} size={16} /> : <Avatar name="" size={16} variant="empty" />}
       </div>
       <div className="fg-kb-card-t" style={card.done ? { color: "var(--ink-2)" } : undefined}>
         {card.title}

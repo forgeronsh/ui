@@ -12,6 +12,8 @@
   box-shadow: var(--elev-slab);
   overflow: hidden;
   text-align: left;
+  font: 13px/1.45 var(--ui);
+  color: var(--ink);
 }
 .fg-side {
   display: flex;
@@ -239,52 +241,6 @@
 .fg-trial-p {
   color: var(--ink-2);
   font-size: 12px;
-}
-/* Trame's pixel bar (p-progression): counted steps, the rest dithered. */
-.fg-pxbar {
-  display: inline-flex;
-  gap: 2px;
-}
-.fg-pxbar i {
-  width: 6px;
-  height: 10px;
-  background-color: var(--fill-2);
-  background-image: conic-gradient(
-    var(--line-2) 25%,
-    transparent 0 50%,
-    var(--line-2) 0 75%,
-    transparent 0
-  );
-  background-size: 2px 2px;
-  transition: background-color var(--t2);
-}
-.fg-pxbar i.fg-on {
-  background: var(--c, var(--ink));
-  box-shadow: 0 1px 0 var(--edge-ink);
-}
-/* The workspace and the empty assignee: Trame's ink and empty avatars, until Avatar has them. */
-.fg-ws > .fg-avatar {
-  background: var(--ink-face, var(--ink));
-  border-color: var(--ink-rim, var(--ink));
-  color: var(--inv);
-  box-shadow: var(--elev-key-ink);
-}
-.fg-ws-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.fg-ws > [data-slot="icon"] {
-  color: var(--ink-3);
-}
-.fg-av-empty {
-  display: inline-block;
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border: 1px dashed var(--line-2);
-  border-radius: var(--r1);
 }
 .fg-tb .fg-crumbs b {
   color: var(--ink);
