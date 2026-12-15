@@ -54,10 +54,14 @@ code {
 /* A line of code and its copy button, one control height. */
 .hero-cmd {
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 6px;
   max-width: 560px;
+  padding-right: 6px;
   border: 1px solid var(--line-strong);
-  background: var(--bg-sunk);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-sink);
 }
 .hero-cmd-code {
   flex: 1;
@@ -71,8 +75,7 @@ code {
   font: 400 13px/20px var(--font-mono);
 }
 .hero-cmd .btn {
-  height: auto;
-  border-width: 0 0 0 1px;
+  flex: none;
 }
 
 /* ---------------------------------------------------------------- grid of cards */
@@ -201,10 +204,10 @@ code {
   height: 18px;
   padding: 0 6px;
   border: 1px solid var(--line-strong);
+  border-radius: var(--radius-1);
+  background: var(--surface);
   color: var(--ink-dim);
-  font: 400 10px/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 11px/1 var(--font-sans);
 }
 .card-tag {
   position: absolute;
@@ -267,23 +270,34 @@ code {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px var(--gutter);
+  padding: 6px 22px;
   color: var(--ink-dim);
+  font: 500 12px/16px var(--font-sans);
 }
+/* Trame's nav items: a key under the pointer, a key at rest on the current page. */
 .side a {
-  padding: 4px var(--gutter);
+  margin: 0 12px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-2);
   color: var(--ink-muted);
-  font-size: 14px;
-  line-height: 22px;
-  border-left: 2px solid transparent;
+  font-size: 13px;
+  line-height: 20px;
+  transition:
+    background-color var(--motion-fast),
+    box-shadow var(--motion-fast),
+    color var(--motion-fast);
 }
 .side a:hover {
+  background: var(--surface);
+  box-shadow: var(--shadow-key-flat);
   color: var(--ink);
 }
 .side a[aria-current="page"] {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink);
-  border-left-color: var(--accent);
-  background: var(--bg-raised);
 }
 .doc {
   min-width: 0;
@@ -321,13 +335,7 @@ code {
   }
   .side a {
     flex: none;
-    padding: 4px 10px;
-    border-left: 0;
-    border: 1px solid transparent;
-    font-size: 13px;
-  }
-  .side a[aria-current="page"] {
-    border-color: var(--line-strong);
+    margin: 0;
   }
   .doc {
     padding-top: 32px;
@@ -336,8 +344,13 @@ code {
 
 /* ---------------------------------------------------------------- example frame */
 
+/* A panel of Trame: rounded slab, its bar above the stage. */
 .frame {
-  border: 1px solid var(--line);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .frame-bar {
   display: flex;
@@ -345,16 +358,23 @@ code {
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 8px 8px 8px 16px;
+  padding: 8px 8px 8px 14px;
   border-bottom: 1px solid var(--line);
+}
+.frame-bar > .t-mono {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
 }
 .frame-tools {
   display: flex;
   gap: 8px;
 }
-.frame-tools .seg button,
+.frame-tools .seg button {
+  height: 22px;
+}
 .frame-tools .btn {
-  height: 30px;
+  height: 26px;
 }
 .frame-stage {
   display: flex;
@@ -364,6 +384,7 @@ code {
   gap: 12px;
   min-height: 240px;
   padding: 48px 24px;
+  background-color: var(--bg);
 }
 .frame-code {
   display: none;
@@ -383,35 +404,40 @@ code {
   background: transparent !important;
   font: 400 13px/21px var(--font-mono);
 }
-/* The highlighter writes the lab's dark palette: in the light theme, code keeps a dark field. */
+/* The highlighter writes a dark palette: in the light theme, code keeps a dark field. */
 :root[data-theme="light"] .frame-code,
-:root[data-theme="light"] .hero-cmd-code {
-  background: var(--ink);
+:root[data-theme="light"] .hero-cmd {
+  background: #161616;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .frame-code,
+  :root:not([data-theme="dark"]) .hero-cmd {
+    background: #161616;
+  }
 }
 .frame-code pre:focus-visible,
 .hero-cmd-code pre:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: -1px;
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 
 /* ---------------------------------------------------------------- props */
 
+/* A section label above its panel (Trame's eyebrow). */
 .spacer-sm {
   display: flex;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  margin-bottom: -1px;
-  border: 1px solid var(--line);
-  background-image: repeating-linear-gradient(-45deg, var(--line) 0 1px, transparent 1px 9px);
-}
-.spacer-sm span {
-  background: var(--bg);
-  padding: 2px 8px;
+  gap: 8px;
+  padding: 0 2px 8px;
+  color: var(--ink-muted);
+  font: 500 13px/20px var(--font-sans);
 }
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .props {
   width: 100%;
@@ -424,9 +450,7 @@ code {
   padding: 10px 16px;
   border-bottom: 1px solid var(--line);
   color: var(--ink-dim);
-  font: 400 11px/16px var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/16px var(--font-sans);
 }
 .props td {
   padding: 12px 16px;
@@ -453,7 +477,11 @@ code {
 .steps {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--line);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .step {
   display: grid;
@@ -491,8 +519,10 @@ code {
   place-items: center;
   width: 60px;
   height: 60px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-key);
   color: var(--ink-muted);
 }
 .card-glyph svg {
@@ -515,7 +545,11 @@ code {
   flex-direction: column;
 }
 .id-block > :not(.spacer-sm) {
-  border: 1px solid var(--line);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  box-shadow: var(--shadow-slab);
 }
 .id-logos {
   display: grid;
@@ -585,6 +619,8 @@ code {
   border-right: 1px solid var(--line);
 }
 .id-chips {
+  overflow: hidden;
+  border-radius: var(--radius-2);
   display: grid;
   grid-template-rows: 1fr 1fr;
   height: 72px;
@@ -639,6 +675,7 @@ code {
   background: var(--accent);
 }
 .id-shadow {
+  border-radius: var(--radius-2);
   display: block;
   width: 96px;
   height: 40px;
@@ -663,6 +700,8 @@ code {
   }
 }
 .id-strip {
+  overflow: hidden;
+  border-radius: var(--radius-2);
   display: flex;
   border: 1px solid var(--line-strong);
 }
