@@ -38,11 +38,11 @@ code {
 /* The headline in the pixel face, at a multiple of 10 px so every pixel lands whole (Trame's rule). */
 .hero-title {
   margin: 0;
-  font: 500 60px/1 var(--px);
+  font: 700 80px/1 var(--px);
 }
 @media (max-width: 760px) {
   .hero-title {
-    font-size: 40px;
+    font-size: 50px;
   }
 }
 .hero-dither {
