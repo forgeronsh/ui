@@ -67,7 +67,8 @@ code {
   display: flex;
   align-items: center;
   gap: 6px;
-  max-width: 560px;
+  width: fit-content;
+  max-width: 100%;
   padding-right: 5px;
   border: 1px solid var(--line-2);
   border-radius: var(--r2);
@@ -75,7 +76,7 @@ code {
   box-shadow: var(--sink);
 }
 .hero-cmd-code {
-  flex: 1;
+  flex: 0 1 auto;
   min-width: 0;
   overflow-x: auto;
 }
