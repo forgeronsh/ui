@@ -23,9 +23,8 @@
 
 :root {
   color-scheme: dark;
-  /* Colours and faces come from @forgeron/ui/tokens.css (Trame); only the lab's own names are set here. */
-  --ok: var(--success);
-  --warn: var(--warning);
+  /* Colours and faces come from @forgeron/ui (tokens.css and Trame's variables); only the gallery's own
+     names are set here. */
   --font-forge: var(--font-pixel);
 
   --s4: 16px;
@@ -35,14 +34,7 @@
 
   --max: 1440px;
   --gutter: 32px;
-  --nav-h: 60px;
-}
-
-/* The light values come from @forgeron/ui/tokens.css; the two states only the lab names follow them. */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --ok: var(--success);
-  --warn: var(--warning);
+  --nav-h: 52px;
 }
 
 *,
@@ -346,8 +338,7 @@ select {
 .nav .rail {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   height: var(--nav-h);
   padding: 0 var(--gutter);
 }
@@ -362,7 +353,7 @@ select {
 .nav-word {
   font-family: var(--font-forge);
   font-weight: 500;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -372,6 +363,12 @@ select {
 .nav-links {
   display: flex;
   gap: 2px;
+}
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
 }
 /* Trame's nav items: flat, a key under the pointer, a key at rest on the current page. */
 .nav-links a {

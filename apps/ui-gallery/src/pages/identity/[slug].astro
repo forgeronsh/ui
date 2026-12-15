@@ -38,9 +38,9 @@ const logos = [
         <section class="id-block" aria-label="The logo">
           <div class="spacer-sm t-mono dim"><span>/01 → Lockups</span></div>
           <div class="id-logos">
-            <div class="id-logo dots-bg ticks"><Logo size={48} /></div>
+            <div class="id-logo dots-bg"><Logo size={48} /></div>
             <div class="id-logo id-light"><Logo size={48} /></div>
-            <div class="id-logo dots-bg ticks"><Logo variant="symbol" size={72} /></div>
+            <div class="id-logo dots-bg"><Logo variant="symbol" size={72} /></div>
             <div class="id-logo id-accent"><Logo variant="symbol" size={72} /></div>
           </div>
         </section>
@@ -63,7 +63,7 @@ const logos = [
             {logos.map(([name, href]) => (
               <li>
                 <span>{name}</span>
-                <a class="btn btn-sm" href={href} download>SVG</a>
+                <a class="fg-btn fg-btn-sm" href={href} download>SVG</a>
               </li>
             ))}
           </ul>
