@@ -1,6 +1,7 @@
 // The motion of a pixel glyph between its states, as a small state machine that only ever shows
-// frames computed in advance. Each pair of neighbouring states has its list of frames (from the
-// first step after `a` to `b` itself); a change of state walks from state to state along `next`.
+// frames computed in advance. Each pair of states has its own list of frames (from the first step
+// after `a` to `b` itself); a change of state follows `next`, which for every glyph of this kit
+// is the target itself: the path is direct, no state in between ever shows.
 // The player shows either a state at rest or one frame of the pair it is crossing, so no frame
 // can appear that is not on a known path. A new target mid-way either carries on (the pair still
 // leads there) or walks back down the same frames to the state it left, then sets off again.
@@ -10,9 +11,9 @@ import { useEffect, useRef, useState } from "react";
 export interface GlyphMotionSpec<K, F> {
   /** The state at rest. */
   rest(state: K): F;
-  /** The frames from `a` to its neighbour `b`, the last one being `rest(b)`. */
+  /** The frames from `a` to `b`, the last one being `rest(b)`. */
   pair(a: K, b: K): readonly F[];
-  /** The neighbour of `from` on the way to `target` (`from` itself when they are equal). */
+  /** The next state on the way from `from` to `target` (`from` itself when they are equal). */
   next(from: K, target: K): K;
 }
 

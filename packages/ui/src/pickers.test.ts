@@ -12,8 +12,8 @@ import {
   StatusGlyph,
   StatusPicker,
   statusFrames,
-  statusWalk,
   sweepFrames,
+  type StatusKind,
 } from "./index";
 
 // The markup these cases pin, without the shadcn `data-slot` names (data-slot.test.ts checks them).
@@ -34,11 +34,13 @@ describe("glyphs", () => {
     expect(lit("review")).toBeGreaterThan(lit("progress"));
     expect(lit("done")).toBeGreaterThan(lit("review"));
   });
-  it("walks through the statuses in between", () => {
-    expect(statusWalk("backlog", "done")).toEqual(["todo", "progress", "review", "done"]);
-    expect(statusWalk("review", "todo")).toEqual(["progress", "todo"]);
-    expect(statusWalk("todo", "canceled")).toEqual(["canceled"]);
-    expect(statusWalk("done", "done")).toEqual([]);
+  it("goes straight from one status to another, never through those in between", () => {
+    const seen = (from: StatusKind, to: StatusKind) =>
+      new Set(statusFrames(from, to).map((f) => f.status));
+    expect([...seen("backlog", "review")]).toEqual(["review"]);
+    expect(seen("review", "todo").has("progress")).toBe(false);
+    expect(seen("done", "todo").has("review")).toBe(false);
+    expect(statusFrames("backlog", "done").length).toBeLessThan(10);
   });
   it("sweeps a glyph in steps: out from the top, in from the base", () => {
     const from = ["............", "............", "##..........", "##.........."];
@@ -57,7 +59,6 @@ describe("glyphs", () => {
     expect(first[4]?.[9]).toBe("#");
     expect(first[6]?.[2]).toBe(".");
     expect(frames.at(-1)?.status).toBe("review");
-    expect(statusFrames("backlog", "done").length).toBeGreaterThan(frames.length);
   });
   it("sets urgent apart", () => {
     expect(html(h(PriorityGlyph, { level: 1 }))).toContain("fg-pr-urgent");

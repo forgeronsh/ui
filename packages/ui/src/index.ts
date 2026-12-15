@@ -150,7 +150,6 @@ export {
   SizeGlyph,
   StatusGlyph,
   statusFrames,
-  statusWalk,
   sweepFrames,
   type StatusFrame,
 } from "./glyphs";

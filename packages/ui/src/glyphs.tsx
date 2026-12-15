@@ -259,24 +259,6 @@ export interface GlyphProps extends Omit<SVGAttributes<SVGSVGElement>, "classNam
   className?: string;
 }
 
-/** The order a status walks through when it changes, as in Trame (fx.js, Trame.status). */
-const WALK: ReadonlyArray<StatusKind> = ["backlog", "todo", "progress", "review", "done"];
-
-/** The statuses shown one after the other to go from one status to another. */
-export function statusWalk(from: StatusKind, to: StatusKind): StatusKind[] {
-  const a = WALK.indexOf(from);
-  const b = WALK.indexOf(to);
-  if (from === to) return [];
-  if (a < 0 || b < 0) return [to];
-  const path: StatusKind[] = [];
-  for (let k = a; k !== b;) {
-    k += b > a ? 1 : -1;
-    const next = WALK[k];
-    if (next) path.push(next);
-  }
-  return path;
-}
-
 type Cells = Array<readonly [number, number]>;
 
 /** The pixels of done's tick: holes in done's disc that the other discs fill. */
@@ -341,48 +323,64 @@ export function sweepFrames(from: Rows, to: Rows, parts = 3): Rows[] {
   return play(from, to, [...chunks(out, parts), ...chunks(into, parts)]);
 }
 
+/** The cells of done's tick. */
+const TICK: Cells = [];
+for (let y = 0; y < 12; y++) for (let x = 0; x < 12; x++) if (isTick(x, y)) TICK.push([x, y]);
+
+/** Done's disc with its tick filled in: the shape between done and every other status. */
+const FULL: Rows = STATUS.done.map((row, y) =>
+  [...row].map((c, x) => (isTick(x, y) ? "#" : c)).join(""),
+);
+
+/** A disc filling clockwise or unfilling against the clock, in three steps each way. */
+function discFrames(from: Rows, to: Rows): Rows[] {
+  const { out, into } = diff(from, to);
+  out.sort((p, q) => turn(q[0], q[1]) - turn(p[0], p[1]));
+  into.sort((p, q) => turn(p[0], p[1]) - turn(q[0], q[1]));
+  return play(from, to, [...chunks(out, 3), ...chunks(into, 3)]);
+}
+
 export interface StatusFrame {
   status: StatusKind;
   rows: Rows;
 }
 
 /**
- * The frames from a status to its neighbour on the walk (or to canceled), computed once: the disc
+ * The frames from one status straight to another, computed once for each pair: no status in
+ * between ever shows (backlog to in review never passes through in progress). The disc
  * fills clockwise or unfills against the clock in three steps, and done's tick is erased from its
  * tip back to its start before the disc unfills, or drawn from its start to its tip after it fills.
- * The tick keeps done's green while it goes; the disc keeps its colour while it fills up to done.
- * The last frame is the neighbour at rest.
+ * The tick keeps done's green while it goes; every other frame takes the colour of `b` at once.
+ * The last frame is `b` at rest.
  */
 function statusPair(a: StatusKind, b: StatusKind): StatusFrame[] {
-  const from = STATUS[a];
-  const to = STATUS[b];
-  const { out, into } = diff(from, to);
-  const ticks = (cells: Cells) => cells.filter(([x, y]) => isTick(x, y));
-  const disc = (cells: Cells) => cells.filter(([x, y]) => !isTick(x, y));
-  const sweepOut = disc(out).sort((p, q) => turn(q[0], q[1]) - turn(p[0], p[1]));
-  const sweepIn = disc(into).sort((p, q) => turn(p[0], p[1]) - turn(q[0], q[1]));
-  const sweep = [...chunks(sweepOut, 3), ...chunks(sweepIn, 3)];
-  const tick = [...ticks(out), ...ticks(into)];
-  if (a === "done" && b !== "canceled") {
-    // erase the tick from its tip (right) back to its start, then unfill
-    const erase = chunks(
-      [...tick].sort((p, q) => q[0] - p[0]),
-      3,
+  const at = (status: StatusKind) => (rows: Rows) => ({ status, rows });
+  if (a === "canceled" || b === "canceled") return sweepFrames(STATUS[a], STATUS[b]).map(at(b));
+  if (a === "done") {
+    // erase the tick from its tip (right) back to its start, in done's green, then unfill
+    const erase = play(
+      STATUS.done,
+      FULL,
+      chunks(
+        [...TICK].sort((p, q) => q[0] - p[0]),
+        3,
+      ),
     );
-    const frames = play(from, to, [...erase, ...sweep]);
-    return frames.map((rows, i) => ({ status: i < erase.length ? a : b, rows }));
+    return [...erase.map(at(a)), ...discFrames(FULL, STATUS[b]).map(at(b))];
   }
-  if (b === "done" && a !== "canceled") {
-    // fill, then draw the tick from its start to its tip
-    const draw = chunks(
-      [...tick].sort((p, q) => p[0] - q[0]),
-      3,
+  if (b === "done") {
+    // fill the whole disc, then draw the tick from its start to its tip
+    const draw = play(
+      FULL,
+      STATUS.done,
+      chunks(
+        [...TICK].sort((p, q) => p[0] - q[0]),
+        3,
+      ),
     );
-    const frames = play(from, to, [...sweep, ...draw]);
-    const filled = frames.length - draw.length;
-    return frames.map((rows, i) => ({ status: i < filled ? a : b, rows }));
+    return [...discFrames(STATUS[a], FULL), ...draw].map(at(b));
   }
-  return sweepFrames(from, to).map((rows) => ({ status: b, rows }));
+  return discFrames(STATUS[a], STATUS[b]).map(at(b));
 }
 
 const memo = <K extends string | number, F>(make: (a: K, b: K) => F[]) => {
@@ -401,7 +399,7 @@ const memo = <K extends string | number, F>(make: (a: K, b: K) => F[]) => {
 const STATUS_MOTION: GlyphMotionSpec<StatusKind, StatusFrame> = {
   rest: (s) => ({ status: s, rows: STATUS[s] }),
   pair: memo(statusPair),
-  next: (from, target) => statusWalk(from, target)[0] ?? from,
+  next: (_from, target) => target,
 };
 
 /** Every frame shown when a status changes from `from` to `to` with nothing else in between. */
