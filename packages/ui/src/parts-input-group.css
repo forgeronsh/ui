@@ -14,28 +14,31 @@
   border: 1px solid var(--line-2);
   border-radius: var(--r2);
   background: var(--surface);
-  box-shadow: var(--sink);
+  box-shadow: var(--field-raise);
   color: var(--ink-3);
   font: 400 13px/1.45 var(--ui);
   transition:
-    border-color 0.12s,
-    box-shadow 0.12s;
+    border-color var(--t1),
+    box-shadow var(--t1),
+    background-color var(--t1);
 }
 .fg-input-group:hover {
   border-color: var(--ink-3);
 }
 .fg-input-group:focus-within {
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px var(--ring);
+  background: var(--surface);
+  box-shadow: var(--field-focus);
   outline: 0;
 }
 .fg-input-group:has([aria-invalid="true"]) {
   border-color: var(--bad);
-  box-shadow: 0 0 0 3px var(--bad-wash);
+  box-shadow: var(--field-error);
 }
 .fg-input-group:has(:disabled) {
   border-color: var(--line);
   background: var(--fill-1);
+  box-shadow: none;
   color: var(--ink-3);
 }
 /* a frame whose addons sit above or below the control (a composer) */
@@ -97,6 +100,7 @@
   border: 1px solid var(--line-2);
   border-radius: var(--r2) 0 0 var(--r2);
   background: var(--fill-1);
+  box-shadow: inset 0 1px 0 var(--hi);
   color: var(--ink-2);
 }
 .fg-input-group-addon[data-align="inline-start"]:has(> .fg-input-group-text:only-child)
@@ -150,4 +154,8 @@
 .fg-input-group-addon > [data-slot="icon"] {
   box-sizing: content-box;
   padding: 1px;
+}
+/* the bare control never draws its own ring: the frame does (a page-wide :focus-visible loses here) */
+.fg-input-group .fg-input-group-control:focus-visible {
+  outline: none;
 }

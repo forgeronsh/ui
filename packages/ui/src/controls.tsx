@@ -1,5 +1,5 @@
-import type { ComponentProps, CSSProperties, InputHTMLAttributes, ReactNode } from "react";
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import type { ComponentProps, InputHTMLAttributes, ReactNode } from "react";
+import { useId } from "react";
 import { Radio as BaseRadio } from "@base-ui/react/radio";
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
@@ -206,7 +206,7 @@ export type SegmentedRootProps = Omit<
 };
 
 /**
- * Trame's `.seg`: a well holding one key, the chosen segment, which slides to its new place. With
+ * Trame's button group: joined keys, the chosen one held down below the others. With
  * `options`, the props-driven one; without, the root of `SegmentedItem` parts. A single-selection
  * toggle group, so the arrow keys move between the segments.
  */
@@ -236,38 +236,12 @@ function SegmentedRoot({
     defaultValue: defaultValue ?? "",
     onChange,
   });
-  const root = useRef<HTMLDivElement>(null);
-  const [key, setKey] = useState<CSSProperties | null>(null);
-  // The key under the chosen segment is drawn once by the well (::before) and moved, not redrawn.
-  useLayoutEffect(() => {
-    const well = root.current;
-    if (!well) return;
-    const measure = () => {
-      const on = well.querySelector<HTMLElement>("[data-pressed]");
-      setKey(
-        on
-          ? ({
-              "--tx": `${on.offsetLeft}px`,
-              "--ty": `${on.offsetTop}px`,
-              "--tw": `${on.offsetWidth}px`,
-              "--th": `${on.offsetHeight}px`,
-            } as CSSProperties)
-          : null,
-      );
-    };
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const watch = new ResizeObserver(measure);
-    watch.observe(well);
-    return () => watch.disconnect();
-  }, [chosen]);
   return (
     <BaseToggleGroup
       data-slot="segmented"
       aria-label={label}
       {...rest}
-      ref={root}
-      style={{ ...style, ...key }}
+      {...(style ? { style } : {})}
       value={chosen === "" ? [] : [chosen]}
       // Pressing the chosen segment again keeps it chosen: a segmented control always has one.
       onValueChange={(next) => next[0] !== undefined && setChosen(next[0])}
@@ -276,7 +250,6 @@ function SegmentedRoot({
         iconOnly && "fg-seg-icons",
         size === "sm" && "fg-seg-sm",
         block && "fg-seg-block",
-        key && "fg-seg-live",
         className,
       )}
     />

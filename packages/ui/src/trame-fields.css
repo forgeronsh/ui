@@ -6,6 +6,20 @@
    .pbtn -> .fg-selm-chip, .check/.radio/.switch -> .fg-check/.fg-radio/.fg-switch (and the Base UI
    roots .fg-checkbox, .fg-radio-item, .fg-sw), .seg -> .fg-seg, .cal -> .fg-cal / .fg-datepop. */
 
+/* ───────── raised fields ─────────
+   Ely's rule: pieces stand out of the page, they do not sink into it. A field is a low key: the
+   surface face, a 1px edge under its border and a line of light inside its top (the key of
+   elevation.css). Focused, the border goes to ink and a washed ring wraps it, the edge stays; in
+   error the ring is washed red. Only what is held down sinks (--elev-press).
+   Pieces nested in a frame take the frame's radius minus the gap between them (--r-in). */
+:root:root,
+.t-light,
+.t-dark {
+  --field-raise: var(--elev-field);
+  --field-focus: var(--elev-field-focus);
+  --field-error: var(--elev-field), 0 0 0 3px var(--bad-wash);
+}
+
 /* ───────── field: .field .label .hint .err ───────── */
 .fg-field {
   display: flex;
@@ -52,13 +66,14 @@
   border: 1px solid var(--line-2);
   border-radius: var(--r2);
   background: var(--surface);
-  box-shadow: var(--sink);
+  box-shadow: var(--field-raise);
   color: var(--ink);
   font: 400 13px/1.45 var(--ui);
   outline: 0;
   transition:
-    border-color 0.12s,
-    box-shadow 0.12s;
+    border-color var(--t1),
+    box-shadow var(--t1),
+    background-color var(--t1);
 }
 .fg-input::placeholder {
   color: var(--ink-3);
@@ -69,16 +84,18 @@
 .fg-input:focus,
 .fg-input:focus-visible {
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px var(--ring);
+  background: var(--surface);
+  box-shadow: var(--field-focus);
   outline: 0;
 }
 .fg-input[aria-invalid="true"] {
   border-color: var(--bad);
-  box-shadow: 0 0 0 3px var(--bad-wash);
+  box-shadow: var(--field-error);
 }
 .fg-input:disabled {
   border-color: var(--line);
   background: var(--fill-1);
+  box-shadow: none;
   color: var(--ink-3);
 }
 .fg-input-mono {
@@ -104,14 +121,15 @@
   border: 1px solid var(--line-2);
   border-radius: var(--r2);
   background: var(--surface);
-  box-shadow: var(--sink);
+  box-shadow: var(--field-raise);
   color: var(--ink);
   font: 400 13px/1.45 var(--ui);
   outline: 0;
   appearance: auto;
   transition:
-    border-color 0.12s,
-    box-shadow 0.12s;
+    border-color var(--t1),
+    box-shadow var(--t1),
+    background-color var(--t1);
 }
 .fg-select:hover {
   border-color: var(--ink-3);
@@ -119,12 +137,14 @@
 .fg-select:focus,
 .fg-select:focus-visible {
   border-color: var(--ink);
-  box-shadow: 0 0 0 3px var(--ring);
+  background: var(--surface);
+  box-shadow: var(--field-focus);
   outline: 0;
 }
 .fg-select:disabled {
   border-color: var(--line);
   background: var(--fill-1);
+  box-shadow: none;
   color: var(--ink-3);
 }
 
@@ -163,7 +183,7 @@
 }
 .fg-selm-trigger:active {
   transform: translateY(1px);
-  box-shadow: none;
+  box-shadow: var(--elev-press);
 }
 .fg-selm-trigger:focus-visible {
   outline: 2px solid var(--ink);
@@ -239,7 +259,7 @@
 }
 .fg-selm-chip:active {
   transform: translateY(1px);
-  box-shadow: none;
+  box-shadow: var(--elev-press);
 }
 .fg-selm-chip.fg-selm-empty {
   color: var(--ink-3);
@@ -294,7 +314,7 @@
   border: 1px solid var(--line-2);
   border-radius: 3px;
   background: var(--surface);
-  box-shadow: var(--sink);
+  box-shadow: var(--field-raise);
   transition:
     background-color var(--t1),
     border-color var(--t1);
@@ -517,17 +537,14 @@
   font-size: 12px;
 }
 
-/* ───────── segmented: .seg, a well holding one key ───────── */
+/* ───────── segmented: Trame's button group ─────────
+   Every segment is a key, joined to its neighbours (.btn-group); the chosen one is held down: one
+   pixel lower, its edge gone, the shade on top (--elev-press), its face a step below the others.
+   Pressing a key feels like pushing it below the row. */
 .fg-seg {
   display: inline-flex;
   position: relative;
-  gap: 2px;
-  padding: 2px 2px 3px;
-  border-radius: 6px;
-  background: var(--fill-2);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    inset 0 2px 0 rgba(0, 0, 0, 0.05);
+  isolation: isolate;
 }
 .fg-seg-block {
   display: flex;
@@ -535,15 +552,17 @@
 .fg-seg-item {
   display: inline-flex;
   position: relative;
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 23px;
-  margin: 0;
+  height: 28px;
+  margin: 0 0 0 -1px;
   padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: none;
+  border: 1px solid var(--line-2);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: var(--elev-key);
   color: var(--ink-2);
   font: 500 12.5px/1 var(--ui);
   white-space: nowrap;
@@ -552,29 +571,43 @@
     color var(--t1),
     background-color var(--t1),
     box-shadow var(--t1),
-    border-color var(--t1);
+    transform var(--t1) var(--ease);
+}
+.fg-seg-item:first-child {
+  margin-left: 0;
+  border-radius: var(--r2) 0 0 var(--r2);
+}
+.fg-seg-item:last-child {
+  border-radius: 0 var(--r2) var(--r2) 0;
+}
+.fg-seg-item:only-child {
+  border-radius: var(--r2);
+}
+.fg-seg-icons .fg-seg-item {
+  width: 28px;
+  padding: 0;
 }
 .fg-seg-block .fg-seg-item {
   flex: 1;
 }
-.fg-seg-item:hover {
+.fg-seg-item:hover:not([data-pressed]) {
+  z-index: 1;
+  background: var(--fill-1);
   color: var(--ink);
 }
-.fg-seg-item:hover:not([data-pressed]) {
-  border-color: var(--line-2);
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  box-shadow: var(--key);
+.fg-seg-item:active:not([data-pressed]) {
+  transform: translateY(1px);
+  box-shadow: var(--elev-press);
 }
 .fg-seg-item[data-pressed] {
-  border-color: var(--line-2);
-  background: var(--surface);
-  box-shadow: var(--key);
+  z-index: 0;
+  background: var(--fill-2);
+  box-shadow: var(--elev-press);
   color: var(--ink);
-}
-.fg-seg-item:active {
   transform: translateY(1px);
 }
 .fg-seg-item:focus-visible {
+  z-index: 2;
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -584,33 +617,13 @@
 }
 /* the small one, next to small buttons */
 .fg-seg-sm .fg-seg-item {
-  height: 19px;
-  padding: 0 7px;
+  height: 24px;
+  padding: 0 8px;
   font-size: 12px;
 }
-/* the active key slides to its new place (Segmented measures it into --tx, --ty, --tw, --th) */
-.fg-seg-live::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  box-sizing: border-box;
-  width: var(--tw);
-  height: var(--th);
-  border: 1px solid var(--line-2);
-  border-radius: 4px;
-  background: var(--surface);
-  box-shadow: var(--key);
-  transform: translate(var(--tx), var(--ty));
-  transition:
-    transform var(--t3) var(--ease),
-    width var(--t3) var(--ease);
-  pointer-events: none;
-}
-.fg-seg-live .fg-seg-item[data-pressed] {
-  border-color: transparent;
-  background: none;
-  box-shadow: none;
+.fg-seg-sm.fg-seg-icons .fg-seg-item {
+  width: 24px;
+  padding: 0;
 }
 
 /* ───────── calendar: .cal .cal-h .cal-g ───────── */
@@ -701,18 +714,26 @@
   width: 228px;
   min-width: 0;
   max-width: none;
-  padding: 8px;
+  padding: 4px;
   border-radius: var(--r3);
+  --r-in: max(var(--r-min, 2px), calc(var(--r3) - 4px));
   background: var(--surface);
   box-shadow: var(--pop);
 }
 .fg-datepop .fg-cal {
   width: auto;
-  padding: 0;
+  padding: 4px 0 0;
+}
+/* nested radii: the days sit 4px inside the panel's 8px corners */
+.fg-datepop .fg-cal-day {
+  border-radius: var(--r-in);
+}
+.fg-datepop .fg-cal-head {
+  padding: 0 0 6px 8px;
 }
 /* the shortcuts sit under the month, as a menu: label, rows, separator, clear */
 .fg-datepop .fg-pop-list {
-  margin: 6px -8px -8px;
+  margin: 6px -4px -4px;
   padding: 4px;
   border-top: 1px solid var(--line);
   border-bottom: 0;
