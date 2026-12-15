@@ -524,6 +524,25 @@
 .fg-avatar-pic {
   padding: 0;
 }
+.fg-avatar-ink {
+  border-color: var(--ink-rim);
+  background: var(--ink-face);
+  box-shadow: var(--elev-key-ink);
+  color: var(--inv);
+}
+.fg-avatar-empty {
+  width: 22px;
+  border: 1px dashed var(--line-2);
+  background: none;
+  box-shadow: none;
+  color: var(--ink-3);
+}
+.fg-avatar-empty[data-size="sm"] {
+  width: 16px;
+}
+.fg-avatar-empty[data-size="lg"] {
+  width: 36px;
+}
 .fg-avatar img {
   display: block;
   width: 100%;
@@ -1085,23 +1104,26 @@ a.fg-crumb:active {
   display: inline-block;
   flex: none;
 }
+/* Trame's glyph colours: the state reads by its fill first, the hue doubles it. */
 .fg-st-backlog,
 .fg-st-canceled {
-  color: var(--ink-dim);
+  color: var(--ink-3);
 }
-.fg-st-todo,
-.fg-pr {
-  color: var(--ink-muted);
+.fg-st-todo {
+  color: var(--ink-2);
 }
 .fg-st-progress {
-  color: var(--warning);
+  color: var(--amber);
 }
 .fg-st-review {
-  color: var(--success);
+  color: var(--info);
 }
-.fg-st-done,
+.fg-st-done {
+  color: var(--ok);
+}
+.fg-pr,
 .fg-pr-urgent {
-  color: var(--accent);
+  color: var(--ink);
 }
 
 /* Pickers: the mark alone in a dense row, nobody as a dashed square, labels as small chips. */
@@ -1697,4 +1719,37 @@ section:has(+ .fg-band) > :last-child > li:last-child {
     background: none;
     color: var(--ink-muted);
   }
+}
+
+/* PixelBar (Trame's pxbar): steps counted in 6x10 cells. */
+.fg-pxbar {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+.fg-pxbar > i {
+  width: 6px;
+  height: 10px;
+  background-color: var(--fill-2);
+  background-image: conic-gradient(
+    var(--line-2) 25%,
+    transparent 0 50%,
+    var(--line-2) 0 75%,
+    transparent 0
+  );
+  background-size: 2px 2px;
+  transition: background-color var(--t2);
+}
+.fg-pxbar > i.fg-pxbar-on {
+  background: var(--c, var(--ink));
+  box-shadow: 0 1px 0 var(--edge-ink);
+}
+.fg-pxbar-success {
+  --c: var(--ok);
+}
+.fg-pxbar-warning {
+  --c: var(--amber);
+}
+.fg-pxbar-danger {
+  --c: var(--bad);
 }

@@ -940,14 +940,17 @@
 
 /* Toolbar */
 .fg-toolbar {
+  --nest-r: var(--r3);
+  --nest-pad: 4px;
+  --r-in: max(var(--r-min), calc(var(--nest-r) - var(--nest-pad)));
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r3);
   background: var(--surface);
-  box-shadow: var(--shadow-slab);
+  box-shadow: var(--elev-slab);
 }
 .fg-toolbar-v {
   flex-direction: column;
@@ -957,6 +960,7 @@
   display: inline-flex;
   gap: 0;
 }
+/* Trame's toolbar buttons: flat at rest, a flat key on hover, pushed in when held, ink when on. */
 .fg-tool {
   display: inline-flex;
   align-items: center;
@@ -965,44 +969,56 @@
   min-width: 26px;
   height: 26px;
   padding: 0 8px;
-  border: var(--border-width) solid transparent;
-  border-radius: var(--radius-2);
+  border: 1px solid transparent;
+  border-radius: var(--r-in);
   background: transparent;
-  color: var(--ink-muted);
-  font: 400 12px/1 var(--font-sans);
+  color: var(--ink-2);
+  font-size: 12px;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color var(--t1),
+    color var(--t1),
+    box-shadow var(--t1),
+    transform var(--t1);
 }
 .fg-tool-icon {
   width: 26px;
   padding: 0;
 }
-.fg-tool:hover:not([data-disabled]) {
-  border-color: var(--line-strong);
+.fg-tool:hover:not([data-disabled], .fg-tool-on) {
+  background: var(--surface);
+  box-shadow: var(--elev-flat);
   color: var(--ink);
 }
+.fg-tool:active:not([data-disabled], .fg-tool-on) {
+  background: var(--fill-1);
+  box-shadow: var(--elev-press);
+  transform: translateY(1px);
+}
 .fg-tool:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 .fg-tool[data-disabled] {
   cursor: not-allowed;
-  color: var(--ink-dim);
+  color: var(--ink-3);
 }
-.fg-tool-on,
-.fg-tool-on:hover:not([data-disabled]) {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg);
+.fg-tool-on {
+  border-color: var(--ink-rim);
+  background: var(--ink-face);
+  box-shadow: var(--elev-key-ink);
+  color: var(--inv);
 }
 .fg-tool-kbd {
   color: var(--ink-dim);
 }
 .fg-tool-sep {
-  align-self: stretch;
+  align-self: center;
   width: 1px;
-  margin: 3px 4px;
-  background: var(--line-strong);
+  height: 16px;
+  margin: 0 3px;
+  background: var(--line);
 }
 .fg-toolbar-v .fg-tool-sep {
   width: auto;

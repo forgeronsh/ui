@@ -102,11 +102,12 @@ export type { SelectOption, SelectProps } from "./select";
 export { EmptyState } from "./feedback";
 export { PIXEL_LOADER_PATTERNS, PixelLoader, pixelLoaderCells } from "./pixel-loader";
 export type { PixelLoaderPattern, PixelLoaderProps } from "./pixel-loader";
-export { Count, Pills, ProgressRing, Shimmer, StepsBar } from "./trame-marks";
+export { Count, PixelBar, Pills, ProgressRing, Shimmer, StepsBar } from "./trame-marks";
 export type {
   CountProps,
   PillOption,
   PillsProps,
+  PixelBarProps,
   ProgressRingProps,
   ShimmerProps,
   StepsBarProps,

@@ -204,3 +204,41 @@ export function Shimmer({ active = true, className, ...rest }: ShimmerProps) {
     />
   );
 }
+
+export interface PixelBarProps extends Omit<HTMLAttributes<HTMLSpanElement>, "className" | "role"> {
+  /** Steps done. */
+  value: number;
+  /** Steps in all: one cell each. */
+  max: number;
+  /** `ink` (default), or a state colour. */
+  tone?: "ink" | "success" | "warning" | "danger";
+  /** Names the bar for assistive technology. Without it the bar is decorative. */
+  label?: string;
+  className?: string;
+}
+
+/** Trame's pixel bar: one 6x10 cell per step, dithered when empty, ink on its edge when done. */
+export function PixelBar({ value, max, tone = "ink", label, className, ...rest }: PixelBarProps) {
+  const cells = Math.max(0, Math.round(max));
+  const on = Math.min(Math.max(Math.round(value), 0), cells);
+  return (
+    <span
+      data-slot="pixel-bar"
+      {...(label
+        ? {
+            role: "progressbar",
+            "aria-label": label,
+            "aria-valuemin": 0,
+            "aria-valuemax": cells,
+            "aria-valuenow": on,
+          }
+        : { "aria-hidden": true })}
+      {...rest}
+      className={cx("fg-pxbar", tone !== "ink" && `fg-pxbar-${tone}`, className)}
+    >
+      {Array.from({ length: cells }, (_, i) => (
+        <i key={i} className={i < on ? "fg-pxbar-on" : undefined} />
+      ))}
+    </span>
+  );
+}

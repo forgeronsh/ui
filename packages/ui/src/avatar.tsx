@@ -17,6 +17,11 @@ export interface AvatarProps extends Omit<
   src?: string;
   /** The colour of the initials (Trame's hues); by default one picked from the name. */
   hue?: AvatarHue;
+  /**
+   * `ink`: an ink key, for the workspace and the signed-in person. `empty`: a dashed square with no
+   * initials, for nobody (unassigned).
+   */
+  variant?: "default" | "ink" | "empty";
 }
 
 /** Trame's hues: the initials take the colour, the key stays white. */
@@ -65,7 +70,16 @@ function step(size: number): "sm" | "md" | "lg" {
   return size <= 18 ? "sm" : size >= 32 ? "lg" : "md";
 }
 
-function AvatarInitials({ name, size = 22, hue, className, src, style, ...rest }: AvatarProps) {
+function AvatarInitials({
+  name,
+  size = 22,
+  hue,
+  variant = "default",
+  className,
+  src,
+  style,
+  ...rest
+}: AvatarProps) {
   return (
     <span
       aria-hidden="true"
@@ -74,13 +88,18 @@ function AvatarInitials({ name, size = 22, hue, className, src, style, ...rest }
       {...rest}
       className={cx(
         "fg-avatar",
-        `fg-hue-${hue ?? avatarHue(name)}`,
+        variant === "default" && `fg-hue-${hue ?? avatarHue(name)}`,
+        variant !== "default" && `fg-avatar-${variant}`,
         src && "fg-avatar-pic",
         className,
       )}
       style={{ minWidth: size, height: size, ...(src ? { width: size } : {}), ...style }}
     >
-      {src ? <img src={src} alt="" width={size} height={size} /> : initials(name)}
+      {variant === "empty" ? null : src ? (
+        <img src={src} alt="" width={size} height={size} />
+      ) : (
+        initials(name)
+      )}
     </span>
   );
 }
