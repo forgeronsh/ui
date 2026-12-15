@@ -4,10 +4,13 @@
 import { Toast as Base } from "@base-ui/react/toast";
 import type { IconDefinition } from "@forgeron/icons";
 import {
-  Calendar03Icon,
+  ArrowDown01Icon,
+  ArrowRight01Icon,
+  Calendar01Icon,
   Cancel01Icon,
   CancelCircleIcon,
   CheckmarkCircle01Icon,
+  Clock01Icon,
   Tick01Icon,
 } from "@forgeron/icons";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
@@ -16,7 +19,7 @@ import { useControllableState } from "./hooks/use-controllable";
 import { useDisclosure } from "./hooks/use-disclosure";
 import { Calendar, type CalendarProps } from "./calendar";
 import { cx } from "./cx";
-import { addDays, formatShort, toIso, weekday } from "./dates";
+import { addDays, formatShort, toIso } from "./dates";
 import { Icon } from "./icon";
 import { PixelLoader } from "./pixel-loader";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
@@ -353,17 +356,16 @@ export interface DatePreset {
   label: string;
   /** `YYYY-MM-DD`. */
   value: string;
+  /** The row's glyph; a calendar by default. */
+  icon?: IconDefinition;
 }
 
-/** Tomorrow, the end of this week, next Monday, in two weeks: the quick picks of a due date. */
+/** Today, tomorrow, in a week: the shortcuts of a due date (Trame's date picker). */
 export function duePresets(today: string): DatePreset[] {
-  const friday = addDays(today, (4 - weekday(today) + 7) % 7);
-  const monday = addDays(today, 7 - weekday(today));
   return [
-    { label: "Tomorrow", value: addDays(today, 1) },
-    { label: "End of this week", value: friday },
-    { label: "Next week", value: monday },
-    { label: "In two weeks", value: addDays(today, 14) },
+    { label: "Today", value: today, icon: Calendar01Icon },
+    { label: "Tomorrow", value: addDays(today, 1), icon: ArrowRight01Icon },
+    { label: "In a week", value: addDays(today, 7), icon: Clock01Icon },
   ];
 }
 
@@ -491,6 +493,7 @@ export function DatePickerTrigger({
       className={cx(
         "fg-selm-trigger",
         variant === "chip" && "fg-selm-chip",
+        variant === "field" && "fg-selm-block",
         !value && "fg-selm-empty",
         className,
       )}
@@ -498,8 +501,11 @@ export function DatePickerTrigger({
     >
       {children ?? (
         <>
-          <Icon icon={Calendar03Icon} size={12} variant="mono" />
-          <span>{value ? formatShort(value, year) : placeholder}</span>
+          <Icon icon={Calendar01Icon} size={12} variant="mono" />
+          <span className="fg-selm-value">{value ? formatShort(value, year) : placeholder}</span>
+          {variant === "field" ? (
+            <Icon icon={ArrowDown01Icon} size={12} variant="mono" className="fg-selm-caret" />
+          ) : null}
         </>
       )}
     </PopoverTrigger>
@@ -516,7 +522,7 @@ export interface DatePickerContentProps extends Omit<
   className?: string;
 }
 
-/** The panel under the trigger: presets, then the calendar. */
+/** The panel under the trigger (Trame's `.pop.cal`): the month, then the shortcuts. */
 export function DatePickerContent({ label, children, className, ...rest }: DatePickerContentProps) {
   return (
     <PopoverContent
@@ -560,18 +566,22 @@ export function DatePickerPresets({
   if (picks.length === 0 && !(clearable && value)) return null;
   return (
     <div data-slot="date-picker-presets" {...rest} className={cx("fg-pop-list", className)}>
+      {picks.length > 0 ? <div className="fg-pop-heading">Shortcuts</div> : null}
       {picks.map((p) => (
         <button key={p.label} type="button" className="fg-pop-row" onClick={() => choose(p.value)}>
-          <Icon icon={Calendar03Icon} size={12} variant="mono" />
+          <Icon icon={p.icon ?? Calendar01Icon} size={12} variant="mono" />
           <span className="fg-pop-label">{p.label}</span>
           <span className="fg-pop-hint">{formatShort(p.value, year)}</span>
         </button>
       ))}
       {clearable && value ? (
-        <button type="button" className="fg-pop-row" onClick={() => choose(null)}>
-          <Icon icon={Cancel01Icon} size={12} variant="mono" />
-          <span className="fg-pop-label">Remove {label.toLowerCase()}</span>
-        </button>
+        <>
+          {picks.length > 0 ? <div className="fg-pop-sep" role="separator" /> : null}
+          <button type="button" className="fg-pop-row" onClick={() => choose(null)}>
+            <Icon icon={Cancel01Icon} size={12} variant="mono" />
+            <span className="fg-pop-label">Remove {label.toLowerCase()}</span>
+          </button>
+        </>
       ) : null}
     </div>
   );
@@ -630,8 +640,8 @@ function DatePickerField({
         {children}
       </DatePickerTrigger>
       <DatePickerContent label={label}>
-        <DatePickerPresets {...(presets ? { presets } : {})} clearable={clearable} label={label} />
         <DatePickerCalendar label={label} />
+        <DatePickerPresets {...(presets ? { presets } : {})} clearable={clearable} label={label} />
       </DatePickerContent>
     </DatePickerRoot>
   );

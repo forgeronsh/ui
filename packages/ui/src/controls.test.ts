@@ -13,7 +13,8 @@ describe("Switch", () => {
     expect(out).toMatch(/^<label class="fg-switch">/);
     expect(out).toContain('type="checkbox" role="switch" class="fg-switch-input"');
     expect(out).toContain("checked");
-    expect(out).toContain("<span>Notify me</span>");
+    // Trame's markup: the hidden input, the span that draws the track, then the text.
+    expect(out).toContain('<span aria-hidden="true"></span>Notify me</label>');
   });
 });
 
