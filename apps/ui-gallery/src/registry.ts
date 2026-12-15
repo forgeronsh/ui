@@ -3172,6 +3172,51 @@ const entries: ReadonlyArray<Atom> = [
       },
     ],
   },
+  {
+    slug: "app-shell",
+    name: "Application shell",
+    summary:
+      "Trame's shell: a navigation rail on the page ground, the content in a raised panel, a list grouped by status and the action bar of a selection. Tick rows or filter the view.",
+    imports: ["Avatar", "AvatarGroup", "Badge", "Button", "Checkbox", "Count", "IconButton", "Pills", "PriorityGlyph", "ProgressRing", "StatusGlyph"],
+    props: [
+      { name: ".fg-app", type: "class", description: "The frame: the rail and the main panel side by side." },
+      { name: ".fg-side, .fg-ws", type: "class", description: "The navigation rail and its workspace line." },
+      { name: ".fg-nav-i, .fg-nav-l, .fg-nav-sub", type: "class", description: "A navigation item (fg-on or aria-current for the current one), a section label, a nested group." },
+      { name: ".fg-main, .fg-tb, .fg-tb-sub", type: "class", description: "The raised panel, its title bar and its view bar." },
+      { name: ".fg-list, .fg-grp-h, .fg-irow", type: "class", description: "The list, a sticky group header and an issue row (fg-sel when ticked); fg-irow-id, fg-irow-t and fg-irow-meta inside." },
+      { name: ".fg-selbar", type: "class", description: "The floating action bar of a selection; fg-off hides it." },
+      { name: ".fg-trial, .fg-pxbar", type: "class", description: "The card at the foot of the rail and its pixel bar." },
+    ],
+  },
+  {
+    slug: "data-table",
+    name: "Data table",
+    summary:
+      "Trame's data table: a saved view, sorting and filters as sentences, columns typed by an icon, a footer with totals. Click a header to sort, tick rows to see the sum follow the selection.",
+    imports: ["Avatar", "Badge", "Button", "Checkbox", "Led", "Table", "TableBody", "TableCell", "TableFooter", "TableHead", "TableHeader", "TableRow"],
+    props: [
+      { name: ".fg-frame", type: "class", description: "The raised panel that holds the bars and the table." },
+      { name: ".fg-tb, .fg-tb-sub", type: "class", description: "The title bar and the view bar." },
+      { name: ".fg-fchip", type: "class", description: "A sort or a filter as a sentence, one segment per part (fg-op for the operator)." },
+      { name: ".fg-th, .fg-cell", type: "class", description: "A header with its type icon, a cell with several pieces; th[data-sortable] and aria-sort show the sort." },
+      { name: "tr.fg-sel, .fg-num", type: "class", description: "A ticked row, a figure aligned right." },
+    ],
+  },
+  {
+    slug: "kanban",
+    name: "Kanban board",
+    summary:
+      "Trame's board: columns by status, compact cards. Drag a card from one column to another: the dotted slot follows the pointer and the counters update.",
+    imports: ["Avatar", "Badge", "Button", "IconButton", "Pills", "PriorityGlyph", "Segmented", "StatusGlyph"],
+    props: [
+      { name: ".fg-kb", type: "class", description: "The board: four columns and the hidden ones." },
+      { name: ".fg-kb-col, .fg-kb-h", type: "class", description: "A column (data-over while a card hovers it) and its header." },
+      { name: ".fg-kb-card", type: "class", description: "A card: fg-kb-card-top, fg-kb-card-t and fg-kb-card-meta inside; data-settle plays the landing." },
+      { name: ".fg-kb-ghost, .fg-kb-drop", type: "class", description: "The card in the hand and the pressed, dotted slot it will land in (--dh its height)." },
+      { name: ".fg-kb-hidden", type: "class", description: "The hidden columns, as slabs with their count." },
+      { name: ".fg-badge-glyph", type: "class", description: "A badge that only holds a glyph." },
+    ],
+  },
 ];
 
 // The two groups of the gallery, in the order of the Trame gallery (catalog.ts).

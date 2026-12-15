@@ -1,0 +1,5 @@
+/* The blocks of Trame (apps/trame-gallery, "Blocks"): the layout of each assembly, ported from
+   packages/trame/src/kit.css. The pieces inside a block are the primitives of @forgeron/ui. */
+@import "./blocks/shell.css";
+@import "./blocks/table.css";
+@import "./blocks/kanban.css";

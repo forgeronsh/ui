@@ -762,3 +762,10 @@ code {
     border-top: 1px solid var(--line);
   }
 }
+/* A block page: the frames take the whole width right of the sidebar, as in Trame's gallery. */
+.doc-wide {
+  max-width: 1280px;
+}
+.doc-wide .frame-stage {
+  padding: 32px 24px;
+}

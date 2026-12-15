@@ -264,7 +264,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "A navigation rail on a tinted ground, the content in a raised panel. Title bar, view bar, list grouped by status and the action bar of a selection.",
     reference: "Ref. Linear, Attio",
-    entries: [],
+    entries: ["app-shell"],
   },
   {
     id: "b-table",
@@ -272,7 +272,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "A saved view, sorting and filters as sentences, columns typed by an icon, a footer with totals.",
     reference: "Ref. Attio, Notion",
-    entries: ["table"],
+    entries: ["data-table", "table"],
   },
   {
     id: "b-kanban",
@@ -280,7 +280,7 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "Columns by status, compact cards. Drag a card from one column to another: the dithered drop zone follows the pointer and the counters update.",
     reference: "Ref. Linear, Attio, Notion",
-    entries: [],
+    entries: ["kanban"],
   },
   {
     id: "b-ticket",

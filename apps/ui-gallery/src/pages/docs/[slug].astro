@@ -30,7 +30,7 @@ const examples = examplesOf(atom.slug).map((e, i) => ({
 const importLine = `import { ${atom.imports.join(", ")} } from "@forgeron/ui";`;
 ---
 
-<DocsLayout title={`${atom.name} — Forgeron UI`} description={atom.summary} current={atom.slug}
+<DocsLayout title={`${atom.name} — Forgeron UI`} description={atom.summary} current={atom.slug} wide={groupOf(atom.slug) === "Blocks"}
   page={groupOf(atom.slug) === "Blocks" ? "blocks" : "docs"}>
   <header class="doc-head">
     <span class="t-mono dim">{groupOf(atom.slug)} <span class="accent">/</span> {atom.name}</span>
