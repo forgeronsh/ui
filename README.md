@@ -23,7 +23,7 @@
 
 ui is the interface kit of every Forgeron product: React components built on accessible primitives, pixel icons, fonts, shaders, and a gallery that serves them as a registry. It is for the teams that build Forgeron apps and the agents that work with them. It holds no product screen and no canvas engine: those stay in the products that use the kit.
 
-Status: design. The product, the architecture and the plan are in Linear, team `UI`: this repository holds only code.
+Status: design. The product, the architecture and the plan are kept outside this repository: it holds only code.
 
 ## Getting started
 
