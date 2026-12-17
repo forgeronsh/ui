@@ -86,62 +86,6 @@
   color: var(--ink-2);
 }
 
-/* ScrollArea */
-.fg-scroll {
-  position: relative;
-  overflow: hidden;
-}
-.fg-scroll-viewport {
-  width: 100%;
-  height: 100%;
-  overscroll-behavior: contain;
-  outline: none;
-}
-.fg-scroll-viewport:focus-visible {
-  outline: var(--focus-width) solid var(--focus);
-  outline-offset: -2px;
-}
-.fg-scrollbar {
-  display: flex;
-  touch-action: none;
-  user-select: none;
-  opacity: 0;
-  transition: opacity var(--motion-fast) steps(3, end);
-}
-.fg-scrollbar[data-hovering],
-.fg-scrollbar[data-scrolling] {
-  opacity: 1;
-}
-.fg-scrollbar[data-orientation="vertical"] {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 10px;
-  padding: 1px;
-  border-left: var(--border-width) solid var(--line);
-}
-.fg-scrollbar[data-orientation="horizontal"] {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 10px;
-  padding: 1px;
-  flex-direction: column;
-  border-top: var(--border-width) solid var(--line);
-}
-.fg-scroll-thumb {
-  flex: 1;
-  background: var(--line-strong);
-}
-.fg-scroll-thumb:hover {
-  background: var(--ink-dim);
-}
-.fg-scroll-corner {
-  background: transparent;
-}
-
 /* HoverCard */
 .fg-hover-card {
   width: 256px;

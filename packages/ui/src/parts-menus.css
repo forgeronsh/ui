@@ -43,10 +43,6 @@
 .fg-amenu-kbd .fg-kbd {
   color: var(--ink-dim);
 }
-.fg-amenu-chev {
-  display: inline-grid;
-  color: var(--ink-dim);
-}
 .fg-amenu-danger,
 .fg-amenu-danger[data-highlighted] {
   color: var(--danger);

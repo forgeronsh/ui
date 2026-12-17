@@ -2,8 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["scripts/shaders/*.ts"],
-      "ignore": ["assets/design-system/**"]
+      "entry": ["scripts/shaders/*.ts"]
     },
     "apps/*": {
       "ignoreDependencies": ["@astrojs/check"]
