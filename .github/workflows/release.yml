@@ -4,7 +4,9 @@
 # It checks that ci-ok is green on the head of main and that the version is above the package's
 # last tag, tags that commit `<package>-vX.Y.Z`, publishes the GitHub release (notes from the pull
 # requests merged since the package's last tag), publishes the package to npm with provenance
-# (trusted publishing, no token) and, for ui and font, deploys the matching site to Cloudflare.
+# (trusted publishing, no token), attaches the packed package (.tgz) to the GitHub release and, for
+# ui and font, deploys the matching site to Cloudflare. With npm=false it skips npm: the tarball on
+# the release is then the way to install the package (see the README).
 # No release pull request and no changelog file (decision UI-19).
 #
 # Secrets: none for npm (OIDC). CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, repository secrets,
@@ -28,6 +30,11 @@ on:
         required: false
         type: boolean
         default: false
+      npm:
+        description: Publish to npm (false - only the tarball attached to the GitHub release)
+        required: false
+        type: boolean
+        default: true
 
 # Two releases never run at the same time.
 concurrency:
@@ -122,7 +129,21 @@ jobs:
           PACKAGE: ${{ inputs.package }}
           VERSION: ${{ inputs.version }}
         run: bun scripts/stage-package.ts "$PACKAGE" "$VERSION" "$RUNNER_TEMP/stage"
+      # The same bytes npm receives, kept for the GitHub release (job attach).
+      - name: Pack
+        working-directory: ${{ runner.temp }}/stage
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pack"
+          npm pack --pack-destination "$RUNNER_TEMP/pack"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tarball
+          path: ${{ runner.temp }}/pack/*.tgz
+          if-no-files-found: error
+          retention-days: 7
       - name: Publish to npm
+        if: ${{ inputs.npm }}
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         working-directory: ${{ runner.temp }}/stage
@@ -146,6 +167,28 @@ jobs:
             echo "GitHub Actions, user forgeronsh, repository ui, workflow release.yml, environment production"
             echo "(npmjs.com, @forgeron/$PACKAGE, Settings, Trusted publisher)."
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # Attaches the tarball to the GitHub release, so that the package installs from a URL even when it
+  # is not (yet) on npm: a job of its own, the only one besides release that may write.
+  attach:
+    needs: [release, publish]
+    if: ${{ needs.release.outputs.tag_name != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the release asset
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tarball
+          path: tarball
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag_name }}
+        run: gh release upload "$TAG" tarball/*.tgz --repo "$GITHUB_REPOSITORY" --clobber
 
   # The sites follow the release of the package whose registry or fonts they serve (UI-20): ui
   # for the gallery, font for the font site. Production is only ever deployed from a release tag.
