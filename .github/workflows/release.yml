@@ -5,7 +5,7 @@
 # last tag, tags that commit `<package>-vX.Y.Z`, publishes the GitHub release (notes from the pull
 # requests merged since the package's last tag), publishes the package to npm with provenance
 # (trusted publishing, no token), attaches the packed package (.tgz) to the GitHub release and, for
-# ui and font, deploys the matching site to Cloudflare. With npm=false it skips npm: the tarball on
+# ui, font and icons, deploys the matching site to Cloudflare. With npm=false it skips npm: the tarball on
 # the release is then the way to install the package (see the README).
 # No release pull request and no changelog file (decision UI-19).
 #
@@ -190,13 +190,14 @@ jobs:
           TAG: ${{ needs.release.outputs.tag_name }}
         run: gh release upload "$TAG" tarball/*.tgz --repo "$GITHUB_REPOSITORY" --clobber
 
-  # The sites follow the release of the package whose registry or fonts they serve (UI-20): ui
-  # for the gallery, font for the font site. Production is only ever deployed from a release tag.
+  # The sites follow the release of the package whose registry, fonts or icons they serve (UI-20):
+  # ui for the component gallery, font for the font site, icons for the icon gallery.
+  # Production is only ever deployed from a release tag.
   deploy:
     needs: [release, publish]
     # A refused npm publication does not hold the site back: the job waits for publish, whatever
     # its result, and only needs the tag and the GitHub release to exist.
-    if: ${{ !cancelled() && needs.release.result == 'success' && !inputs.dry_run && (inputs.package == 'ui' || inputs.package == 'font') }}
+    if: ${{ !cancelled() && needs.release.result == 'success' && !inputs.dry_run && (inputs.package == 'ui' || inputs.package == 'font' || inputs.package == 'icons') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
@@ -217,11 +218,12 @@ jobs:
         env:
           PACKAGE: ${{ inputs.package }}
         run: |
-          if [ "$PACKAGE" = "ui" ]; then
-            echo "dir=apps/ui-gallery" >> "$GITHUB_OUTPUT"
-          else
-            echo "dir=apps/font" >> "$GITHUB_OUTPUT"
-          fi
+          case "$PACKAGE" in
+            ui) echo "dir=apps/ui-gallery" >> "$GITHUB_OUTPUT" ;;
+            font) echo "dir=apps/font" >> "$GITHUB_OUTPUT" ;;
+            icons) echo "dir=apps/icon-gallery" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::no site for $PACKAGE"; exit 1 ;;
+          esac
       # The build sees no secret.
       - name: Build the site
         working-directory: ${{ steps.site.outputs.dir }}

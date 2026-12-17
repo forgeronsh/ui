@@ -1,4 +1,4 @@
-# A preview of the gallery and of the font site for every pull request that touches them: a
+# A preview of the galleries and of the font site for every pull request that touches them: a
 # Worker version is uploaded (`wrangler versions upload`: it is not deployed, production does not
 # change) and its link is commented on the pull request.
 #
@@ -13,6 +13,7 @@ on:
     paths:
       - "apps/ui-gallery/**"
       - "apps/font/**"
+      - "apps/icon-gallery/**"
       - "packages/ui/**"
       - "packages/font/**"
       - "packages/icons/**"
@@ -34,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [ui-gallery, font]
+        site: [ui-gallery, font, icon-gallery]
     permissions:
       contents: read
       pull-requests: write # the comment with the link
