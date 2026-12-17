@@ -4098,6 +4098,137 @@ const entries: ReadonlyArray<Atom> = [
       },
     ],
   },
+  {
+    slug: "stats",
+    name: "Stats",
+    summary:
+      "Figures that sum up a period. Metric tabs switch the chart under them; tiles carry a sparkline of pixel columns; usage reads against what the plan includes. Hover a day: the figures show it in place of the total, and come back when the pointer leaves.",
+    imports: ["Badge", "Progress", "ProgressRing", "PixelBar", "Segmented", "Tooltip"],
+    props: [
+      {
+        name: ".fg-stats, .fg-stat-v, .fg-stat-when",
+        type: "class",
+        description:
+          "The block, a figure, and the period it covers in pixel capitals (data-live while it names a hovered day).",
+      },
+      {
+        name: ".fg-mtabs, .fg-mtab",
+        type: "class",
+        description:
+          "Figures as the tabs of a chart (role tablist): the picked one is raised with an ink rule at its foot.",
+      },
+      {
+        name: ".fg-tiles, .fg-tile-s, .fg-spark",
+        type: "class",
+        description:
+          "Tiles and their sparkline: one column per day, data-on on the hovered one, fg-spark-sm for a line of a table.",
+      },
+      {
+        name: ".fg-usage-h, .fg-usage, .fg-usage-total",
+        type: "class",
+        description: "Usage: what the plan includes, a table of resources, the totals.",
+      },
+    ],
+  },
+  {
+    slug: "charts",
+    name: "Charts",
+    summary:
+      "An area over time with the previous period dotted, stacked columns whose legend hides a series, a ranked list of bars, a year of activity in pixel squares. Series differ by ink, dither, hatching and outline rather than colour. Points are squares, the crosshair is dotted, and a chart that waits shows a pixel loader.",
+    imports: ["Button", "Pills", "PixelLoader", "Segmented", "Switch"],
+    props: [
+      {
+        name: ".fg-plot, .fg-plot-y, .fg-plot-area, .fg-plot-x",
+        type: "class",
+        description:
+          "A plot drawn as an SVG at its real size (a dither cell is two real pixels): scale, area, periods.",
+      },
+      {
+        name: ".fg-plot-line, .fg-plot-line-b, .fg-plot-pt, .fg-plot-cross, .fg-plot-wait",
+        type: "class",
+        description:
+          "The main and the dotted line, a square point, the crosshair, and the wash over a plot that waits.",
+      },
+      {
+        name: ".fg-tip, .fg-tip-h, .fg-tip-r",
+        type: "class",
+        description:
+          "The tooltip: a floating card, its heading in pixel capitals, one row per series.",
+      },
+      {
+        name: ".fg-key, .fg-key-b, .fg-key-c, .fg-key-d",
+        type: "class",
+        description:
+          "The key of a series: ink, dithered, hatched, outlined (fg-key-line and fg-key-dash for lines).",
+      },
+      {
+        name: ".fg-cols, .fg-seg-a … .fg-seg-d, .fg-legend-key",
+        type: "class",
+        description:
+          "Stacked columns, their four fills, and a legend key that toggles its series (aria-pressed).",
+      },
+      {
+        name: ".fg-barlist, .fg-bar, .fg-pct",
+        type: "class",
+        description: "A ranked list: a bar behind each label, the share shown on hover.",
+      },
+      {
+        name: ".fg-heat, .fg-heat-grid",
+        type: "class",
+        description:
+          "A year of activity: one square per day, data-l from 0 (empty socket) to 4 (ink).",
+      },
+    ],
+  },
+  {
+    slug: "files",
+    name: "Files",
+    summary:
+      "A file browser whose picked row opens a details panel, an upload queue that walks each file to done, storage by kind of file, and attachments under a record. A file is a raised tile with its kind in pixel capitals.",
+    imports: [
+      "Avatar",
+      "Button",
+      "Checkbox",
+      "FileInput",
+      "IconButton",
+      "Menu",
+      "PixelBar",
+      "PixelLoader",
+      "SearchBox",
+      "Segmented",
+      "Toaster",
+    ],
+    props: [
+      {
+        name: ".fg-ftype",
+        type: "class",
+        description:
+          "The tile of a file: a raised square, its kind in pixel capitals (fg-ftype-lg in a preview).",
+      },
+      {
+        name: ".fg-files, .fg-ftable, .fg-fpanel",
+        type: "class",
+        description:
+          "The browser: the list (or fg-fgrid for cards) and the details panel on the right.",
+      },
+      {
+        name: ".fg-upl, .fg-upl-row",
+        type: "class",
+        description: "The upload queue: one row per file, its progress, its state, its action.",
+      },
+      {
+        name: ".fg-store, .fg-store-bar",
+        type: "class",
+        description:
+          "Storage by kind: one bar split in fills, a legend that lights its part on hover.",
+      },
+      {
+        name: ".fg-att, .fg-att-card",
+        type: "class",
+        description: "Attachments: cards whose actions rise on hover or focus.",
+      },
+    ],
+  },
 ];
 
 // The two groups of the gallery, in the order of the Trame gallery (catalog.ts).

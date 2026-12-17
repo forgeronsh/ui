@@ -25,3 +25,6 @@
 @import "./blocks/notifications.css";
 @import "./blocks/states.css";
 @import "./blocks/dialogs.css";
+@import "./blocks/stats.css";
+@import "./blocks/charts.css";
+@import "./blocks/files.css";
