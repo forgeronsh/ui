@@ -41,7 +41,7 @@ Each release attaches the packed package to its [GitHub release](https://github.
 ```json
 {
   "dependencies": {
-    "@forgeron/ui": "https://github.com/forgeronsh/ui/releases/download/ui-v0.2.1/forgeron-ui-0.2.1.tgz"
+    "@forgeron/ui": "https://github.com/forgeronsh/ui/releases/download/ui-v0.2.2/forgeron-ui-0.2.2.tgz"
   },
   "overrides": {
     "@forgeron/font": "https://github.com/forgeronsh/ui/releases/download/font-v0.1.1/forgeron-font-0.1.1.tgz",
