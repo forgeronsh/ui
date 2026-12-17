@@ -4098,6 +4098,209 @@ const entries: ReadonlyArray<Atom> = [
       },
     ],
   },
+  {
+    slug: "timeline",
+    name: "Timeline",
+    summary:
+      "The steps of a process down the page: a square node per step, a solid rule where the run went, a dotted one where it has yet to go. Steps that run at once sit side by side.",
+    imports: ["Timeline", "TimelineItem", "TimelineLanes", "TimelineLane", "TimelinePips"],
+    props: [
+      {
+        name: "state",
+        type: '"done" | "current" | "todo" | "declined" | "skipped"',
+        description:
+          "Where the step stands (TimelineItem, TimelineLane): done in ink, current with the stud, declined in red, skipped dithered.",
+      },
+      { name: "title", type: "ReactNode", description: "The name of the step." },
+      {
+        name: "meta",
+        type: "ReactNode",
+        description: "Small things on the title line: a rule, a due date (TimelineItem).",
+      },
+      { name: "compact", type: "boolean", description: "Tighter steps (Timeline)." },
+      {
+        name: "states",
+        type: "TimelineState[]",
+        description: "TimelinePips: the whole run in a row of a list, one short bar per step.",
+      },
+    ],
+  },
+  {
+    slug: "log-view",
+    name: "Log view",
+    summary:
+      "The output of a run: numbered lines in mono, the time beside each, warnings and errors washed, the words searched marked.",
+    imports: ["LogView"],
+    props: [
+      {
+        name: "lines",
+        type: "LogLine[]",
+        description: 'Each line: text, and an optional time and level ("info", "warn", "error").',
+      },
+      {
+        name: "start",
+        type: "number",
+        default: "1",
+        description: "The number of the first line, so that a part of a log keeps its numbers.",
+      },
+      { name: "query", type: "string", description: "Words to mark in each line, case ignored." },
+      { name: "empty", type: "ReactNode", description: "Said when there is no line." },
+    ],
+  },
+  {
+    slug: "outline-rail",
+    name: "Outline rail",
+    summary:
+      "The contents of a long page kept in its margin: a dash per heading, the one being read in ink. Pointed at, it opens into the list.",
+    imports: ["OutlineRail", "useReadingHeading"],
+    props: [
+      {
+        name: "headings",
+        type: "OutlineHeading[]",
+        description: "id, label and level (1 or 2) of each heading.",
+      },
+      {
+        name: "active",
+        type: "string",
+        description:
+          "The id of the heading being read. useReadingHeading(ids, scrollRoot) follows the scroll for it.",
+      },
+      {
+        name: "onSelect",
+        type: "(id: string) => void",
+        description: "Called with the heading chosen; without it the heading scrolls into view.",
+      },
+    ],
+  },
+  {
+    slug: "approval",
+    name: "Approval",
+    summary:
+      "A request, its facts and the circuit of its approvals. The decision bar stays at the bottom; declining or sending back asks for a reason in the bar itself.",
+    imports: ["Avatar", "Badge", "Button", "DropdownMenu", "Textarea", "Timeline", "Toaster"],
+    props: [
+      { name: "fg-approval", type: "class", description: "The request: header, facts, circuit." },
+      {
+        name: "fg-approval-facts",
+        type: "class",
+        description: "The facts, a label column and a value column.",
+      },
+      {
+        name: "fg-decide",
+        type: "class",
+        description:
+          "The decision bar, a floating slab held at the bottom (fg-decide-ask while a reason is typed, fg-decide-done once decided).",
+      },
+    ],
+  },
+  {
+    slug: "log-explorer",
+    name: "Log explorer",
+    summary:
+      "Fields with the count of each value, filters as chips in the query, a histogram stacked by level where a click zooms into a slice, lines that open into their fields.",
+    imports: ["Checkbox", "Icon", "IconButton"],
+    props: [
+      {
+        name: "fg-logs",
+        type: "class",
+        description: "The explorer: fields on the left, the rest on the right.",
+      },
+      {
+        name: "fg-logs-q",
+        type: "class",
+        description: "The query bar, its filters as chips (fg-logs-chip).",
+      },
+      {
+        name: "fg-logs-bars",
+        type: "class",
+        description: "The histogram: one button per slice, its levels stacked (data-level).",
+      },
+      {
+        name: "fg-logs-row",
+        type: "class",
+        description: "A line; open, its fields (fg-logs-kv) each with a filter button.",
+      },
+    ],
+  },
+  {
+    slug: "build-run",
+    name: "Build run",
+    summary:
+      "The phases of a run with their durations. The running phase holds a pixel loader, a failed one opens on the line that broke.",
+    imports: ["Badge", "Button", "LogView", "PixelLoader", "Segmented", "TimelinePips"],
+    props: [
+      { name: "fg-build", type: "class", description: "The run: header, phases, footer." },
+      {
+        name: "fg-build-phase",
+        type: "class",
+        description: "A phase (data-state as in Timeline), open onto its LogView.",
+      },
+    ],
+  },
+  {
+    slug: "support-conversation",
+    name: "Support conversation",
+    summary:
+      "The queue grouped by urgency with the time left to answer, the thread where the customer, our replies, notes and events read apart, a composer that turns amber for a note.",
+    imports: ["Avatar", "Badge", "Button", "Icon", "Segmented", "Textarea"],
+    props: [
+      {
+        name: "fg-support",
+        type: "class",
+        description: "The queue on the left, the thread on the right.",
+      },
+      {
+        name: "fg-due",
+        type: "class",
+        description: 'The time left to answer; data-state "soon" in amber, "late" in red.',
+      },
+      {
+        name: "fg-support-msg",
+        type: "class",
+        description: 'A message; data-kind "in", "out" or "note". fg-support-event for an event.',
+      },
+      {
+        name: "fg-support-compose",
+        type: "class",
+        description: 'The composer; data-mode="note" for an internal note.',
+      },
+    ],
+  },
+  {
+    slug: "team-availability",
+    name: "Team availability",
+    summary:
+      "A line per person, a column per day. Weekends and holidays dithered, today in an ink key, days of the same kind joined into one bar. A colleague only reads Away.",
+    imports: ["Avatar", "Segmented"],
+    props: [
+      { name: "fg-avail", type: "class", description: "The calendar of a team." },
+      {
+        name: "data-kind",
+        type: '"leave" | "rtt" | "sick" | "remote" | "away" | "holiday"',
+        description: "The kind of a day's bar; data-from and data-to round the ends of a run.",
+      },
+    ],
+  },
+  {
+    slug: "permission-consent",
+    name: "Permission consent",
+    summary:
+      "Before installing an app: who made it and whether that was checked, then each permission with its level. For an unverified app, sensitive ones are ticked by hand and system ones are never given.",
+    imports: ["Badge", "Button", "Checkbox", "Segmented", "Toaster"],
+    props: [
+      { name: "fg-consent", type: "class", description: "The sheet, over a page (fg-backdrop)." },
+      {
+        name: "fg-consent-trust",
+        type: "class",
+        description: 'Who made it; data-trust="unverified" in amber.',
+      },
+      {
+        name: "fg-consent-perms",
+        type: "class",
+        description: "The permissions; data-refused on one that is never given.",
+      },
+    ],
+  },
 ];
 
 // The two groups of the gallery, in the order of the Trame gallery (catalog.ts).
