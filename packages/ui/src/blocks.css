@@ -25,3 +25,9 @@
 @import "./blocks/notifications.css";
 @import "./blocks/states.css";
 @import "./blocks/dialogs.css";
+@import "./blocks/approval.css";
+@import "./blocks/logs.css";
+@import "./blocks/build.css";
+@import "./blocks/support.css";
+@import "./blocks/availability.css";
+@import "./blocks/consent.css";
