@@ -49,6 +49,7 @@
         "@types/react": "19.3.0",
         "@types/react-dom": "19.3.0",
         "@ui/tsconfig": "workspace:*",
+        "wrangler": "4.173.1",
       },
     },
     "apps/trame-gallery": {
