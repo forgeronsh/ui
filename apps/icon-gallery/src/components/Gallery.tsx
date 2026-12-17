@@ -129,7 +129,11 @@ function GalleryBody({ version }: { version: string }) {
   // The address bar holds the query, so a search, a category or an icon can be linked.
   useEffect(() => {
     const next = `${window.location.pathname}${searchFromQuery({ ...query, icon: open })}`;
-    window.history.replaceState(window.history.state, "", next);
+    try {
+      window.history.replaceState(window.history.state, "", next);
+    } catch {
+      // A sandboxed frame may refuse to change the address: the gallery works without it.
+    }
   }, [query, open]);
 
   const results = useMemo(
