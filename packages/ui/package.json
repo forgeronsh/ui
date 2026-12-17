@@ -10,7 +10,7 @@
   },
   "files": [
     "dist",
-    "src/*.css",
+    "src/**/*.css",
     "tokens/tokens.css",
     "tokens/fonts"
   ],
