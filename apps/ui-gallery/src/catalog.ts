@@ -278,6 +278,14 @@ export const primitives: ReadonlyArray<Spec> = [
     reference: "Ref. Attio, Linear",
     entries: ["stepper"],
   },
+  {
+    id: "p-runs",
+    title: "Timeline, log and outline",
+    summary:
+      "A process step by step, the output of a run, the contents of a long page in its margin. Solid where the run went, dotted where it has yet to go.",
+    reference: "Ref. Forgeron prototypes: Requests, Cloud, Knowledge",
+    entries: ["timeline", "log-view", "outline-rail"],
+  },
 ];
 
 export const blocks: ReadonlyArray<Spec> = [
@@ -478,6 +486,51 @@ export const blocks: ReadonlyArray<Spec> = [
       "Not found, no result, done: a blueprint illustration, one sentence that says what is going on and one action to get out of it.",
     reference: "Ref. Linear, forgeronsh/stackforge",
     entries: ["page-states"],
+  },
+  {
+    id: "b-approval",
+    title: "Approval",
+    summary:
+      "A request and the circuit of its approvals. The decision stays at hand; a refusal asks for its reason.",
+    reference: "Ref. Forgeron Requests, Linear",
+    entries: ["approval"],
+  },
+  {
+    id: "b-logs",
+    title: "Log explorer",
+    summary:
+      "Count, filter, zoom: the fields say how many lines carry each value, a click on the histogram narrows the time.",
+    reference: "Ref. Forgeron Cloud, Axiom",
+    entries: ["log-explorer"],
+  },
+  {
+    id: "b-build",
+    title: "Build run",
+    summary: "The phases of a run in order. A failure opens on the line that broke.",
+    reference: "Ref. Forgeron Cloud, Vercel",
+    entries: ["build-run"],
+  },
+  {
+    id: "b-support",
+    title: "Support conversation",
+    summary: "The queue by urgency, the thread, a composer that says who will read what is typed.",
+    reference: "Ref. Forgeron Helpdesk, Plain",
+    entries: ["support-conversation"],
+  },
+  {
+    id: "b-availability",
+    title: "Team availability",
+    summary: "Who is there, day by day. The reason of an absence is shown only to who may know it.",
+    reference: "Ref. Forgeron People",
+    entries: ["team-availability"],
+  },
+  {
+    id: "b-consent",
+    title: "Permission consent",
+    summary:
+      "What an app will be able to do, said before it is installed, each permission with its level.",
+    reference: "Ref. Forgeron Trust",
+    entries: ["permission-consent"],
   },
   {
     id: "b-stats",

@@ -621,3 +621,15 @@ export { Blueprint, blueprintCells } from "./blueprint";
 export type { BlueprintProps, BlueprintScene } from "./blueprint";
 export { Waveform, waveBars } from "./waveform";
 export type { WaveformProps } from "./waveform";
+export { Timeline, TimelineItem, TimelineLane, TimelineLanes, TimelinePips } from "./timeline";
+export type {
+  TimelineItemProps,
+  TimelineLaneProps,
+  TimelinePipsProps,
+  TimelineProps,
+  TimelineState,
+} from "./timeline";
+export { LogView } from "./log-view";
+export type { LogLevel, LogLine, LogViewProps } from "./log-view";
+export { OutlineRail, useReadingHeading } from "./outline-rail";
+export type { OutlineHeading, OutlineRailProps } from "./outline-rail";

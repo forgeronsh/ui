@@ -34,6 +34,23 @@ Status: design. The product, the architecture and the plan are kept outside this
 
 Prerequisites, conventions and the full check are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Installing
+
+Each release attaches the packed package to its [GitHub release](https://github.com/forgeronsh/ui/releases), the same tarball npm receives. Until the packages are on npm, install them from there, and point the kit's own dependencies of `@forgeron/ui` at their tarballs too:
+
+```json
+{
+  "dependencies": {
+    "@forgeron/ui": "https://github.com/forgeronsh/ui/releases/download/ui-v0.2.1/forgeron-ui-0.2.1.tgz"
+  },
+  "overrides": {
+    "@forgeron/font": "https://github.com/forgeronsh/ui/releases/download/font-v0.1.1/forgeron-font-0.1.1.tgz",
+    "@forgeron/icons": "https://github.com/forgeronsh/ui/releases/download/icons-v0.1.0/forgeron-icons-0.1.0.tgz",
+    "@forgeron/shaders": "https://github.com/forgeronsh/ui/releases/download/shaders-v0.1.0/forgeron-shaders-0.1.0.tgz"
+  }
+}
+```
+
 ## Contributing
 
 Contributions go through pull requests to `main`. Read the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md) first.
