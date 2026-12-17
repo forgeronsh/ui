@@ -60,8 +60,11 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
 
   /* ── 2. status glyphs ── the real <use> already shows the final state; a second one plays the steps on top of it */
-  var ORDER = ['backlog', 'todo', 'prog', 'review', 'done'], NS = 'http://www.w3.org/2000/svg';
+  var ORDER = ['backlog', 'todo', 'prog', 'review', 'done'], KNOWN = ORDER.concat('cancel'), NS = 'http://www.w3.org/2000/svg';
+  /* a status name read from the page, kept only if it is one of ours: the name is taken from KNOWN, never from the page */
+  function known(name) { var k = KNOWN.indexOf(name); return k < 0 ? null : KNOWN[k]; }
   function status(svg, from, to) {
+    from = known(from); to = known(to);
     if (!svg || reduce || from === to || !to) return;
     var a = ORDER.indexOf(from), b = ORDER.indexOf(to), path = [], k, tmp, i = 0;
     if (a >= 0 && b >= 0) for (k = a; k !== b;) { k += b > a ? 1 : -1; path.push(ORDER[k]); } else path = [to];
@@ -84,7 +87,8 @@
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-status-cycle]'); if (!b) return;
     var svg = b.querySelector('svg.g'), use = svg.querySelector('use'), cur = use.getAttribute('href').slice(3);
-    var list = (b.getAttribute('data-status-cycle') || 'backlog todo prog review done').split(' '), next = list[(list.indexOf(cur) + 1) % list.length], lab = b.querySelector('span');
+    var list = (b.getAttribute('data-status-cycle') || 'backlog todo prog review done').split(' '), next = known(list[(list.indexOf(cur) + 1) % list.length]), lab = b.querySelector('span');
+    if (!next) return;
     use.setAttribute('href', '#s-' + next); svg.setAttribute('class', 'g g--' + next); if (lab) lab.textContent = NAMES[next];
     status(svg, cur, next);
   });

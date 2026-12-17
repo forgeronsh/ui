@@ -95,16 +95,20 @@
 
   /* ── 2. numbering + rail ── */
   var groups = { F: 'Fondations', P: 'Primitives', B: 'Blocks' }, counts = { F: 0, P: 0, B: 0 };
-  var rail = $('#rail'), railHtml = '', lastG = '';
+  var rail = $('#rail'), lastG = '';
   $$('.spec').forEach(function (sp) {
     var g = sp.dataset.g; if (!groups[g]) return;
     var code = g + '-' + String(++counts[g]).padStart(2, '0');
     var head = $('.spec-h', sp), c = document.createElement('code');
     c.textContent = code; head.insertBefore(c, head.firstChild);
-    if (g !== lastG) { railHtml += '<h2>' + groups[g] + '</h2>'; lastG = g; }
-    railHtml += '<a href="#' + sp.id + '"><code>' + code + '</code>' + $('h3', head).textContent + '</a>';
+    if (!rail) return;
+    /* built node by node: the titles are page text, never parsed as HTML */
+    if (g !== lastG) { var h = document.createElement('h2'); h.textContent = groups[g]; rail.appendChild(h); lastG = g; }
+    var a = document.createElement('a'), k = document.createElement('code');
+    a.href = '#' + sp.id; k.textContent = code; a.appendChild(k);
+    a.appendChild(document.createTextNode($('h3', head).textContent));
+    rail.appendChild(a);
   });
-  if (rail) rail.innerHTML = railHtml;
   [['#n-f', 'F'], ['#n-p', 'P'], ['#n-b', 'B']].forEach(function (p) { var el = $(p[0]); if (el) el.textContent = counts[p[1]]; });
 
   var auto = 0;
