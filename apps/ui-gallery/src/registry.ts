@@ -3333,6 +3333,25 @@ const entries: ReadonlyArray<Atom> = [
     ],
   },
   {
+    slug: "workspace",
+    name: "Workspace shell",
+    summary:
+      "The frame an app of an organization fills the window with: the switcher lists the person's apps and leads back to the hub, the rail holds the app's places and the person's menu, the page sits in the raised panel.",
+    imports: ["AccountMenu", "AppMark", "AppSwitcher", "WorkspaceShell", "WorkspaceTopBar"],
+    props: [
+      { name: "switcher", type: "ReactNode", description: "The AppSwitcher on top of the rail." },
+      { name: "nav", type: "WorkspaceNavSection[]", description: "The app's places, by section." },
+      { name: "account", type: "ReactNode", description: "The AccountMenu (wide) at the bottom." },
+      { name: "title, actions", type: "ReactNode", description: "The title bar of the panel." },
+      {
+        name: "link",
+        type: "WorkspaceLink",
+        description: "Draws the places' links (a router's link).",
+      },
+      { name: ".fg-ws-framed", type: "class", description: "A framed window instead of the page." },
+    ],
+  },
+  {
     slug: "app-shell",
     name: "Application shell",
     summary:

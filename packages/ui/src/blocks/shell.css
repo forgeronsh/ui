@@ -157,6 +157,8 @@
   transition:
     background-color var(--t1),
     color var(--t1);
+  color: inherit;
+  text-decoration: none;
 }
 .fg-irow:hover {
   background: var(--fill-1);

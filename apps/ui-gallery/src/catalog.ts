@@ -298,6 +298,14 @@ export const blocks: ReadonlyArray<Spec> = [
     entries: ["app-shell"],
   },
   {
+    id: "b-workspace",
+    title: "Workspace shell",
+    summary:
+      "The frame of every app of an organization: the app switcher on top of the rail, the app's places, the person at the bottom, the page in a raised panel.",
+    reference: "Ref. Forgeron workspace prototype, Linear",
+    entries: ["workspace"],
+  },
+  {
     id: "b-table",
     title: "Data table",
     summary:
