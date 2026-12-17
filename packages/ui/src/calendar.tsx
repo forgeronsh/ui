@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type ComponentProps,
+  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
   type RefObject,
@@ -38,7 +39,7 @@ export interface CalendarProps extends Omit<
   /** Days before `min` or after `max` cannot be chosen. */
   min?: string;
   max?: string;
-  /** A span of days shown as chosen: both ends in ember, the days between in a band. */
+  /** A span of days shown as chosen: both ends in ink, the days between in a band. */
   range?: { from: string | null; to: string | null };
   /** Names the grid, e.g. "Due date". */
   label?: string;
@@ -155,14 +156,14 @@ type Part<T> = Omit<T, "className"> & { className?: string };
 
 export type CalendarHeaderProps = Part<ComponentProps<"div">>;
 
-/** The row above the grid: previous month, the month's name, next month. Its children replace them. */
+/** The row above the grid: the month's name, then previous and next month. Its children replace them. */
 export function CalendarHeader({ className, children, ...rest }: CalendarHeaderProps) {
   return (
     <div data-slot="calendar-header" {...rest} className={cx("fg-cal-head", className)}>
       {children ?? (
         <>
-          <CalendarPrevious />
           <CalendarTitle />
+          <CalendarPrevious />
           <CalendarNext />
         </>
       )}
@@ -243,6 +244,9 @@ export function CalendarGrid({ className, renderDay, onKeyDown, ...rest }: Calen
   const shown = parseIso(focus);
   const days = monthGrid(shown.getFullYear(), month);
   const weeks = Array.from({ length: 6 }, (_, w) => days.slice(w * 7, w * 7 + 7));
+  // A month that turns plays its days in, a few at a time (stepped); the first month shows at once.
+  const [first] = useState(title);
+  const turned = first !== title;
 
   const keys = (event: KeyboardEvent<HTMLTableElement>) => {
     onKeyDown?.(event);
@@ -282,11 +286,11 @@ export function CalendarGrid({ className, renderDay, onKeyDown, ...rest }: Calen
           ))}
         </tr>
       </thead>
-      <tbody>
-        {weeks.map((week) => (
+      <tbody key={title} data-turned={turned ? "" : undefined}>
+        {weeks.map((week, w) => (
           <tr key={week[0]}>
-            {week.map((iso) => (
-              <CalendarCell key={iso} date={iso}>
+            {week.map((iso, d) => (
+              <CalendarCell key={iso} date={iso} style={{ "--i": w * 7 + d } as CSSProperties}>
                 {renderDay ? renderDay(iso) : <CalendarDay date={iso} />}
               </CalendarCell>
             ))}
@@ -323,7 +327,7 @@ export type CalendarDayProps = Part<Omit<ComponentProps<"button">, "children">> 
   children?: ReactNode;
 };
 
-/** One day: a button, named by its date, outlined when it is today, in ember when chosen. */
+/** One day: a button, named by its date, outlined when it is today, in ink when chosen. */
 export function CalendarDay({
   date,
   className,

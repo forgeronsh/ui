@@ -1,5 +1,5 @@
 ---
-import { Logo, anvilPath } from "@forgeron/ui";
+import { Logo } from "@forgeron/ui";
 import DocsLayout from "../../components/DocsLayout.astro";
 import { colors, families, identity, scales, typeGroups } from "../../lib/identity";
 import { atoms } from "../../registry";
@@ -12,7 +12,8 @@ export function getStaticPaths() {
 }
 
 const { page, prev, next } = Astro.props;
-const groups = { brand: colors.slice(0, 11), states: colors.slice(11) };
+const firstState = colors.findIndex((c) => c.name === "success");
+const groups = { brand: colors.slice(0, firstState), states: colors.slice(firstState) };
 const pixelSize = (px: string) => Number.parseInt(px, 10);
 const logos = [
   ["Logo, dark", "/brand/forgeron-logo-dark.svg"],
@@ -21,6 +22,13 @@ const logos = [
   ["Wordmark, light", "/brand/forgeron-wordmark-light.svg"],
   ["Symbol, dark", "/brand/forgeron-symbol-standard-dark.svg"],
   ["Symbol, light", "/brand/forgeron-symbol-standard-light.svg"],
+] as const;
+// The avatar of the accounts (X and the others): the anvil #ededed on #0a0a0a, square, cropped round
+// by the networks.
+const avatars = [
+  ["Avatar, 1024 px", "/brand/forgeron-avatar-1024.png"],
+  ["Avatar, 400 px", "/brand/forgeron-avatar-400.png"],
+  ["Avatar, round preview", "/brand/forgeron-avatar-round-preview.png"],
 ] as const;
 ---
 
@@ -37,24 +45,34 @@ const logos = [
         <section class="id-block" aria-label="The logo">
           <div class="spacer-sm t-mono dim"><span>/01 → Lockups</span></div>
           <div class="id-logos">
-            <div class="id-logo dots-bg ticks"><Logo size={48} /></div>
-            <div class="id-logo id-light"><Logo size={48} /></div>
-            <div class="id-logo dots-bg ticks"><Logo variant="symbol" size={72} /></div>
-            <div class="id-logo id-accent"><Logo variant="symbol" size={72} /></div>
+            <div class="id-logo id-brand"><Logo size={48} /></div>
+            <div class="id-logo id-brand-inv"><Logo size={48} /></div>
+            <div class="id-logo id-brand"><Logo variant="symbol" size={72} /></div>
+            <div class="id-logo id-brand-inv"><Logo variant="symbol" size={72} /></div>
           </div>
         </section>
-        <section class="id-block" aria-label="The anvil">
-          <div class="spacer-sm t-mono dim"><span>/02 → The anvil, three renderings</span></div>
-          <div class="id-anvils">
-            {(["solid", "dither", "fade"] as const).map((mode) => (
-              <figure class="id-anvil">
-                <svg viewBox="0 0 24 24" width="120" height="120" shape-rendering="crispEdges" aria-hidden="true">
-                  <path fill="currentColor" d={anvilPath(24, mode)} />
-                </svg>
-                <figcaption class="t-mono dim">{mode}</figcaption>
-              </figure>
-            ))}
+        <section class="id-block" aria-label="Avatar">
+          <div class="spacer-sm t-mono dim"><span>/02 → Avatar</span></div>
+          <div class="id-avatars">
+            <figure class="id-avatar">
+              <img src="/brand/forgeron-avatar-400.png" width="160" height="160" alt="The Forgeron avatar, square" />
+              <figcaption class="t-mono dim">square</figcaption>
+            </figure>
+            <figure class="id-avatar">
+              <img class="id-avatar-round" src="/brand/forgeron-avatar-400.png" width="160" height="160" alt="The Forgeron avatar, cropped round" />
+              <figcaption class="t-mono dim">round, as the networks show it</figcaption>
+            </figure>
           </div>
+          <ul class="id-files">
+            {avatars.map(([name, href]) => (
+              <li>
+                <span>{name}</span>
+                <a class="fg-btn fg-btn-sm" href={href} download>
+                  PNG
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
         <section class="id-block" aria-label="Files">
           <div class="spacer-sm t-mono dim"><span>/03 → Files</span></div>
@@ -62,7 +80,9 @@ const logos = [
             {logos.map(([name, href]) => (
               <li>
                 <span>{name}</span>
-                <a class="btn btn-sm" href={href} download>SVG</a>
+                <a class="fg-btn fg-btn-sm" href={href} download>
+                  SVG
+                </a>
               </li>
             ))}
           </ul>
@@ -75,9 +95,9 @@ const logos = [
     page.slug === "colors" && (
       <>
         {(["brand", "states"] as const).map((key, gi) => (
-          <section class="id-block" aria-label={key === "brand" ? "Surfaces, ink and accent" : "States"}>
+          <section class="id-block" aria-label={key === "brand" ? "Surfaces, ink and relief" : "States and hues"}>
             <div class="spacer-sm t-mono dim">
-              <span>/{String(gi + 1).padStart(2, "0")} → {key === "brand" ? "Surfaces, ink, accent" : "States"}</span>
+              <span>/{String(gi + 1).padStart(2, "0")} → {key === "brand" ? "Surfaces, ink, relief" : "States, hues"}</span>
             </div>
             <ul class="id-colors">
               {groups[key].map((c) => (
@@ -148,7 +168,7 @@ const logos = [
                   <span class="t-mono dim id-scale-value">{value}</span>
                   <span class="id-scale-vis" aria-hidden="true">
                     {scale.title === "Spacing" && <span class="id-bar" style={`width:${value}`} />}
-                    {scale.title === "Shadow" && <span class="id-shadow" style={`box-shadow:${value}`} />}
+                    {scale.title === "Relief" && <span class="id-shadow" style={`box-shadow:${value}`} />}
                     {scale.title === "Motion" && <span class="id-motion" style={`--d:${value}`} />}
                   </span>
                   <span class="t-small">{t.usage.replace(/`/g, "")}</span>

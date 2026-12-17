@@ -3,15 +3,25 @@
 
 import { Toast as Base } from "@base-ui/react/toast";
 import type { IconDefinition } from "@forgeron/icons";
-import { Calendar03Icon, Cancel01Icon } from "@forgeron/icons";
+import {
+  ArrowDown01Icon,
+  ArrowRight01Icon,
+  Calendar01Icon,
+  Cancel01Icon,
+  CancelCircleIcon,
+  CheckmarkCircle01Icon,
+  Clock01Icon,
+  Tick01Icon,
+} from "@forgeron/icons";
 import type { ComponentProps, KeyboardEvent, ReactNode } from "react";
 import { createContext, Fragment, useContext, useState } from "react";
 import { useControllableState } from "./hooks/use-controllable";
 import { useDisclosure } from "./hooks/use-disclosure";
 import { Calendar, type CalendarProps } from "./calendar";
 import { cx } from "./cx";
-import { addDays, formatShort, toIso, weekday } from "./dates";
+import { addDays, formatShort, toIso } from "./dates";
 import { Icon } from "./icon";
+import { PixelLoader } from "./pixel-loader";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import {
   Select,
@@ -172,26 +182,66 @@ export type ToastProps = Part<Omit<ComponentProps<typeof Base.Root>, "toast">> &
   toast: ToastObject;
 };
 
+const TOAST_ICON = {
+  success: CheckmarkCircle01Icon,
+  danger: CancelCircleIcon,
+  error: CancelCircleIcon,
+} as const;
+
+/** A toast with a title alone is the short one, in ink (Trame's `.toast--ink`). */
+function isShort(toast: ToastObject) {
+  return (
+    !toast.description &&
+    !toast.actionProps &&
+    toast.type !== "loading" &&
+    toast.type !== "danger" &&
+    toast.type !== "error"
+  );
+}
+
 /**
- * One toast: the frame. Its children are `ToastTitle`, `ToastDescription`, `ToastAction`,
- * `ToastClose`; without children it draws all four from the toast itself.
+ * One toast, Trame's floating slab: an icon, the title in bold with its description, and the
+ * action (Undo) as a small button. A toast with a title alone is the short ink one with a check.
+ * `type`: `success`, `danger`, `loading` (the pixel loader). Its children replace the content.
  */
 export function Toast({ toast, className, children, ...rest }: ToastProps) {
+  const short = isShort(toast);
+  const icon = short
+    ? Tick01Icon
+    : toast.type && toast.type in TOAST_ICON
+      ? TOAST_ICON[toast.type as keyof typeof TOAST_ICON]
+      : undefined;
   return (
     <Base.Root
       data-slot="toast"
       {...rest}
       toast={toast}
-      className={cx("fg-toast", toast.type && `fg-toast-${toast.type}`, className)}
+      className={cx(
+        "fg-toast",
+        short && "fg-toast-ink",
+        toast.type === "success" && "fg-toast-ok",
+        (toast.type === "danger" || toast.type === "error") && "fg-toast-bad",
+        className,
+      )}
     >
       {children ?? (
         <>
-          <ToastContent>
-            <ToastTitle />
-            <ToastDescription />
-          </ToastContent>
-          {toast.actionProps ? <ToastAction /> : null}
-          <ToastClose />
+          {toast.type === "loading" ? (
+            <PixelLoader pattern="orbit" />
+          ) : icon ? (
+            <Icon icon={icon} size={12} variant="mono" />
+          ) : null}
+          {short ? (
+            <Base.Title data-slot="toast-title" className="fg-toast-word" />
+          ) : (
+            <>
+              <ToastContent>
+                <ToastTitle />
+                <ToastDescription />
+              </ToastContent>
+              {toast.actionProps ? <ToastAction /> : null}
+            </>
+          )}
         </>
       )}
     </Base.Root>
@@ -228,28 +278,14 @@ export function ToastDescription({
   );
 }
 
-/** The button of the toast's `actionProps`; give it children to draw your own. */
+/** The button of the toast's `actionProps`, a small key; give it children to draw your own. */
 export function ToastAction({ className, ...rest }: Part<ComponentProps<typeof Base.Action>>) {
   return (
-    <Base.Action data-slot="toast-action" {...rest} className={cx("fg-toast-action", className)} />
-  );
-}
-
-/** Dismisses the toast. Without children, a cross. */
-export function ToastClose({
-  className,
-  children,
-  ...rest
-}: Part<ComponentProps<typeof Base.Close>>) {
-  return (
-    <Base.Close
-      aria-label="Dismiss"
-      data-slot="toast-close"
+    <Base.Action
+      data-slot="toast-action"
       {...rest}
-      className={cx("fg-toast-close", className)}
-    >
-      {children ?? <Icon icon={Cancel01Icon} size={12} variant="mono" />}
-    </Base.Close>
+      className={cx("fg-btn fg-btn-secondary fg-btn-sm", className)}
+    />
   );
 }
 
@@ -275,6 +311,8 @@ export interface ToasterProps extends Omit<
   renderToast?: (toast: ToastObject) => ReactNode;
   /** Class of the viewport that holds the toasts. */
   viewportClassName?: string;
+  /** Holds the toasts where the Toaster is, in the flow, instead of floating bottom right (docs). */
+  inline?: boolean;
 }
 
 /**
@@ -286,23 +324,29 @@ export function Toaster({
   limit = 3,
   renderToast,
   viewportClassName,
+  inline,
   ...rest
 }: ToasterProps) {
+  const viewport = (
+    <Base.Viewport
+      data-slot="toaster"
+      {...rest}
+      className={cx("fg-toasts", inline && "fg-toasts-inline", viewportClassName)}
+    >
+      <ToastList render={renderToast} />
+    </Base.Viewport>
+  );
   return (
     <Base.Provider limit={limit}>
       {children}
-      <Base.Portal>
-        <Base.Viewport data-slot="toaster" {...rest} className={cx("fg-toasts", viewportClassName)}>
-          <ToastList render={renderToast} />
-        </Base.Viewport>
-      </Base.Portal>
+      {inline ? viewport : <Base.Portal>{viewport}</Base.Portal>}
     </Base.Provider>
   );
 }
 
 /**
- * `add({ title, description, type: "success" | "danger", actionProps: { children: "Undo",
- * onClick } })`, and `close(id)`.
+ * `add({ title, description, type: "success" | "danger" | "loading", actionProps: { children:
+ * "Undo", onClick } })`, and `close(id)`.
  */
 export const useToast = Base.useToastManager;
 
@@ -312,17 +356,16 @@ export interface DatePreset {
   label: string;
   /** `YYYY-MM-DD`. */
   value: string;
+  /** The row's glyph; a calendar by default. */
+  icon?: IconDefinition;
 }
 
-/** Tomorrow, the end of this week, next Monday, in two weeks: the quick picks of a due date. */
+/** Today, tomorrow, in a week: the shortcuts of a due date (Trame's date picker). */
 export function duePresets(today: string): DatePreset[] {
-  const friday = addDays(today, (4 - weekday(today) + 7) % 7);
-  const monday = addDays(today, 7 - weekday(today));
   return [
-    { label: "Tomorrow", value: addDays(today, 1) },
-    { label: "End of this week", value: friday },
-    { label: "Next week", value: monday },
-    { label: "In two weeks", value: addDays(today, 14) },
+    { label: "Today", value: today, icon: Calendar01Icon },
+    { label: "Tomorrow", value: addDays(today, 1), icon: ArrowRight01Icon },
+    { label: "In a week", value: addDays(today, 7), icon: Clock01Icon },
   ];
 }
 
@@ -450,6 +493,7 @@ export function DatePickerTrigger({
       className={cx(
         "fg-selm-trigger",
         variant === "chip" && "fg-selm-chip",
+        variant === "field" && "fg-selm-block",
         !value && "fg-selm-empty",
         className,
       )}
@@ -457,8 +501,11 @@ export function DatePickerTrigger({
     >
       {children ?? (
         <>
-          <Icon icon={Calendar03Icon} size={12} variant="mono" />
-          <span>{value ? formatShort(value, year) : placeholder}</span>
+          <Icon icon={Calendar01Icon} size={12} variant="mono" />
+          <span className="fg-selm-value">{value ? formatShort(value, year) : placeholder}</span>
+          {variant === "field" ? (
+            <Icon icon={ArrowDown01Icon} size={12} variant="mono" className="fg-selm-caret" />
+          ) : null}
         </>
       )}
     </PopoverTrigger>
@@ -475,7 +522,7 @@ export interface DatePickerContentProps extends Omit<
   className?: string;
 }
 
-/** The panel under the trigger: presets, then the calendar. */
+/** The panel under the trigger (Trame's `.pop.cal`): the month, then the shortcuts. */
 export function DatePickerContent({ label, children, className, ...rest }: DatePickerContentProps) {
   return (
     <PopoverContent
@@ -519,18 +566,22 @@ export function DatePickerPresets({
   if (picks.length === 0 && !(clearable && value)) return null;
   return (
     <div data-slot="date-picker-presets" {...rest} className={cx("fg-pop-list", className)}>
+      {picks.length > 0 ? <div className="fg-pop-heading">Shortcuts</div> : null}
       {picks.map((p) => (
         <button key={p.label} type="button" className="fg-pop-row" onClick={() => choose(p.value)}>
-          <Icon icon={Calendar03Icon} size={12} variant="mono" />
+          <Icon icon={p.icon ?? Calendar01Icon} size={12} variant="mono" />
           <span className="fg-pop-label">{p.label}</span>
           <span className="fg-pop-hint">{formatShort(p.value, year)}</span>
         </button>
       ))}
       {clearable && value ? (
-        <button type="button" className="fg-pop-row" onClick={() => choose(null)}>
-          <Icon icon={Cancel01Icon} size={12} variant="mono" />
-          <span className="fg-pop-label">Remove {label.toLowerCase()}</span>
-        </button>
+        <>
+          {picks.length > 0 ? <div className="fg-pop-sep" role="separator" /> : null}
+          <button type="button" className="fg-pop-row" onClick={() => choose(null)}>
+            <Icon icon={Cancel01Icon} size={12} variant="mono" />
+            <span className="fg-pop-label">Remove {label.toLowerCase()}</span>
+          </button>
+        </>
       ) : null}
     </div>
   );
@@ -589,8 +640,8 @@ function DatePickerField({
         {children}
       </DatePickerTrigger>
       <DatePickerContent label={label}>
-        <DatePickerPresets {...(presets ? { presets } : {})} clearable={clearable} label={label} />
         <DatePickerCalendar label={label} />
+        <DatePickerPresets {...(presets ? { presets } : {})} clearable={clearable} label={label} />
       </DatePickerContent>
     </DatePickerRoot>
   );

@@ -21,4 +21,10 @@ extend-exclude = [
   "packages/icons/src",
   # Fixtures that keep the action names of the source (`equipments.get`).
   "packages/ui/src/architecture",
+  # The Trame kit and its sites, kept as delivered: their interface text is in French.
+  "packages/trame/src",
+  "apps/trame-gallery/*.html",
+  "apps/trame-gallery/*.js",
+  "apps/trame-tickets/*.html",
+  "apps/trame-tickets/*.js",
 ]

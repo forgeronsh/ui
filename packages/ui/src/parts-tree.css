@@ -10,6 +10,13 @@
   font: 400 13px/18px var(--font-sans);
   color: var(--ink);
 }
+/* Trame `.tree ul`: a nested level hangs off a dashed guide. */
+.fg-tree-group {
+  margin-left: 11px;
+  padding-left: 5px;
+  border-left: 1px dashed var(--line-2);
+  animation: fg-tree-in var(--t2);
+}
 .fg-tree-item {
   outline: none;
 }
@@ -19,28 +26,35 @@
   align-items: center;
   gap: 6px;
   height: 28px;
-  padding-right: var(--space-2);
-  padding-left: calc((var(--fg-tree-level, 1) - 1) * var(--fg-tree-indent, 16px) + 4px);
+  padding: 0 8px 0 2px;
   border: 1px solid transparent;
-  color: var(--ink-muted);
-  cursor: pointer;
+  border-radius: var(--r2);
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: default;
   user-select: none;
+  transition:
+    background-color var(--t1),
+    color var(--t1),
+    box-shadow var(--t1),
+    border-color var(--t1);
 }
 .fg-tree-row:hover {
-  background: var(--bg-raised);
-  color: var(--ink);
+  border-color: var(--line-2);
+  background: var(--surface);
+  box-shadow: var(--key);
 }
 .fg-tree-item:focus-visible > .fg-tree-row {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: calc(-1 * var(--focus-width));
 }
-.fg-tree-current {
-  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
-  color: var(--ink);
+/* The current row is a key resting in the tree (Trame `.tree-i.on`). */
+.fg-tree-current,
+.fg-tree-current:hover {
+  border-color: var(--line-2);
+  background: var(--surface);
+  box-shadow: var(--key);
   font-weight: 500;
-}
-.fg-tree-current .fg-tree-icon {
-  color: var(--accent);
 }
 .fg-tree-off {
   color: var(--ink-dim);
@@ -48,21 +62,31 @@
 }
 .fg-tree-off:hover {
   background: transparent;
+  box-shadow: none;
   color: var(--ink-dim);
 }
 .fg-tree-twisty {
-  display: inline-grid;
+  display: grid;
   flex: none;
   place-items: center;
-  width: 16px;
-  height: 16px;
-  color: var(--ink-dim);
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  color: var(--ink-3);
+}
+.fg-tree-twisty:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+.fg-tree-twisty .fg-icon {
+  transition: transform var(--t2) var(--ease);
 }
 .fg-tree-twisty-open .fg-icon {
   transform: rotate(90deg);
 }
 .fg-tree-icon {
   flex: none;
+  color: var(--ink-2);
 }
 .fg-tree-name {
   flex: 1;
@@ -81,6 +105,7 @@
 }
 .fg-tree-row.fg-tree-drop-inside {
   border: 1px dashed var(--accent);
+  border-radius: var(--radius-3);
   background: color-mix(in srgb, var(--accent) 7%, var(--bg));
   color: var(--ink);
 }
@@ -109,9 +134,7 @@
 }
 .fg-tree-count {
   flex: none;
-  color: var(--ink-dim);
-  font: 400 11px/16px var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  margin-left: auto;
 }
 .fg-tree-badge {
   flex: none;
@@ -122,7 +145,7 @@
   height: 22px;
   padding: 0 4px;
   border: 1px solid var(--accent);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-2);
   background: var(--bg);
   color: var(--ink);
   font: inherit;
@@ -139,4 +162,14 @@
   padding: var(--space-3);
   color: var(--ink-dim);
   font-size: 13px;
+}
+@keyframes fg-tree-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-tree-group {
+    animation: none;
+  }
 }

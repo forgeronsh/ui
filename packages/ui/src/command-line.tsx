@@ -1,9 +1,11 @@
+import { Copy01Icon } from "@forgeron/icons";
 import { useEffect, useState, type ComponentProps, type MouseEvent } from "react";
 import { cx } from "./cx";
+import { Icon } from "./icon";
 import { hasPart, renderPart, type Part } from "./part";
 
 export interface CommandLineProps extends ComponentProps<"code"> {
-  /** Shown before the command in ember, not part of it; `$` by default. */
+  /** Shown before the command in ink, not part of it; `$` by default. */
   prompt?: string;
   /** `false`: inline in running text, without the frame. */
   framed?: boolean;
@@ -44,7 +46,7 @@ export function CommandLine({
   );
 }
 
-/** What comes before the command, in ember, not part of it. Decorative. */
+/** What comes before the command, in ink, not part of it. Decorative. */
 export function CommandLinePrompt({
   className,
   asChild,
@@ -103,7 +105,14 @@ export function CommandLineCopy({
         // Without clipboard access the text is still there to select.
       }
     },
-    children: asChild ? children : copied ? "Copied" : (children ?? "Copy"),
+    children: asChild ? (
+      children
+    ) : (
+      <>
+        <Icon icon={Copy01Icon} size={12} variant="mono" />
+        {copied ? "Copied" : (children ?? "Copy")}
+      </>
+    ),
   });
 }
 

@@ -12,8 +12,13 @@
     "packages/shaders": {
       "entry": ["test/browser/agreement.page.ts"]
     },
-    "packages/ui": {
-      "entry": ["src/architecture/index.ts"]
+    "apps/trame-gallery": {
+      "entry": ["*.js"],
+      "ignoreDependencies": ["@forgeron/trame"]
+    },
+    "apps/trame-tickets": {
+      "entry": ["*.js"],
+      "ignoreDependencies": ["@forgeron/trame"]
     }
   }
 }

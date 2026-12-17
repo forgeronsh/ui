@@ -59,12 +59,11 @@ describe("dates", () => {
     expect(formatShort("2027-01-04", 2026)).toBe("Jan 4, 2027");
     expect(formatLong("2026-11-18")).toBe("Wednesday 18 November 2026");
   });
-  it("offers tomorrow, Friday, next Monday and two weeks out", () => {
+  it("offers today, tomorrow and in a week, as Trame's date picker does", () => {
     expect(duePresets("2026-11-17").map((p) => p.value)).toEqual([
+      "2026-11-17",
       "2026-11-18",
-      "2026-11-20",
-      "2026-11-23",
-      "2026-12-01",
+      "2026-11-24",
     ]);
   });
 });

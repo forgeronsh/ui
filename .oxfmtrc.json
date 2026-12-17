@@ -14,6 +14,9 @@
     ".copier-answers.yml",
     "**/*.md",
     "packages/ui/tokens/tokens.css",
-    "assets/design-system/**"
+    "assets/design-system/**",
+    "packages/trame/src/**",
+    "apps/trame-gallery/*.{html,css,js}",
+    "apps/trame-tickets/*.{html,css,js}"
   ]
 }

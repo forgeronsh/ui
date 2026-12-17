@@ -1,27 +1,49 @@
 ---
 import { ForgeronIcon, toSvg } from "@forgeron/icons";
-import { atoms } from "../registry";
+import { atoms, blocks } from "../registry";
 
 interface Props {
-  page: "home" | "identity" | "docs" | "blocks" | "charts" | "recipes";
+  page: "home" | "identity" | "docs" | "blocks";
 }
 const { page } = Astro.props;
 const mark = toSvg(ForgeronIcon, { size: 22 }) ?? "";
+const here = (p: Props["page"]) => (page === p ? "page" : undefined);
+const themes = [
+  { v: "system", label: "System" },
+  { v: "light", label: "Light" },
+  { v: "dark", label: "Dark" },
+];
 ---
 
+<!-- The top bar: the wordmark, the sections as Trame's flat keys, the theme as Trame's segmented well. -->
 <nav class="nav" aria-label="Main navigation">
   <div class="rail">
     <a href="/" class="nav-brand" aria-label="Forgeron UI, home">
       <span set:html={mark} />
-      <span class="nav-word">Forgeron<span class="dim">/</span><span class="accent">UI</span></span>
+      <span class="nav-word">Forgeron<span class="dim">/</span>UI</span>
     </a>
-    <div class="nav-links t-mono">
-      <a href="/identity/logo" aria-current={page === "identity" ? "page" : undefined}>/0.1 Identity</a>
-      <a href={`/docs/${atoms[0]!.slug}`} aria-current={page === "docs" ? "page" : undefined}>/0.2 Atoms</a>
-      <a href="/charts" aria-current={page === "charts" ? "page" : undefined}>/0.3 Charts</a>
-      <a href="/blocks" aria-current={page === "blocks" ? "page" : undefined}>/0.4 Blocks</a>
-      <a href="/recipes" aria-current={page === "recipes" ? "page" : undefined}>/0.5 Recipes</a>
+    <div class="nav-links">
+      <a href="/identity/logo" aria-current={here("identity")}>Identity</a>
+      <a href={`/docs/${atoms[0]?.slug ?? "button"}`} aria-current={here("docs")}>Primitives</a>
+      <a href={`/docs/${blocks[0]?.slug ?? "table"}`} aria-current={here("blocks")}>Blocks</a>
     </div>
-    <a class="btn btn-primary btn-sm nav-cta" href="/docs/installation">Install</a>
+    <div class="nav-end">
+      <div class="fg-seg fg-seg-sm" id="theme" role="group" aria-label="Theme">
+        {
+          themes.map((t) => (
+            <button
+              type="button"
+              class="fg-seg-item"
+              data-v={t.v}
+              aria-pressed={t.v === "system" ? "true" : "false"}
+              data-pressed={t.v === "system" ? "" : undefined}
+            >
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+      <a class="fg-btn fg-btn-primary fg-btn-sm" href="/docs/installation">Install</a>
+    </div>
   </div>
 </nav>

@@ -11,7 +11,7 @@ export interface IconProps extends Omit<
   icon: IconDefinition;
   /** In px; a multiple of 12 keeps every pixel whole. */
   size?: number;
-  /** `duo` (default): secondary pixels in ember; `mono`: one tone. */
+  /** `duo` (default): secondary pixels at 45% of the text colour; `mono`: one tone. */
   variant?: "mono" | "duo";
   /** Gives the icon a name for assistive technology; without it the icon is decorative. */
   title?: string;
@@ -19,8 +19,8 @@ export interface IconProps extends Omit<
 }
 
 /**
- * A pixel icon in the text color, its secondary pixels in `accent`, in a square box that never
- * shrinks.
+ * A pixel icon in the text color, its secondary pixels lighter (Trame: no accent colour), in a
+ * square box that never shrinks.
  */
 export function Icon({
   icon,
@@ -42,8 +42,8 @@ export function Icon({
         icon={icon}
         size={size}
         variant={variant}
-        secondaryColor="var(--accent)"
-        secondaryOpacity={1}
+        secondaryColor="currentColor"
+        secondaryOpacity={0.45}
         {...(title ? { title } : {})}
       />
     </span>

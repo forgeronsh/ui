@@ -68,7 +68,28 @@ const css = [
     ),
     "}",
   ].join("\n"),
-  [':root[data-theme="light"] {', "  color-scheme: light;", ...lines("light"), "}"].join("\n"),
+  // The theme follows the system; `data-theme` on <html> forces one. The forced light block comes
+  // last, so readers of this file (the shadcn registry) find the light values under that selector.
+  [
+    "@media (prefers-color-scheme: light) {",
+    '  :root:not([data-theme="dark"]) {',
+    "    color-scheme: light;",
+    ...lines("light").map((l) => `  ${l}`),
+    "  }",
+    "}",
+  ].join("\n"),
+  // A pane can force its theme too (`.t-dark`, `.t-light`, as Trame's gallery shows each specimen twice):
+  // the values are declared again there so composite tokens resolve inside the pane.
+  [':root[data-theme="dark"],', ".t-dark {", "  color-scheme: dark;", ...lines("dark"), "}"].join(
+    "\n",
+  ),
+  [
+    ':root[data-theme="light"],',
+    ".t-light {",
+    "  color-scheme: light;",
+    ...lines("light"),
+    "}",
+  ].join("\n"),
   ...textClasses,
 ].join("\n\n");
 

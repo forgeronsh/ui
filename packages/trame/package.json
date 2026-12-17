@@ -1,0 +1,15 @@
+{
+  "name": "@forgeron/trame",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    "./kit.css": "./src/kit.css",
+    "./fx.js": "./src/fx.js",
+    "./shimmer.js": "./src/shimmer.js",
+    "./icons.js": "./src/icons.js",
+    "./bp.js": "./src/bp.js",
+    "./fonts/*": "./src/fonts/*"
+  }
+}

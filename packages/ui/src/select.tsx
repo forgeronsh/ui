@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode, SelectHTMLAttributes } from "react";
 import { cx } from "./cx";
 import { Select as Base } from "@base-ui/react/select";
-import { ArrowDown01Icon, Tick02Icon } from "@forgeron/icons";
+import { Tick02Icon, UnfoldMoreIcon } from "@forgeron/icons";
 import { asChildProps } from "./part";
 import { Icon } from "./icon";
 
@@ -18,7 +18,7 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 }
 
 /**
- * With `options`: a native select (keyboard and mobile behaviour for free), 32px, sharp corners.
+ * With `options`: a native select (keyboard and mobile behaviour for free), 30px, small radii.
  * Without: the root of shadcn's parts (`SelectTrigger`, `SelectValue`, `SelectContent`,
  * `SelectItem`…), D-156.
  */
@@ -100,7 +100,7 @@ export function SelectTrigger({
           {inner.children}
           {variant === "field" ? (
             <Base.Icon className="fg-selm-caret">
-              <Icon icon={ArrowDown01Icon} size={12} variant="mono" />
+              <Icon icon={UnfoldMoreIcon} size={12} variant="mono" />
             </Base.Icon>
           ) : null}
         </>

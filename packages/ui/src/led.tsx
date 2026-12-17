@@ -3,7 +3,7 @@ import { cx } from "./cx";
 
 export interface LedProps extends Omit<ComponentProps<"span">, "className" | "children"> {
   /**
-   * `neutral` (`ink-dim`), a state (`success`, `warning`, `danger`), `accent` (ember: what is
+   * `neutral` (`ink-dim`), a state (`success`, `warning`, `danger`), `accent` (ink: what is
    * active or hot), or `current`: the text color, the square marker of a button or a pin.
    */
   tone?: "neutral" | "success" | "warning" | "danger" | "accent" | "current";

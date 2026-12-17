@@ -5,7 +5,10 @@
     "**/.astro/**",
     "**/.wrangler/**",
     "**/generated/**",
-    "assets/**"
+    "assets/**",
+    "packages/trame/src/**",
+    "apps/trame-gallery/*.js",
+    "apps/trame-tickets/*.js"
   ],
   "plugins": ["typescript", "react", "import", "vitest"],
   "categories": { "correctness": "error" }

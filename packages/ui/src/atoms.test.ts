@@ -16,7 +16,6 @@ import {
   Link,
   Logo,
   PixelText,
-  PixelTitle,
   Tag,
   Title,
 } from "./index";
@@ -80,12 +79,12 @@ describe("Led", () => {
 });
 
 describe("Badge and EnvTag", () => {
-  it("puts a square LED in the tone's color, and keeps the case of identifiers", () => {
+  it("tints a tag in its hue with a square dot, and sets identifiers in mono", () => {
     expect(html(h(Badge, { tone: "success", dot: true, children: "Live" }))).toBe(
-      '<span class="fg-badge fg-badge-success"><span class="fg-led fg-led-current" aria-hidden="true"></span>Live</span>',
+      '<span class="fg-badge fg-c-green"><span class="fg-led fg-led-current" aria-hidden="true"></span>Live</span>',
     );
     expect(html(h(Badge, { mono: true, children: "v1.4.0" }))).toContain(
-      'class="fg-badge fg-badge-mono"',
+      'class="fg-badge fg-c-gray fg-badge-mono"',
     );
   });
   it("tells the channel by shape", () => {
@@ -141,14 +140,6 @@ describe("Title and pixel text", () => {
       'role="img" aria-label="/0.1"',
     );
   });
-  it("keeps the words of a pixel title readable by assistive technology", () => {
-    const out = html(h(PixelTitle, { text: "One tool,\nfive layers.", as: "h2" }));
-    expect(out).toMatch(
-      /^<h2 class="fg-pixel-title fg-pixel-title-h2"><span class="fg-sr">One tool, five layers\.<\/span>/,
-    );
-    expect(out.match(/<svg/g)).toHaveLength(4);
-    expect(out.match(/aria-hidden="true"/g)?.length).toBeGreaterThanOrEqual(2);
-  });
 });
 
 describe("Logo", () => {
@@ -165,11 +156,11 @@ describe("Logo", () => {
 });
 
 describe("Icon", () => {
-  it("draws the secondary pixels in ember, in a square box", () => {
+  it("draws the secondary pixels lighter, in a square box", () => {
     const out = html(h(Icon, { icon: CloudIcon, size: 24 }));
     expect(out).toMatch(/^<span class="fg-icon" style="width:24px;height:24px"><svg/);
     expect(out).toContain('viewBox="0 0 12 12"');
-    expect(out).toContain("fill:var(--accent)");
+    expect(out).toContain("fill:currentColor;opacity:0.45");
     expect(out).toContain('aria-hidden="true"');
   });
   it("is named with a title", () => {

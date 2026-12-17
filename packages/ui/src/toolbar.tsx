@@ -64,7 +64,7 @@ export type ToolbarButtonProps = Part<ComponentProps<typeof Base.Button>> & {
 };
 
 /**
- * One tool: an icon, a word in mono capitals, or whatever `children` are. With `pressed` it
+ * One tool: an icon, a word, or whatever `children` are. With `pressed` it
  * toggles and says so.
  */
 export function ToolbarButton({

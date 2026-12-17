@@ -1,0 +1,14 @@
+{
+  "name": "@forgeron/trame-gallery",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "PORT=5181 bun ../../scripts/trame/site.ts dev .",
+    "build": "bun ../../scripts/trame/site.ts build ."
+  },
+  "dependencies": {
+    "@forgeron/trame": "workspace:*"
+  }
+}

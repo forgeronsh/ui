@@ -1,15 +1,13 @@
-import { Alert, AlertDescription, AlertTitle } from "@forgeron/ui";
+import { Alert } from "@forgeron/ui";
 
 export default function Default() {
   return (
-    <div style={{ display: "grid", gap: 12, width: 420 }}>
-      <Alert>
-        <AlertTitle>Release scheduled</AlertTitle>
-        <AlertDescription>It goes live tonight at 22:00.</AlertDescription>
+    <div style={{ display: "grid", gap: 8, width: 340 }}>
+      <Alert title="This flow is not published yet.">
+        Its triggers stay idle until it is published.
       </Alert>
-      <Alert variant="destructive">
-        <AlertTitle>Payment failed</AlertTitle>
-        <AlertDescription>Check the card on file and try again.</AlertDescription>
+      <Alert tone="danger" title="Import stopped at row 82.">
+        The “Domain” column is empty. Fill it in, then run the import again.
       </Alert>
     </div>
   );

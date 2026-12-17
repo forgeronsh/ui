@@ -8,7 +8,7 @@ import Nav from "./Nav.astro";
 interface Props {
   title: string;
   description: string;
-  page: "home" | "identity" | "docs" | "blocks" | "charts" | "recipes";
+  page: "home" | "identity" | "docs" | "blocks";
 }
 const { title, description, page } = Astro.props;
 ---
@@ -23,7 +23,11 @@ const { title, description, page } = Astro.props;
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <!-- The anvil on a transparent ground: the SVG turns white in a dark browser (Chrome, Edge,
+         Firefox); the ICO is for browsers without SVG icons, the PNG for home screens. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/ForgeronSans-Medium.otf" as="font" type="font/otf" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,21 +35,29 @@ const { title, description, page } = Astro.props;
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&family=Silkscreen&display=swap"
     />
+    <!-- The saved theme, before the first paint: none follows the system. -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem("fg-gallery-theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <!-- From page to page the content is swapped without a full load; the sidebar stays. -->
     <ClientRouter />
   </head>
   <body>
-    <a class="skip btn btn-sm" href="#main">Skip to content</a>
+    <a class="skip fg-btn fg-btn-sm" href="#main">Skip to content</a>
     <Nav page={page} />
     <main id="main">
       <slot />
     </main>
     <footer class="rail foot t-mono dim">
       <span>@forgeron/ui · Apache-2.0</span>
-      <span>React · lab design language</span>
+      <span>React · Trame style · light and dark</span>
       <span>ui.forgeron.sh</span>
     </footer>
     <script>
+      import "../lib/view";
       import "../lib/frames";
       import "../lib/sidebar";
     </script>

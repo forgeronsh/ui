@@ -1,0 +1,16 @@
+$schema: "https://moonrepo.dev/schemas/project.json"
+
+# Plain HTML, CSS and JS over the kit of @forgeron/trame: no TypeScript to check.
+language: javascript
+workspace:
+  inheritedTasks:
+    exclude: ["typecheck"]
+
+tasks:
+  dev:
+    command: bun ../../scripts/trame/site.ts dev .
+    preset: server
+  build:
+    command: bun ../../scripts/trame/site.ts build .
+    inputs: ["*.html", "*.css", "*.js", "/packages/trame/src/**/*", "/scripts/trame/site.ts"]
+    outputs: ["dist"]

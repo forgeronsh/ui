@@ -1,5 +1,5 @@
 import type { IconDefinition } from "@forgeron/icons";
-import { Search01Icon } from "@forgeron/icons";
+import { ArrowRight01Icon, Search01Icon } from "@forgeron/icons";
 import {
   cloneElement,
   isValidElement,
@@ -159,13 +159,13 @@ export interface AvatarGroupCountProps extends Omit<ComponentProps<"span">, "cla
 }
 
 /** The square that counts the people not shown: `+3`. */
-export function AvatarGroupCount({ size = 24, className, style, ...rest }: AvatarGroupCountProps) {
+export function AvatarGroupCount({ size = 22, className, style, ...rest }: AvatarGroupCountProps) {
   return (
     <span
       data-slot="avatar-group-count"
       {...rest}
       className={cx("fg-avatars-more", className)}
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.4), ...style }}
+      style={{ minWidth: size, height: size, ...style }}
     />
   );
 }
@@ -173,7 +173,7 @@ export function AvatarGroupCount({ size = 24, className, style, ...rest }: Avata
 function AvatarGroupNames({
   names,
   max = 4,
-  size = 24,
+  size = 22,
   label,
   className,
   ...rest
@@ -278,7 +278,7 @@ function BreadcrumbTrail({ items, className }: BreadcrumbProps) {
               )}
               {last ? null : (
                 <span className="fg-crumb-sep" aria-hidden="true">
-                  /
+                  <Icon icon={ArrowRight01Icon} size={12} variant="mono" />
                 </span>
               )}
             </li>
@@ -338,11 +338,11 @@ export function BreadcrumbPage({ className, ...rest }: ComponentProps<"span">) {
   );
 }
 
-/** A slash between two items; give it children to draw something else. */
+/** A chevron between two items (Trame's crumbs); give it children to draw something else. */
 export function BreadcrumbSeparator({ children, className, ...rest }: ComponentProps<"li">) {
   return (
     <li role="presentation" aria-hidden="true" {...rest} className={cx("fg-crumb-sep", className)}>
-      {children ?? "/"}
+      {children ?? <Icon icon={ArrowRight01Icon} size={12} variant="mono" />}
     </li>
   );
 }

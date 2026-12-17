@@ -9,7 +9,7 @@ import {
   StatusOf,
   defineStatuses,
   type StatusKey,
-} from "./parts-status";
+} from "./index";
 
 const TASK = defineStatuses({
   done: { label: "Done", tone: "success", order: 3 },

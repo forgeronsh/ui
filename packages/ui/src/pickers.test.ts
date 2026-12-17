@@ -11,6 +11,18 @@ import {
   SizePicker,
   StatusGlyph,
   StatusPicker,
+  statusFrames,
+  sweepFrames,
+  type StatusKind,
+  cycleElapsed,
+  CyclePicker,
+  formatAmount,
+  MilestonePicker,
+  MoneyInput,
+  parseAmount,
+  ProjectPicker,
+  RatingPicker,
+  RecordPicker,
 } from "./index";
 
 // The markup these cases pin, without the shadcn `data-slot` names (data-slot.test.ts checks them).
@@ -20,11 +32,44 @@ const html = (...args: Parameters<typeof renderToStaticMarkup>) =>
 describe("glyphs", () => {
   it("draws on the 12-pixel grid, decorative, in the colour of its meaning", () => {
     const out = html(h(StatusGlyph, { status: "progress" }));
-    expect(out).toMatch(/^<svg class="fg-glyph fg-st-progress" viewBox="0 0 12 12"/);
+    expect(out).toMatch(
+      /^<svg class="fg-glyph fg-status-glyph fg-st-progress" viewBox="0 0 12 12"/,
+    );
     expect(out).toContain('aria-hidden="true"');
-    expect(out).toContain('opacity="0.35"');
   });
-  it("sets urgent apart in ember", () => {
+  it("fills more as the status advances: half, three quarters, full", () => {
+    const lit = (status: "progress" | "review" | "done") =>
+      html(h(StatusGlyph, { status })).split("h1v1h-1z").length - 1;
+    expect(lit("review")).toBeGreaterThan(lit("progress"));
+    expect(lit("done")).toBeGreaterThan(lit("review"));
+  });
+  it("goes straight from one status to another, never through those in between", () => {
+    const seen = (from: StatusKind, to: StatusKind) =>
+      new Set(statusFrames(from, to).map((f) => f.status));
+    expect([...seen("backlog", "review")]).toEqual(["review"]);
+    expect(seen("review", "todo").has("progress")).toBe(false);
+    expect(seen("done", "todo").has("review")).toBe(false);
+    expect(statusFrames("backlog", "done").length).toBeLessThan(10);
+  });
+  it("sweeps a glyph in steps: out from the top, in from the base", () => {
+    const from = ["............", "............", "##..........", "##.........."];
+    const to = ["............", "............", "............", "##........##"];
+    const frames = sweepFrames(from, to, 2);
+    expect(frames.at(-1)).toEqual(to);
+    // the first step clears from the top row, right to left; the last one lands on `to`
+    expect(frames[0]?.[2]).toBe("#...........");
+    expect(frames[0]?.[3]).toBe("##..........");
+  });
+  it("erases the tick from its tip before the disc unfills", () => {
+    const frames = statusFrames("done", "review");
+    expect(frames.length).toBeGreaterThan(1);
+    const first = frames[0]?.rows ?? [];
+    // the tip (top right of the tick) is filled back first, its start (left) still a hole
+    expect(first[4]?.[9]).toBe("#");
+    expect(first[6]?.[2]).toBe(".");
+    expect(frames.at(-1)?.status).toBe("review");
+  });
+  it("sets urgent apart", () => {
     expect(html(h(PriorityGlyph, { level: 1 }))).toContain("fg-pr-urgent");
     expect(html(h(PriorityGlyph, { level: 3 }))).toContain('class="fg-glyph fg-pr"');
   });
@@ -92,5 +137,48 @@ describe("pickers", () => {
     );
     expect(out).not.toContain("fg-selm-chip");
     expect(out).toContain("fg-selm-caret");
+  });
+});
+
+describe("more pickers", () => {
+  const cycle = { id: "c12", number: 12, start: "2026-12-07", end: "2026-12-20" };
+  it("tells how far a cycle has run", () => {
+    expect(cycleElapsed(cycle, "2026-12-01")).toBe(0);
+    expect(cycleElapsed(cycle, "2026-12-14")).toBe(50);
+    expect(cycleElapsed(cycle, "2027-01-04")).toBe(100);
+  });
+  it("names a cycle and its pixel ring in the chip", () => {
+    const out = html(h(CyclePicker, { cycles: [cycle], today: "2026-12-14", value: "c12" }));
+    expect(out).toContain("Cycle 12");
+    expect(out).toContain("fg-ring");
+  });
+  it("draws a project's box, a milestone's diamond, a rating's stars, a record's key", () => {
+    expect(
+      html(h(ProjectPicker, { projects: [{ id: "p", name: "Ledger", color: "red" }], value: "p" })),
+    ).toContain("Ledger");
+    expect(
+      html(
+        h(MilestonePicker, { milestones: [{ id: "m", name: "Beta", progress: 60 }], value: "m" }),
+      ),
+    ).toContain("Beta");
+    expect(html(h(RatingPicker, { value: 3 }))).toContain("3 stars");
+    expect(
+      html(h(RecordPicker, { label: "Company", records: [{ id: "a", name: "Acme" }], value: "a" })),
+    ).toContain("Acme");
+  });
+  it("reads an amount typed either way, and writes it with the currency's decimals", () => {
+    expect(parseAmount("1 234,5")).toBe(1234.5);
+    expect(parseAmount("1,234.50")).toBe(1234.5);
+    expect(parseAmount("12")).toBe(12);
+    expect(parseAmount("")).toBeNull();
+    expect(formatAmount(1234.5, "EUR", "en")).toBe("1,234.50");
+    expect(formatAmount(1234.5, "JPY", "en")).toBe("1,235");
+  });
+  it("shows the amount formatted next to its currency", () => {
+    const out = html(
+      h(MoneyInput, { defaultValue: { amount: 12000, currency: "EUR" }, locale: "en" }),
+    );
+    expect(out).toContain('value="12,000.00"');
+    expect(out).toContain("€");
   });
 });

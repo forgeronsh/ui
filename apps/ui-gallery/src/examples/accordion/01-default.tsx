@@ -10,7 +10,7 @@ export default function Composed() {
         </AccordionItem>
         <AccordionItem value="item-2">
           <AccordionTrigger>Is it styled?</AccordionTrigger>
-          <AccordionContent>Yes: sharp corners, hairlines, one accent.</AccordionContent>
+          <AccordionContent>Yes: small radii, keycap relief, no accent colour.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="item-3">
           <AccordionTrigger>Can several be open?</AccordionTrigger>

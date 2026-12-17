@@ -1,8 +1,6 @@
 // Sizes and stamps written for people: one place, so a file size reads the same in a form field,
 // a Drive row and a chat attachment.
 
-import { formatShort } from "./dates";
-
 export interface FormatBytesOptions {
   /**
    * `1000` (default) for storage and transfer, as drives and clouds count; `1024` for the size
@@ -30,39 +28,4 @@ export function formatBytes(
   }
   const text = value >= 10 || Number.isInteger(value) ? Math.round(value) : value.toFixed(1);
   return `${text} ${units[unit]}`;
-}
-
-/**
- * A date and time `YYYY-MM-DD HH:mm` (or a date alone) for a dense row: the time when it is
- * `today`, else the day, with the year when it is not this year's.
- */
-export function formatWhen(value: string | undefined, today?: string): string {
-  if (!value) return "—";
-  const [day, time] = value.split(/[ T]/);
-  if (!day) return value;
-  if (today && day === today) return time ? time.slice(0, 5) : "Today";
-  const year = today ? Number(today.slice(0, 4)) : undefined;
-  return formatShort(day, year);
-}
-
-export interface FormatDurationOptions {
-  /** Past a minute, write whole minutes (`2 min`) rather than minutes and seconds (`2 min 05 s`). */
-  compact?: boolean;
-}
-
-/**
- * A span in milliseconds for people: `120 ms`, `1.4 s`, `12 s`, `2 min 05 s` (`2 min` when
- * `compact`). A dash when unknown.
- */
-export function formatDuration(
-  ms: number | undefined,
-  { compact = false }: FormatDurationOptions = {},
-): string {
-  if (ms === undefined || !Number.isFinite(ms)) return "—";
-  if (ms < 1000) return `${Math.round(ms)} ms`;
-  if (ms < 60_000) return `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} s`;
-  if (compact) return `${Math.round(ms / 60_000)} min`;
-  const min = Math.floor(ms / 60_000);
-  const s = Math.round((ms % 60_000) / 1000);
-  return `${min} min ${String(s).padStart(2, "0")} s`;
 }

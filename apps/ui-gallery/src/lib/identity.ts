@@ -5,13 +5,13 @@ import tokens from "../../../../assets/design-system/tokens.json";
 
 export const identity = [
   { slug: "logo", name: "Logo", summary: "The anvil on its 12-pixel grid, and the wordmark." },
-  { slug: "colors", name: "Colours", summary: "Near-black, greys, one ember, three states." },
+  { slug: "colors", name: "Colours", summary: "Black and white, no accent colour, four states." },
   {
     slug: "typography",
     name: "Typography",
     summary: "The pixel face for titles, Geist for the rest.",
   },
-  { slug: "tokens", name: "Tokens", summary: "Space, borders, corners, motion, the one shadow." },
+  { slug: "tokens", name: "Tokens", summary: "Space, borders, corners, motion, relief." },
 ] as const;
 
 export interface ColorToken {
@@ -53,5 +53,5 @@ export const scales: Array<{ title: string; note?: string; tokens: PlainToken[] 
   { title: "Corners", tokens: tokens.radius.tokens as PlainToken[] },
   { title: "Borders", tokens: tokens.border.tokens as PlainToken[] },
   { title: "Motion", note: tokens.motion.note, tokens: tokens.motion.tokens as PlainToken[] },
-  { title: "Shadow", note: tokens.shadow.note, tokens: tokens.shadow.tokens as PlainToken[] },
+  { title: "Relief", note: tokens.shadow.note, tokens: tokens.shadow.tokens as PlainToken[] },
 ];

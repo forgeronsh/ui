@@ -36,7 +36,7 @@ import {
 import type { ActionMenuEntry } from "./action-menu";
 import { ContextMenu } from "./context-menu";
 import { cx } from "./cx";
-import { Spinner } from "./feedback";
+import { PixelLoader } from "./pixel-loader";
 import { useControllableState } from "./hooks/use-controllable";
 import { Icon } from "./icon";
 import { useSortable } from "./sortable";
@@ -1023,7 +1023,9 @@ function TreeFromItems<D = unknown>({
                 title="Read-only"
               />
             ) : null}
-            {node.count !== undefined ? <span className="fg-tree-count">{node.count}</span> : null}
+            {node.count !== undefined ? (
+              <span className="fg-count fg-tree-count">{node.count}</span>
+            ) : null}
             {node.badge ? <span className="fg-tree-badge">{node.badge}</span> : null}
           </TreeItemContent>
           {isOpen ? (
@@ -1032,7 +1034,7 @@ function TreeFromItems<D = unknown>({
                 className="fg-tree-loading"
                 style={{ paddingLeft: `calc(${level} * var(--fg-tree-indent, 16px) + 24px)` }}
               >
-                <Spinner label="Loading" />
+                <PixelLoader label="Loading" />
               </div>
             ) : (
               <TreeGroup>{renderLevel(node.children ?? [], level + 1)}</TreeGroup>

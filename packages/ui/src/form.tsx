@@ -6,8 +6,10 @@ import type {
   TextareaHTMLAttributes,
 } from "react";
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
+import { AlertCircleIcon } from "@forgeron/icons";
 import { useId } from "react";
 import { cx } from "./cx";
+import { Icon } from "./icon";
 
 export interface FieldProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "className"> {
   label: ReactNode;
@@ -47,6 +49,7 @@ export function Field({ label, hint, error, className, children, ...rest }: Fiel
       ) : null}
       {error ? (
         <p id={`${id}-error`} className="fg-field-error">
+          <Icon icon={AlertCircleIcon} size={12} />
           {error}
         </p>
       ) : null}
@@ -54,7 +57,7 @@ export function Field({ label, hint, error, className, children, ...rest }: Fiel
   );
 }
 
-/** Text input, 32px, sharp corners. `mono` for what gets copy-pasted (domains, identifiers). */
+/** Text input, 30px, a sunken field with small radii. `mono` for what gets copy-pasted (domains, identifiers). */
 export function Input({
   mono,
   className,
@@ -85,6 +88,8 @@ export function Textarea({
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   label: ReactNode;
+  /** Partly checked (a dash): some of the items it stands for are checked. */
+  indeterminate?: boolean;
 }
 
 /**
@@ -99,11 +104,21 @@ export function Checkbox(props: CheckboxProps | CheckboxRootProps) {
   );
 }
 
-function LabelledCheckbox({ label, className, ...rest }: CheckboxProps) {
+/** Trame's `.check`: the input is hidden, the span after it is the box, the label follows. */
+function LabelledCheckbox({ label, indeterminate, className, ...rest }: CheckboxProps) {
   return (
-    <label className={cx("fg-check", className)}>
-      <input data-slot="checkbox" {...rest} type="checkbox" className="fg-check-input" />
-      <span>{label}</span>
+    <label className={cx("fg-check", indeterminate && "mixed", className)}>
+      <input
+        data-slot="checkbox"
+        {...rest}
+        ref={(el) => {
+          if (el) el.indeterminate = Boolean(indeterminate);
+        }}
+        type="checkbox"
+        className="fg-check-input"
+      />
+      <span aria-hidden="true" />
+      {label}
     </label>
   );
 }

@@ -227,7 +227,9 @@ export function ContextMenuSubTrigger({
       className={cx("fg-pop-row", inset && "fg-pop-inset", className)}
     >
       <span className="fg-pop-label">{children}</span>
-      <Icon icon={ArrowRight01Icon} size={12} variant="mono" />
+      <span className="fg-pop-chev">
+        <Icon icon={ArrowRight01Icon} size={12} variant="mono" />
+      </span>
     </BaseContextMenu.SubmenuTrigger>
   );
 }
