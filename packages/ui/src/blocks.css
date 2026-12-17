@@ -31,3 +31,6 @@
 @import "./blocks/support.css";
 @import "./blocks/availability.css";
 @import "./blocks/consent.css";
+@import "./blocks/stats.css";
+@import "./blocks/charts.css";
+@import "./blocks/files.css";

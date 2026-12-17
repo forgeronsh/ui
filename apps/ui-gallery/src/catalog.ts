@@ -532,4 +532,28 @@ export const blocks: ReadonlyArray<Spec> = [
     reference: "Ref. Forgeron Trust",
     entries: ["permission-consent"],
   },
+  {
+    id: "b-stats",
+    title: "Stats",
+    summary:
+      "Figures that sum up a period: metric tabs that switch the chart, tiles with a pixel sparkline, usage against the plan. Hover a day: every figure shows it in place of the total.",
+    reference: "Ref. Vercel, Plausible, Stripe",
+    entries: ["stats"],
+  },
+  {
+    id: "b-charts",
+    title: "Charts",
+    summary:
+      "An area over time, stacked columns, a ranked list, a year of activity. Series differ by ink, dither and outline, never by colour; points are squares and the wait is a pixel loader.",
+    reference: "Ref. Vercel, Linear, Attio",
+    entries: ["charts"],
+  },
+  {
+    id: "b-files",
+    title: "Files",
+    summary:
+      "A file browser with its details panel, an upload queue, storage by kind and attachments. Each file is a raised tile with its kind in pixel capitals.",
+    reference: "Ref. Supabase, Dropbox, Linear",
+    entries: ["files"],
+  },
 ];
