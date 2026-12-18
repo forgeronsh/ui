@@ -12,6 +12,8 @@ giv = "giv"
 # The French "fils" in company names of the gallery examples.
 fils = "fils"
 Fils = "Fils"
+# Code points in the unicode-range of the fonts (U+02BA).
+BA = "BA"
 
 [files]
 extend-exclude = [
