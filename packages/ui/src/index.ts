@@ -633,3 +633,21 @@ export { LogView } from "./log-view";
 export type { LogLevel, LogLine, LogViewProps } from "./log-view";
 export { OutlineRail, useReadingHeading } from "./outline-rail";
 export type { OutlineHeading, OutlineRailProps } from "./outline-rail";
+export {
+  AccountMenu,
+  AppMark,
+  AppSwitcher,
+  WorkspaceShell,
+  WorkspaceTopBar,
+} from "./blocks/workspace";
+export type {
+  AccountMenuProps,
+  AppSwitcherProps,
+  WorkspaceApp,
+  WorkspaceLink,
+  WorkspaceMenuLink,
+  WorkspaceNavItem,
+  WorkspaceNavSection,
+  WorkspacePerson,
+  WorkspaceShellProps,
+} from "./blocks/workspace";

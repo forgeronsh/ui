@@ -47,6 +47,8 @@
     background-color var(--t1),
     border-color var(--t1),
     box-shadow var(--t1);
+  color: inherit;
+  text-decoration: none;
 }
 .fg-ntf:hover {
   background: var(--fill-1);

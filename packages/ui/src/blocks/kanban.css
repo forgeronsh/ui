@@ -60,6 +60,8 @@
     transform var(--t1) var(--ease),
     box-shadow var(--t1),
     border-color var(--t1);
+  color: inherit;
+  text-decoration: none;
 }
 .fg-kb-card:hover {
   border-color: var(--ink-3);
