@@ -1,0 +1,82 @@
+/* DropZone (drop-zone.tsx): the framed area where files land, and the overlay shown over a view while
+   files are dragged over it. */
+.fg-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  padding: 14px 14px 18px;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--r3);
+  background: var(--surface);
+  color: var(--ink-2);
+  text-align: center;
+  transition:
+    border-color var(--t1),
+    background-color var(--t1);
+}
+.fg-dropzone:hover {
+  border-color: var(--ink);
+  background: var(--fill-1);
+}
+.fg-dropzone > p {
+  margin: 0;
+}
+.fg-dropzone-icon {
+  color: var(--ink-dim);
+}
+.fg-dropzone-title {
+  color: var(--ink);
+  font-weight: 600;
+}
+.fg-dropzone-text {
+  max-width: 36ch;
+  font-size: 12.5px;
+}
+.fg-dropzone .fg-btn {
+  margin-top: var(--space-2);
+}
+.fg-dropzone-active {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--fill-1);
+}
+.fg-dropzone-active .fg-dropzone-icon {
+  color: var(--accent);
+}
+.fg-dropzone-disabled {
+  opacity: 0.6;
+}
+.fg-dropzone-cover {
+  position: relative;
+}
+.fg-dropzone-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-3);
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--accent) 25%, transparent) 0 1px,
+    transparent 1px 9px
+  );
+  pointer-events: none;
+}
+.fg-dropzone-overlay > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 13px/18px var(--font-sans);
+  box-shadow: var(--shadow-slab);
+}

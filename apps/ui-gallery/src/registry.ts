@@ -2085,13 +2085,6 @@ const entries: ReadonlyArray<Atom> = [
       "DatePickerContent",
       "DatePickerPresets",
       "DatePickerTrigger",
-      "DateRangePicker",
-      "DateRangePickerCalendar",
-      "DateRangePickerContent",
-      "DateRangePickerFooter",
-      "DateRangePickerPresets",
-      "DateRangePickerTrigger",
-      "type DateRange",
     ],
     props: [
       {
@@ -2509,15 +2502,7 @@ const entries: ReadonlyArray<Atom> = [
     name: "Tree",
     summary:
       "A tree for any node (pages, folders, teams): arrows, selection, lazy children, drag to reorder, Alt + arrows, F2 rename. Composed from Tree, TreeItem and TreeGroup, with an `items` props shorthand.",
-    imports: [
-      "Tree",
-      "TreeItem",
-      "TreeItemContent",
-      "TreeItemIndicator",
-      "TreeGroup",
-      "structureMove",
-      "structureShift",
-    ],
+    imports: ["Tree", "TreeItem", "TreeItemContent", "TreeItemIndicator", "TreeGroup"],
     props: [
       {
         name: "Tree (root)",
@@ -3091,12 +3076,6 @@ const entries: ReadonlyArray<Atom> = [
       "DialogClose",
       "DialogPopup",
       "DialogViewport",
-      "Modal",
-      "ModalContent",
-      "ModalHeader",
-      "ModalContext",
-      "ModalTitle",
-      "ModalClose",
       "AlertDialog",
       "AlertDialogTrigger",
       "AlertDialogContent",
@@ -3449,7 +3428,7 @@ const entries: ReadonlyArray<Atom> = [
           "A header with its type icon, a cell with several pieces; th[data-sortable] and aria-sort show the sort.",
       },
       {
-        name: "tr.fg-sel, .fg-num",
+        name: "tr.fg-sel, .fg-td-num",
         type: "class",
         description: "A ticked row, a figure aligned right.",
       },
