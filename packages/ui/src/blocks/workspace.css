@@ -498,6 +498,14 @@ a.fg-slab:hover {
   box-shadow: var(--elev-float, var(--elev-slab));
 }
 
+/* The menu key of the title bar: on a phone only, where the sidebar is a drawer. */
+.fg-ws-menu {
+  display: none;
+}
+.fg-ws-scrim {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .fg-app.fg-ws-app {
     grid-template-columns: minmax(0, 1fr);
@@ -511,6 +519,55 @@ a.fg-slab:hover {
   }
   .fg-ws-cols {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .fg-ws-menu {
+    display: inline-grid;
+    margin-left: -6px;
+  }
+  .fg-ws-app .fg-tb {
+    padding-left: 10px;
+  }
+  .fg-ws-app .fg-ws-crumbs {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Open: the sidebar slides over the page, on the page ground, under it a dimmed page. */
+  .fg-ws-app[data-drawer="open"] .fg-side {
+    display: flex;
+    position: fixed;
+    z-index: 40;
+    inset: 0 auto 0 0;
+    width: min(300px, 86vw);
+    background: var(--bg);
+    border-right: 1px solid var(--line-2);
+    box-shadow: var(--elev-float, var(--elev-slab));
+    animation: fg-ws-drawer var(--t2, 160ms) var(--ease, ease-out);
+  }
+  .fg-ws-app[data-drawer="open"] .fg-ws-scrim {
+    display: block;
+    position: fixed;
+    z-index: 39;
+    inset: 0;
+    border: 0;
+    padding: 0;
+    background: rgb(0 0 0 / 0.4);
+    cursor: default;
+  }
+  .fg-ws-app .fg-nav-i {
+    height: 36px;
+  }
+}
+
+@keyframes fg-ws-drawer {
+  from {
+    transform: translateX(-12px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-ws-app[data-drawer="open"] .fg-side {
+    animation: none;
   }
 }
 
