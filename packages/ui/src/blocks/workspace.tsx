@@ -7,7 +7,13 @@
  * It knows no data source: the apps, the person and the places come as props, and links are plain
  * anchors unless `link` draws them (a client router's link).
  */
-import { ArrowDown01Icon, Home01Icon, Logout01Icon, type IconDefinition } from "@forgeron/icons";
+import {
+  ArrowDown01Icon,
+  Home01Icon,
+  Logout01Icon,
+  Menu01Icon,
+  type IconDefinition,
+} from "@forgeron/icons";
 import {
   useEffect,
   useRef,
@@ -27,6 +33,7 @@ import {
   DropdownMenuTrigger,
 } from "../dropdown-menu";
 import { Icon } from "../icon";
+import { IconButton } from "../identity";
 import { Count } from "../trame-marks";
 
 /** One app of the organization, as the switcher lists it. */
@@ -287,6 +294,24 @@ export interface WorkspaceShellProps {
 /** The whole frame of an app's page, filling the window. */
 export function WorkspaceShell(props: WorkspaceShellProps) {
   const Link = props.link ?? Anchor;
+  // On a phone (760px and less) the sidebar is a drawer, opened by the menu key of the title bar:
+  // a modal panel over the page, closed by Escape, the backdrop or following one of its links.
+  const [open, setOpen] = useState(false);
+  const side = useRef<HTMLElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const frame = root.current;
+    side.current?.querySelector<HTMLElement>("a, button")?.focus();
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("keydown", key);
+      frame?.querySelector<HTMLElement>(".fg-ws-menu")?.focus();
+    };
+  }, [open]);
   const item = (entry: WorkspaceNavItem) => (
     <div key={entry.href + entry.label}>
       <Link
@@ -301,14 +326,31 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
       {entry.items?.length ? <div className="fg-nav-sub">{entry.items.map(item)}</div> : null}
     </div>
   );
+  const label = props.label ?? "Places";
   return (
-    <div className={cx("fg-app fg-ws-app", props.className)}>
-      <aside className="fg-side" aria-label={props.label ?? "Places"}>
+    <div
+      ref={root}
+      className={cx("fg-app fg-ws-app", props.className)}
+      data-drawer={open ? "open" : undefined}
+    >
+      <aside
+        ref={side}
+        id="fg-ws-side"
+        className="fg-side"
+        aria-label={label}
+        {...(open ? { role: "dialog", "aria-modal": true } : {})}
+      >
         <div className="fg-ws fg-ws-row">
           {props.switcher}
           {props.tools ? <span className="fg-ws-tools">{props.tools}</span> : null}
         </div>
-        <nav className="fg-ws-side-scroll" aria-label={props.label ?? "Places"}>
+        <nav
+          className="fg-ws-side-scroll"
+          aria-label={label}
+          onClick={(event) => {
+            if ((event.target as Element).closest("a")) setOpen(false);
+          }}
+        >
           {props.nav.map((section, i) => (
             <div key={section.title ?? i}>
               {section.title ? <div className="fg-nav-l">{section.title}</div> : null}
@@ -318,8 +360,25 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
         </nav>
         {props.account ? <div className="fg-ws-side-foot">{props.account}</div> : null}
       </aside>
-      <section className="fg-main">
+      {open ? (
+        <button
+          type="button"
+          className="fg-ws-scrim"
+          aria-label="Close the menu"
+          tabIndex={-1}
+          onClick={() => setOpen(false)}
+        />
+      ) : null}
+      <section className="fg-main" inert={open || undefined}>
         <div className="fg-tb">
+          <IconButton
+            icon={Menu01Icon}
+            label="Open the menu"
+            className="fg-ws-menu"
+            aria-expanded={open}
+            aria-controls="fg-ws-side"
+            onClick={() => setOpen(true)}
+          />
           <span className="fg-ws-crumbs">{props.title}</span>
           {props.actions ? <span className="fg-tb-end">{props.actions}</span> : null}
         </div>
