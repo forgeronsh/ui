@@ -5,11 +5,12 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "bun run registry && astro dev",
+    "build": "bun run registry && astro build",
     "preview": "astro preview",
     "deploy": "wrangler deploy",
-    "versions:upload": "wrangler versions upload"
+    "versions:upload": "wrangler versions upload",
+    "registry": "bun ../../scripts/registry.ts"
   },
   "dependencies": {
     "@astrojs/react": "7.1.2",

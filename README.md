@@ -51,6 +51,10 @@ Each release attaches the packed package to its [GitHub release](https://github.
 }
 ```
 
+### As a registry (shadcn)
+
+The kit is also a [shadcn registry](https://ui.shadcn.com/docs/registry) at `https://ui.forgeron.sh/r/`: the source of a component is copied into your project, so that you and your agents read and edit it. Declare `"registries": { "@forgeron": "https://ui.forgeron.sh/r/{name}.json" }` in `components.json`, then `bunx shadcn@latest add @forgeron/forgeron-styles @forgeron/button`. Files land in `components/forgeron/`; import `components/forgeron/styles.css` once. `bun scripts/registry.ts` builds it (the gallery does it on build).
+
 ## Contributing
 
 Contributions go through pull requests to `main`. Read the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md) first.
