@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { Button } from "./button";
 import { cx } from "./cx";
 import { Led } from "./led";
@@ -362,7 +362,7 @@ export function SiteFooter({
           </ul>
         </>
       ) : null}
-      <div className="fg-site-foot-cols">
+      <div className="fg-site-foot-cols" style={{ "--fg-foot-cols": cols.length } as CSSProperties}>
         <div className="fg-site-foot-about">
           <Logo variant="horizontal" size={28} />
           <p>{about}</p>

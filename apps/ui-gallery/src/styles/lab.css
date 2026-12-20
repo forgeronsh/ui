@@ -34,7 +34,7 @@
 
   --max: 1440px;
   --gutter: 32px;
-  --nav-h: 52px;
+  --nav-h: 57px;
 }
 
 *,
@@ -323,79 +323,6 @@ select {
   .f-h3 {
     font-size: 22px;
   }
-}
-
-/* ---------------------------------------------------------------- nav */
-
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-}
-.nav .rail {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  height: var(--nav-h);
-  padding: 0 var(--gutter);
-}
-.nav-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-.nav-brand svg {
-  display: block;
-}
-.nav-word {
-  font-family: var(--font-forge);
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.nav-word .dim {
-  margin: 0 6px;
-}
-.nav-links {
-  display: flex;
-  gap: 2px;
-}
-.nav-end {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-/* Trame's nav items: flat, a key under the pointer, a key at rest on the current page. */
-.nav-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-2);
-  color: var(--ink-muted);
-  font: 500 13px/1 var(--font-sans);
-  transition:
-    background-color var(--motion-fast),
-    box-shadow var(--motion-fast),
-    color var(--motion-fast);
-}
-.nav-links a:hover {
-  background: var(--surface);
-  box-shadow: var(--shadow-key-flat);
-  color: var(--ink);
-}
-.nav-links a[aria-current="page"] {
-  border-color: var(--line-strong);
-  background: var(--surface);
-  box-shadow: var(--shadow-key);
-  color: var(--ink);
 }
 
 /* ---------------------------------------------------------------- section head  /0.1 */

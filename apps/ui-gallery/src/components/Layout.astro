@@ -3,7 +3,9 @@ import { ClientRouter } from "astro:transitions";
 import "@forgeron/ui/styles.css";
 import "../styles/lab.css";
 import "../styles/gallery.css";
-import Nav from "./Nav.astro";
+import { SiteFrame, SiteHeader } from "@forgeron/ui";
+import { atoms, blocks } from "../registry";
+import { GalleryFooter } from "./GalleryFooter";
 
 interface Props {
   title: string;
@@ -11,6 +13,12 @@ interface Props {
   page: "home" | "identity" | "docs" | "blocks";
 }
 const { title, description, page } = Astro.props;
+const nav = [
+  { label: "Identity", href: "/identity/logo" },
+  { label: "Primitives", href: `/docs/${atoms[0]?.slug ?? "button"}` },
+  { label: "Blocks", href: `/docs/${blocks[0]?.slug ?? "table"}` },
+];
+const current = nav.find((l) => (page === "identity" && l.label === "Identity") || (page === "docs" && l.label === "Primitives") || (page === "blocks" && l.label === "Blocks"))?.href;
 ---
 
 <!doctype html>
@@ -47,15 +55,20 @@ const { title, description, page } = Astro.props;
   </head>
   <body>
     <a class="skip fg-btn fg-btn-sm" href="#main">Skip to content</a>
-    <Nav page={page} />
-    <main id="main">
-      <slot />
-    </main>
-    <footer class="rail foot t-mono dim">
-      <span>@forgeron/ui · Apache-2.0</span>
-      <span>React · Trame style · light and dark</span>
-      <span>ui.forgeron.sh</span>
-    </footer>
+    <SiteFrame>
+      <SiteHeader site="ui" nav={nav} current={current} action={{ label: "Install", href: "/docs/installation" }} />
+      <main id="main">
+        <slot />
+      </main>
+      <GalleryFooter
+        links={[
+          { label: "Identity", href: "/identity/logo" },
+          { label: "Primitives", href: nav[1]?.href ?? "/" },
+          { label: "Blocks", href: nav[2]?.href ?? "/" },
+          { label: "Registry", href: "/r/forgeron.json" },
+        ]}
+      />
+    </SiteFrame>
     <script>
       import "../lib/view";
       import "../lib/frames";
