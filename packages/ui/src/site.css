@@ -1,8 +1,6 @@
 /* The frame of a Forgeron site: field, rail, header, hero, foot. Tokens only. */
 .fg-site-frame {
   background-color: var(--bg);
-  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
-  background-size: 16px 16px;
 }
 .fg-site-rail {
   background: var(--bg);

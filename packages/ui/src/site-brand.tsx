@@ -18,7 +18,7 @@ export interface SiteBrandProps extends Omit<ComponentProps<"a">, "children"> {
  */
 export function SiteBrand({
   site,
-  size = 28,
+  size = 24,
   href = "/",
   keepCase,
   className,
@@ -40,7 +40,7 @@ export function SiteBrand({
         text={site}
         keepCase={keepCase}
         className="fg-site-brand-name"
-        style={{ height: Math.round(size * 0.5) * (keepCase ? 11 / 7 : 1) }}
+        style={{ height: Math.max(7, Math.round((size * 0.6) / 7) * 7) * (keepCase ? 11 / 7 : 1) }}
       />
     </a>
   );
