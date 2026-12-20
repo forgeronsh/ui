@@ -387,6 +387,23 @@
   height: 100%;
 }
 
+/* Site brand: the lockup of a site's header, "forgeron / site". */
+.fg-site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.fg-site-brand-sep {
+  color: var(--ink-dim);
+  font: 400 18px/1 var(--font-mono);
+}
+.fg-site-brand-name {
+  display: block;
+  width: auto;
+}
+
 /* Title: the pixel font, one pixel = 0.1em, so sizes step by 10px to keep every pixel whole. */
 .fg-title {
   margin: 0;

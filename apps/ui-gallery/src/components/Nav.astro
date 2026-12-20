@@ -1,12 +1,11 @@
 ---
-import { ForgeronIcon, toSvg } from "@forgeron/icons";
+import { SiteBrand } from "@forgeron/ui";
 import { atoms, blocks } from "../registry";
 
 interface Props {
   page: "home" | "identity" | "docs" | "blocks";
 }
 const { page } = Astro.props;
-const mark = toSvg(ForgeronIcon, { size: 22 }) ?? "";
 const here = (p: Props["page"]) => (page === p ? "page" : undefined);
 const themes = [
   { v: "system", label: "System" },
@@ -18,10 +17,7 @@ const themes = [
 <!-- The top bar: the wordmark, the sections as Trame's flat keys, the theme as Trame's segmented well. -->
 <nav class="nav" aria-label="Main navigation">
   <div class="rail">
-    <a href="/" class="nav-brand" aria-label="Forgeron UI, home">
-      <span set:html={mark} />
-      <span class="nav-word">Forgeron<span class="dim">/</span>UI</span>
-    </a>
+    <SiteBrand site="ui" />
     <div class="nav-links">
       <a href="/identity/logo" aria-current={here("identity")}>Identity</a>
       <a href={`/docs/${atoms[0]?.slug ?? "button"}`} aria-current={here("docs")}>Primitives</a>
