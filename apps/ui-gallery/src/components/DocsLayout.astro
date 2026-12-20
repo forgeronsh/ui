@@ -13,7 +13,7 @@ interface Props {
 const { title, description, current, page = "docs", wide = false } = Astro.props;
 ---
 
-<Layout title={title} description={description} page={page}>
+<Layout title={title} description={description} page={page} compactFooter>
   <div class="rail docs">
     <Sidebar current={current} />
     <article class:list={["doc", wide && "doc-wide"]}>
