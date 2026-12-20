@@ -113,21 +113,23 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   return (
     <header data-slot="site-header" className={cx("fg-site-head", className)} {...rest}>
-      <div className="fg-site-head-in">
+      <div className="fg-site-head-in" data-nav={nav.length > 0 ? "" : undefined}>
         <SiteBrand site={site} href={home} />
-        <nav className="fg-site-head-nav" aria-label="Pages">
-          {nav.map((l) => (
-            <Button
-              key={l.href}
-              size="sm"
-              variant="ghost"
-              href={l.href}
-              aria-current={l.href === current ? "page" : undefined}
-            >
-              {l.label}
-            </Button>
-          ))}
-        </nav>
+        {nav.length > 0 ? (
+          <nav className="fg-site-head-nav" aria-label="Pages">
+            {nav.map((l) => (
+              <Button
+                key={l.href}
+                size="sm"
+                variant="ghost"
+                href={l.href}
+                aria-current={l.href === current ? "page" : undefined}
+              >
+                {l.label}
+              </Button>
+            ))}
+          </nav>
+        ) : null}
         <span className="fg-site-head-act">
           <Button size="sm" variant="primary" href={action.href}>
             {action.label}
