@@ -8,13 +8,22 @@ export interface SiteBrandProps extends Omit<ComponentProps<"a">, "children"> {
   site: string;
   /** Height of the anvil in px. */
   size?: number;
+  /** Write the name as given ("blueprints") instead of in capitals. */
+  keepCase?: boolean;
 }
 
 /**
- * The header lockup of every Forgeron site: the horizontal logo, a slash, the site's name in the
- * pixel face ("forgeron / icons"). One component, so no site draws it its own way.
+ * The header lockup of every Forgeron site: the anvil alone (never the word), a slash, the site's name in the
+ * pixel face ("[anvil] / icons"). One component, so no site draws it its own way.
  */
-export function SiteBrand({ site, size = 22, href = "/", className, ...rest }: SiteBrandProps) {
+export function SiteBrand({
+  site,
+  size = 28,
+  href = "/",
+  keepCase,
+  className,
+  ...rest
+}: SiteBrandProps) {
   return (
     <a
       data-slot="site-brand"
@@ -23,14 +32,15 @@ export function SiteBrand({ site, size = 22, href = "/", className, ...rest }: S
       aria-label={`Forgeron ${site}, home`}
       {...rest}
     >
-      <Logo variant="horizontal" size={size} aria-hidden="true" role="presentation" />
+      <Logo variant="symbol" size={size} aria-hidden="true" role="presentation" />
       <span className="fg-site-brand-sep" aria-hidden="true">
         /
       </span>
       <PixelText
         text={site}
+        keepCase={keepCase}
         className="fg-site-brand-name"
-        style={{ height: Math.round(size * 0.5) }}
+        style={{ height: Math.round(size * 0.5) * (keepCase ? 11 / 7 : 1) }}
       />
     </a>
   );
