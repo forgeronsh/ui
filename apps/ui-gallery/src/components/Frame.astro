@@ -24,7 +24,7 @@ const codeId = `code-${id.replace("/", "-")}`;
       <button type="button" class="fg-btn fg-btn-sm" data-copy={codeId}>Copy</button>
     </div>
   </header>
-  <div class="frame-stage dots-bg">
+  <div class="frame-stage">
     <Demo id={id} client:load />
   </div>
   <div class="frame-code" id={codeId} set:html={code} />

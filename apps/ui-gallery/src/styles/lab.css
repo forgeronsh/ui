@@ -129,10 +129,6 @@ select {
 .accent {
   color: var(--accent);
 }
-.dots-bg {
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
-  background-size: 12px 12px;
-}
 /* Crosshair brackets on the four corners. */
 .ticks {
   --tick: var(--ink-dim);
@@ -243,8 +239,6 @@ select {
   /* Closed above and below; a neighbouring block drops its own line where it touches. */
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
-  background-size: 12px 12px;
   font-family: var(--font-sans);
   font-size: 13px;
 }
