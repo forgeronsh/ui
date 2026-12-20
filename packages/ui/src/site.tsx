@@ -145,8 +145,14 @@ export interface SiteHeroProps extends Omit<ComponentProps<"section">, "title"> 
   tag?: ReactNode;
   title: ReactNode;
   lead?: ReactNode;
-  /** The buttons, centred under the lead. */
+  /** The buttons, under the lead. */
   actions?: ReactNode;
+  /**
+   * The shape of the hero. `center`: everything centred, the stage below. `split`: the words on the
+   * left, the stage on the right. `stage`: the stage first, full width, and a short title under it.
+   * A product picks one and keeps its text short.
+   */
+  variant?: "center" | "split" | "stage";
 }
 
 /** The centred hero: tag, title, lead, buttons; the product's own stage goes in the children. */
@@ -155,17 +161,38 @@ export function SiteHero({
   title,
   lead,
   actions,
+  variant = "center",
   className,
   children,
   ...rest
 }: SiteHeroProps) {
-  return (
-    <section data-slot="site-hero" className={cx("fg-site-hero", className)} {...rest}>
+  const words = (
+    <div className="fg-site-hero-words">
       {tag ? <div className="fg-site-hero-tag">{tag}</div> : null}
       <div className="fg-site-hero-title">{title}</div>
       {lead ? <p className="fg-site-hero-lead">{lead}</p> : null}
       {actions ? <div className="fg-site-hero-act">{actions}</div> : null}
-      {children ? <div className="fg-site-hero-stage">{children}</div> : null}
+    </div>
+  );
+  const stage = children ? <div className="fg-site-hero-stage">{children}</div> : null;
+  return (
+    <section
+      data-slot="site-hero"
+      data-variant={variant}
+      className={cx("fg-site-hero", className)}
+      {...rest}
+    >
+      {variant === "stage" ? (
+        <>
+          {stage}
+          {words}
+        </>
+      ) : (
+        <>
+          {words}
+          {stage}
+        </>
+      )}
     </section>
   );
 }
@@ -218,6 +245,34 @@ export interface SiteFooterProps extends Omit<ComponentProps<"footer">, "childre
   note?: ReactNode;
   /** The links of the compact form. */
   links?: ReadonlyArray<SiteLink>;
+}
+
+/* The wordmark dissolves downwards: bands of an ordered (Bayer) dither hide more and more of it. */
+const BAYER = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+];
+const BANDS = [0, 3, 6, 9, 12, 14];
+
+function tile(hidden: number): string {
+  let rects = "";
+  for (let y = 0; y < 4; y++)
+    for (let x = 0; x < 4; x++)
+      if ((BAYER[y]?.[x] ?? 0) < hidden) rects += `<rect x='${x}' y='${y}' width='1' height='1'/>`;
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'>${rects}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+function Veil() {
+  return (
+    <span className="fg-site-veil" aria-hidden="true">
+      {BANDS.map((n) => (
+        <span key={n} style={{ maskImage: tile(n), WebkitMaskImage: tile(n) }} />
+      ))}
+    </span>
+  );
 }
 
 function FootLink({ l }: { l: SiteLink }) {
@@ -309,7 +364,7 @@ export function SiteFooter({
       ) : null}
       <div className="fg-site-foot-cols">
         <div className="fg-site-foot-about">
-          <Logo variant="symbol" size={28} />
+          <Logo variant="horizontal" size={28} />
           <p>{about}</p>
           {status ? <Status status={status} /> : null}
           {theme}
@@ -326,6 +381,7 @@ export function SiteFooter({
       {wordmark ? (
         <a className="fg-site-wordmark" href="https://forgeron.sh" aria-label="forgeron.sh">
           <PixelText text="FORGERON" bold />
+          <Veil />
         </a>
       ) : null}
       <div className="fg-site-foot-line fg-site-foot-mono">

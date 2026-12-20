@@ -49,6 +49,12 @@
   }
 }
 
+.fg-site-hero-words {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
 .fg-site-hero {
   display: flex;
   flex-direction: column;
@@ -194,10 +200,28 @@
 .fg-site-wordmark:hover {
   color: var(--ink-dim);
 }
+.fg-site-wordmark {
+  position: relative;
+}
 .fg-site-wordmark svg {
   display: block;
   width: 100%;
   height: auto;
+}
+/* The veil: six bands in the ground colour, each masked with a denser Bayer tile (4 px cells). */
+.fg-site-veil {
+  position: absolute;
+  inset: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.fg-site-veil span {
+  flex: 1;
+  background: var(--bg);
+  mask-size: 4px 4px;
+  -webkit-mask-size: 4px 4px;
+  image-rendering: pixelated;
 }
 .fg-site-foot-line {
   display: flex;
@@ -229,5 +253,37 @@
   }
   .fg-site-foot-about {
     grid-column: 1 / -1;
+  }
+}
+
+/* split: the words on the left, the stage on the right */
+.fg-site-hero[data-variant="split"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: var(--space-12);
+  text-align: left;
+}
+.fg-site-hero[data-variant="split"] .fg-site-hero-words {
+  align-items: flex-start;
+}
+.fg-site-hero[data-variant="split"] .fg-site-hero-title {
+  justify-content: flex-start;
+}
+/* stage: the product first, full width, then a short title */
+.fg-site-hero[data-variant="stage"] {
+  padding-top: var(--space-8);
+  gap: var(--space-8);
+}
+.fg-site-hero[data-variant="stage"] .fg-site-hero-stage {
+  max-width: none;
+}
+@media (max-width: 860px) {
+  .fg-site-hero[data-variant="split"] {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .fg-site-hero[data-variant="split"] .fg-site-hero-words {
+    align-items: center;
   }
 }

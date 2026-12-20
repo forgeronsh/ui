@@ -30,3 +30,19 @@ describe("the shared frame of the Forgeron sites", () => {
     expect(html).not.toContain("fg-site-wordmark");
   });
 });
+
+describe("the hero and the wordmark", () => {
+  it("takes the stage first in the stage variant", async () => {
+    const { SiteHero } = await import("./site");
+    const html = renderToStaticMarkup(
+      createElement(SiteHero, { variant: "stage", title: "T" }, createElement("i", { id: "s" })),
+    );
+    expect(html.indexOf('id="s"')).toBeLessThan(html.indexOf("fg-site-hero-words"));
+    expect(html).toContain('data-variant="stage"');
+  });
+
+  it("dissolves the wordmark with six dither bands", () => {
+    const html = renderToStaticMarkup(createElement(SiteFooter, {}));
+    expect(html.match(/<span style="mask-image/g)).toHaveLength(6);
+  });
+});
