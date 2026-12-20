@@ -1,4 +1,4 @@
-# A preview of the galleries and of the font site for every pull request that touches them: a
+# A preview of the galleries for every pull request that touches them: a
 # Worker version is uploaded (`wrangler versions upload`: it is not deployed, production does not
 # change) and its link is commented on the pull request.
 #
@@ -12,10 +12,8 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - "apps/ui-gallery/**"
-      - "apps/font/**"
       - "apps/icon-gallery/**"
       - "packages/ui/**"
-      - "packages/font/**"
       - "packages/icons/**"
       - "packages/shaders/**"
       - ".github/workflows/preview.yml"
@@ -35,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [ui-gallery, font, icon-gallery]
+        site: [ui-gallery, icon-gallery]
     permissions:
       contents: read
       pull-requests: write # the comment with the link

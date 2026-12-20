@@ -1,7 +1,7 @@
 // Stages one package for publication (UI-16, UI-18, UI-19): copies it to a folder, writes the
 // version, replaces the fields npm does not apply by itself and checks what must hold. Run as
 // `bun scripts/stage-package.ts <package> <version> <out-dir>` where <package> is the folder of
-// `packages/` (ui, icons, font, shaders). `npm publish <out-dir>` then publishes that folder as it is.
+// `packages/` (ui, icons, shaders). `npm publish <out-dir>` then publishes that folder as it is.
 //
 // - `publishConfig` fields (exports, main, types...) replace the workspace ones: npm does not
 //   do it, bun and pnpm do (StackForge DEC-0122 saw it).
@@ -12,7 +12,7 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
-const KIT = ["ui", "icons", "font", "shaders"];
+const KIT = ["ui", "icons", "shaders"];
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
 export function lastVersion(pkg: string, tags: string[]): string | undefined {
