@@ -45,7 +45,7 @@ Each release attaches the packed package to its [GitHub release](https://github.
   },
   "overrides": {
     "@forgeron/font": "https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz",
-    "@forgeron/icons": "https://github.com/forgeronsh/ui/releases/download/icons-v0.1.0/forgeron-icons-0.1.0.tgz",
+    "@forgeron/icons": "https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz",
     "@forgeron/shaders": "https://github.com/forgeronsh/ui/releases/download/shaders-v0.1.0/forgeron-shaders-0.1.0.tgz"
   }
 }

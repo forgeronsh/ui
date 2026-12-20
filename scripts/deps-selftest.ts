@@ -39,12 +39,6 @@ const cases: Case[] = [
     },
   },
   {
-    rule: "ui-atoms-stay-static",
-    files: {
-      [`packages/ui/src/${F}.ts`]: `import "../../icons/src/catalog.ts";\n`,
-    },
-  },
-  {
     rule: "ui-primitives-do-not-import-blocks",
     files: {
       [`packages/ui/src/${F}.ts`]: `import "./blocks/${F}_target.ts";\n`,

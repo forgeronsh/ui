@@ -42,7 +42,7 @@
   "dependencies": {
     "@base-ui/react": "1.9.0",
     "@forgeron/font": "https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz",
-    "@forgeron/icons": "workspace:*",
+    "@forgeron/icons": "https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz",
     "@forgeron/shaders": "workspace:*"
   },
   "devDependencies": {

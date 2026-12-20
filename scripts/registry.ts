@@ -21,7 +21,7 @@ const SCHEMA = "https://ui.shadcn.com/schema/registry-item.json";
 /** The kit's own packages are not on npm yet: their release tarballs install the same way. */
 const KIT_PACKAGES: Record<string, string> = {
   "@forgeron/icons":
-    "https://github.com/forgeronsh/ui/releases/download/icons-v0.1.1/forgeron-icons-0.1.1.tgz",
+    "https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz",
   "@forgeron/font":
     "https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz",
   "@forgeron/shaders":
