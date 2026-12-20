@@ -79,6 +79,8 @@ export { Link } from "./link";
 export type { LinkProps } from "./link";
 export { Logo, anvilPath } from "./logo";
 export type { AnvilMode, LogoProps } from "./logo";
+export { SiteBrand } from "./site-brand";
+export type { SiteBrandProps } from "./site-brand";
 export { PixelText, pixelShape } from "./pixel-text";
 export type { PixelTextProps } from "./pixel-text";
 export { Tag } from "./tag";
