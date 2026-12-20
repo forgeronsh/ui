@@ -3,6 +3,9 @@ import { cx } from "./cx";
 import { Logo } from "./logo";
 import { PixelText } from "./pixel-text";
 
+/* The slash of the banner: a staircase two cells wide on a 14-cell column, one row per cell. */
+const SLASH_ROWS = Array.from({ length: 14 }, (_, y) => Math.floor((13 - y) / 2));
+
 export interface SiteBrandProps extends Omit<ComponentProps<"a">, "children"> {
   /** The site's name, as it reads after the slash: "icons", "ui", "font", "blueprints". */
   site: string;
@@ -22,6 +25,7 @@ export function SiteBrand({
   href = "/",
   keepCase,
   className,
+  style,
   ...rest
 }: SiteBrandProps) {
   return (
@@ -30,21 +34,25 @@ export function SiteBrand({
       className={cx("fg-site-brand", className)}
       href={href}
       aria-label={`Forgeron ${site}, home`}
+      style={{ gap: (size * 6) / 14, ...style }}
       {...rest}
     >
       <Logo variant="symbol" size={size} aria-hidden="true" role="presentation" />
       <svg
         className="fg-site-brand-sep"
-        width={Math.round(size * 0.45)}
+        width={(size * 8) / 14}
         height={size}
-        viewBox="0 0 10 21"
-        preserveAspectRatio="none"
+        viewBox="0 0 8 14"
+        shapeRendering="crispEdges"
         aria-hidden="true"
       >
-        <path d="M9 0L1 21" stroke="currentColor" strokeWidth="3" fill="none" />
+        {SLASH_ROWS.map((x, y) => (
+          <rect key={y} x={x} y={y} width="2" height="1" fill="currentColor" />
+        ))}
       </svg>
       <PixelText
         text={site}
+        bold
         keepCase={keepCase}
         className="fg-site-brand-name"
         style={{ height: Math.max(7, Math.round(size / 7) * 7) * (keepCase ? 11 / 7 : 1) }}
