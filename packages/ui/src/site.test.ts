@@ -40,9 +40,4 @@ describe("the hero and the wordmark", () => {
     expect(html.indexOf('id="s"')).toBeLessThan(html.indexOf("fg-site-hero-words"));
     expect(html).toContain('data-variant="stage"');
   });
-
-  it("dissolves the wordmark with six dither bands", () => {
-    const html = renderToStaticMarkup(createElement(SiteFooter, {}));
-    expect(html.match(/<span style="mask-image/g)).toHaveLength(6);
-  });
 });

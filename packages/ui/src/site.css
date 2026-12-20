@@ -208,21 +208,6 @@
   width: 100%;
   height: auto;
 }
-/* The veil: six bands in the ground colour, each masked with a denser Bayer tile (4 px cells). */
-.fg-site-veil {
-  position: absolute;
-  inset: 0 var(--gutter);
-  display: flex;
-  flex-direction: column;
-  pointer-events: none;
-}
-.fg-site-veil span {
-  flex: 1;
-  background: var(--bg);
-  mask-size: 4px 4px;
-  -webkit-mask-size: 4px 4px;
-  image-rendering: pixelated;
-}
 .fg-site-foot-line {
   display: flex;
   align-items: center;

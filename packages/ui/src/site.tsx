@@ -249,34 +249,6 @@ export interface SiteFooterProps extends Omit<ComponentProps<"footer">, "childre
   links?: ReadonlyArray<SiteLink>;
 }
 
-/* The wordmark dissolves downwards: bands of an ordered (Bayer) dither hide more and more of it. */
-const BAYER = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-];
-const BANDS = [0, 3, 6, 9, 12, 14];
-
-function tile(hidden: number): string {
-  let rects = "";
-  for (let y = 0; y < 4; y++)
-    for (let x = 0; x < 4; x++)
-      if ((BAYER[y]?.[x] ?? 0) < hidden) rects += `<rect x='${x}' y='${y}' width='1' height='1'/>`;
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'>${rects}</svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-}
-
-function Veil() {
-  return (
-    <span className="fg-site-veil" aria-hidden="true">
-      {BANDS.map((n) => (
-        <span key={n} style={{ maskImage: tile(n), WebkitMaskImage: tile(n) }} />
-      ))}
-    </span>
-  );
-}
-
 function FootLink({ l }: { l: SiteLink }) {
   return (
     <a href={l.href} {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}>
@@ -378,7 +350,6 @@ export function SiteFooter({
       {wordmark ? (
         <a className="fg-site-wordmark" href="https://forgeron.sh" aria-label="forgeron.sh">
           <PixelText text="FORGERON" bold />
-          <Veil />
         </a>
       ) : null}
       <div className="fg-site-foot-line fg-site-foot-mono">
