@@ -2,7 +2,6 @@
 [default.extend-identifiers]
 iy = "iy"
 
-# The icon names, aliases and their generated catalog keep the spellings of the public names (advertisiment, potrait).
 # Ordinal suffixes, the `fg-pn` class prefix, a partial word typed in a test and the O(ND) of Myers.
 [default.extend-words]
 nd = "nd"
@@ -20,7 +19,6 @@ extend-exclude = [
   "LICENSE",
   "bun.lock",
   "Cargo.lock",
-  "packages/icons/src",
   # Fixtures that keep the action names of the source (`equipments.get`).
   "packages/ui/src/architecture",
   # The Trame kit and its sites, kept as delivered: their interface text is in French.

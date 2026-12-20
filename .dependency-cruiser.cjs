@@ -11,14 +11,6 @@ module.exports = {
       to: { path: "^apps/" },
     },
     {
-      // The atoms render to static markup (pages without JS): from the icons they take the named
-      // exports, never the whole catalog.
-      name: "ui-atoms-stay-static",
-      severity: "error",
-      from: { path: "^packages/ui/" },
-      to: { path: "^packages/icons/src/catalog\\.ts$" },
-    },
-    {
       // The primitives sit below the blocks (StackForge DEC-0157): a block may use a primitive, never
       // the other way. Only the index barrel re-exports the blocks.
       name: "ui-primitives-do-not-import-blocks",

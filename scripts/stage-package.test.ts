@@ -7,7 +7,7 @@ const manifest = {
   private: true,
   exports: { ".": "./src/index.ts" },
   publishConfig: { access: "public", exports: { ".": "./dist/index.js" } },
-  dependencies: { "@forgeron/icons": "workspace:*", "react-markdown": "10.1.0" },
+  dependencies: { "@forgeron/shaders": "workspace:*", "react-markdown": "10.1.0" },
   devDependencies: { "@ui/tsconfig": "workspace:*" },
 };
 
@@ -15,7 +15,7 @@ describe("lastVersion", () => {
   it("takes the highest tag of the package, not of another", () => {
     const tags = ["font-v0.1.0", "font-v0.10.0", "font-v0.9.0", "ui-v3.0.0", "v9.9.9", "font-vx"];
     expect(lastVersion("font", tags)).toBe("0.10.0");
-    expect(lastVersion("icons", tags)).toBeUndefined();
+    expect(lastVersion("shaders", tags)).toBeUndefined();
   });
 });
 
@@ -25,13 +25,15 @@ describe("stageManifest", () => {
     expect(out.version).toBe("1.2.3");
     expect(out.private).toBeUndefined();
     expect(out.exports).toEqual({ ".": "./dist/index.js" });
-    expect(out.dependencies).toEqual({ "@forgeron/icons": "0.4.0", "react-markdown": "10.1.0" });
+    expect(out.dependencies).toEqual({ "@forgeron/shaders": "0.4.0", "react-markdown": "10.1.0" });
     expect(out.devDependencies).toBeUndefined();
     expect(out.publishConfig).toEqual({ access: "public" });
   });
 
   it("stops when a sibling was never released", () => {
-    expect(() => stageManifest(manifest, "1.0.0", () => undefined)).toThrow(/release icons first/);
+    expect(() => stageManifest(manifest, "1.0.0", () => undefined)).toThrow(
+      /release shaders first/,
+    );
   });
 
   it("refuses a version with a v or a suffix", () => {
