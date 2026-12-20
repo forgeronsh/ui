@@ -17,21 +17,6 @@
         "vitest": "5.0.5",
       },
     },
-    "apps/font": {
-      "name": "@forgeron/font-site",
-      "version": "0.0.0",
-      "dependencies": {
-        "@forgeron/icons": "workspace:*",
-        "@forgeron/shaders": "workspace:*",
-        "astro": "7.5.1",
-      },
-      "devDependencies": {
-        "@astrojs/check": "0.9.12",
-        "@types/node": "24.19.2",
-        "@ui/tsconfig": "workspace:*",
-        "wrangler": "4.173.1",
-      },
-    },
     "apps/icon-gallery": {
       "name": "@forgeron/icon-gallery",
       "version": "0.0.0",
@@ -87,13 +72,6 @@
         "wrangler": "4.173.1",
       },
     },
-    "packages/font": {
-      "name": "@forgeron/font",
-      "version": "0.0.0",
-      "devDependencies": {
-        "@ui/tsconfig": "workspace:*",
-      },
-    },
     "packages/icons": {
       "name": "@forgeron/icons",
       "version": "0.0.0",
@@ -133,7 +111,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@base-ui/react": "1.9.0",
-        "@forgeron/font": "workspace:*",
+        "@forgeron/font": "https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz",
         "@forgeron/icons": "workspace:*",
         "@forgeron/shaders": "workspace:*",
       },
@@ -361,9 +339,7 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
 
-    "@forgeron/font": ["@forgeron/font@workspace:packages/font"],
-
-    "@forgeron/font-site": ["@forgeron/font-site@workspace:apps/font"],
+    "@forgeron/font": ["@forgeron/font@https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz", {}, "sha512-xhTTY7kbE9/g0wos3RzVbCdvQFYxAFd2+hy46mCbwRkbQso5j9vTLxgWk6Iy0KhllfElzAkvh9sFY96JBaCXSg=="],
 
     "@forgeron/icon-gallery": ["@forgeron/icon-gallery@workspace:apps/icon-gallery"],
 
