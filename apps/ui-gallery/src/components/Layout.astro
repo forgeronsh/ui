@@ -11,8 +11,10 @@ interface Props {
   title: string;
   description: string;
   page: "home" | "identity" | "docs" | "blocks";
+  /** The big foot (Labs row, columns, wordmark) is for the home page; documentation pages get one small line. */
+  compactFooter?: boolean;
 }
-const { title, description, page } = Astro.props;
+const { title, description, page, compactFooter = false } = Astro.props;
 const nav = [
   { label: "Identity", href: "/identity/logo" },
   { label: "Primitives", href: `/docs/${atoms[0]?.slug ?? "button"}` },
@@ -61,6 +63,7 @@ const current = nav.find((l) => (page === "identity" && l.label === "Identity") 
         <slot />
       </main>
       <GalleryFooter
+        compact={compactFooter}
         links={[
           { label: "Identity", href: "/identity/logo" },
           { label: "Primitives", href: nav[1]?.href ?? "/" },
