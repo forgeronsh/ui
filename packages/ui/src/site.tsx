@@ -114,7 +114,7 @@ export function SiteHeader({
   return (
     <header data-slot="site-header" className={cx("fg-site-head", className)} {...rest}>
       <div className="fg-site-head-in">
-        <SiteBrand site={site} href={home} keepCase />
+        <SiteBrand site={site} href={home} />
         <nav className="fg-site-head-nav" aria-label="Pages">
           {nav.map((l) => (
             <Button
@@ -344,12 +344,7 @@ export function SiteFooter({
               <li key={p.id} data-here={p.id === current ? "" : undefined}>
                 <a href={p.href} aria-current={p.id === current ? "page" : undefined}>
                   <span className="fg-site-labs-top">
-                    <PixelText
-                      text={p.name}
-                      keepCase
-                      className="fg-site-labs-name"
-                      label={p.name}
-                    />
+                    <PixelText text={p.name} className="fg-site-labs-name" label={p.name} />
                     <span className="fg-site-foot-dim" aria-hidden="true">
                       {p.id === current ? "here" : "↗"}
                     </span>
