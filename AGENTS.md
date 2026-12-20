@@ -18,6 +18,11 @@ Run `./scripts/check` before every commit: the CI runs the same script, and the 
 - `scripts/lint`, `scripts/test`, `scripts/build` the steps of the CI; `scripts/check` runs them all (the heavy tier). The CI runs a light tier on a pull request into a delivery branch (`delivery/*`) or a draft: `CHECK_TIER=light CHECK_BASE=<base branch> ./scripts/lint` and `./scripts/test` check the same locally; `scripts/banner.py` redraws `assets/banner.svg` and `assets/banner.png`.
 - `.copier-answers.yml` the answers this repository was made from (`forgeronsh/template`, Copier). `copier update` brings the template's later versions; never edit the file by hand (skill `template`).
 
+## Registry
+
+- `bun scripts/registry.ts` builds the shadcn registry (`apps/ui-gallery/public/r/`, served on `ui.forgeron.sh/r/<item>.json`): one item per source file of `packages/ui/src`, found by its imports, the CSS and the fonts in `forgeron-styles`. A new component needs nothing more than its file; `scripts/registry.test.ts` checks the items. Keep a component's local imports relative and its npm imports declared in `packages/ui/package.json`.
+- A product screen starts from the registry: `bunx shadcn@latest add @forgeron/<item>`, then read the installed file before drawing (see the product's AGENTS.md).
+
 ## TypeScript
 
 - Bun is the package manager and runs the scripts; moon runs the tasks of each project (`moon.yml`). Versions are pinned in `.prototools` and the root `package.json`, exactly, with no `^` or `~`.

@@ -11,3 +11,4 @@ node_modules/
 .wrangler/
 target/
 .astro/
+apps/ui-gallery/public/r/
