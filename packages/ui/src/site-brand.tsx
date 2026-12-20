@@ -18,7 +18,7 @@ export interface SiteBrandProps extends Omit<ComponentProps<"a">, "children"> {
  */
 export function SiteBrand({
   site,
-  size = 24,
+  size = 21,
   href = "/",
   keepCase,
   className,
@@ -33,14 +33,21 @@ export function SiteBrand({
       {...rest}
     >
       <Logo variant="symbol" size={size} aria-hidden="true" role="presentation" />
-      <span className="fg-site-brand-sep" aria-hidden="true">
-        /
-      </span>
+      <svg
+        className="fg-site-brand-sep"
+        width={Math.round(size * 0.45)}
+        height={size}
+        viewBox="0 0 10 21"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M9 0L1 21" stroke="currentColor" strokeWidth="3" fill="none" />
+      </svg>
       <PixelText
         text={site}
         keepCase={keepCase}
         className="fg-site-brand-name"
-        style={{ height: Math.max(7, Math.round((size * 0.6) / 7) * 7) * (keepCase ? 11 / 7 : 1) }}
+        style={{ height: Math.max(7, Math.round(size / 7) * 7) * (keepCase ? 11 / 7 : 1) }}
       />
     </a>
   );

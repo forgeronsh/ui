@@ -396,8 +396,9 @@
   text-decoration: none;
 }
 .fg-site-brand-sep {
+  display: block;
+  flex: none;
   color: var(--ink-dim);
-  font: 400 18px/1 var(--font-mono);
 }
 .fg-site-brand-name {
   display: block;
