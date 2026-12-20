@@ -37,7 +37,6 @@
       "dependencies": {
         "@astrojs/react": "7.1.2",
         "@forgeron/icons": "https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz",
-        "@forgeron/shaders": "workspace:*",
         "@forgeron/ui": "workspace:*",
         "astro": "7.5.1",
         "react": "19.3.1",

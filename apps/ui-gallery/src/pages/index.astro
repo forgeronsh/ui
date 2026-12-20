@@ -1,8 +1,8 @@
 ---
-import { Logo } from "@forgeron/ui";
+import { Logo, SiteBand } from "@forgeron/ui";
+import { HomeHero } from "../components/HomeHero";
 import EntryGrid from "../components/EntryGrid.astro";
 import Layout from "../components/Layout.astro";
-import { highlight } from "../lib/highlight";
 import { colors, identity } from "../lib/identity";
 import { atoms, blocks } from "../registry";
 
@@ -17,21 +17,11 @@ const swatches = colors
   description="The React components of Forgeron apps, in the Trame style: identity, primitives and blocks, light and dark."
   page="home"
 >
-  <section class="rail hero">
-    <header class="sec-head">
-      <div class="sec-index" aria-hidden="true">/0.0</div>
-      <div class="sec-title">
-        <h1 class="hero-title">The parts of<br />every app.</h1>
-        <div class="hero-cmd">
-          <div class="hero-cmd-code" id="hero-install" set:html={highlight(install, "shellscript")} />
-          <button type="button" class="fg-btn fg-btn-sm" data-copy="hero-install">Copy</button>
-        </div>
-      </div>
-    </header>
-    <canvas class="hero-dither" data-dither data-px="4" aria-hidden="true"></canvas>
+  <section class="rail">
+    <HomeHero install={install} />
   </section>
 
-  <div class="rail spacer t-mono dim"><span>/0.1 → Identity</span><span>[ Logo · colours · type · tokens · landing ]</span></div>
+  <SiteBand index="0.1" name="Identity" meta="Logo · colours · type · tokens · landing" />
   <section class="rail" aria-label="Identity">
     <ul class="grid">
       {
@@ -68,18 +58,13 @@ const swatches = colors
     </ul>
   </section>
 
-  <div class="rail spacer t-mono dim"><span>/0.2 → Primitives</span><span>[ {atoms.length} parts ]</span></div>
+  <SiteBand index="0.2" name="Primitives" meta={`${atoms.length} parts`} />
   <section class="rail" aria-label="Primitives">
     <EntryGrid entries={atoms} index="/0.2" />
   </section>
 
-  <div class="rail spacer t-mono dim"><span>/0.3 → Blocks</span><span>[ {blocks.length} parts ]</span></div>
+  <SiteBand index="0.3" name="Blocks" meta={`${blocks.length} parts`} />
   <section class="rail" aria-label="Blocks">
     <EntryGrid entries={blocks} index="/0.3" />
   </section>
 </Layout>
-
-<script>
-  // The hero's dither field: only this page has one, so only this page loads its mount.
-  import "../lib/dither-field";
-</script>

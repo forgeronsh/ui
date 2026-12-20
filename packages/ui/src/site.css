@@ -151,7 +151,7 @@
 }
 .fg-site-foot-cols {
   display: grid;
-  grid-template-columns: 1.4fr repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: 1.4fr repeat(var(--fg-foot-cols, 2), minmax(0, 1fr));
   gap: var(--space-6);
   padding: var(--space-12) var(--gutter);
 }
