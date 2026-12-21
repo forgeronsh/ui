@@ -23,7 +23,7 @@ const KIT_PACKAGES: Record<string, string> = {
   "@forgeron/icons":
     "https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz",
   "@forgeron/font":
-    "https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz",
+    "https://github.com/forgeronsh/font/releases/download/v0.4.0/forgeron-font-0.4.0.tgz",
   "@forgeron/shaders":
     "https://github.com/forgeronsh/ui/releases/download/shaders-v0.1.0/forgeron-shaders-0.1.0.tgz",
 };
@@ -142,6 +142,10 @@ function describe(
     : `${titleOf(source.name)} of the Forgeron kit.`;
 }
 
+/** The faces come from @forgeron/font: its stylesheet replaces `@import "@forgeron/font/fonts.css"`, with each file inlined. */
+const FONT_IMPORT = '@import "@forgeron/font/fonts.css";';
+const fontPackage = join(root, "packages/ui/node_modules/@forgeron/font");
+
 async function fontDataUri(path: string): Promise<string> {
   const bytes = await readFile(path);
   const mime = path.endsWith(".woff2") ? "font/woff2" : "font/otf";
@@ -149,7 +153,7 @@ async function fontDataUri(path: string): Promise<string> {
   return `url("data:${mime};base64,${bytes.toString("base64")}") format("${format}")`;
 }
 
-/** A stylesheet whose `url(...)` of a font points into tokens/fonts: inline it. */
+/** A stylesheet whose `url(...)` of a font points into a fonts folder: inline it. */
 async function inlineFonts(css: string, base: string): Promise<string> {
   const pattern = /url\("([^"]*fonts\/[^"]+)"\)\s*format\("[^"]+"\)/g;
   let out = "";
@@ -160,6 +164,13 @@ async function inlineFonts(css: string, base: string): Promise<string> {
     last = (match.index ?? 0) + match[0].length;
   }
   return out + css.slice(last);
+}
+
+/** The font import of tokens.css, replaced by the @font-face rules of @forgeron/font with data URIs. */
+async function withFontFaces(css: string): Promise<string> {
+  const faces = await readFile(join(fontPackage, "fonts.css"), "utf8");
+  const rules = (await inlineFonts(faces, fontPackage)).replace(/^\/\*[\s\S]*?\*\/\s*/, "").trim();
+  return css.replace(FONT_IMPORT, rules);
 }
 
 export async function buildRegistry(): Promise<RegistryItem[]> {
@@ -189,7 +200,7 @@ export async function buildRegistry(): Promise<RegistryItem[]> {
     path: "packages/ui/tokens/tokens.css",
     type: "registry:file",
     target: `${TARGET}/tokens.css`,
-    content: await inlineFonts(tokensCss, tokens),
+    content: await withFontFaces(tokensCss),
   });
   for (const rel of css) {
     let content = await readFile(join(src, rel), "utf8");

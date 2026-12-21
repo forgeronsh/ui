@@ -71,7 +71,7 @@
       "version": "0.0.0",
       "dependencies": {
         "@base-ui/react": "1.9.0",
-        "@forgeron/font": "https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz",
+        "@forgeron/font": "https://github.com/forgeronsh/font/releases/download/v0.4.0/forgeron-font-0.4.0.tgz",
         "@forgeron/icons": "https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz",
         "@forgeron/shaders": "workspace:*",
       },
@@ -297,7 +297,7 @@
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
 
-    "@forgeron/font": ["@forgeron/font@https://github.com/forgeronsh/font/releases/download/v0.2.0/forgeron-font-0.2.0.tgz", {}, "sha512-xhTTY7kbE9/g0wos3RzVbCdvQFYxAFd2+hy46mCbwRkbQso5j9vTLxgWk6Iy0KhllfElzAkvh9sFY96JBaCXSg=="],
+    "@forgeron/font": ["@forgeron/font@https://github.com/forgeronsh/font/releases/download/v0.4.0/forgeron-font-0.4.0.tgz", {}, "sha512-ycb4st52MXA01QTh1wA2MlpjE2KFGfAv7RkUC0kSsVLlPbtPwURa9IexjFnQUK2Sj8U7hLaWnLNfwtks4/EDpA=="],
 
     "@forgeron/icons": ["@forgeron/icons@https://github.com/forgeronsh/icons/releases/download/v0.2.1/forgeron-icons-0.2.1.tgz", { "peerDependencies": { "react": "19.3.1" }, "optionalPeers": ["react"] }, "sha512-T9t09IwZY55qwDx7xe+hxkAJRBqWm6px8qow4hJ47Y7nPK6+S+ooBDJI8xAng1HaLTNzaVM0MJLbgNnZn2889A=="],
 
