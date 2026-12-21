@@ -62,7 +62,7 @@ export interface SiteFooterColumn {
   links: ReadonlyArray<SiteLink>;
 }
 
-/** The columns every site shares after its own. */
+/** The columns every site shares, before its own. */
 export const SITE_COLUMNS: ReadonlyArray<SiteFooterColumn> = [
   {
     title: "Forgeron",
@@ -72,7 +72,25 @@ export const SITE_COLUMNS: ReadonlyArray<SiteFooterColumn> = [
       { label: "GitHub", href: "https://github.com/forgeronsh", external: true },
     ],
   },
+  {
+    title: "Toolkit",
+    links: [
+      { label: "UI", href: "https://ui.forgeron.sh", external: true },
+      { label: "Icons", href: "https://icons.forgeron.sh", external: true },
+      { label: "Font", href: "https://font.forgeron.sh", external: true },
+      { label: "Blueprints", href: "https://blueprint.forgeron.sh", external: true },
+    ],
+  },
 ];
+
+/** The slogan under the Forgeron lockup of the full foot. */
+export const SITE_SLOGAN: ReactNode = (
+  <>
+    Sovereign software
+    <br />
+    for modern companies.
+  </>
+);
 
 /* ---------- SiteRail ---------- */
 
@@ -101,7 +119,34 @@ export interface SiteHeaderProps extends Omit<ComponentProps<"header">, "childre
   home?: string;
 }
 
-/** The header of every Forgeron site: the lockup on the left, the pages in the middle, one primary key on the right. */
+/* Closes the phone menu when one of its links is followed or Escape is pressed. Inline, so it works on a static page. */
+const MENU_SCRIPT = `(function(d){var m=d&&d.closest("header")&&d.closest("header").querySelector(".fg-site-menu");if(!m)return;m.addEventListener("click",function(e){if(e.target.closest("a"))m.open=false});document.addEventListener("keydown",function(e){if(e.key==="Escape")m.open=false})})(document.currentScript)`;
+
+/** Two pixel bars, a pixel cross once open. */
+function MenuGlyph() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true">
+      <g className="fg-site-menu-bars">
+        <rect x="0" y="1" width="7" height="1" fill="currentColor" />
+        <rect x="0" y="5" width="7" height="1" fill="currentColor" />
+      </g>
+      <g className="fg-site-menu-cross">
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <rect key={`a${i}`} x={i} y={i} width="1" height="1" fill="currentColor" />
+        ))}
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <rect key={`b${i}`} x={6 - i} y={i} width="1" height="1" fill="currentColor" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * The header of every Forgeron site: the lockup on the left, the pages in the middle, one primary key on the right.
+ * On a phone (640 px and less) the lockup shrinks to 14 px, the key stays, and a Menu key opens the pages full
+ * screen. The menu is a `<details>`: it works without script.
+ */
 export function SiteHeader({
   site,
   nav = [],
@@ -134,8 +179,27 @@ export function SiteHeader({
           <Button size="sm" variant="primary" href={action.href}>
             {action.label}
           </Button>
+          {nav.length > 0 ? (
+            <details className="fg-site-menu">
+              <summary className="fg-site-menu-key" aria-label="Menu">
+                <MenuGlyph />
+              </summary>
+              <nav className="fg-site-menu-panel" aria-label="Pages">
+                {nav.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    aria-current={l.href === current ? "page" : undefined}
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          ) : null}
         </span>
       </div>
+      {nav.length > 0 ? <script dangerouslySetInnerHTML={{ __html: MENU_SCRIPT }} /> : null}
     </header>
   );
 }
@@ -227,13 +291,13 @@ export interface SiteFooterProps extends Omit<ComponentProps<"footer">, "childre
   variant?: "full" | "compact";
   /** The Labs project the page belongs to, marked "here" in the row. */
   current?: string;
-  /** Show the row of Labs projects (full only). Default true. */
+  /** Show the row of Labs project cards (full only). Default false. */
   labs?: boolean;
-  /** The site's own column, first. */
+  /** The site's own column, last. */
   own?: SiteFooterColumn;
-  /** The columns after it. Default `SITE_COLUMNS`. */
+  /** The shared columns, before it. Default `SITE_COLUMNS` (Forgeron, Toolkit). */
   columns?: ReadonlyArray<SiteFooterColumn>;
-  /** The line under the logo (full only). */
+  /** The line under the Forgeron lockup (full only). Default `SITE_SLOGAN`. */
   about?: ReactNode;
   /** The service status, with a coloured LED. */
   status?: { label: string; href?: string; tone?: "success" | "warning" | "danger" };
@@ -243,7 +307,7 @@ export interface SiteFooterProps extends Omit<ComponentProps<"footer">, "childre
   wordmark?: boolean;
   /** The last line, left: the copyright. */
   copyright?: ReactNode;
-  /** The last line, right: the version, the licence. */
+  /** The last line, right. Default: a small French flag and "Made in France". */
   note?: ReactNode;
   /** The links of the compact form. */
   links?: ReadonlyArray<SiteLink>;
@@ -274,19 +338,40 @@ function Status({ status }: { status: NonNullable<SiteFooterProps["status"]> }) 
   );
 }
 
+/** A small square pixel French flag (three bands of 2 x 4 pixels, no outline, no pole) and "Made in France". */
+export function MadeInFrance() {
+  const u = 2;
+  return (
+    <span className="fg-made">
+      <svg
+        width={6 * u}
+        height={4 * u}
+        viewBox={`0 0 ${6 * u} ${4 * u}`}
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+      >
+        <rect x={0} y={0} width={2 * u} height={4 * u} fill="#0055A4" />
+        <rect x={2 * u} y={0} width={2 * u} height={4 * u} fill="#FFFFFF" />
+        <rect x={4 * u} y={0} width={2 * u} height={4 * u} fill="#EF4135" />
+      </svg>
+      Made in France
+    </span>
+  );
+}
+
 /** The foot shared by every Forgeron site and app: the Labs row, the columns, the status, the theme and the wordmark. */
 export function SiteFooter({
   variant = "full",
   current,
-  labs = true,
+  labs = false,
   own,
   columns = SITE_COLUMNS,
-  about = "Open source tools from the Forgeron forge. Made in France.",
+  about = SITE_SLOGAN,
   status,
   theme,
   wordmark = true,
   copyright = "© 2026 Forgeron",
-  note,
+  note = <MadeInFrance />,
   links = [],
   className,
   ...rest
@@ -304,10 +389,11 @@ export function SiteFooter({
         <span className="fg-site-foot-grow" />
         {status ? <Status status={status} /> : null}
         {theme}
+        {note ? <span className="fg-site-foot-note">{note}</span> : null}
       </footer>
     );
   }
-  const cols = own ? [own, ...columns] : columns;
+  const cols = own ? [...columns, own] : columns;
   return (
     <footer data-slot="site-footer" className={cx("fg-site-foot", className)} {...rest}>
       {labs ? (
@@ -333,7 +419,10 @@ export function SiteFooter({
       ) : null}
       <div className="fg-site-foot-cols" style={{ "--fg-foot-cols": cols.length } as CSSProperties}>
         <div className="fg-site-foot-about">
-          <Logo variant="horizontal" size={28} />
+          <span className="fg-site-foot-lockup" aria-label="Forgeron">
+            <Logo variant="symbol" size={28} aria-hidden="true" role="presentation" />
+            <PixelText text="forgeron" bold className="fg-site-brand-name" style={{ height: 28 }} />
+          </span>
           <p>{about}</p>
           {status ? <Status status={status} /> : null}
           {theme}

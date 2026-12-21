@@ -83,7 +83,9 @@ export { SiteBrand } from "./site-brand";
 export type { SiteBrandProps } from "./site-brand";
 export {
   LABS,
+  MadeInFrance,
   SITE_COLUMNS,
+  SITE_SLOGAN,
   SiteBand,
   SiteFooter,
   SiteFrame,
