@@ -1,24 +1,29 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import "@forgeron/ui/styles.css";
-import "../styles/lab.css";
-import "../styles/gallery.css";
-import { SiteFrame, SiteHeader } from "@forgeron/ui";
-import { atoms, blocks } from "../registry";
-import { GalleryFooter } from "./GalleryFooter";
+import "../styles/site.css";
+import { SiteHeader } from "@forgeron/ui";
+import { Footer } from "./Footer";
 
 interface Props {
   title: string;
   description: string;
-  page: "home" | "identity" | "docs" | "blocks";
+  page: "home" | "components" | "foundations" | "registry";
+  /** The Components page uses more of the screen. */
+  wide?: boolean;
 }
-const { title, description, page } = Astro.props;
+const { title, description, page, wide = false } = Astro.props;
 const nav = [
-  { label: "Identity", href: "/identity/logo" },
-  { label: "Primitives", href: `/docs/${atoms[0]?.slug ?? "button"}` },
-  { label: "Blocks", href: `/docs/${blocks[0]?.slug ?? "table"}` },
+  { label: "Components", href: "/components/button" },
+  { label: "Foundations", href: "/foundations" },
+  { label: "Registry", href: "/registry" },
 ];
-const current = nav.find((l) => (page === "identity" && l.label === "Identity") || (page === "docs" && l.label === "Primitives") || (page === "blocks" && l.label === "Blocks"))?.href;
+const current = {
+  home: undefined,
+  components: nav[0]?.href,
+  foundations: nav[1]?.href,
+  registry: nav[2]?.href,
+}[page];
 ---
 
 <!doctype html>
@@ -43,29 +48,18 @@ const current = nav.find((l) => (page === "identity" && l.label === "Identity") 
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
-    <!-- From page to page the content is swapped without a full load; the sidebar stays. -->
     <ClientRouter />
   </head>
-  <body>
+  <body data-wide={wide ? "" : undefined}>
     <a class="skip fg-btn fg-btn-sm" href="#main">Skip to content</a>
-    <SiteFrame>
-      <SiteHeader site="ui" nav={nav} current={current} action={{ label: "Install", href: "/docs/installation" }} />
-      <main id="main">
-        <slot />
-      </main>
-      <GalleryFooter
-        links={[
-          { label: "Identity", href: "/identity/logo" },
-          { label: "Primitives", href: nav[1]?.href ?? "/" },
-          { label: "Blocks", href: nav[2]?.href ?? "/" },
-          { label: "Registry", href: "/r/forgeron.json" },
-        ]}
-      />
-    </SiteFrame>
+    <SiteHeader site="ui" nav={nav} current={current} action={{ label: "Install", href: "/registry" }} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer compact={page !== "home"} />
     <script>
       import "../lib/view";
       import "../lib/frames";
-      import "../lib/sidebar";
     </script>
   </body>
 </html>

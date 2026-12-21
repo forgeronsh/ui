@@ -1,0 +1,41 @@
+---
+import Demo from "./Demo";
+
+interface Props {
+  /** `button/01-variants`: the example to draw. Without it the canvas shows the code only. */
+  id?: string;
+  title?: string;
+  /** Highlighted source. */
+  code: string;
+  /** Copy button and the id the code is read from. */
+  copyId: string;
+  /** Load the island when the canvas is on screen (default) or at once. */
+  eager?: boolean;
+}
+const { id, title, code, copyId, eager = false } = Astro.props;
+---
+
+<div class="cv" data-frame data-show={id ? "preview" : "code"}>
+  <div class="cv-bar">
+    <span class="u-meta">{title}</span>
+    <div class="cv-tools">
+      {
+        id && (
+          <div class="fg-seg fg-seg-sm" role="group" aria-label={`${title ?? "Example"}: preview or code`}>
+            <button type="button" class="fg-seg-item" data-view="preview" aria-pressed="true" data-pressed>Preview</button>
+            <button type="button" class="fg-seg-item" data-view="code" aria-pressed="false">Code</button>
+          </div>
+        )
+      }
+      <button type="button" class="fg-btn fg-btn-sm" data-copy={copyId}>Copy</button>
+    </div>
+  </div>
+  {
+    id && (
+      <div class="cv-stage">
+        {eager ? <Demo id={id} client:load /> : <Demo id={id} client:visible />}
+      </div>
+    )
+  }
+  <div class="cv-code" id={copyId} set:html={code} />
+</div>

@@ -6,9 +6,9 @@ The gallery of [`@forgeron/ui`](../../packages/ui/README.md), on `ui.forgeron.sh
 bun run --cwd apps/ui-gallery dev   # http://localhost:5181
 ```
 
-- `/`: the identity, then every primitive and block with a live demo, in the order of the Trame gallery (`src/catalog.ts`).
-- `/identity/<page>`: logo, colours, typography and tokens, read from `assets/design-system/tokens.json` (the source of `tokens.css`). `public/brand` is a copy of the SVGs of `assets/logos`.
-- `/docs/<entry>`: the entry's examples (preview or code, copy), its import line and its props. `/docs/installation`: add the package and its styles.
+- `/`: the landing page (hero, how a part reaches your code, the source of a part, a wall of live parts).
+- `/components/<part>`: the part's preview, install command, examples, props and source (from the registry item). `/foundations`: colour, type, grid, shape, logo, read from `assets/design-system/tokens.json`. `/registry`: every item with its install command.
+- The old `/docs/*` and `/identity/*` addresses redirect.
 - The theme switch of the top bar (System, Light, Dark) sets the whole page; System follows the device.
 
 ## Add an atom or an example
@@ -19,4 +19,4 @@ bun run --cwd apps/ui-gallery dev   # http://localhost:5181
 
 ## Design
 
-The gallery keeps its own structure (the wordmark, the split hero with its dither field, the dotted section bands, the sidebar, the footer) drawn in the Trame style: rounded slabs, keys, Trame's tokens in light and dark (`src/styles/lab.css`, `gallery.css`). The components bring their own styles from `@forgeron/ui/styles.css`. Code is highlighted at build time with Shiki in Trame's colours, read from the theme.
+One container (`--site-w`, 1280 px; 1760 px on the Components page) drawn with 1 px lines and cut into twelve columns (`src/styles/site.css`). Header and footer are the kit's `SiteHeader` and `SiteFooter`: the big footer on the landing page only, the one-line footer with the theme switch elsewhere. Code is highlighted at build time with Shiki in Trame's colours.

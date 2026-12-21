@@ -1,0 +1,101 @@
+---
+import { CommandLine } from "@forgeron/ui";
+import Layout from "../components/Layout.astro";
+import { bySlug } from "../lib/parts";
+import { itemOf } from "../lib/items";
+
+// Every part, with the item to add to get it: one item holds several parts when they share a file.
+const rows = [...bySlug.values()].map((a) => ({
+  name: a.name,
+  item: itemOf(a)?.name ?? "forgeron",
+}));
+const steps = [
+  ["Declare the registry", `// components.json\n{ "registries": { "@forgeron": "https://ui.forgeron.sh/r/{name}.json" } }`],
+  ["Add what you use", "bunx shadcn@latest add @forgeron/forgeron-styles @forgeron/button"],
+  ["Import it", `import { Button } from "@/components/forgeron/button";`],
+];
+const total = rows.length;
+---
+
+<Layout
+  title="Registry: Forgeron UI"
+  description="Every part is a shadcn registry item. Add one, or the whole kit."
+  page="registry"
+>
+  <div class="g">
+    <section class="g-row g-intro">
+      <div class="g-cell g-c7">
+        <h1 class="ex-name">Registry</h1>
+        <p class="u-lead" style="margin-top:var(--space-4)">Every part is an item you add with the shadcn CLI.</p>
+      </div>
+      <div class="g-cell g-c5 g-cta-r">
+        <CommandLine client:load>bunx shadcn@latest add @forgeron/forgeron</CommandLine>
+        <span class="u-small">Adds everything. Or name one part below.</span>
+      </div>
+    </section>
+
+    <section class="g-row g-flow">
+      {
+        steps.map(([t, c], i) => (
+          <div class="g-cell g-c4 rg-step">
+            <h2 class="g-t">{i + 1}. {t}</h2>
+            <code class="rg-code">{c}</code>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="g-row g-band">
+      <div class="g-cell g-c12 g-band-in">
+        <label class="rg-find">
+          <span class="sr-only">Search the registry</span>
+          <input id="rg-q" class="fg-input" type="search" placeholder={`Search ${total} parts`} autocomplete="off" />
+        </label>
+        <span class="u-small">ui.forgeron.sh/r/&lt;item&gt;.json</span>
+      </div>
+    </section>
+
+    <div id="rg-list">
+      {
+        rows.map((r) => (
+          <button type="button" class="g-row rg-row" data-name={r.name.toLowerCase()} data-cmd={`bunx shadcn@latest add @forgeron/${r.item}`}>
+            <span class="g-cell g-c4">{r.name}</span>
+            <code class="g-cell g-c6">@forgeron/{r.item}</code>
+            <span class="g-cell g-c2" data-state>Copy</span>
+          </button>
+        ))
+      }
+      <p class="g-hint" id="rg-none" hidden>No part is named like that.</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("astro:page-load", () => {
+      const list = document.querySelector<HTMLElement>("#rg-list");
+      const q = document.querySelector<HTMLInputElement>("#rg-q");
+      if (!list || !q || list.dataset.wired) return;
+      list.dataset.wired = "";
+      q.addEventListener("input", () => {
+        const v = q.value.trim().toLowerCase();
+        let n = 0;
+        for (const r of list.querySelectorAll<HTMLElement>(".rg-row")) {
+          r.hidden = !!v && !(r.dataset.name ?? "").includes(v);
+          if (!r.hidden) n++;
+        }
+        list.querySelector<HTMLElement>("#rg-none")!.hidden = n > 0;
+      });
+      list.addEventListener("click", async (e) => {
+        const row = (e.target as HTMLElement).closest<HTMLElement>(".rg-row");
+        const state = row?.querySelector<HTMLElement>("[data-state]");
+        if (!row || !state) return;
+        try {
+          await navigator.clipboard.writeText(row.dataset.cmd ?? "");
+          state.textContent = "Copied";
+          setTimeout(() => (state.textContent = "Copy"), 1500);
+        } catch {
+          // Without clipboard access the command is still in the item's name.
+        }
+      });
+    });
+  </script>
+</Layout>

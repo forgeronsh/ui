@@ -4462,6 +4462,3 @@ const inOrder = (specs: ReadonlyArray<Spec>): Atom[] =>
 export const atoms: ReadonlyArray<Atom> = inOrder(primitiveSpecs);
 /** The blocks: assemblies of the primitives. */
 export const blocks: ReadonlyArray<Atom> = inOrder(blockSpecs);
-
-export const groupOf = (slug: string): "Primitives" | "Blocks" =>
-  blocks.some((b) => b.slug === slug) ? "Blocks" : "Primitives";
