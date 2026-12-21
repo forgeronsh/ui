@@ -13,7 +13,8 @@
   /* One height for every control on a row: buttons, selects, segments, swatches, toggles. */
   --ctl-h: 28px;
 
-  --max: 1440px;
+  /* The column of the kit's header and foot: the page has the same edges. */
+  --max: var(--rail);
   --gutter: 32px;
   --nav-h: 57px;
 }
@@ -95,7 +96,8 @@ select {
 /* ---------------------------------------------------------------- layout */
 
 .rail {
-  max-width: var(--max);
+  /* The two rules are outside the column. */
+  max-width: calc(var(--max) + 2px);
   margin: 0 auto;
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
@@ -331,7 +333,7 @@ select {
 }
 @media (max-width: 760px) {
   :root {
-    --gutter: 16px;
+    --gutter: 20px;
   }
   .sec-head {
     grid-template-columns: 1fr;

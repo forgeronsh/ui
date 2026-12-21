@@ -274,7 +274,7 @@ code {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 22px 6px;
+  padding: 8px 22px 6px var(--gutter);
   color: var(--ink-3);
   font: 500 10px/1 var(--px);
   letter-spacing: 0.04em;
@@ -282,7 +282,8 @@ code {
 }
 /* Trame's nav items: a key under the pointer, a key at rest on the current page. */
 .side a {
-  margin: 0 12px;
+  /* The labels, not the keys around them, sit on the page's left edge. */
+  margin: 0 12px 0 calc(var(--gutter) - 11px);
   padding: 3px 10px;
   border: 1px solid transparent;
   border-radius: var(--radius-2);
