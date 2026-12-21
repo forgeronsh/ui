@@ -1,0 +1,144 @@
+---
+import { Button, Logo } from "@forgeron/ui";
+import Layout from "../components/Layout.astro";
+import { colors, scales } from "../lib/identity";
+
+const swatches: Array<[string, string]> = [
+  ["bg", "Page"],
+  ["surface", "Surface"],
+  ["fill-1", "Fill"],
+  ["line", "Line"],
+  ["ink", "Ink"],
+  ["ink-muted", "Ink, muted"],
+  ["ink-dim", "Ink, dim"],
+  ["accent", "Accent"],
+  ["success", "Success"],
+  ["warning", "Warning"],
+  ["danger", "Danger"],
+  ["info", "Info"],
+  ["violet", "Violet"],
+];
+const valueOf = (name: string) => {
+  const c = colors.find((t) => t.name === name);
+  if (!c) return "";
+  return c.value.dark.startsWith("var") ? c.value.dark : `${c.value.dark} · ${c.value.light}`;
+};
+const shapes = ["radius-1", "radius-2", "radius-3"] as const;
+const files = [
+  ["Logo, dark", "/brand/forgeron-logo-dark.svg"],
+  ["Logo, light", "/brand/forgeron-logo-light.svg"],
+  ["Wordmark, dark", "/brand/forgeron-wordmark-dark.svg"],
+  ["Wordmark, light", "/brand/forgeron-wordmark-light.svg"],
+  ["Symbol, dark", "/brand/forgeron-symbol-standard-dark.svg"],
+  ["Symbol, light", "/brand/forgeron-symbol-standard-light.svg"],
+] as const;
+---
+
+<Layout
+  title="Foundations: Forgeron UI"
+  description="Colour, type, shape and the grid of Forgeron products."
+  page="foundations"
+>
+  <div class="g">
+    <section class="g-row g-intro">
+      <div class="g-cell g-c7"><h1 class="ex-name">Foundations</h1></div>
+      <div class="g-cell g-c5"><p class="u-lead">Colour, type and shape. The same tokens in light and dark.</p></div>
+    </section>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Colour</h2></div></section>
+    <div class="g-lines g-sw">
+      {
+        swatches.map(([name, label]) => (
+          <figure>
+            <i style={`background:var(--${name})`}></i>
+            <figcaption>{label}<code>--{name}</code><span>{valueOf(name)}</span></figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Type</h2></div></section>
+    <div class="g-lines g-type">
+      <div>
+        <span class="u-meta">Forgeron Pixel<code>Titles, figures</code></span>
+        <p data-type contenteditable="plaintext-only" spellcheck="false" style="font:700 56px/64px var(--font-pixel);outline:none">Every screen, one kit</p>
+      </div>
+      <div>
+        <span class="u-meta">Forgeron Text<code>Everything you read</code></span>
+        <p data-type style="font:500 56px/64px var(--font-text);letter-spacing:-0.035em">Every screen, one kit</p>
+      </div>
+      <div>
+        <span class="u-meta">Forgeron Pixel Mono<code>Code</code></span>
+        <p style="font:400 20px/30px var(--font-code)">bunx shadcn@latest add @forgeron/button</p>
+      </div>
+    </div>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Grid</h2></div></section>
+    <div class="g-lines g-cols12" aria-label="The twelve columns">
+      {Array.from({ length: 12 }, (_, i) => <span>{i + 1}</span>)}
+    </div>
+    <section class="g-row g-intro">
+      <div class="g-cell g-c7">
+        <p class="u-lead">One container, 1280 px wide. Lines are 1 px, cells are padded 32 px (20 px on a phone), and everything sits on twelve columns.</p>
+      </div>
+      <div class="g-cell g-c5 g-note"><span class="u-meta">A page may leave the grid when it needs more sections, or a bar of its own colour.</span></div>
+    </section>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Shape</h2></div></section>
+    <section class="g-row">
+      <div class="g-cell g-c7 g-shapes">
+        {shapes.map((r) => <figure><i style={`border-radius:var(--${r})`}></i><span class="u-meta">{r}</span></figure>)}
+      </div>
+      <div class="g-cell g-c5">
+        <div class="u-row"><Button variant="primary">Deploy</Button><Button>Preview</Button><Button variant="ink">Publish</Button></div>
+      </div>
+    </section>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Space and motion</h2></div></section>
+    <section class="g-scales">
+      {
+        scales.map((s) => (
+          <div>
+            <h3>{s.title}</h3>
+            <ul>
+              {s.tokens.map((t) => (
+                <li>
+                  <span>{t.name}</span>
+                  <code>{typeof t.value === "string" ? t.value : t.value.dark}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Logo</h2></div></section>
+    <section class="g-logos g-row">
+      <div><Logo size={40} /></div>
+      <div class="inv"><Logo size={40} /></div>
+      <div><Logo variant="symbol" size={56} /></div>
+      <div class="inv"><Logo variant="symbol" size={56} /></div>
+    </section>
+    <ul class="g-files g-row">
+      {
+        files.map(([name, href]) => (
+          <li><span>{name}</span><a class="fg-btn fg-btn-sm" href={href} download>SVG</a></li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <script>
+    // The two sample lines follow what is typed in the first one.
+    document.addEventListener("astro:page-load", () => {
+      const lines = document.querySelectorAll<HTMLElement>("[data-type]");
+      const source = lines[0];
+      if (!source || source.dataset.wired) return;
+      source.dataset.wired = "";
+      source.addEventListener("input", () => {
+        for (const el of lines) if (el !== source) el.textContent = source.textContent;
+      });
+    });
+  </script>
+</Layout>

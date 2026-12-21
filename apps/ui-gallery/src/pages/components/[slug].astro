@@ -1,0 +1,180 @@
+---
+import { Button, CommandLine, Input } from "@forgeron/ui";
+import Canvas from "../../components/Canvas.astro";
+import Layout from "../../components/Layout.astro";
+import PropsTable from "../../components/PropsTable.astro";
+import { examplesOf } from "../../lib/examples";
+import { highlight } from "../../lib/highlight";
+import { itemOf } from "../../lib/items";
+import { bySlug, groups, specSummary, total } from "../../lib/parts";
+import { sourceOf } from "../../lib/sources";
+
+export function getStaticPaths() {
+  return [...bySlug.keys()].map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const entry = bySlug.get(slug!)!;
+const examples = examplesOf(entry.slug);
+const [main, ...others] = examples;
+const item = itemOf(entry);
+const install = `bunx shadcn@latest add @forgeron/${item?.name ?? "forgeron"}`;
+const nameOf = (s: string) => bySlug.get(s)?.name ?? s;
+const toc = [
+  ["Preview", "preview"],
+  ["Installation", "install"],
+  ...(others.length > 0 ? [["Examples", "examples"]] : []),
+  ...(entry.props.length > 0 ? [["Props", "props"]] : []),
+  ...(item ? [["Source", "source"]] : []),
+] as const;
+---
+
+<Layout
+  title={`${entry.name}: Forgeron UI`}
+  description={entry.summary}
+  page="components"
+  wide
+>
+  <div class="gx">
+    <div class="gx-left">
+      <div class="gx-search">
+        <Input id="part-search" type="search" aria-label="Search the parts" placeholder={`Search ${total} parts`} autoComplete="off" />
+      </div>
+      <nav class="ex-cats" aria-label="Parts" id="part-list">
+        {
+          groups.map((g) => (
+            <div style="display:contents" data-group>
+              <div class="ex-grp">{g.name}</div>
+              {g.slugs.map((s) => (
+                <a href={`/components/${s}`} data-name={nameOf(s).toLowerCase()} aria-current={s === entry.slug ? "page" : undefined}>
+                  {nameOf(s)}
+                </a>
+              ))}
+            </div>
+          ))
+        }
+        <div class="ex-empty" id="part-none" hidden>Nothing named like that.</div>
+      </nav>
+    </div>
+
+    <div class="gx-main">
+      <div class="ex-phone-pick">
+        <select aria-label="Part" id="part-select">
+          {
+            groups.map((g) => (
+              <optgroup label={g.name}>
+                {g.slugs.map((s) => (
+                  <option value={s} selected={s === entry.slug}>{nameOf(s)}</option>
+                ))}
+              </optgroup>
+            ))
+          }
+        </select>
+      </div>
+      <header class="gx-head">
+        <h1 class="ex-name">{entry.name}</h1>
+        <p class="ex-desc">{specSummary.get(entry.slug) ?? entry.summary}</p>
+      </header>
+
+      <section id="preview" class="gx-sec">
+        {
+          main && (
+            <Canvas
+              id={main.id}
+              title={main.title}
+              code={highlight(sourceOf(main.id))}
+              copyId={`code-${main.id.replace("/", "-")}`}
+              eager
+            />
+          )
+        }
+      </section>
+
+      <section id="install" class="gx-sec">
+        <h2 class="gx-h">Installation</h2>
+        <CommandLine client:load>{install}</CommandLine>
+        {
+          item ? (
+            <p class="u-small">
+              Adds <code>{item.path}</code> to your project. Import <code>{entry.imports.join(", ")}</code> from there.
+            </p>
+          ) : (
+            <p class="u-small">Part of the whole kit: this adds every part to your project.</p>
+          )
+        }
+      </section>
+
+      {
+        others.length > 0 && (
+          <section id="examples" class="gx-sec">
+            <h2 class="gx-h">Examples</h2>
+            <div class="gx-examples">
+              {others.map((e) => (
+                <div class="gx-ex">
+                  <h3 class="gx-h3">{e.title}</h3>
+                  <Canvas id={e.id} code={highlight(sourceOf(e.id))} copyId={`code-${e.id.replace("/", "-")}`} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        entry.props.length > 0 && (
+          <section id="props" class="gx-sec">
+            <h2 class="gx-h">Props</h2>
+            <PropsTable props={entry.props} />
+          </section>
+        )
+      }
+
+      {
+        item && (
+          <section id="source" class="gx-sec">
+            <h2 class="gx-h">Source</h2>
+            <Canvas title={item.path} code={highlight(item.source)} copyId={`code-source-${entry.slug}`} />
+          </section>
+        )
+      }
+    </div>
+
+    <aside class="gx-toc">
+      <span class="u-meta">On this page</span>
+      <nav aria-label="On this page">
+        {toc.map(([label, id]) => <a href={`#${id}`}>{label}</a>)}
+      </nav>
+      <Button size="sm" href="https://github.com/forgeronsh/ui">View source</Button>
+    </aside>
+  </div>
+
+  <script>
+    // The list: filter by name, keep the current part in view, and the phone's select goes to a part.
+    document.addEventListener("astro:page-load", () => {
+      const search = document.querySelector<HTMLInputElement>("#part-search");
+      const list = document.querySelector<HTMLElement>("#part-list");
+      if (!search || !list) return;
+      const none = list.querySelector<HTMLElement>("#part-none");
+      search.addEventListener("input", () => {
+        const q = search.value.trim().toLowerCase();
+        let shown = 0;
+        for (const g of list.querySelectorAll<HTMLElement>("[data-group]")) {
+          let any = false;
+          for (const a of g.querySelectorAll<HTMLAnchorElement>("a")) {
+            const hit = !q || (a.dataset.name ?? "").includes(q);
+            a.hidden = !hit;
+            any ||= hit;
+          }
+          g.querySelector<HTMLElement>(".ex-grp")!.hidden = !any;
+          if (any) shown++;
+        }
+        if (none) none.hidden = shown > 0;
+      });
+      const current = list.querySelector<HTMLElement>('[aria-current="page"]');
+      if (current) list.scrollTop = current.offsetTop - list.clientHeight / 2;
+      document.querySelector<HTMLSelectElement>("#part-select")?.addEventListener("change", (e) => {
+        location.href = `/components/${(e.target as HTMLSelectElement).value}`;
+      });
+    });
+  </script>
+</Layout>

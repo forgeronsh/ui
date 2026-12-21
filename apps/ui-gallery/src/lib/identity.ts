@@ -3,39 +3,10 @@ import tokens from "../../../../assets/design-system/tokens.json";
 // The Identity pages read the source of the tokens (assets/design-system/tokens.json), the same
 // file packages/ui/tokens/tokens.css is generated from: what is shown is what ships.
 
-export const identity = [
-  { slug: "logo", name: "Logo", summary: "The anvil on its 12-pixel grid, and the wordmark." },
-  { slug: "colors", name: "Colours", summary: "Black and white, no accent colour, four states." },
-  {
-    slug: "typography",
-    name: "Typography",
-    summary: "Forgeron Pixel for titles, Forgeron Text for the rest.",
-  },
-  { slug: "tokens", name: "Tokens", summary: "Space, borders, corners, motion, relief." },
-] as const;
-
 export interface ColorToken {
   name: string;
   value: { dark: string; light: string };
   usage: string;
-}
-
-interface TypeStyle {
-  name: string;
-  fontSize: string;
-  lineHeight: string;
-  fontWeight: number;
-  textTransform?: string;
-  letterSpacing?: string;
-  sample?: string;
-  usage?: string;
-}
-
-export interface TypeGroup {
-  name: string;
-  family: string;
-  note?: string;
-  styles: TypeStyle[];
 }
 
 export interface PlainToken {
@@ -45,8 +16,6 @@ export interface PlainToken {
 }
 
 export const colors = tokens.color.tokens as ColorToken[];
-export const typeGroups = tokens.type.groups as TypeGroup[];
-export const families = tokens.type.families as Record<string, string>;
 export const scales: Array<{ title: string; note?: string; tokens: PlainToken[] }> = [
   { title: "Spacing", tokens: tokens.spacing.tokens as PlainToken[] },
   { title: "Layout", tokens: tokens.layout.tokens as PlainToken[] },

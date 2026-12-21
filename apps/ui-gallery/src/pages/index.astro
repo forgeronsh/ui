@@ -1,70 +1,189 @@
 ---
-import { Logo, SiteBand } from "@forgeron/ui";
-import { HomeHero } from "../components/HomeHero";
-import EntryGrid from "../components/EntryGrid.astro";
+import { Button, CommandLine } from "@forgeron/ui";
+import Demo from "../components/Demo";
 import Layout from "../components/Layout.astro";
-import { colors, identity } from "../lib/identity";
-import { atoms, blocks } from "../registry";
+import { examplesOf } from "../lib/examples";
+import { highlight } from "../lib/highlight";
+import { itemOf } from "../lib/items";
+import { bySlug, total } from "../lib/parts";
 
-const install = "bun add @forgeron/ui";
-const swatches = colors
-  .filter((c) => !c.value.dark.startsWith("var") && !c.value.light.startsWith("var"))
-  .slice(0, 10);
+const titleOf = (s: string) => s.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase());
+const first = (slug: string) => examplesOf(slug)[0]?.id;
+const pick = ["button", "input", "select", "tabs", "dialog", "table"];
+const wall = [
+  "slider",
+  "switch",
+  "status",
+  "badge",
+  "segmented",
+  "toast",
+  "avatar-group",
+  "progress",
+  "checkbox",
+  "tag",
+  "toggle-group",
+  "stepper",
+].filter((s) => bySlug.has(s));
+const files = pick.map((slug) => {
+  const item = bySlug.get(slug) ? itemOf(bySlug.get(slug)!) : undefined;
+  return {
+    slug,
+    path: item?.path ?? `components/forgeron/${slug}.tsx`,
+    lines: item ? item.source.split("\n").length : 0,
+    html: item ? highlight(item.source) : "",
+  };
+});
+const steps = [
+  ["Registry", "Every part is an item at ui.forgeron.sh/r.", "ui.forgeron.sh/r/button.json"],
+  ["Command", "One line with the shadcn CLI.", "bunx shadcn@latest add @forgeron/button"],
+  ["Your code", "A file you own. Edit it, delete it, keep it.", "components/forgeron/button.tsx"],
+] as const;
 ---
 
 <Layout
-  title="Forgeron UI — components"
-  description="The React components of Forgeron apps, in the Trame style: identity, primitives and blocks, light and dark."
+  title="Forgeron UI"
+  description="The parts of every app. Install a part, read its code, make it yours."
   page="home"
 >
-  <section class="rail">
-    <HomeHero install={install} />
-  </section>
+  <div class="g">
+    <section class="g-row g-hero">
+      <div class="g-cell g-c7 g-hero-l">
+        <h1>The parts of every app.</h1>
+        <p class="u-lead">Install a part, read its code, make it yours.</p>
+        <CommandLine>bunx shadcn@latest add @forgeron/button</CommandLine>
+        <div class="u-row">
+          <Button variant="primary" href="/components/button">Explore the parts</Button>
+          <Button href="/registry">Registry</Button>
+        </div>
+      </div>
+      <div class="g-cell g-c5 g-stage">
+        <div class="u-stage-row"><Demo id="button/01-variants" client:load /></div>
+        <div class="u-stage-row"><Demo id="segmented/01-default" client:load /></div>
+        <div class="u-stage-row" style="width:100%"><Demo id="input/01-default" client:load /></div>
+        <div class="u-stage-row"><Demo id="switch/01-default" client:load /></div>
+        <div class="u-stage-row" style="width:100%"><Demo id="slider/01-default" client:load /></div>
+      </div>
+    </section>
 
-  <SiteBand index="0.1" name="Identity" meta="Logo · colours · type · tokens · landing" />
-  <section class="rail" aria-label="Identity">
-    <ul class="grid">
+    <section class="g-row g-flow" aria-label="How a part reaches your code">
       {
-        identity.map((p, i) => (
-          <li class="card">
-            <div class="card-art dots-bg" aria-hidden="true">
-              {p.slug === "logo" && <Logo size={28} />}
-              {p.slug === "colors" && (
-                <span class="id-strip">
-                  {swatches.map((c) => (
-                    <span style={`background:light-dark(${c.value.light}, ${c.value.dark})`} />
-                  ))}
-                </span>
-              )}
-              {p.slug === "typography" && <span class="f-title f-h2">Aa</span>}
-              {p.slug === "tokens" && (
-                <span class="id-steps">
-                  {[4, 8, 12, 16, 24, 32, 48].map((w) => (
-                    <span style={`width:${w}px`} />
-                  ))}
-                </span>
-              )}
-            </div>
-            <div class="card-copy">
-              <span class="t-mono dim">/0.1.{String(i + 1).padStart(2, "0")}</span>
-              <a class="card-name card-link" href={`/identity/${p.slug}`}>
-                {p.name}
-              </a>
-              <span class="t-small">{p.summary}</span>
-            </div>
-          </li>
+        steps.map(([t, d, c], i) => (
+          <div class="g-cell g-c4 g-step">
+            <h2 class="g-t">{t}</h2>
+            <p>{d}</p>
+            <code>{c}</code>
+            {i < 2 && (
+              <svg class="g-arrow" width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">
+                <path fill="currentColor" d="M0 3h5V2h1v1h1v1H6v1H5V4H0z" />
+              </svg>
+            )}
+          </div>
         ))
       }
-    </ul>
-  </section>
+    </section>
 
-  <SiteBand index="0.2" name="Primitives" meta={`${atoms.length} parts`} />
-  <section class="rail" aria-label="Primitives">
-    <EntryGrid entries={atoms} index="/0.2" />
-  </section>
+    <section class="g-row g-code" id="code" data-picker>
+      <div class="g-cell g-c4 g-code-l">
+        <h2 class="g-t">Read it</h2>
+        <p>Nothing stands between you and the file.</p>
+        <div class="u-pick" role="group" aria-label="Part">
+          {
+            files.map((f, i) => (
+              <button type="button" data-pick={f.slug} aria-pressed={i === 0}>
+                {titleOf(f.slug)}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="g-cell g-c8 g-code-r" data-show="code">
+        <div class="g-code-bar">
+          {
+            files.map((f, i) => (
+              <span class="u-files" data-file={f.slug} hidden={i !== 0}>
+                <b>{f.path}</b>
+                <span>{f.lines} lines</span>
+              </span>
+            ))
+          }
+          <div class="fg-seg fg-seg-sm" role="group" aria-label="View">
+            <button type="button" class="fg-seg-item" data-pane="code" aria-pressed="true" data-pressed>Code</button>
+            <button type="button" class="fg-seg-item" data-pane="preview" aria-pressed="false">Preview</button>
+          </div>
+        </div>
+        {
+          files.map((f, i) => (
+            <div data-panel={f.slug} hidden={i !== 0}>
+              <div class="g-pre" data-pane-code set:html={f.html} />
+              <div class="g-live" data-pane-preview hidden>
+                {first(f.slug) && <Demo id={first(f.slug)!} client:visible />}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
 
-  <SiteBand index="0.3" name="Blocks" meta={`${blocks.length} parts`} />
-  <section class="rail" aria-label="Blocks">
-    <EntryGrid entries={blocks} index="/0.3" />
-  </section>
+    <section class="g-row g-band">
+      <div class="g-cell g-c12 g-band-in">
+        <h2 class="g-t">All of it, drawn</h2>
+        <Button variant="ghost" size="sm" href="/components/button">{total} parts and blocks</Button>
+      </div>
+    </section>
+    <section class="g-wall">
+      {
+        wall.map((s) => (
+          <a class="g-tile" href={`/components/${s}`}>
+            <span class="g-tile-live" inert>
+              <Demo id={first(s)!} client:visible />
+            </span>
+            <small>{titleOf(s)}</small>
+          </a>
+        ))
+      }
+    </section>
+
+    <section class="g-row g-cta">
+      <div class="g-cell g-c7"><h2>Take what you need.</h2></div>
+      <div class="g-cell g-c5 g-cta-r">
+        <CommandLine>bunx shadcn@latest add @forgeron/forgeron</CommandLine>
+        <div class="u-row">
+          <Button variant="primary" href="/registry">Install</Button>
+          <Button href="/foundations">Foundations</Button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // The part picker: the file of the part, or the part itself.
+    document.addEventListener("astro:page-load", () => {
+      const root = document.querySelector<HTMLElement>("[data-picker]");
+      if (!root || root.dataset.wired) return;
+      root.dataset.wired = "";
+      const state = { part: root.querySelector<HTMLElement>("[data-pick]")?.dataset.pick ?? "", pane: "code" };
+      const paint = () => {
+        for (const b of root.querySelectorAll<HTMLElement>("[data-pick]"))
+          b.setAttribute("aria-pressed", String(b.dataset.pick === state.part));
+        for (const el of root.querySelectorAll<HTMLElement>("[data-file]")) el.hidden = el.dataset.file !== state.part;
+        for (const el of root.querySelectorAll<HTMLElement>("[data-panel]")) {
+          el.hidden = el.dataset.panel !== state.part;
+          for (const c of el.querySelectorAll<HTMLElement>("[data-pane-code]")) c.hidden = state.pane !== "code";
+          for (const c of el.querySelectorAll<HTMLElement>("[data-pane-preview]")) c.hidden = state.pane !== "preview";
+        }
+        for (const b of root.querySelectorAll<HTMLElement>("[data-pane]")) {
+          const on = b.dataset.pane === state.pane;
+          b.setAttribute("aria-pressed", String(on));
+          b.toggleAttribute("data-pressed", on);
+        }
+      };
+      root.addEventListener("click", (e) => {
+        const t = (e.target as HTMLElement).closest<HTMLElement>("[data-pick],[data-pane]");
+        if (!t) return;
+        if (t.dataset.pick) state.part = t.dataset.pick;
+        if (t.dataset.pane) state.pane = t.dataset.pane;
+        paint();
+      });
+    });
+  </script>
 </Layout>
