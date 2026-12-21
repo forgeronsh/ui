@@ -56,6 +56,11 @@ describe("the shadcn registry of the kit", async () => {
     const styles = byName.get("forgeron-styles");
     const all = styles?.files.map((file) => file.content).join("\n") ?? "";
     expect(all).toContain("data:font/woff2;base64,");
+    for (const face of ["Forgeron Text", "Forgeron Pixel", "Forgeron Pixel Mono"]) {
+      expect(all).toContain(`font-family: "${face}"`);
+    }
+    expect(all).not.toMatch(/geist/i);
+    expect(all).not.toContain("@forgeron/font/fonts.css");
     expect(all).not.toMatch(/url\("\.{1,2}\/[^"]*fonts\//);
   });
 

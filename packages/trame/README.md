@@ -1,6 +1,6 @@
 # @forgeron/trame
 
-Trame, the interface kit for Forgeron apps, as it was delivered (version 7): one stylesheet, a few plain scripts and the Forgeron Sans faces. No build step, no framework: a page links the files and uses the classes.
+Trame, the interface kit for Forgeron apps, as it was delivered (version 7): one stylesheet, a few plain scripts and the Forgeron faces. No build step, no framework: a page links the files and uses the classes.
 
 - [`apps/trame-gallery`](../../apps/trame-gallery/README.md) shows every foundation, primitive and block, in light and dark.
 - [`apps/trame-tickets`](../../apps/trame-tickets/README.md) is a small ticket tracker built with the kit.
@@ -9,14 +9,13 @@ Trame, the interface kit for Forgeron apps, as it was delivered (version 7): one
 
 Black and white with no accent colour; ink marks every emphasis. Small radii (`--r1` 3px, `--r2` 5px, `--r3` 8px), square dots, no circles. Pressable pieces have a keycap relief (a 1px edge below, a 1px light above), fillable pieces are sunken. Signatures: ordered-dither fills, pixel icons, isometric blueprint scenes, shimmer sweeps.
 
-Type: Forgeron Sans (bitmap, sizes in multiples of 10px) for display and labels, Geist for the interface, Geist Mono for data. Geist and Geist Mono come from Google Fonts; Forgeron Sans ships in `src/fonts`.
+Type: Forgeron Pixel (bitmap, sizes in multiples of 10px) for display and labels, Forgeron Text for the interface, Forgeron Pixel Mono for data. The three faces of `@forgeron/font` ship in `src/fonts` (Forgeron Text is derived from Geist, SIL OFL 1.1, `fonts/OFL.txt`).
 
 ## Use it
 
 Copy `src/` next to the page, or serve it, then:
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit.css">
 <!-- only the scripts the page needs, in this order -->
 <script src="icons.js"></script>
@@ -34,7 +33,7 @@ Copy `src/` next to the page, or serve it, then:
 - `bp.js`: `window.BP`: blueprint scenes rendered with `@forgeron/blueprint` (forgeronsh/stackforge), as run-length encoded rasters: `tray`, `search`, `lost`, `drop`, `done`, `parts`, `hero`. A page paints them with the tokens of its theme.
 - `shimmer.js`: The dither shimmer of skeletons: every `.sk` element gets a stepped, Bayer-dithered sweep as its mask.
 - `fx.js`: `window.Trame`: pixel loaders (an empty `.pxl` with `data-fx` and `data-n`), `Trame.status(svg, from, to)` which walks a status glyph through the states between, and `Trame.dither(el)` which reveals an element through a dither mask.
-- `fonts/`: Forgeron Sans Regular, Medium and Bold (OpenType), the same files as `packages/ui/tokens/fonts`.
+- `fonts/`: Forgeron Pixel (Regular, Medium, Bold), Forgeron Pixel Mono (Regular, Bold) and Forgeron Text (variable), the files of `@forgeron/font`, with its OFL licence.
 
 ## Tokens and themes
 

@@ -46,7 +46,7 @@ export const LABS: ReadonlyArray<LabProject> = [
     name: "font",
     host: "font.forgeron.sh",
     href: "https://font.forgeron.sh",
-    line: "Forgeron Sans, the pixel face.",
+    line: "Forgeron Pixel and Forgeron Text.",
   },
   {
     id: "blueprints",

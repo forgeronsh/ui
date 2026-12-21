@@ -19,7 +19,6 @@ const copyOfCommitted = () => {
   const dir = mkdtempSync(join(tmpdir(), "forgeron-tokens-"));
   dirs.push(dir);
   cpSync(join(committed, "tokens.css"), join(dir, "tokens.css"));
-  cpSync(join(committed, "fonts"), join(dir, "fonts"), { recursive: true });
   return dir;
 };
 afterEach(() => {
@@ -43,14 +42,6 @@ describe("tokens.css", () => {
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("tokens.css");
     expect(result.stderr).toContain("bun run tokens");
-  });
-
-  it("fails when a font is missing", () => {
-    const dir = copyOfCommitted();
-    rmSync(join(dir, "fonts"), { recursive: true });
-    const result = run(["--check"], dir);
-    expect(result.status).toBe(1);
-    expect(result.stderr).toContain("fonts/");
   });
 
   it("does not write anything in check mode", () => {

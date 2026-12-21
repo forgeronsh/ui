@@ -9,7 +9,7 @@ export const identity = [
   {
     slug: "typography",
     name: "Typography",
-    summary: "The pixel face for titles, Geist for the rest.",
+    summary: "Forgeron Pixel for titles, Forgeron Text for the rest.",
   },
   { slug: "tokens", name: "Tokens", summary: "Space, borders, corners, motion, relief." },
 ] as const;

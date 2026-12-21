@@ -1,25 +1,6 @@
-/* The gallery's own interface, drawn in the Forgeron UI (Trame) language: sentence-case Geist, keys with
+/* The gallery's own interface, drawn in the Forgeron UI (Trame) language: sentence-case Forgeron Text, keys with
    relief, rounded panels. It began as the site's "lab" language (still in apps/font/src/styles/lab.css);
    only the brand mark and the identity pages keep the pixel face. */
-
-@font-face {
-  font-family: "Forgeron Sans";
-  src: url("/fonts/ForgeronSans-Regular.otf") format("opentype");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Forgeron Sans";
-  src: url("/fonts/ForgeronSans-Medium.otf") format("opentype");
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Forgeron Sans";
-  src: url("/fonts/ForgeronSans-Bold.otf") format("opentype");
-  font-weight: 700;
-  font-display: swap;
-}
 
 :root {
   color-scheme: dark;

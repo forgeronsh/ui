@@ -24,7 +24,7 @@ PITCH, DOT = 5, 4            # the field's grid pitch and square size, in px
 COLS, ROWS = W // PITCH, H // PITCH
 
 # Forgeron Pixel capitals, figures and the few signs a repository name holds: (top row, rows), on
-# rows 0 to 6. Copied from FORGERON_SANS of @forgeron/font (forgeronsh/font); change it there first.
+# rows 0 to 6. Copied from FORGERON_PIXEL of @forgeron/font (forgeronsh/font); change it there first.
 FONT = {
     'A': (0, '##### #...# #...# ##### #...# #...# #...#'),
     'B': (0, '####. #...# #...# ##### #...# #...# #####'),
