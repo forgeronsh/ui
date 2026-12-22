@@ -164,7 +164,7 @@ export default function Company() {
                 </div>
                 <div className="fg-slab">
                   <span className="fg-hl-l">{ic(ChartUpIcon)}Estimated ARR</span>
-                  <b className="fg-hl-v fg-mono">€184,000</b>
+                  <b className="fg-hl-v">€184,000</b>
                 </div>
               </div>
               <span className="fg-b-h3">Recent activity</span>

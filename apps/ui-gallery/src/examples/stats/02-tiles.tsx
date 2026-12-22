@@ -95,18 +95,18 @@ function Tile({ kpi, period }: { kpi: Kpi; period: Period }) {
             <Icon icon={InformationCircleIcon} size={12} variant="mono" />
           </button>
         </Tooltip>
-        <span className="fg-sp">
-          {on === null ? (
-            <Badge
-              tone={good ? "success" : "danger"}
-              icon={change >= 0 ? ChartUpIcon : ChartDownIcon}
-            >{`${change >= 0 ? "+" : ""}${Math.round(change * 100)}%`}</Badge>
-          ) : null}
-        </span>
       </div>
-      <span className="fg-stat-v">
-        {kpi.format(on === null ? total(kpi, now) : (now[on] ?? 0))}
-      </span>
+      <div className="fg-b-row">
+        <span className="fg-stat-v">
+          {kpi.format(on === null ? total(kpi, now) : (now[on] ?? 0))}
+        </span>
+        {on === null ? (
+          <Badge
+            tone={good ? "success" : "danger"}
+            icon={change >= 0 ? ChartUpIcon : ChartDownIcon}
+          >{`${change >= 0 ? "+" : ""}${Math.round(change * 100)}%`}</Badge>
+        ) : null}
+      </div>
       <div
         className="fg-spark"
         role="slider"

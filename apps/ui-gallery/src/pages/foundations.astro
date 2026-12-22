@@ -24,6 +24,14 @@ const valueOf = (name: string) => {
   return c.value.dark.startsWith("var") ? c.value.dark : `${c.value.dark} · ${c.value.light}`;
 };
 const shapes = ["radius-1", "radius-2", "radius-3"] as const;
+const reliefs = [
+  ["Field, 1 px", "border-color:var(--ctl);box-shadow:var(--elev-field)"],
+  ["Key, 2 px", "box-shadow:var(--elev-key)"],
+  ["Pressed", "background:var(--fill-2);box-shadow:var(--elev-press);transform:translateY(2px)"],
+  ["Slab, 3 px", "border-color:var(--line-2);border-radius:var(--radius-3);box-shadow:var(--elev-slab)"],
+  ["Float, 3 px", "border-width:0;border-radius:var(--radius-3);box-shadow:var(--elev-float)"],
+  ["Overlay, 4 px", "border-width:0;border-radius:var(--radius-3);box-shadow:var(--elev-overlay)"],
+] as const;
 const files = [
   ["Logo, dark", "/brand/forgeron-logo-dark.svg"],
   ["Logo, light", "/brand/forgeron-logo-light.svg"],
@@ -91,6 +99,13 @@ const files = [
       </div>
       <div class="g-cell g-c5">
         <div class="u-row"><Button variant="primary">Deploy</Button><Button>Preview</Button><Button variant="ink">Publish</Button></div>
+      </div>
+    </section>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Relief</h2></div></section>
+    <section class="g-row">
+      <div class="g-cell g-c12 g-shapes">
+        {reliefs.map(([name, css]) => <figure><i class="g-relief" style={css}></i><span class="u-meta">{name}</span></figure>)}
       </div>
     </section>
 

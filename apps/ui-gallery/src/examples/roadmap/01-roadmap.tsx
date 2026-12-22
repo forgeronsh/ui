@@ -33,7 +33,7 @@ const PROJECTS: ReadonlyArray<Project> = [
     label: "Done",
   },
   { name: "Automations", owner: ["Camille Roux", "amber"], s: 36, e: 78, p: 8, label: "8 %" },
-  { name: "Mobile app", s: 58, e: 96, p: 0, label: "Planned", planned: true },
+  { name: "Mobile app", s: 58, e: 88, p: 0, label: "Planned", planned: true },
 ];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];

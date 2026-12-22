@@ -267,9 +267,12 @@ body::before {
   color: var(--ink);
 }
 .u-pick button[aria-pressed="true"] {
-  background: var(--fill-1);
+  background: var(--surface);
   color: var(--ink);
   font-weight: 500;
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    var(--elev-key);
 }
 .u-files {
   display: flex;
@@ -417,9 +420,12 @@ body::before {
   color: var(--ink);
 }
 .ex-cats a[aria-current="page"] {
-  background: var(--fill-1);
+  background: var(--surface);
   color: var(--ink);
   font-weight: 500;
+  box-shadow:
+    inset 0 0 0 1px var(--rim),
+    var(--elev-key);
 }
 .ex-cats [hidden] {
   display: none;
@@ -494,11 +500,12 @@ body::before {
 .ex-phone-pick select {
   width: 100%;
   height: 40px;
-  font: 400 15px var(--font-text);
-  background: var(--bg);
+  font: 400 16px var(--font-text);
+  background: var(--surface);
   color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-1);
+  border: 1px solid var(--ctl);
+  border-radius: var(--radius-2);
+  box-shadow: var(--elev-field);
   padding: 0 12px;
 }
 .ex-empty {
@@ -677,7 +684,12 @@ body::before {
   display: block;
   width: 96px;
   height: 64px;
+  background: var(--surface);
   box-shadow: inset 0 0 0 1px var(--line);
+}
+.g-shapes i.g-relief {
+  border: 1px solid var(--rim);
+  border-radius: var(--radius-2);
 }
 .g-logos {
   display: grid;
@@ -999,4 +1011,31 @@ body::before {
 }
 .g-code-r > * {
   min-width: 0;
+}
+
+/* The three steps of the registry stack on a phone. */
+@media (max-width: 760px) {
+  .rg-step {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A screen drawn for a desktop keeps its width on a phone: its stage scrolls sideways. */
+@media (max-width: 760px) {
+  .cv-stage:has(.fg-app, .fg-set, .fg-flow, .fg-inbox, .fg-gen, .fg-billing, .fg-frame) {
+    display: block;
+    overflow-x: auto;
+  }
+  .cv-stage
+    :is(
+      .fg-app,
+      .fg-set,
+      .fg-flow,
+      .fg-inbox,
+      .fg-gen,
+      .fg-billing,
+      .fg-frame:not(.fg-chat, .fg-wiz, .fg-approval, .fg-build)
+    ) {
+    min-width: 880px;
+  }
 }

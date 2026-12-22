@@ -33,21 +33,22 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 21px;
-  padding: 0 6px;
-  border: 1px solid color-mix(in srgb, var(--c, var(--ink-3)) 30%, var(--surface));
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--rm);
   border-radius: 4px;
   background: var(--cw, var(--fill-2));
   box-shadow:
-    0 1px 0 color-mix(in srgb, var(--c, var(--ink-3)) 46%, var(--surface)),
-    inset 0 1px 0 var(--elev-hi);
+    0 2px 0 var(--rm),
+    var(--elev-top);
   color: var(--c, var(--ink-2));
-  font: 500 12px/1 var(--ui);
+  font: 500 13px/1 var(--ui);
   white-space: nowrap;
   text-decoration: none;
+  --rm: color-mix(in srgb, var(--c, #55554e) 46%, var(--surface));
 }
 .fg-badge-ink {
-  border-color: var(--ink);
+  border-color: var(--ink-rim);
   background: var(--ink);
   box-shadow: var(--elev-key-ink);
   color: var(--inv);
@@ -90,7 +91,7 @@ button.fg-badge-outline {
 }
 a.fg-badge:active,
 button.fg-badge:active {
-  transform: translateY(1px);
+  transform: translateY(2px);
   box-shadow: var(--elev-press);
 }
 a.fg-badge-outline:hover,
@@ -119,18 +120,17 @@ button.fg-badge-outline:active {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 21px;
+  height: 22px;
   padding: 0 6px;
-  border: 1px solid color-mix(in srgb, var(--c, var(--ink-3)) 30%, var(--surface));
+  border: 1px solid var(--rm);
   border-radius: var(--r-in);
   background: var(--cw, var(--fill-2));
-  box-shadow:
-    0 1px 0 color-mix(in srgb, var(--c, var(--ink-3)) 46%, var(--surface)),
-    inset 0 1px 0 var(--elev-hi);
+  box-shadow: 0 1px 0 var(--rm);
   color: var(--c, var(--ink-2));
-  font: 500 12px/1 var(--ui);
+  font: 500 13px/1 var(--ui);
   white-space: nowrap;
   animation: var(--motion-enter);
+  --rm: color-mix(in srgb, var(--c, #55554e) 46%, var(--surface));
 }
 .fg-combo-chip[data-highlighted],
 .fg-combo-chip:focus-within {
@@ -170,20 +170,21 @@ button.fg-badge-outline:active {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 22px;
+  height: 24px;
   padding: 0 8px;
-  border: 1px solid var(--line-2);
+  border: 1px solid var(--rm);
   border-radius: var(--r2);
   background: var(--surface);
-  box-shadow: var(--elev-key);
+  box-shadow: 0 1px 0 var(--rm);
   color: var(--ink-2);
-  font: 400 12px/1 var(--ui);
+  font: 400 13px/1 var(--ui);
   white-space: nowrap;
   text-decoration: none;
+  --rm: var(--line-2);
 }
 .fg-badge-mono {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 /* The dot (Trame .dot): a 6px square in the tone's colour. */
@@ -203,21 +204,21 @@ button.fg-badge-outline:active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 16px;
-  height: 17px;
+  min-width: 18px;
+  height: 18px;
   padding: 0 4px;
   border: 1px solid var(--line-2);
   border-radius: var(--r1);
-  background: var(--fill-2);
-  box-shadow: var(--elev-key);
+  background: var(--surface);
+  box-shadow: var(--elev-part);
   color: var(--ink-2);
-  font: 500 10.5px/1 var(--mono);
   font-variant-numeric: tabular-nums;
+  font: 500 12px/1 var(--ui);
 }
 .fg-count-ink {
   border-color: var(--ink-rim);
   background: var(--ink-face);
-  box-shadow: var(--elev-key-ink);
+  box-shadow: var(--elev-part-ink);
   color: var(--inv);
 }
 
@@ -234,7 +235,7 @@ button.fg-badge-outline:active {
   background: var(--surface);
   box-shadow: var(--elev-float);
   color: var(--ink);
-  font: 400 13px/1.45 var(--ui);
+  font: 400 14px/1.45 var(--ui);
 }
 .fg-toast > .fg-icon,
 .fg-banner > .fg-icon,
@@ -269,7 +270,7 @@ button.fg-badge-outline:active {
 .fg-toast-text {
   margin: 0;
   color: var(--ink-2);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .fg-toast-text:empty {
   display: none;
@@ -280,9 +281,9 @@ button.fg-badge-outline:active {
   width: auto;
   background: var(--ink-face);
   box-shadow:
-    0 1px 0 1px var(--ink-edge),
-    0 16px 28px -16px var(--elev-drop),
-    inset 0 1px 0 var(--hi-ink);
+    0 0 0 1px var(--ink-rim),
+    0 3px 0 1px var(--ink-edge),
+    var(--elev-drop);
   color: var(--inv);
 }
 .fg-toast-ink > .fg-icon {
@@ -329,7 +330,7 @@ button.fg-badge-outline:active {
   background: var(--surface);
   box-shadow: var(--elev-slab);
   color: var(--ink);
-  font: 400 13px/1.45 var(--ui);
+  font: 400 14px/1.45 var(--ui);
 }
 .fg-banner > .fg-icon {
   flex: none;
@@ -344,15 +345,13 @@ button.fg-badge-outline:active {
   display: flex;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--c) 32%, var(--surface));
+  border: 1px solid var(--rm);
   border-radius: var(--r3);
   background: var(--cw);
-  box-shadow:
-    0 1px 0 color-mix(in srgb, var(--c) 48%, var(--surface)),
-    0 3px 6px -3px var(--elev-ambient),
-    inset 0 1px 0 var(--elev-hi);
+  box-shadow: 0 3px 0 var(--rm);
   color: var(--c);
-  font: 400 13px/1.45 var(--ui);
+  font: 400 14px/1.45 var(--ui);
+  --rm: color-mix(in srgb, var(--c) 42%, var(--surface));
 }
 .fg-alert > .fg-icon {
   flex: none;

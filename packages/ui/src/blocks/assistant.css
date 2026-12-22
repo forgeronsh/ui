@@ -33,6 +33,7 @@
   border-radius: var(--r3) var(--r3) 2px var(--r3);
   background: var(--fill-2);
   box-shadow: var(--elev-key);
+  border-color: var(--rim);
 }
 .fg-msg > .fg-avatar {
   margin-top: 1px;

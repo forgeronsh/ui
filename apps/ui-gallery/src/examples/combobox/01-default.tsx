@@ -17,7 +17,7 @@ const frameworks = ["Next.js", "SvelteKit", "Nuxt", "Remix", "Astro"];
 
 export default function Composed() {
   return (
-    <div className="flex flex-col gap-4">
+    <div style={{ display: "grid", gap: 16 }}>
       <Combobox items={frameworks}>
         <ComboboxInput placeholder="Select a framework" aria-label="Framework" showClear />
         <ComboboxContent>

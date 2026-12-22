@@ -8,7 +8,7 @@ const people = [
 // The same lists in SelectMenu, as a form field.
 export default function WithSelectMenu() {
   return (
-    <div className="flex flex-wrap gap-4">
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
       <SelectMenu label="Priority" options={priorityOptions} defaultValue="2" />
       <SelectMenu label="Size" options={sizeOptions([0, 1, 2, 3, 5, 8])} defaultValue="3" />
       <SelectMenu label="Owner" options={personOptions(people, "leo")} defaultValue="leo" />
