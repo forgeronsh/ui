@@ -47,9 +47,9 @@
   --shadow-btn: 0 2px 0 var(--edge), inset 0 1px 0 rgba(255,255,255,0.07);
   --shadow-btn-ink: 0 2px 0 var(--ink-edge);
   --shadow-key-flat: none;
-  --shadow-slab: 0 3px 0 var(--line-strong), 0 10px 14px -8px #000;
+  --shadow-slab: 0 2px 0 var(--line-strong), 0 4px 8px -6px rgba(0,0,0,0.6);
   --shadow-sink: 0 1px 0 #7b7b75;
-  --shadow-pop: 0 0 0 1px var(--edge), 0 3px 0 1px var(--edge), 0 20px 28px -12px #000;
+  --shadow-pop: 0 0 0 1px var(--edge), 0 2px 0 1px var(--edge), 0 12px 22px -10px rgba(0,0,0,0.75);
   --font-text-face: "Forgeron Text";
   --font-pixel-face: "Forgeron Pixel";
   --font-code-face: "Forgeron Pixel Mono";
@@ -130,9 +130,9 @@
     --shadow-btn: 0 2px 0 var(--edge), inset 0 -1px 0 rgba(21,21,21,0.05);
     --shadow-btn-ink: 0 2px 0 var(--ink-edge), inset 0 1px 0 rgba(255,255,255,0.2);
     --shadow-key-flat: none;
-    --shadow-slab: 0 3px 0 var(--line-strong), 0 8px 12px -8px rgba(21,21,21,0.28);
+    --shadow-slab: 0 2px 0 var(--line-strong), 0 4px 8px -6px rgba(21,21,21,0.14);
     --shadow-sink: 0 1px 0 #888881;
-    --shadow-pop: 0 0 0 1px var(--edge), 0 3px 0 1px var(--edge), 0 20px 28px -14px rgba(21,21,21,0.38);
+    --shadow-pop: 0 0 0 1px var(--edge), 0 2px 0 1px var(--edge), 0 10px 20px -10px rgba(21,21,21,0.2);
   }
 }
 
@@ -182,9 +182,9 @@
   --shadow-btn: 0 2px 0 var(--edge), inset 0 1px 0 rgba(255,255,255,0.07);
   --shadow-btn-ink: 0 2px 0 var(--ink-edge);
   --shadow-key-flat: none;
-  --shadow-slab: 0 3px 0 var(--line-strong), 0 10px 14px -8px #000;
+  --shadow-slab: 0 2px 0 var(--line-strong), 0 4px 8px -6px rgba(0,0,0,0.6);
   --shadow-sink: 0 1px 0 #7b7b75;
-  --shadow-pop: 0 0 0 1px var(--edge), 0 3px 0 1px var(--edge), 0 20px 28px -12px #000;
+  --shadow-pop: 0 0 0 1px var(--edge), 0 2px 0 1px var(--edge), 0 12px 22px -10px rgba(0,0,0,0.75);
 }
 
 :root[data-theme="light"],
@@ -233,9 +233,9 @@
   --shadow-btn: 0 2px 0 var(--edge), inset 0 -1px 0 rgba(21,21,21,0.05);
   --shadow-btn-ink: 0 2px 0 var(--ink-edge), inset 0 1px 0 rgba(255,255,255,0.2);
   --shadow-key-flat: none;
-  --shadow-slab: 0 3px 0 var(--line-strong), 0 8px 12px -8px rgba(21,21,21,0.28);
+  --shadow-slab: 0 2px 0 var(--line-strong), 0 4px 8px -6px rgba(21,21,21,0.14);
   --shadow-sink: 0 1px 0 #888881;
-  --shadow-pop: 0 0 0 1px var(--edge), 0 3px 0 1px var(--edge), 0 20px 28px -14px rgba(21,21,21,0.38);
+  --shadow-pop: 0 0 0 1px var(--edge), 0 2px 0 1px var(--edge), 0 10px 20px -10px rgba(21,21,21,0.2);
 }
 
 .text-pixel-hero {

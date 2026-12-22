@@ -22,7 +22,7 @@ const entries: ReadonlyArray<Atom> = [
         name: "size",
         type: '"sm" | "md" | "lg"',
         default: '"md"',
-        description: "26, 32 or 38 px.",
+        description: "24 px in a bar, 32 or 38 px.",
       },
       {
         name: "marker",
@@ -664,6 +664,12 @@ const entries: ReadonlyArray<Atom> = [
         description: "On a click.",
       },
       {
+        name: "size",
+        type: '"default" | "sm"',
+        default: '"default"',
+        description: "32 px in a form, or 24 px and quieter in a bar.",
+      },
+      {
         name: "iconOnly",
         type: "boolean",
         description: "Square segments for icons.",
@@ -824,9 +830,10 @@ const entries: ReadonlyArray<Atom> = [
       },
       {
         name: "variant",
-        type: '"tag" | "outline"',
+        type: '"tag" | "outline" | "plain"',
         default: '"tag"',
-        description: "The tinted tag, or the bordered badge whose hue goes to the dot.",
+        description:
+          "Three levels of presence: the tinted tag for what matters, the bordered label, and plain (a dot or an icon and a word) for rows and cards.",
       },
       {
         name: "dot",

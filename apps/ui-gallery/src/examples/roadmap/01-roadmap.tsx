@@ -44,9 +44,10 @@ export default function Roadmap() {
     <div className="fg-frame fg-road" style={{ "--fg-z": zoom } as CSSProperties}>
       <div className="fg-tb">
         <span className="fg-b-h3">Roadmap</span>
-        <Badge>{zoom === "2" ? "Q1 2027" : "H1 2027"}</Badge>
+        <Badge variant="plain">{zoom === "2" ? "Q1 2027" : "H1 2027"}</Badge>
         <span className="fg-tb-end">
           <Segmented
+            size="sm"
             label="Time scale"
             value={zoom}
             onChange={(v) => setZoom(v as "1" | "2")}
@@ -78,9 +79,9 @@ export default function Roadmap() {
               <Icon icon={BoxIcon} size={12} variant="mono" />
               <span className="fg-trunc">{p.name}</span>
               {p.owner ? (
-                <Avatar name={p.owner[0]} hue={p.owner[1]} size={16} />
+                <Avatar name={p.owner[0]} hue={p.owner[1]} />
               ) : (
-                <Avatar name="Nobody" variant="empty" size={16} />
+                <Avatar name="Nobody" variant="empty" />
               )}
             </div>
             <div className="fg-road-t">

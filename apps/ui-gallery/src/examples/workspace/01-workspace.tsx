@@ -42,7 +42,7 @@ export default function Workspace() {
       tools={
         <>
           <IconButton icon={Search01Icon} label="Search" size="sm" />
-          <IconButton icon={SquarePenIcon} label="New issue" size="sm" variant="boxed" />
+          <IconButton icon={SquarePenIcon} label="New issue" size="sm" />
         </>
       }
       nav={[

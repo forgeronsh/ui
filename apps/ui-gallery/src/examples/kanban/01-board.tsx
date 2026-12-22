@@ -177,29 +177,19 @@ export default function Board() {
     >
       <div className="fg-kb-card-top">
         {card.id}
-        {card.owner ? (
-          <Avatar name={card.owner} size={16} />
-        ) : (
-          <Avatar name="" size={16} variant="empty" />
-        )}
+        {card.owner ? <Avatar name={card.owner} /> : <Avatar name="" variant="empty" />}
       </div>
       <div className="fg-kb-card-t" style={card.done ? { color: "var(--ink-2)" } : undefined}>
         {card.title}
       </div>
       <div className="fg-kb-card-meta">
-        <Badge
-          variant="outline"
-          className="fg-badge-glyph"
-          aria-label={`Priority ${card.priority}`}
-        >
-          <PriorityGlyph level={card.priority} size={12} />
-        </Badge>
+        <PriorityGlyph level={card.priority} size={12} />
         {card.due ? (
-          <Badge variant="outline" icon={Calendar01Icon}>
+          <Badge variant="plain" icon={Calendar01Icon}>
             {card.due}
           </Badge>
         ) : null}
-        <Badge variant="outline" tone={card.label[1]} dot>
+        <Badge variant="plain" tone={card.label[1]} dot>
           {card.label[0]}
         </Badge>
       </div>
@@ -220,8 +210,14 @@ export default function Board() {
           onChange={setTab}
         />
         <span className="fg-tb-end">
+          <Button size="sm" variant="ghost">
+            <Icon icon={ListFilterIcon} size={12} variant="mono" />
+            Filter
+          </Button>
           <Segmented
             label="Layout"
+            size="sm"
+            iconOnly
             value={view}
             onChange={setView}
             options={[
@@ -237,10 +233,6 @@ export default function Board() {
               },
             ]}
           />
-          <Button size="sm">
-            <Icon icon={ListFilterIcon} size={12} variant="mono" />
-            Filter
-          </Button>
         </span>
       </div>
       <div className="fg-kb" ref={board}>

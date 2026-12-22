@@ -83,7 +83,7 @@ function Request() {
         </span>
         <h3 className="fg-b-h2">Laptop for the new technician</h3>
         <span className="fg-b-row">
-          <Avatar name="Nora Petit" size={18} />
+          <Avatar name="Nora Petit" />
           Nora Petit, Workshop
           <b className="fg-sp fg-mono">€1,840.00</b>
         </span>
@@ -109,7 +109,7 @@ function Request() {
         <Timeline>
           <TimelineItem state="done" title="Manager">
             <span className="fg-approval-who">
-              <Avatar name="Hugo Bernard" size={18} />
+              <Avatar name="Hugo Bernard" />
               <span>
                 Hugo Bernard <span className="fg-faint">approved Dec 12</span>
                 <q>Needed before Karim starts.</q>

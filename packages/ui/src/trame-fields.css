@@ -638,13 +638,37 @@
 }
 /* the small one, next to small buttons */
 .fg-seg-sm .fg-seg-item {
-  height: 26px;
-  padding: 0 9px;
+  height: var(--h-compact);
+  padding: 0 8px;
   font-size: 13px;
+  border-color: var(--line-2);
+  box-shadow: none;
 }
 .fg-seg-sm.fg-seg-icons .fg-seg-item {
-  width: 28px;
+  width: 26px;
   padding: 0;
+}
+.fg-seg-sm {
+  padding-bottom: 1px;
+  margin-bottom: -1px;
+  border-radius: 5px;
+  background: var(--line-2);
+}
+.fg-seg-sm .fg-seg-item:first-child {
+  border-radius: 5px 0 0 5px;
+}
+.fg-seg-sm .fg-seg-item:last-child {
+  border-radius: 0 5px 5px 0;
+}
+.fg-seg-sm .fg-seg-item[data-pressed] {
+  transform: translateY(1px);
+  border-color: var(--line-2);
+  border-top-color: transparent;
+  box-shadow: inset 0 1px 1px rgba(21, 21, 21, 0.1);
+  font-weight: 500;
+}
+.fg-seg-sm .fg-seg-item:active:not([data-pressed]) {
+  transform: translateY(1px);
 }
 
 /* ───────── calendar: .cal .cal-h .cal-g ───────── */

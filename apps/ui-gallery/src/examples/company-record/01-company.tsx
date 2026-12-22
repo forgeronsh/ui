@@ -126,8 +126,12 @@ export default function Company() {
               <Badge tone="success" dot>
                 Active account
               </Badge>
-              <Badge tone="warning">B2B</Badge>
-              <Badge tone="violet">SaaS</Badge>
+              <Badge variant="plain" tone="warning" dot>
+                B2B
+              </Badge>
+              <Badge variant="plain" tone="violet" dot>
+                SaaS
+              </Badge>
             </span>
           </div>
           <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
@@ -201,9 +205,9 @@ export default function Company() {
                   <b>Sacha Lemaire</b> changed the headcount{" "}
                   <span className="fg-faint">4 days ago</span>
                   <div className="fg-diff">
-                    <Badge>11-50</Badge>
+                    11-50
                     <span className="fg-faint">{ic(ArrowRight01Icon)}</span>
-                    <Badge tone="info">51-250</Badge>
+                    51-250
                   </div>
                 </Event>
                 <Event icon={PlusIcon}>
@@ -287,17 +291,19 @@ export default function Company() {
               </dd>
               <dt>Categories</dt>
               <dd>
-                <Badge tone="warning">B2B</Badge>
-                <Badge tone="violet">SaaS</Badge>
+                <Badge variant="plain" tone="warning" dot>
+                  B2B
+                </Badge>
+                <Badge variant="plain" tone="violet" dot>
+                  SaaS
+                </Badge>
               </dd>
               <dt>Headcount</dt>
-              <dd>
-                <Badge tone="info">51-250</Badge>
-              </dd>
+              <dd>51-250</dd>
               <dt>Owner</dt>
               <dd>
                 <span className="fg-cell">
-                  <Avatar name="Sacha Lemaire" size={16} hue="blue" />
+                  <Avatar name="Sacha Lemaire" hue="blue" />
                   Sacha Lemaire
                 </span>
               </dd>

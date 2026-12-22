@@ -107,7 +107,13 @@
   flex-wrap: wrap;
   row-gap: 6px;
 }
+.fg-tile-s .fg-b-row:has(> .fg-muted) {
+  flex-wrap: nowrap;
+}
 .fg-tile-s .fg-b-row > .fg-muted {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 /* The help of a figure: a quiet icon that opens a tooltip. */

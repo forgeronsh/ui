@@ -170,12 +170,12 @@ export default function Issues() {
     <div className="fg-app" style={{ width: "100%" }}>
       <aside className="fg-side" aria-label="Navigation">
         <div className="fg-ws">
-          <Avatar name="Atelier Nord" size={20} variant="ink" />
+          <Avatar name="Atelier Nord" variant="ink" />
           <span className="fg-ws-name">Atelier Nord</span>
           <Icon icon={ArrowDown01Icon} size={12} variant="mono" style={{ color: "var(--ink-3)" }} />
           <span className="fg-ws-tools">
             <IconButton icon={Search01Icon} label="Search" size="sm" />
-            <IconButton icon={SquarePenIcon} label="New issue" size="sm" variant="boxed" />
+            <IconButton icon={SquarePenIcon} label="New issue" size="sm" />
           </span>
         </div>
         <a className="fg-nav-i" href="#inbox">
@@ -208,7 +208,7 @@ export default function Issues() {
           <Icon icon={ArrowDown01Icon} size={12} variant="mono" />
         </div>
         <a className="fg-nav-i" href="#product">
-          <Avatar name="Product" size={16} hue="blue" />
+          <Avatar name="Product" hue="blue" />
           Product
         </a>
         <div className="fg-nav-sub">
@@ -223,7 +223,7 @@ export default function Issues() {
           </a>
         </div>
         <a className="fg-nav-i" href="#sales">
-          <Avatar name="Ventes" size={16} hue="green" />
+          <Avatar name="Ventes" hue="green" />
           Sales
         </a>
         <div className="fg-trial">
@@ -244,7 +244,7 @@ export default function Issues() {
               {
                 label: (
                   <>
-                    <Avatar name="Product" size={16} hue="blue" />
+                    <Avatar name="Product" hue="blue" />
                     Product
                   </>
                 ),
@@ -267,11 +267,11 @@ export default function Issues() {
         <div className="fg-tb fg-tb-sub">
           <Pills label="View" options={views} value={view} onChange={setView} />
           <span className="fg-tb-end">
-            <Button size="sm">
+            <Button size="sm" variant="ghost">
               <Icon icon={ListFilterIcon} size={12} variant="mono" />
               Filter
             </Button>
-            <Button size="sm">
+            <Button size="sm" variant="ghost">
               <Icon icon={CustomizeIcon} size={12} variant="mono" />
               Display
             </Button>
@@ -313,19 +313,19 @@ export default function Issues() {
                         </>
                       ) : null}
                       {issue.labels.map(([name, tone]) => (
-                        <Badge key={name} variant="outline" tone={tone} dot>
+                        <Badge key={name} variant="plain" tone={tone} dot>
                           {name}
                         </Badge>
                       ))}
                       {issue.due ? (
-                        <Badge variant="outline" icon={Calendar01Icon} className="fg-due-soon">
+                        <Badge variant="plain" icon={Calendar01Icon} className="fg-due-soon">
                           {issue.due}
                         </Badge>
                       ) : null}
                       {issue.owner ? (
-                        <Avatar name={issue.owner} size={16} />
+                        <Avatar name={issue.owner} />
                       ) : (
-                        <Avatar name="" size={16} variant="empty" />
+                        <Avatar name="" variant="empty" />
                       )}
                       {issue.date}
                     </span>

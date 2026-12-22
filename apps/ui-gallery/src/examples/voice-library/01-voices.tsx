@@ -155,8 +155,8 @@ export default function Voices() {
                 <span className="fg-muted fg-trunc">{v.line}</span>
               </div>
               <Waveform bars={BARS} seed={v.seed} played={on ? played : 0} />
-              <Badge>{v.lang === "fr" ? "French" : "English"}</Badge>
-              <Badge tone={v.kind === "narration" ? "info" : "success"}>
+              <Badge variant="plain">{v.lang === "fr" ? "French" : "English"}</Badge>
+              <Badge variant="plain" dot tone={v.kind === "narration" ? "info" : "success"}>
                 {v.kind === "narration" ? "Narration" : "Conversation"}
               </Badge>
               <Button

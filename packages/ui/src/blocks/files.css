@@ -61,8 +61,8 @@
 .fg-fbar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: var(--gap-line);
+  padding: 9px 12px;
   border-bottom: 1px solid var(--line);
 }
 .fg-fbar > .fg-sp {

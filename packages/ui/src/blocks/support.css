@@ -53,9 +53,9 @@
 }
 /* The open conversation rises out of the list. */
 .fg-support-queue button[aria-current] {
-  border-color: var(--rim);
-  background: var(--surface);
-  box-shadow: var(--elev-key);
+  border-color: transparent;
+  background: var(--sel);
+  box-shadow: none;
 }
 .fg-support-subj {
   overflow: hidden;
@@ -139,9 +139,9 @@
   background: var(--fill-1);
 }
 .fg-support-msg[data-kind="out"] > div {
-  border-color: var(--rim);
+  border-color: var(--line-2);
   background: var(--surface);
-  box-shadow: var(--elev-key);
+  box-shadow: none;
 }
 .fg-support-msg[data-kind="note"] > div {
   border-color: color-mix(in srgb, var(--warn) 30%, transparent);

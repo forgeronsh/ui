@@ -54,9 +54,9 @@
   background: var(--fill-1);
 }
 .fg-ntf.fg-on {
-  background: var(--surface);
-  border-color: var(--rim);
-  box-shadow: var(--elev-key);
+  background: var(--sel);
+  border-color: transparent;
+  box-shadow: none;
 }
 .fg-ntf > .fg-avatar {
   grid-row: span 2;

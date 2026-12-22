@@ -60,6 +60,7 @@ export default function Dashboard() {
         <span className="fg-sp fg-b-row" style={{ gap: 6 }}>
           <Segmented
             label="Range"
+            size="sm"
             value={range}
             onChange={(v) => setRange(v as Range)}
             options={[
@@ -68,7 +69,7 @@ export default function Dashboard() {
               { value: "m12", label: "12 months" },
             ]}
           />
-          <Button>
+          <Button size="sm" variant="ghost">
             <Icon icon={ImportIcon} size={12} variant="mono" />
             Export
           </Button>
@@ -79,7 +80,7 @@ export default function Dashboard() {
           <span className="fg-muted">Issues resolved</span>
           <span className="fg-kpi-v">{r.kpi[0]}</span>
           <span>
-            <Badge tone="success" icon={ChartUpIcon}>
+            <Badge variant="plain" tone="success" icon={ChartUpIcon}>
               24 this week
             </Badge>
           </span>
@@ -88,7 +89,7 @@ export default function Dashboard() {
           <span className="fg-muted">Issues created</span>
           <span className="fg-kpi-v">{r.kpi[1]}</span>
           <span>
-            <Badge tone="neutral">22 this week</Badge>
+            <Badge variant="plain">22 this week</Badge>
           </span>
         </div>
         <div className="fg-slab fg-kpi">

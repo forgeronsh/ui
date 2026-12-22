@@ -159,7 +159,7 @@ export default function Inbox() {
                   onClick={() => setSel(x.id)}
                 >
                   <span className="fg-b-row">
-                    <Avatar name={x.from} size={16} />
+                    <Avatar name={x.from} />
                     <span className="fg-grow">{x.company}</span>
                     <DueChip t={x} />
                   </span>
@@ -197,7 +197,7 @@ export default function Inbox() {
               </li>
             ) : (
               <li key={i} className="fg-support-msg" data-kind={m.kind}>
-                <Avatar name={m.who} size={22} />
+                <Avatar name={m.who} />
                 <div>
                   <span className="fg-b-row">
                     <b>{m.who}</b>
@@ -235,6 +235,7 @@ export default function Inbox() {
           />
           <span className="fg-b-row">
             <Segmented
+              size="sm"
               label="Kind of message"
               value={mode}
               onChange={setMode}

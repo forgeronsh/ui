@@ -5,16 +5,20 @@
    height, so its outline never moves.
 
    field    1px: fields, search, input groups, tracks, code.
-   part     1px: small parts, chips, avatars, checks, keycaps, counts.
-   key      2px: buttons, badges, segments, the current item of a navigation.
+   part     1px: small parts, badges, chips, avatars, checks, keycaps, the current item of a navigation,
+            the cards of a board.
+   key-sm   1px: the compact buttons and segments of a bar.
+   key      2px: the buttons and segments of a form, a dialog or a page.
    press    a key held down, chosen or turned on: the edge gone (translateY by its height), the shade on top.
-   slab     3px: a surface that holds others, cards, panels, tables, accordions.
-   float    3px and a drop: menus, popovers, selects.
-   overlay  4px and a longer drop: dialogs, sheets, the command palette.
+   slab     2px: a surface that holds others, cards, panels, tables, accordions.
+   float    2px and a drop: menus, popovers, selects.
+   overlay  3px and a longer drop: dialogs, sheets, the command palette.
 
    Every piece takes one of these through --elev-*; the Trame names (--key, --slab, --pop, --sink,
    --raise, --key-flat) and the older --shadow-* ones are aliases of the same values. --elev-flat, the
-   relief of a row under the pointer, is now none: a hovered row takes a fill. */
+   relief of a row under the pointer, is now none: a hovered row takes a fill. The blurred shades
+   (--elev-cast, --elev-drop, --elev-drop-far) stay light: the edge gives the relief, the blur only
+   says that a piece floats. */
 
 :root,
 .t-light {
@@ -26,9 +30,9 @@
   --elev-foot: inset 0 -1px 0 rgba(21, 21, 21, 0.05);
   --elev-top-ink: inset 0 1px 0 rgba(255, 255, 255, 0.2);
   --elev-press: inset 0 2px 3px rgba(21, 21, 21, 0.16);
-  --elev-cast: 0 8px 12px -8px rgba(21, 21, 21, 0.28);
-  --elev-drop: 0 20px 28px -14px rgba(21, 21, 21, 0.38);
-  --elev-drop-far: 0 30px 44px -26px rgba(21, 21, 21, 0.42);
+  --elev-cast: 0 4px 8px -6px rgba(21, 21, 21, 0.14);
+  --elev-drop: 0 10px 20px -10px rgba(21, 21, 21, 0.2);
+  --elev-drop-far: 0 18px 36px -18px rgba(21, 21, 21, 0.26);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -40,9 +44,9 @@
     --elev-foot: inset 0 1px 0 rgba(255, 255, 255, 0.07);
     --elev-top-ink: inset 0 0 0 transparent;
     --elev-press: inset 0 2px 4px rgba(0, 0, 0, 0.7);
-    --elev-cast: 0 10px 14px -8px #000;
-    --elev-drop: 0 20px 28px -12px #000;
-    --elev-drop-far: 0 36px 56px -20px #000;
+    --elev-cast: 0 4px 8px -6px rgba(0, 0, 0, 0.6);
+    --elev-drop: 0 12px 22px -10px rgba(0, 0, 0, 0.75);
+    --elev-drop-far: 0 22px 40px -16px rgba(0, 0, 0, 0.85);
   }
 }
 :root[data-theme="dark"],
@@ -55,9 +59,9 @@
   --elev-foot: inset 0 1px 0 rgba(255, 255, 255, 0.07);
   --elev-top-ink: inset 0 0 0 transparent;
   --elev-press: inset 0 2px 4px rgba(0, 0, 0, 0.7);
-  --elev-cast: 0 10px 14px -8px #000;
-  --elev-drop: 0 20px 28px -12px #000;
-  --elev-drop-far: 0 36px 56px -20px #000;
+  --elev-cast: 0 4px 8px -6px rgba(0, 0, 0, 0.6);
+  --elev-drop: 0 12px 22px -10px rgba(0, 0, 0, 0.75);
+  --elev-drop-far: 0 22px 40px -16px rgba(0, 0, 0, 0.85);
 }
 
 :root:root,
@@ -71,10 +75,12 @@
   --elev-part: 0 1px 0 var(--line-2);
   --elev-part-ink: 0 1px 0 var(--ink-edge);
   --elev-key: 0 2px 0 var(--rim), var(--elev-foot);
+  --elev-key-sm: 0 1px 0 var(--rim), var(--elev-foot);
+  --elev-key-ink-sm: 0 1px 0 var(--ink-edge), var(--elev-top-ink);
   --elev-key-ink: 0 2px 0 var(--ink-edge), var(--elev-top-ink);
-  --elev-slab: 0 3px 0 var(--line-2), var(--elev-cast);
-  --elev-slab-ink: 0 3px 0 var(--ink-edge), var(--elev-top-ink);
-  --elev-float: 0 0 0 1px var(--rim), 0 3px 0 1px var(--rim), var(--elev-drop);
+  --elev-slab: 0 2px 0 var(--line-2), var(--elev-cast);
+  --elev-slab-ink: 0 2px 0 var(--ink-edge), var(--elev-top-ink);
+  --elev-float: 0 0 0 1px var(--rim), 0 2px 0 1px var(--rim), var(--elev-drop);
   /* Behind an overlay: Trame's dithered veil, the page still readable through it. */
   --elev-scrim: conic-gradient(
       var(--scrim) 25%,
@@ -83,7 +89,7 @@
       transparent 0
     )
     0 0 / 2px 2px;
-  --elev-overlay: 0 0 0 1px var(--rim), 0 4px 0 1px var(--rim), var(--elev-drop-far);
+  --elev-overlay: 0 0 0 1px var(--rim), 0 3px 0 1px var(--rim), var(--elev-drop-far);
 
   /* Trame's names. */
   --edge: var(--elev-edge);
@@ -114,6 +120,15 @@
    piece inside takes border-radius: var(--r-in). --r-in is computed on the container and inherited. */
 :root {
   --r-min: 4px;
+}
+
+/* One line, one height, one gap. A control is 32px in a form or a dialog, 24px in a bar; what is read and
+   not pressed (badge, count, avatar, keycap) is 20px everywhere. */
+:root {
+  --h-control: 32px;
+  --h-compact: 24px;
+  --h-mark: 20px;
+  --gap-line: 6px;
 }
 .fg-nest {
   --r-in: max(var(--r-min), calc(var(--nest-r, var(--r3)) - var(--nest-pad, 4px)));

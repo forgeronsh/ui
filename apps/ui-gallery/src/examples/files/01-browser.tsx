@@ -156,9 +156,9 @@ function Browser() {
   return (
     <div className="fg-slab fg-fbrowser" data-panel={file ? "" : undefined}>
       <div className="fg-b-col" style={{ minWidth: 0 }}>
-        <div className="fg-fbar">
+        <div className="fg-bar fg-fbar">
           <Breadcrumb items={[{ label: "Files", href: "#files" }, { label: "Contracts" }]} />
-          <span className="fg-sp fg-b-row">
+          <span className="fg-bar-end">
             <SearchBox
               placeholder="Search files"
               value={query}
@@ -167,6 +167,8 @@ function Browser() {
             />
             <Segmented
               label="View"
+              size="sm"
+              iconOnly
               value={view}
               onChange={setView}
               options={[
@@ -182,7 +184,7 @@ function Browser() {
                 },
               ]}
             />
-            <Button variant="primary">
+            <Button size="sm" variant="primary">
               <Icon icon={Upload01Icon} size={12} variant="mono" />
               Upload
             </Button>
@@ -226,7 +228,7 @@ function Browser() {
                   </td>
                   <td>
                     <span className="fg-b-row">
-                      <Avatar name={f.owner} size={18} />
+                      <Avatar name={f.owner} />
                       <span className="fg-muted">{f.owner}</span>
                     </span>
                   </td>

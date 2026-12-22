@@ -188,7 +188,7 @@ export default function Companies() {
     <div className="fg-frame">
       <div className="fg-tb">
         <span className="fg-frame-title">Companies</span>
-        <Button size="sm">
+        <Button size="sm" variant="ghost">
           <Icon icon={TableIcon} size={12} variant="mono" style={{ color: "var(--ok)" }} />
           All companies
           <Icon icon={ArrowDown01Icon} size={12} variant="mono" style={{ color: "var(--ink-3)" }} />
@@ -198,7 +198,7 @@ export default function Companies() {
             <Icon icon={CogIcon} size={12} variant="mono" />
             View settings
           </Button>
-          <Button size="sm">
+          <Button size="sm" variant="ghost">
             <Icon icon={ImportIcon} size={12} variant="mono" />
             Import or export
           </Button>
@@ -222,9 +222,7 @@ export default function Companies() {
             Headcount
           </span>
           <span className="fg-op">more than</span>
-          <span>
-            <Badge tone="neutral">11-50</Badge>
-          </span>
+          <span>11-50</span>
           <button type="button" aria-label="Remove the filter">
             <Icon icon={XIcon} size={12} variant="mono" />
           </button>
@@ -290,14 +288,14 @@ export default function Companies() {
                       checked={selected.has(c.name)}
                       onChange={() => toggle(c.name)}
                     />
-                    <Avatar name={c.name.replace(" & ", " ")} size={16} hue={c.hue} />
+                    <Avatar name={c.name.replace(" & ", " ")} hue={c.hue} />
                     <span className="fg-cell-name">{c.name}</span>
                   </span>
                 </TableCell>
                 <TableCell>
                   <span className="fg-cell" style={{ gap: 4 }}>
                     {c.tags.map(([t, tone]) => (
-                      <Badge key={t} tone={tone}>
+                      <Badge key={t} variant="plain" tone={tone} dot>
                         {t}
                       </Badge>
                     ))}
@@ -317,9 +315,7 @@ export default function Companies() {
                     {word}
                   </span>
                 </TableCell>
-                <TableCell>
-                  <Badge tone={c.size[1]}>{c.size[0]}</Badge>
-                </TableCell>
+                <TableCell>{c.size[0]}</TableCell>
                 <TableCell className={c.arr ? "fg-td-num" : "fg-td-num fg-faint"}>
                   {c.arr ? euros(c.arr) : "Not set"}
                 </TableCell>

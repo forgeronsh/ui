@@ -52,6 +52,7 @@ export default function Billing() {
       </div>
       <div className="fg-b-row">
         <Segmented
+          size="sm"
           label="Billing period"
           value={period}
           onChange={setPeriod}
@@ -60,7 +61,7 @@ export default function Billing() {
             { value: "year", label: "Yearly, 2 months free" },
           ]}
         />
-        <Button variant="ghost" className="fg-sp">
+        <Button size="sm" variant="ghost" className="fg-sp">
           Contact sales
         </Button>
       </div>

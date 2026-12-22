@@ -229,7 +229,7 @@
   border: 1px solid var(--line-2);
   border-radius: var(--r2);
   background: var(--surface);
-  box-shadow: var(--elev-slab);
+  box-shadow: var(--elev-part);
 }
 .fg-diff > * {
   justify-self: start;

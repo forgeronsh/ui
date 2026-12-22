@@ -88,14 +88,11 @@ function Cards() {
             <b>{s.name}</b>
             <p className="fg-muted">{s.what}</p>
             {connected ? (
-              <Button size="sm">Manage</Button>
+              <Button size="sm" variant="ghost">
+                Manage
+              </Button>
             ) : (
-              <Button
-                size="sm"
-                variant="primary"
-                disabled={pending !== null}
-                onClick={() => connect(s.name)}
-              >
+              <Button size="sm" disabled={pending !== null} onClick={() => connect(s.name)}>
                 {pending === s.name ? (
                   <>
                     <PixelLoader pattern="orbit" size="sm" />

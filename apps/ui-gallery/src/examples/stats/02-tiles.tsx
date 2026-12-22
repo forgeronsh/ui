@@ -149,6 +149,7 @@ export default function Tiles() {
         <h4 className="fg-b-h2">This month</h4>
         <span className="fg-sp">
           <Segmented
+            size="sm"
             label="Period"
             value={period}
             onChange={(v) => setPeriod(v as Period)}
