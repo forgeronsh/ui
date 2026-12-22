@@ -23,19 +23,54 @@ Code, identifiers and versions are first-class citizens, in Forgeron Pixel Mono.
 | Level   | Token                                | Edge | For                                                                      |
 | ------- | ------------------------------------ | ---- | ------------------------------------------------------------------------ |
 | field   | `--elev-field`, `--elev-field-focus` | 1px  | fields, search, input groups, tracks, code                               |
-| part    | `--elev-part`, `--elev-part-ink`     | 1px  | small parts: chips, avatars, checks, keycaps, counts                     |
-| key     | `--elev-key`, `--elev-key-ink`       | 2px  | buttons, badges, segments, the current item of a navigation              |
+| part    | `--elev-part`, `--elev-part-ink`     | 1px  | badges, chips, avatars, checks, keycaps, board cards, the current page   |
+| key-sm  | `--elev-key-sm`, `--elev-key-ink-sm` | 1px  | the compact buttons and segments of a bar                                |
+| key     | `--elev-key`, `--elev-key-ink`       | 2px  | the buttons and segments of a form, a dialog or a page                   |
 | press   | `--elev-press`                       | none | a key held down, chosen or turned on, with `translateY` by its edge      |
-| slab    | `--elev-slab`, `--elev-slab-ink`     | 3px  | cards, panels, tables, toolbars, accordions                              |
-| float   | `--elev-float`                       | 3px  | menus, popovers, selects, hover cards, with a drop                       |
-| overlay | `--elev-overlay`                     | 4px  | dialogs, sheets, the command palette, with a longer drop                 |
+| slab    | `--elev-slab`, `--elev-slab-ink`     | 2px  | cards, panels, tables, toolbars, accordions                              |
+| float   | `--elev-float`                       | 2px  | menus, popovers, selects, hover cards, with a drop                       |
+| overlay | `--elev-overlay`                     | 3px  | dialogs, sheets, the command palette, with a longer drop                 |
 
 Two outlines go with them, in `trame-vars.css`: `--rim`, the border and the edge of a key, and `--ctl`, the outline of a field (at least 3:1 on the page). Slabs and parts use `--line-2` for both.
 
-- **Where you are is a raised key**: the current item of a sidebar, a view switcher or an inbox. **What you choose or turn on sinks**: the segment, the toggle, the filter. Tabs over a panel are folders: the open one joins the panel.
+- **Where you are is slightly raised**: the current item of a sidebar or a view switcher stands on a 1px part. The chosen row of a list is a fill: a list is content, not a set of keys. **What you choose or turn on sinks**: the segment, the toggle, the filter. Tabs over a panel are folders: the open one joins the panel.
 - **Hover is a fill, never a key.** `--elev-flat` is now `none`.
+- **The edge gives the relief, the blur stays light.** The blurred shades (`--elev-cast`, `--elev-drop`, `--elev-drop-far`) only say that a piece floats. Never add a heavier shadow in a product.
 
 Trame's names (`--key`, `--key-flat`, `--slab`, `--pop`, `--sink`, `--raise`) and the older `--shadow-*` names are aliases of these levels. A focused field keeps its edge and adds the ring (`--elev-field-focus`). Behind an overlay, `--elev-scrim` is Trame's dithered veil.
+
+### Levels of presence
+
+The content comes first: what the person came to read or write takes the eye, and the controls around it step back. So every component exists in several levels of presence, and a screen picks the lowest one that does the job.
+
+| Piece         | Strong                              | Medium                        | Quiet                                                |
+| ------------- | ----------------------------------- | ----------------------------- | ---------------------------------------------------- |
+| `Button`      | `primary`: the action of the screen | `secondary`: another action   | `ghost`, `size="sm"`: the tools of a bar, of a row   |
+| `Segmented`   | default: a choice in a form         | `size="sm"`: a view in a bar  | `size="sm"` and `iconOnly`: list or board            |
+| `Badge`       | `tag`: what needs attention         | `outline`: a label            | `plain`: a dot or an icon and a word, in rows, cards |
+| `Count`       | `ink`: what waits for the person    | plain figure next to a name   | nothing, when the figure changes no decision         |
+| Surface       | slab: a card that stands alone      | part: a card among many       | none: a column, a group, a message                   |
+
+- **One primary button per screen**, two at most with a dialog open.
+- **How a thing is shown is a secondary choice** (list or board, density, grouping): icons only, at the end of the bar, never as large as the content's title.
+- **One bar above the content, not three.** The title, the views and the tools share a line; an active filter adds a line only while it is on.
+- **In a row or a card, everything is `plain`** except what needs attention: an overdue date, an SLA about to be missed.
+- **A box does not go in a box.** A list inside a card, a column of cards, a conversation: the space separates them, no second frame.
+
+### One line, one height, one gap
+
+What sits on the same line has the same height. Two badges side by side are never of different sizes.
+
+| Token         | Size | For                                                                  |
+| ------------- | ---- | -------------------------------------------------------------------- |
+| `--h-control` | 32px | buttons, fields and selectors of a form, a dialog, a page            |
+| `--h-compact` | 24px | the same in a bar: `size="sm"`, or any control inside `fg-bar`       |
+| `--h-mark`    | 20px | what is read, not pressed: badge, count, avatar, keycap, environment |
+| `--gap-line`  | 6px  | the space between two pieces of a line                               |
+
+- Put the pieces of a bar in `fg-bar` (and `fg-bar-end` for the ones pushed to the right), the marks of a line in `fg-mline`: `packages/ui/src/line.css` gives them their height and their gap, whatever their own size.
+- Never mix 32px and 24px on a line, never set a height or an avatar size by hand to make a line fit.
+- On a touch screen the target of a compact control grows around it, the drawing does not.
 
 ### Nested radii
 
@@ -90,13 +125,13 @@ Tokens in `assets/design-system/tokens.json`, generated into `packages/ui/tokens
 - 4px grid: `space-1` (4) to `space-24` (96). Card padding `space-6`, gap between fields `space-4`, between sections `space-8`.
 - The site sits in a rail: `rail` (1280px) framed by two `line` borders, `gutter` (24px, 32px on the home page) inside.
 - Radii: `radius-1` 4px, `radius-2` 6px, `radius-3` 8px; `radius-none` only for the inner corners of joined pieces (button and input groups). `border-width` 1px for every rule; the focus ring is `focus-width` (2px) at `focus-offset` (2px).
-- Density: buttons 26, 32 (default) and 38px, fields 32px, menu rows 32px, table rows 40px, 14px text.
+- Density: buttons 24, 32 (default) and 38px, fields 32px, menu rows 32px, navigation rows 28px, table rows 40px, marks 20px, 14px text.
 - Motion: one easing, `motion-ease`, three durations: `motion-fast` (120ms) for colour, border and the press; `motion-base` (180ms) for switches, ticks and menus opening; `motion-slow` (280ms) for content that moves (a tab underline, a toast). Under `prefers-reduced-motion`, loops stop and canvases draw a single frame.
 
 ## States and interaction
 
 - Hover: a key takes `fill-1`, a row or a menu item `fill-1`, a ghost button `fill-2`; a text link darkens its underline.
-- Press: a key goes down by the height of its edge (2px) and loses it. A chosen segment or a toggle that is on stays down.
+- Press: a key goes down by the height of its edge (2px, 1px when compact) and loses it. A chosen segment or a toggle that is on stays down.
 - Keyboard focus: a solid 2px `ink` ring, offset by 2px; a field inks its outline and adds the `ring` halo.
 - Disabled: a quiet fill, `ink-dim` text and no edge, no pointer.
 
@@ -106,12 +141,12 @@ The atoms live in `@forgeron/ui` (React, rendered to static markup: they work in
 
 | Atom                                                                            | Variants and props                                                                                                                                           | Use                                                                                               |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `Button`                                                                        | `primary` (ink key, one per view), `secondary` (surface key), `ink` (same as primary), `ghost`, `danger`; `sm` 26, `md` 32, `lg` 38; `marker`, `kbd`, `href` | Actions, in sentence case. A link when given `href`.                                              |
+| `Button`                                                                        | `primary` (ink key, one per view), `secondary` (surface key), `ink` (same as primary), `ghost`, `danger`; `sm` 24, `md` 32, `lg` 38; `marker`, `kbd`, `href` | Actions, in sentence case. A link when given `href`.                                              |
 | `Link`                                                                          | `href`                                                                                                                                                       | A standalone text link, underlined in `line-strong`, darker on hover.                             |
 | `Tag`                                                                           | `strong`, children                                                                                                                                           | A small filled label: section names, file metadata, versions.                                     |
 | `Eyebrow`                                                                       | children                                                                                                                                                     | Eyebrow above a block: Forgeron Pixel capitals at 10px, `ink-muted`.                              |
 | `Chip`                                                                          | `active`                                                                                                                                                     | One of a set of options (MCP, API, Web, CLI), as a small part; the active one sinks.              |
-| `Badge`                                                                         | tone `neutral`, `strong`, `success`, `warning`, `danger`; `dot` (a LED); `mono` keeps the face of an identifier                                              | Short status or role, as a small key.                                                             |
+| `Badge`                                                                         | tone `neutral`, `strong`, `success`, `warning`, `danger`; `variant` `tag`, `outline`, `plain`; `dot` (a LED); `mono`                                         | Short status or role, as a small key.                                                             |
 | `EnvTag`                                                                        | `production` (ink key), `channel` (ink outline), `preview` (dashed)                                                                                          | The channel of a version, told by shape.                                                          |
 | `Led`                                                                           | tone `neutral`, `success`, `warning`, `danger`, `accent` (ink), `current`; `label` when alone                                                                | A 6px square next to its word.                                                                    |
 | `CommandLine`                                                                   | `prompt` (`$`), `framed`                                                                                                                                     | A command to type, in a field; the prompt is dim and hidden from assistive technology.            |

@@ -151,6 +151,9 @@
   height: 24px;
   padding: 0;
 }
+.fg-btn.fg-iconbtn-boxed.fg-iconbtn-sm {
+  box-shadow: var(--elev-key-sm);
+}
 /* a pixel glyph keeps Trame's 1px of air around it (.pxi): the text starts 30px from the edge */
 .fg-input-group-addon > [data-slot="icon"] {
   box-sizing: content-box;

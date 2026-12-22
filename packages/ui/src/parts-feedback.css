@@ -33,16 +33,16 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 22px;
-  padding: 0 7px;
+  height: var(--h-mark);
+  padding: 0 6px;
   border: 1px solid var(--rm);
   border-radius: 4px;
   background: var(--cw, var(--fill-2));
   box-shadow:
-    0 2px 0 var(--rm),
+    0 1px 0 var(--rm),
     var(--elev-top);
   color: var(--c, var(--ink-2));
-  font: 500 13px/1 var(--ui);
+  font: 500 12px/1 var(--ui);
   white-space: nowrap;
   text-decoration: none;
   --rm: color-mix(in srgb, var(--c, #55554e) 46%, var(--surface));
@@ -50,7 +50,7 @@
 .fg-badge-ink {
   border-color: var(--ink-rim);
   background: var(--ink);
-  box-shadow: var(--elev-key-ink);
+  box-shadow: var(--elev-part-ink);
   color: var(--inv);
 }
 .fg-badge .fg-icon,
@@ -91,7 +91,7 @@ button.fg-badge-outline {
 }
 a.fg-badge:active,
 button.fg-badge:active {
-  transform: translateY(2px);
+  transform: translateY(1px);
   box-shadow: var(--elev-press);
 }
 a.fg-badge-outline:hover,
@@ -120,14 +120,14 @@ button.fg-badge-outline:active {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 22px;
+  height: var(--h-mark);
   padding: 0 6px;
   border: 1px solid var(--rm);
   border-radius: var(--r-in);
   background: var(--cw, var(--fill-2));
   box-shadow: 0 1px 0 var(--rm);
   color: var(--c, var(--ink-2));
-  font: 500 13px/1 var(--ui);
+  font: 500 12px/1 var(--ui);
   white-space: nowrap;
   animation: var(--motion-enter);
   --rm: color-mix(in srgb, var(--c, #55554e) 46%, var(--surface));
@@ -169,18 +169,18 @@ button.fg-badge-outline:active {
 .fg-badge-outline {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 24px;
-  padding: 0 8px;
+  gap: 5px;
+  height: var(--h-mark);
+  padding: 0 6px;
   border: 1px solid var(--rm);
-  border-radius: var(--r2);
+  border-radius: 4px;
   background: var(--surface);
-  box-shadow: 0 1px 0 var(--rm);
+  box-shadow: none;
   color: var(--ink-2);
-  font: 400 13px/1 var(--ui);
+  font: 400 12px/1 var(--ui);
   white-space: nowrap;
   text-decoration: none;
-  --rm: var(--line-2);
+  --rm: var(--line);
 }
 .fg-badge-mono {
   font-family: var(--mono);
@@ -204,8 +204,8 @@ button.fg-badge-outline:active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 18px;
-  height: 18px;
+  min-width: var(--h-mark);
+  height: var(--h-mark);
   padding: 0 4px;
   border: 1px solid var(--line-2);
   border-radius: var(--r1);

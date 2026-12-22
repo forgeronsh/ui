@@ -124,6 +124,7 @@ export default function Usage() {
         <h4 className="fg-b-h2">Usage</h4>
         <span className="fg-sp">
           <Segmented
+            size="sm"
             label="Billing cycle"
             value={cycle}
             onChange={(v) => setCycle(v as Cycle)}

@@ -9,7 +9,7 @@ export default function Approval() {
         </TimelineItem>
         <TimelineItem state="done" title="Manager">
           <span className="fg-b-row">
-            <Avatar name="Hugo Bernard" size={18} />
+            <Avatar name="Hugo Bernard" />
             Hugo Bernard approved, Dec 12
           </span>
         </TimelineItem>

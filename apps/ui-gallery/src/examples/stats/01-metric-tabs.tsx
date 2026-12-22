@@ -210,6 +210,7 @@ export default function MetricTabs() {
         <h4 className="fg-b-h2">Traffic</h4>
         <span className="fg-sp">
           <Segmented
+            size="sm"
             label="Range"
             value={range}
             onChange={(v) => {

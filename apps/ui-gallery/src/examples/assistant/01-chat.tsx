@@ -50,7 +50,7 @@ const FIRST: ReadonlyArray<Message> = [
               <span className="fg-mono fg-faint">PRD-133</span>&nbsp; Export fails on archived
               issues
             </span>
-            <Avatar name="Nobody" variant="empty" size={16} />
+            <Avatar name="Nobody" variant="empty" />
           </div>
         </div>
         <div className="fg-b-row" style={{ gap: 6 }}>
@@ -97,7 +97,7 @@ export default function Chat() {
       <div className="fg-tb">
         <Icon icon={SparklesIcon} size={12} variant="mono" />
         <span className="fg-b-h3">Assistant</span>
-        <Badge>Demo</Badge>
+        <Badge variant="plain">Demo</Badge>
         <Button
           variant="ghost"
           size="sm"
@@ -132,11 +132,9 @@ export default function Chat() {
       </div>
       <div className="fg-chat-s">
         {SUGGESTIONS.map(([ask, label]) => (
-          <Badge key={ask} variant="outline" asChild>
-            <button type="button" disabled={busy} onClick={() => send(ask)}>
-              {label}
-            </button>
-          </Badge>
+          <Button key={ask} size="sm" disabled={busy} onClick={() => send(ask)}>
+            {label}
+          </Button>
         ))}
       </div>
       <div className="fg-composer">

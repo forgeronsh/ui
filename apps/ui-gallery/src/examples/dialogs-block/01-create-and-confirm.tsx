@@ -112,7 +112,7 @@ function Dialogs() {
             </div>
           </div>
           <div className="fg-foot">
-            <IconButton icon={ClipIcon} label="Attach a file" size="sm" />
+            <IconButton icon={ClipIcon} label="Attach a file" />
             <span className="fg-sp fg-muted">
               <Switch
                 label="Create more"

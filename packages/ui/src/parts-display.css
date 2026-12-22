@@ -2,7 +2,7 @@
 
 /* Avatar parts: the same square, sized by data-size; the fallback shows while the image loads. */
 .fg-avatar-part {
-  width: 22px;
+  width: 20px;
   padding: 0;
 }
 .fg-avatar-part[data-size="sm"] {

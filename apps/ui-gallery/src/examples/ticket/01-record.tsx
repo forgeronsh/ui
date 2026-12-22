@@ -93,7 +93,7 @@ export default function Record() {
             {
               label: (
                 <>
-                  <Avatar name="Product" size={16} hue="blue" />
+                  <Avatar name="Product" hue="blue" />
                   Product
                 </>
               ),
@@ -190,15 +190,11 @@ export default function Record() {
                   <span className="fg-sub-t">{s.title}</span>
                   <span className="fg-tk-row">
                     {s.label ? (
-                      <Badge variant="outline" tone={s.label[1]} dot>
+                      <Badge variant="plain" tone={s.label[1]} dot>
                         {s.label[0]}
                       </Badge>
                     ) : null}
-                    {s.owner ? (
-                      <Avatar name={s.owner} size={16} />
-                    ) : (
-                      <Avatar name="" size={16} variant="empty" />
-                    )}
+                    {s.owner ? <Avatar name={s.owner} /> : <Avatar name="" variant="empty" />}
                   </span>
                 </button>
               ))}
@@ -260,7 +256,7 @@ export default function Record() {
                 </div>
                 {comments.map((c) => (
                   <div key={c.text} className="fg-tl-i" data-new={c.isNew ? "" : undefined}>
-                    <Avatar name={c.who} size={20} />
+                    <Avatar name={c.who} />
                     <div>
                       <b>{c.who}</b> <span className="fg-faint">{c.when}</span>
                       <p>{c.text}</p>
@@ -310,7 +306,7 @@ export default function Record() {
               <dt>Assignee</dt>
               <dd>
                 <button type="button" className="fg-pbtn">
-                  <Avatar name="Inès Morel" size={16} />
+                  <Avatar name="Inès Morel" />
                   Inès Morel
                 </button>
               </dd>
@@ -339,10 +335,10 @@ export default function Record() {
           <div>
             <div className="fg-tk-side-l">Labels</div>
             <div className="fg-tk-row" style={{ flexWrap: "wrap" }}>
-              <Badge variant="outline" tone="violet" dot>
+              <Badge variant="plain" tone="violet" dot>
                 Feature
               </Badge>
-              <Badge variant="outline" tone="success" dot>
+              <Badge variant="plain" tone="success" dot>
                 UX
               </Badge>
               <IconButton icon={PlusIcon} label="Add a label" size="sm" />

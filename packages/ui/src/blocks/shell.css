@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  height: 32px;
+  height: 28px;
   padding: 0 8px;
   border: 1px solid transparent;
   border-radius: var(--r2);
@@ -73,8 +73,8 @@
 .fg-nav-i[aria-current="page"],
 .fg-nav-i[aria-current="page"]:hover {
   background: var(--surface);
-  border-color: var(--rim);
-  box-shadow: var(--elev-key);
+  border-color: var(--line-2);
+  box-shadow: var(--elev-part);
   color: var(--ink);
   font-weight: 600;
 }
@@ -102,28 +102,28 @@
   border: 1px solid var(--line-2);
   border-radius: var(--r3);
   background: var(--surface);
-  box-shadow: var(--elev-slab);
+  box-shadow: var(--elev-part);
   position: relative;
   overflow: hidden;
 }
 .fg-tb {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 48px;
+  gap: var(--gap-line);
+  height: 44px;
   padding: 0 12px 0 20px;
   border-bottom: 1px solid var(--line);
   flex: none;
 }
 .fg-tb-sub {
-  height: 40px;
+  height: 36px;
   padding-left: 10px;
 }
 .fg-tb-end {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-line);
 }
 .fg-tb-sub .fg-tb-end {
   gap: 6px;
@@ -137,7 +137,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
+  height: 30px;
   padding: 0 10px 0 14px;
   background: var(--fill-1);
   border-bottom: 1px solid var(--line);
@@ -145,6 +145,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
+  font-size: 13px;
 }
 .fg-grp-h > :last-child {
   margin-left: auto;
@@ -154,7 +155,7 @@
   grid-template-columns: 16px 14px 66px 14px minmax(0, 1fr) auto;
   align-items: center;
   gap: 9px;
-  height: 42px;
+  height: 38px;
   padding: 0 12px 0 14px;
   border-bottom: 1px solid var(--line);
   transition:
@@ -183,9 +184,9 @@
 .fg-irow-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-line);
   color: var(--ink-3);
-  font-size: 13px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .fg-irow .fg-check > input + span {
@@ -201,8 +202,8 @@
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 6px 6px 14px;
+  gap: 2px;
+  padding: 5px 5px 5px 12px;
   border-radius: var(--r3);
   background: var(--surface);
   box-shadow: var(--elev-float);

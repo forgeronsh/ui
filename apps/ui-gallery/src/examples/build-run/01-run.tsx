@@ -170,6 +170,7 @@ export default function Run() {
 
       <footer className="fg-build-f">
         <Segmented
+          size="sm"
           label="Outcome of the run"
           value={outcome}
           onChange={restart}

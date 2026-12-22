@@ -54,6 +54,7 @@ export default function Team() {
           </span>
         </span>
         <Segmented
+          size="sm"
           label="Seen as"
           value={as}
           onChange={setAs}
@@ -88,7 +89,7 @@ export default function Team() {
             {TEAM.map((p) => (
               <tr key={p.name}>
                 <th scope="row">
-                  <Avatar name={p.name} size={18} />
+                  <Avatar name={p.name} />
                   <span className="fg-b-col">
                     {p.name}
                     <span className="fg-faint">{p.role}</span>
