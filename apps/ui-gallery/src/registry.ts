@@ -16,13 +16,13 @@ const entries: ReadonlyArray<Atom> = [
         type: '"primary" | "secondary" | "ink" | "ghost" | "danger"',
         default: '"secondary"',
         description:
-          "Every variant is a key with relief: primary and ink are the ink key, secondary the surface key, ghost rises into a key on hover, danger is destructive.",
+          "Every variant is a key with relief: primary and ink are the ink key, secondary the surface key, ghost takes a fill on hover, danger is destructive.",
       },
       {
         name: "size",
         type: '"sm" | "md" | "lg"',
         default: '"md"',
-        description: "24, 28 or 34 px, Trame's sizes.",
+        description: "26, 32 or 38 px.",
       },
       {
         name: "marker",
@@ -272,7 +272,7 @@ const entries: ReadonlyArray<Atom> = [
         name: "size",
         type: '"sm" | "md"',
         default: '"md"',
-        description: "The field at 30px, or 26px in a dense row or a popover.",
+        description: "The field at 32px, or 26px in a dense row or a popover.",
       },
       {
         name: "placeholder",
@@ -706,7 +706,7 @@ const entries: ReadonlyArray<Atom> = [
   {
     slug: "toggle",
     name: "Toggle",
-    summary: "A button that stays pressed, flat or outlined.",
+    summary: "A button that stays down when on, plain or outlined.",
     imports: ["Toggle"],
     props: [
       {
@@ -3532,7 +3532,7 @@ const entries: ReadonlyArray<Atom> = [
       {
         name: ".fg-props, .fg-pbtn",
         type: "class",
-        description: "The property list and a value that rises into a key under the pointer.",
+        description: "The property list and a value that takes a fill under the pointer.",
       },
       {
         name: ".fg-tl, .fg-tl-i, .fg-tl-ic, .fg-diff",

@@ -6,10 +6,10 @@ Forgeron is the platform where companies forge, version and host their internal 
 
 The design language is Trame (`packages/trame`, version 7), the reference since December 2026. It replaced the "lab" language of the old landing (near-black, ember accent, square corners). Seven rules come first; every component follows them.
 
-1. **Slight 3D on almost everything.** Nearly every piece has a little relief: keys you press, wells you fill, slabs that hold, floats above the page. Not every element: running text, rules, labels in a row and icons stay flat. Things come **out** of the page, they never sink into it: fields, search, steppers and segmented controls are raised like keys, and the only hollow look is a key held down, pushed in below its neighbours (Trame's button group is the model). Relief comes from one scale (below), the same in light and dark.
-2. **Nested radii are concentric.** A rounded piece inside a rounded container takes the container's radius minus the gap between their edges, never under 2px: `inner = max(2px, outer - gap)`.
+1. **Slight 3D on almost everything.** Nearly every piece has a little relief: keys you press, fields you fill, slabs that hold, floats above the page. Not every element: running text, rules, labels in a row and icons stay flat. Things come **out** of the page: fields, search, steppers and segmented controls are raised, and the only hollow look is a key held down, chosen or turned on, pushed in below its neighbours (Trame's button group is the model). Relief comes from one scale (below), the same in light and dark.
+2. **Nested radii are concentric.** A rounded piece inside a rounded container takes the container's radius minus the gap between their edges, never under 4px: `inner = max(4px, outer - gap)`.
 3. **Very minimal.** Black and white with no accent; `ink` marks every emphasis (the primary button, the selected item, the focus ring, a checked box). Colour is information: `success`, `warning`, `danger`, `info` only for a state and always with a word; `violet` is a hue for labels, never a state.
-4. **Pixel icons, whole pixels.** Icons are pixel icons (`@forgeron/icons`, 12px steps), Forgeron Pixel steps by 10px, ticks and canvases are drawn in pixels with `image-rendering: pixelated`. Small radii (3, 5, 8px), no circles: radios, avatars and LEDs are squares with a small radius.
+4. **Pixel icons, whole pixels.** Icons are pixel icons (`@forgeron/icons`, 12px steps), Forgeron Pixel steps by 10px, ticks and canvases are drawn in pixels with `image-rendering: pixelated`. Small radii (4, 6, 8px), no circles: radios, avatars and LEDs are squares with a small radius.
 5. **Pixel grid loaders only.** Every small animation of waiting (a loading state, a spinner, a blink) is a `PixelLoader` grid (3x3, 4x4, 5x5…). Nothing else spins or blinks, and icons do not animate.
 6. **Appear in place: opacity and blur.** Whatever appears (a dialog, an alert dialog, a sheet, a popover, a menu, a toast, a chip) fades in from a light blur where it stands and fades out the same way: nothing slides in from a side. One pair of tokens in `packages/ui/src/motion.css`, `--motion-enter` and `--motion-exit`. Collapsible and accordion keep their sequenced height animation.
 7. **Stepped motion on what you act on.** A control you press or flip moves in a few whole steps, clac, clac, clac, the old-school pixel way, instead of one smooth glide: the switch knob crosses its track in 4 steps, a tick or a radio pin is drawn in 4, a key goes down in 2, a fill changes in 3. Short and few, so it stays quick every day. The tokens are in `packages/ui/src/motion.css`: `--steps-press`, `--steps-travel`, `--steps-draw`, `--steps-fill`, each a duration and a `steps()` timing (`transition: transform var(--steps-travel)`); under reduced motion they are 0s. No bounce anywhere: no overshoot, spring, elastic easing or hop at the end of a movement; things stop where they land.
@@ -18,19 +18,24 @@ Code, identifiers and versions are first-class citizens, in Forgeron Pixel Mono.
 
 ### Elevation
 
-`packages/ui/src/elevation.css` holds the scale. Each level is a `--elev-*` token built from a few per-theme values (`--elev-edge` the edge under a key, `--elev-edge-soft` the softer edge under a field, `--elev-hi` the light inside its top, `--elev-shade` the shade inside a pressed key, `--elev-rim` the outline of what floats, `--elev-drop` its soft drop).
+`packages/ui/src/elevation.css` holds the scale. A piece stands on an edge, and the edge has the colour of its border: one contour, one clean corner. The height of the edge says what the piece is. What is pressed, chosen or turned on goes down by exactly that height, so its outline never moves.
 
-| Level   | Token                                | For                                                         |
-| ------- | ------------------------------------ | ----------------------------------------------------------- |
-| field   | `--elev-field`, `--elev-field-focus` | fields, search, input groups, tracks, code: raised a little |
-| flat    | `--elev-flat`                        | a row, nav item or ghost button on hover                    |
-| key     | `--elev-key`, `--elev-key-ink`       | buttons, badges (also inside selectors), chips, avatars     |
-| press   | `--elev-press`                       | a key held down (with `translateY(1px)`): the only hollow   |
-| slab    | `--elev-slab`                        | cards, panels, toolbars, accordions                         |
-| float   | `--elev-float`                       | menus, popovers, selects, hover cards                       |
-| overlay | `--elev-overlay`                     | dialogs, sheets, the command palette                        |
+| Level   | Token                                | Edge | For                                                                      |
+| ------- | ------------------------------------ | ---- | ------------------------------------------------------------------------ |
+| field   | `--elev-field`, `--elev-field-focus` | 1px  | fields, search, input groups, tracks, code                               |
+| part    | `--elev-part`, `--elev-part-ink`     | 1px  | small parts: chips, avatars, checks, keycaps, counts                     |
+| key     | `--elev-key`, `--elev-key-ink`       | 2px  | buttons, badges, segments, the current item of a navigation              |
+| press   | `--elev-press`                       | none | a key held down, chosen or turned on, with `translateY` by its edge      |
+| slab    | `--elev-slab`, `--elev-slab-ink`     | 3px  | cards, panels, tables, toolbars, accordions                              |
+| float   | `--elev-float`                       | 3px  | menus, popovers, selects, hover cards, with a drop                       |
+| overlay | `--elev-overlay`                     | 4px  | dialogs, sheets, the command palette, with a longer drop                 |
 
-Trame's names (`--key`, `--key-flat`, `--slab`, `--pop`, `--sink`, `--raise`) and the older `--shadow-*` names are aliases of these levels; `--sink` and `--elev-well` give the raised field, Trame's sunken fields are gone. A focused field keeps its relief and adds the ring (`--elev-field-focus`); a pressed key loses its edge and takes the shade (`--elev-press`). Behind an overlay, `--elev-scrim` is Trame's dithered veil.
+Two outlines go with them, in `trame-vars.css`: `--rim`, the border and the edge of a key, and `--ctl`, the outline of a field (at least 3:1 on the page). Slabs and parts use `--line-2` for both.
+
+- **Where you are is a raised key**: the current item of a sidebar, a view switcher or an inbox. **What you choose or turn on sinks**: the segment, the toggle, the filter. Tabs over a panel are folders: the open one joins the panel.
+- **Hover is a fill, never a key.** `--elev-flat` is now `none`.
+
+Trame's names (`--key`, `--key-flat`, `--slab`, `--pop`, `--sink`, `--raise`) and the older `--shadow-*` names are aliases of these levels. A focused field keeps its edge and adds the ring (`--elev-field-focus`). Behind an overlay, `--elev-scrim` is Trame's dithered veil.
 
 ### Nested radii
 
@@ -75,7 +80,7 @@ Tokens in `assets/design-system/tokens.json`, generated into `packages/ui/tokens
 ## Typography
 
 - `pixel` (Forgeron Pixel, the bitmap face of `@forgeron/font`; its family name is written once, `type.faces.pixel`, and read through `--font-pixel-face`): display titles in capitals at 100, 60 and 30px (`Title`), and short labels at 10px (`eyebrow`: eyebrows, section labels, figure numbers, the label of a stat, avatar initials).
-- `text` (Forgeron Text; `--font-sans` is its old name): the interface and running text, in sentence case: buttons, badges, tabs, table headers, menus. `title-1` to `title-3`, `lead`, `body`, `small`, `caption`. The app sets 13px.
+- `text` (Forgeron Text; `--font-sans` is its old name): the interface and running text, in sentence case: buttons, badges, tabs, table headers, menus. `title-1` to `title-3`, `lead`, `body`, `small`, `caption`. The app sets 14px. In the app, Forgeron Pixel is for page titles and big figures only.
 - `code` (Forgeron Pixel Mono; `--font-mono` is its old name): `code`, `code-inline`, keyboard keys, data. Everything that gets copy-pasted is in mono.
 - `bit` is now Forgeron Pixel at 10px (Silkscreen is gone); `--font-bit`, `--ui`, `--mono` and `--px` are aliases of `--font-pixel`, `--font-text` and `--font-code`.
 - The three faces come from `@forgeron/font` (tokens.css imports its stylesheet), so no third-party style is loaded. Forgeron Text is derived from Geist (SIL OFL 1.1; the licence ships with `@forgeron/font`). Only these three families may be named in a stylesheet: `scripts/fonts.test.ts` fails otherwise.
@@ -84,16 +89,16 @@ Tokens in `assets/design-system/tokens.json`, generated into `packages/ui/tokens
 
 - 4px grid: `space-1` (4) to `space-24` (96). Card padding `space-6`, gap between fields `space-4`, between sections `space-8`.
 - The site sits in a rail: `rail` (1280px) framed by two `line` borders, `gutter` (24px, 32px on the home page) inside.
-- Radii: `radius-1` 3px, `radius-2` 5px, `radius-3` 8px; `radius-none` only for the inner corners of joined pieces (button and input groups). `border-width` 1px for every rule; the focus ring is `focus-width` (2px) at `focus-offset` (2px).
-- Density: buttons 24, 28 (default) and 34px, fields 30px, menu rows 28px, table rows 36px, 13px text.
-- Motion: one easing, `motion-ease`, three durations: `motion-fast` (120ms) for colour, border and the 1px press; `motion-base` (180ms) for switches, ticks and menus opening; `motion-slow` (280ms) for content that moves (a tab underline, a toast). Under `prefers-reduced-motion`, loops stop and canvases draw a single frame.
+- Radii: `radius-1` 4px, `radius-2` 6px, `radius-3` 8px; `radius-none` only for the inner corners of joined pieces (button and input groups). `border-width` 1px for every rule; the focus ring is `focus-width` (2px) at `focus-offset` (2px).
+- Density: buttons 26, 32 (default) and 38px, fields 32px, menu rows 32px, table rows 40px, 14px text.
+- Motion: one easing, `motion-ease`, three durations: `motion-fast` (120ms) for colour, border and the press; `motion-base` (180ms) for switches, ticks and menus opening; `motion-slow` (280ms) for content that moves (a tab underline, a toast). Under `prefers-reduced-motion`, loops stop and canvases draw a single frame.
 
 ## States and interaction
 
 - Hover: a key takes `fill-1`, a row or a menu item `fill-1`, a ghost button `fill-2`; a text link darkens its underline.
-- Press: a key goes down 1px and loses its edge.
+- Press: a key goes down by the height of its edge (2px) and loses it. A chosen segment or a toggle that is on stays down.
 - Keyboard focus: a solid 2px `ink` ring, offset by 2px; a field inks its outline and adds the `ring` halo.
-- Disabled: the control at 45% opacity, no pointer.
+- Disabled: a quiet fill, `ink-dim` text and no edge, no pointer.
 
 ## Components
 
@@ -101,15 +106,15 @@ The atoms live in `@forgeron/ui` (React, rendered to static markup: they work in
 
 | Atom                                                                            | Variants and props                                                                                                                                           | Use                                                                                               |
 | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| `Button`                                                                        | `primary` (ink key, one per view), `secondary` (surface key), `ink` (same as primary), `ghost`, `danger`; `sm` 24, `md` 28, `lg` 34; `marker`, `kbd`, `href` | Actions, in sentence case. A link when given `href`.                                              |
+| `Button`                                                                        | `primary` (ink key, one per view), `secondary` (surface key), `ink` (same as primary), `ghost`, `danger`; `sm` 26, `md` 32, `lg` 38; `marker`, `kbd`, `href` | Actions, in sentence case. A link when given `href`.                                              |
 | `Link`                                                                          | `href`                                                                                                                                                       | A standalone text link, underlined in `line-strong`, darker on hover.                             |
 | `Tag`                                                                           | `strong`, children                                                                                                                                           | A small filled label: section names, file metadata, versions.                                     |
 | `Eyebrow`                                                                       | children                                                                                                                                                     | Eyebrow above a block: Forgeron Pixel capitals at 10px, `ink-muted`.                              |
-| `Chip`                                                                          | `active`                                                                                                                                                     | One of a set of options (MCP, API, Web, CLI), as a key; the active one is ringed in ink.          |
+| `Chip`                                                                          | `active`                                                                                                                                                     | One of a set of options (MCP, API, Web, CLI), as a small part; the active one sinks.              |
 | `Badge`                                                                         | tone `neutral`, `strong`, `success`, `warning`, `danger`; `dot` (a LED); `mono` keeps the face of an identifier                                              | Short status or role, as a small key.                                                             |
 | `EnvTag`                                                                        | `production` (ink key), `channel` (ink outline), `preview` (dashed)                                                                                          | The channel of a version, told by shape.                                                          |
 | `Led`                                                                           | tone `neutral`, `success`, `warning`, `danger`, `accent` (ink), `current`; `label` when alone                                                                | A 6px square next to its word.                                                                    |
-| `CommandLine`                                                                   | `prompt` (`$`), `framed`                                                                                                                                     | A command to type, in a well; the prompt is dim and hidden from assistive technology.             |
+| `CommandLine`                                                                   | `prompt` (`$`), `framed`                                                                                                                                     | A command to type, in a field; the prompt is dim and hidden from assistive technology.            |
 | `Icon`                                                                          | `icon` (from `@forgeron/icons`), `size` (multiple of 12), `variant` `duo` (secondary pixels at 45%) or `mono`, `title`                                       | Pixel icons; a stub renders nothing.                                                              |
 | `Title`                                                                         | `size` `hero`, `h2`, `h3`; `as`                                                                                                                              | Display headings in the pixel font.                                                               |
 | `PixelText`                                                                     | `text`, `label`, `bold`, `keepCase`                                                                                                                          | Text drawn in the pixel face as SVG: indices, figures.                                            |

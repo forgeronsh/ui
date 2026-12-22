@@ -191,7 +191,7 @@ export default function Brief() {
           <span className="fg-caret" />
         </label>
         {open && shown.length > 0 ? (
-          <div className="fg-float fg-fmenu" role="menu" aria-label="Blocks" style={{ width: 250 }}>
+          <div className="fg-float fg-fmenu" role="menu" aria-label="Blocks" style={{ width: 290 }}>
             <div className="fg-tk-side-l" style={{ padding: "6px 8px 4px" }}>
               Blocks
             </div>

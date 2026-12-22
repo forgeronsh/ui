@@ -2,15 +2,17 @@
    with their dark and light switches), so the primitives can use Trame's rules as written: --ui, --mono,
    --px, --r1..3, --ink-2, --ink-3, --line-2, --ok/--warn/--bad/--info/--vio and their washes, --raise,
    --key, --slab, --key-ink, --slab-ink, --key-flat, --pop, --t1..3, --ease, --loader…
-   Loaded right after tokens.css: where a name exists in both, the values are the same (Trame's).
-   One change, asked for by the owner: in the dark theme --ink-edge is #6f6f69 instead of --edge-ink, so a
-   white key (primary button) shows a grey underside. */
+   Loaded right after tokens.css: where a name exists in both, the values are the same. The owner's
+   changes to Trame's values: radii 4 / 6 / 8, stronger outlines (--line-2 the frame of a card, --rim the
+   border and the edge of a key, --ctl the outline of a field), darker secondary text, and an ink key whose
+   border and edge are one colour (--ink-rim, --ink-edge), grey in the dark theme. The relief itself is
+   in elevation.css, which has the last word on --key, --slab, --pop and the others. */
 :root {
   --ui: var(--font-text);
   --mono: var(--font-code);
   --px: var(--font-pixel);
-  --r1: 3px;
-  --r2: 5px;
+  --r1: 4px;
+  --r2: 6px;
   --r3: 8px;
 }
 :root,
@@ -20,10 +22,12 @@
   --fill-1: #f0f0ed;
   --fill-2: #e6e6e2;
   --line: #e2e2dd;
-  --line-2: #cbcbc5;
+  --line-2: #b4b4ad;
+  --rim: #a0a099;
+  --ctl: #888881;
   --ink: #151515;
-  --ink-2: #55554e;
-  --ink-3: #75756e;
+  --ink-2: #4a4a44;
+  --ink-3: #686861;
   --inv: #ffffff;
   --edge: #bdbdb6;
   --edge-ink: #7b7b74;
@@ -57,11 +61,13 @@
     --surface: #161616;
     --fill-1: #1d1d1d;
     --fill-2: #282828;
-    --line: #272727;
-    --line-2: #3b3b3b;
+    --line: #2b2b2a;
+    --line-2: #494946;
+    --rim: #63635e;
+    --ctl: #7b7b75;
     --ink: #eeeeea;
-    --ink-2: #a6a6a0;
-    --ink-3: #86867f;
+    --ink-2: #b9b9b2;
+    --ink-3: #96968f;
     --inv: #121212;
     --edge: #484848;
     --edge-ink: #8d8d87;
@@ -94,11 +100,13 @@
   --surface: #161616;
   --fill-1: #1d1d1d;
   --fill-2: #282828;
-  --line: #272727;
-  --line-2: #3b3b3b;
+  --line: #2b2b2a;
+  --line-2: #494946;
+  --rim: #63635e;
+  --ctl: #7b7b75;
   --ink: #eeeeea;
-  --ink-2: #a6a6a0;
-  --ink-3: #86867f;
+  --ink-2: #b9b9b2;
+  --ink-3: #96968f;
   --inv: #121212;
   --edge: #484848;
   --edge-ink: #8d8d87;
@@ -168,22 +176,22 @@
 }
 :root,
 .t-light {
-  --ink-face: #2d2d2a;
-  --ink-rim: #0b0b0b;
-  --ink-edge: #0b0b0b;
+  --ink-face: #30302d;
+  --ink-rim: var(--ink);
+  --ink-edge: var(--ink);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ink-face: var(--ink);
-    --ink-rim: var(--ink);
-    --ink-edge: #6f6f69;
+    --ink-rim: #a9a9a2;
+    --ink-edge: #a9a9a2;
   }
 }
 :root[data-theme="dark"],
 .t-dark {
   --ink-face: var(--ink);
-  --ink-rim: var(--ink);
-  --ink-edge: #6f6f69;
+  --ink-rim: #a9a9a2;
+  --ink-edge: #a9a9a2;
 }
 :root:root,
 .t-light,

@@ -12,7 +12,7 @@
   box-shadow: var(--elev-slab);
   overflow: hidden;
   text-align: left;
-  font: 13px/1.45 var(--ui);
+  font: 14px/1.45 var(--ui);
   color: var(--ink);
 }
 .fg-side {
@@ -39,8 +39,8 @@
 .fg-nav-i {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 28px;
+  gap: 9px;
+  height: 32px;
   padding: 0 8px;
   border: 1px solid transparent;
   border-radius: var(--r2);
@@ -57,38 +57,41 @@
     border-color var(--t1);
 }
 .fg-nav-i:hover:not(.fg-on) {
-  background: var(--surface);
-  box-shadow: var(--elev-flat);
+  background: var(--fill-2);
+  box-shadow: none;
   color: var(--ink);
 }
 .fg-nav-i:active:not(.fg-on) {
-  box-shadow: inset 0 0 0 1px var(--line-2);
+  box-shadow: var(--elev-press);
   background: var(--fill-2);
   transform: translateY(1px);
 }
-.fg-nav-i.fg-on,
-.fg-nav-i[aria-current="page"] {
-  background: var(--surface);
-  border-color: var(--line-2);
-  box-shadow: var(--elev-key);
-  color: var(--ink);
-  font-weight: 500;
-}
 .fg-nav-i > .fg-count {
   margin-left: auto;
+}
+.fg-nav-i.fg-on,
+.fg-nav-i[aria-current="page"],
+.fg-nav-i[aria-current="page"]:hover {
+  background: var(--surface);
+  border-color: var(--rim);
+  box-shadow: var(--elev-key);
+  color: var(--ink);
+  font-weight: 600;
 }
 .fg-nav-l {
   display: flex;
   align-items: center;
   gap: 4px;
   padding: 14px 8px 4px;
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--ink-3);
 }
 .fg-nav-sub {
   margin-left: 14px;
   padding-left: 6px;
   border-left: 1px dashed var(--line-2);
+  border-left-style: solid;
+  border-left-color: var(--line-2);
 }
 .fg-main {
   display: flex;
@@ -107,8 +110,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 42px;
-  padding: 0 10px 0 14px;
+  height: 48px;
+  padding: 0 12px 0 20px;
   border-bottom: 1px solid var(--line);
   flex: none;
 }
@@ -120,7 +123,7 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 8px;
 }
 .fg-tb-sub .fg-tb-end {
   gap: 6px;
@@ -134,7 +137,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
+  height: 36px;
   padding: 0 10px 0 14px;
   background: var(--fill-1);
   border-bottom: 1px solid var(--line);
@@ -148,10 +151,10 @@
 }
 .fg-irow {
   display: grid;
-  grid-template-columns: 14px 14px 58px 14px minmax(0, 1fr) auto;
+  grid-template-columns: 16px 14px 66px 14px minmax(0, 1fr) auto;
   align-items: center;
   gap: 9px;
-  height: 36px;
+  height: 42px;
   padding: 0 12px 0 14px;
   border-bottom: 1px solid var(--line);
   transition:
@@ -168,7 +171,7 @@
   box-shadow: inset 2px 0 var(--ink);
 }
 .fg-irow-id {
-  font: 11.5px var(--mono);
+  font: 12px var(--mono);
   color: var(--ink-3);
 }
 .fg-irow-t {
@@ -182,7 +185,7 @@
   align-items: center;
   gap: 8px;
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .fg-irow .fg-check > input + span {
@@ -199,7 +202,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 4px 4px 12px;
+  padding: 6px 6px 6px 14px;
   border-radius: var(--r3);
   background: var(--surface);
   box-shadow: var(--elev-float);
@@ -242,7 +245,7 @@
 }
 .fg-trial-p {
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: 13px;
 }
 .fg-tb .fg-crumbs b {
   color: var(--ink);

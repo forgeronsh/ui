@@ -18,7 +18,7 @@ export const primitives: ReadonlyArray<Spec> = [
     id: "p-buttons",
     title: "Buttons",
     summary:
-      "Ink carries the main action, one per screen. Every button is as thick as a key and goes down one pixel when pressed.",
+      "Ink carries the main action, one per screen. Every button is as thick as a key and goes down by the height of its edge when pressed.",
     reference: "Ref. ElevenLabs, Linear",
     entries: ["button", "icon-button"],
   },
