@@ -170,9 +170,9 @@ export function AppSwitcher(props: AppSwitcherProps) {
         onClick={() => setOpen((o) => !o)}
       >
         {here ? (
-          <AppMark app={here} size={22} system={isSystem(here.id)} />
+          <AppMark app={here} size={28} system={isSystem(here.id)} />
         ) : (
-          <Avatar name={props.organization} size={22} variant="ink" />
+          <Avatar name={props.organization} size={28} variant="ink" />
         )}
         <b>{here ? here.name : props.organization}</b>
         <Icon icon={ArrowDown01Icon} size={12} variant="mono" className="fg-faint" />

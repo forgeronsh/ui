@@ -25,6 +25,7 @@
 }
 .fg-ws-row {
   gap: 4px;
+  margin-bottom: 4px;
   height: auto;
   padding: 0;
 }
@@ -110,45 +111,51 @@
   flex: 1;
   min-width: 0;
 }
+/* The head of the menu: the app, then its keys (the search glass) as tall as it. */
+.fg-ws-app .fg-ws-tools .fg-btn.fg-iconbtn {
+  width: 38px;
+  height: 38px;
+}
+/* A ghost key: no box until you point at it or open it, as wide as the app's name. */
 .fg-ws-switch {
   display: flex;
   box-sizing: border-box;
   align-items: center;
-  gap: 8px;
-  width: 100%;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
   min-width: 0;
-  height: 40px;
-  padding: 0 11px 0 5px;
-  border: 1px solid var(--rim);
+  height: 38px;
+  padding: 0 9px 0 4px;
+  border: 1px solid transparent;
   border-radius: 10px;
-  background: var(--key-bg);
-  box-shadow: var(--elev-key);
+  background: none;
   font: inherit;
   color: var(--ink);
   cursor: pointer;
 }
 .fg-ws-switch:hover,
 .fg-ws-switch[aria-expanded="true"] {
-  background: var(--key-hover);
-}
-.fg-ws-switch:active {
-  box-shadow: var(--elev-press);
+  background: var(--fill-2);
 }
 .fg-ws-switch:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--ring);
 }
 .fg-ws-switch b {
-  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-align: left;
   text-overflow: ellipsis;
   font: 700 16px/24px var(--px);
   white-space: nowrap;
 }
+.fg-ws-switch > .fg-icon:last-child {
+  margin-left: 2px;
+}
 .fg-ws-pop {
   position: absolute;
-  top: 34px;
+  top: 42px;
   left: 0;
   z-index: 40;
   width: 320px;
@@ -564,6 +571,17 @@ a.fg-slab:hover {
   }
   .fg-ws-app .fg-nav-i {
     height: 36px;
+  }
+  .fg-ws-switch,
+  .fg-ws-app .fg-ws-tools .fg-btn.fg-iconbtn {
+    height: 42px;
+  }
+  .fg-ws-app .fg-ws-tools .fg-btn.fg-iconbtn {
+    width: 42px;
+  }
+  .fg-ws-app .fg-nav-i > .fg-icon {
+    width: 15px !important;
+    height: 15px !important;
   }
 }
 
