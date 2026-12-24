@@ -3,7 +3,6 @@ import {
   Home01Icon,
   InboxIcon,
   Settings01Icon,
-  SquarePenIcon,
   Search01Icon,
   Sun01Icon,
   UserCircleIcon,
@@ -39,12 +38,7 @@ export default function Workspace() {
           system={["admin"]}
         />
       }
-      tools={
-        <>
-          <IconButton icon={Search01Icon} label="Search" size="sm" />
-          <IconButton icon={SquarePenIcon} label="New issue" size="sm" />
-        </>
-      }
+      tools={<IconButton icon={Search01Icon} label="Search" size="sm" />}
       nav={[
         {
           items: [

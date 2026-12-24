@@ -87,7 +87,6 @@
     inset 0 0 0 1px var(--ink),
     var(--elev-press);
   background: var(--fill-1);
-  transform: translateY(3px);
 }
 .fg-choice label:has(input:focus-visible) {
   outline: 2px solid var(--ink);

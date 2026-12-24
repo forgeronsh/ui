@@ -708,6 +708,22 @@ body::before {
   background: var(--ink);
   color: var(--bg);
 }
+.g-logos .inv .fg-logo {
+  color: inherit;
+}
+.g-logos > div:nth-child(4n) {
+  border-right: 0;
+}
+/* Big formats on the brand: the anvil and the name all black or all white. */
+.g-logos .brand {
+  background: var(--brand);
+}
+.g-logos .brand .fg-logo {
+  color: var(--brand-ink);
+}
+.g-logos .brand.white .fg-logo {
+  color: #ffffff;
+}
 .g-files {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -720,6 +736,45 @@ body::before {
   align-items: center;
   gap: var(--space-3);
   font: 400 14px/32px var(--font-text);
+  color: var(--ink-muted);
+}
+.g-motion {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.g-motion figure {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+.g-motion video {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-3);
+}
+.g-motion figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.g-icons {
+  display: grid;
+  grid-template-columns: repeat(12, 24px);
+  gap: var(--space-4);
+  place-items: center;
+  align-content: center;
+}
+.g-stamps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: var(--space-6) var(--space-2);
+  padding-top: var(--space-4);
+}
+.g-stamps li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  text-align: center;
+  font: 400 13px/18px var(--font-text);
   color: var(--ink-muted);
 }
 .g-scales {
@@ -882,6 +937,12 @@ body::before {
   .g-hero-l h1 {
     font-size: 40px;
     line-height: 46px;
+  }
+  .g-motion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .g-icons {
+    grid-template-columns: repeat(6, 24px);
   }
   .u-lead {
     font-size: 20px;

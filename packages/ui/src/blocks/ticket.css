@@ -98,7 +98,6 @@
   box-shadow: none;
 }
 .fg-sub:active {
-  transform: translateY(1px);
   box-shadow: var(--elev-press);
 }
 .fg-sub-t {
@@ -164,7 +163,6 @@
   box-shadow: none;
 }
 .fg-pbtn:active {
-  transform: translateY(1px);
   box-shadow: var(--elev-press);
 }
 .fg-pbtn > [data-slot="icon"] {
@@ -311,7 +309,6 @@
   color: var(--ink);
 }
 .fg-react:active {
-  transform: translateY(2px);
   box-shadow: none;
 }
 .fg-react[aria-pressed="true"] {
@@ -319,7 +316,6 @@
   border-color: var(--rim);
   color: var(--ink);
   box-shadow: var(--elev-press);
-  transform: translateY(2px);
   font-weight: 600;
 }
 @media (prefers-reduced-motion: reduce) {

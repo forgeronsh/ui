@@ -12,7 +12,6 @@ import {
   PlusIcon,
   Search01Icon,
   CustomizeIcon,
-  SquarePenIcon,
   StarIcon,
   UserCircleIcon,
   UserIcon,
@@ -175,7 +174,6 @@ export default function Issues() {
           <Icon icon={ArrowDown01Icon} size={12} variant="mono" style={{ color: "var(--ink-3)" }} />
           <span className="fg-ws-tools">
             <IconButton icon={Search01Icon} label="Search" size="sm" />
-            <IconButton icon={SquarePenIcon} label="New issue" size="sm" />
           </span>
         </div>
         <a className="fg-nav-i" href="#inbox">

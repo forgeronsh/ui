@@ -64,7 +64,7 @@
   margin: 0;
   padding: 0 10px;
   border: 1px solid var(--ctl);
-  border-radius: var(--r2);
+  border-radius: var(--r-field);
   background: var(--surface);
   box-shadow: var(--field-raise);
   color: var(--ink);
@@ -121,7 +121,7 @@
   margin: 0;
   padding: 0 4px;
   border: 1px solid var(--ctl);
-  border-radius: var(--r2);
+  border-radius: var(--r-field);
   background: var(--surface);
   box-shadow: var(--field-raise);
   color: var(--ink);
@@ -187,12 +187,10 @@
   background: var(--fill-1);
 }
 .fg-selm-trigger[data-popup-open] {
-  transform: translateY(2px);
   background: var(--fill-2);
   box-shadow: var(--elev-press);
 }
 .fg-selm-trigger:active {
-  transform: translateY(2px);
   box-shadow: var(--elev-press);
 }
 .fg-selm-trigger:focus-visible {
@@ -272,7 +270,6 @@
   box-shadow: var(--elev-press);
 }
 .fg-selm-chip:active {
-  transform: translateY(1px);
   box-shadow: var(--elev-press);
 }
 .fg-selm-chip.fg-selm-empty {
@@ -325,8 +322,8 @@
   height: 16px;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--ctl);
-  border-radius: 4px;
+  border: 1px solid var(--ctl-firm);
+  border-radius: var(--r1);
   background: var(--surface);
   box-shadow: var(--field-raise);
   transition:
@@ -351,8 +348,8 @@
 .fg-check.mixed > input + span,
 .fg-checkbox[data-checked],
 .fg-checkbox[data-indeterminate] {
-  border-color: var(--ink);
-  background: var(--ink);
+  border-color: var(--action);
+  background: var(--action);
   box-shadow: none;
 }
 @keyframes fg-tick {
@@ -371,11 +368,11 @@
   top: 6px;
   width: 2px;
   height: 2px;
-  background: var(--inv);
+  background: var(--action-ink);
   box-shadow:
-    2px 2px var(--inv),
-    4px 0 var(--inv),
-    6px -2px var(--inv);
+    2px 2px var(--action-ink),
+    4px 0 var(--action-ink),
+    6px -2px var(--action-ink);
   animation: fg-tick var(--steps-draw) both;
 }
 .fg-check > input:indeterminate + span::after,
@@ -387,7 +384,7 @@
   top: 6px;
   width: 6px;
   height: 2px;
-  background: var(--inv);
+  background: var(--action-ink);
   box-shadow: none;
   animation: none;
 }
@@ -405,7 +402,7 @@
 }
 .fg-radio > input:checked + span,
 .fg-radio-item[data-checked] {
-  border-color: var(--ink);
+  border-color: var(--action);
   box-shadow: none;
 }
 @keyframes fg-pin-in {
@@ -419,7 +416,7 @@
   position: absolute;
   inset: 4px;
   border-radius: 1px;
-  background: var(--ink);
+  background: var(--action);
   animation: fg-pin-in var(--steps-draw) both;
 }
 
@@ -434,14 +431,13 @@
   height: 18px;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--ctl);
-  border-radius: 5px;
+  border: 1px solid transparent;
+  border-radius: 7px;
   cursor: pointer;
   transition:
     background-color var(--steps-fill),
     border-color var(--steps-fill);
-  background: var(--fill-2);
-  box-shadow: var(--elev-press);
+  background: var(--ctl);
 }
 .fg-switch > input + span::after,
 .fg-sw-thumb {
@@ -452,26 +448,21 @@
   top: 1px;
   width: 14px;
   height: 14px;
-  border-radius: 3px;
-  background: var(--surface);
-  box-shadow:
-    0 0 0 1px var(--ctl),
-    inset 0 -2px 0 var(--fill-2);
+  border-radius: 5px;
+  background: #ffffff;
   transition:
     transform var(--steps-travel),
     background-color var(--steps-fill);
 }
 .fg-switch > input:checked + span,
 .fg-sw[data-checked] {
-  border-color: var(--ink);
-  background: var(--ink);
+  border-color: var(--action);
+  background: var(--action);
   box-shadow: none;
 }
 .fg-switch > input:checked + span::after,
 .fg-sw[data-checked] .fg-sw-thumb {
   transform: translateX(14px);
-  background: var(--inv);
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ink) 26%, var(--inv));
 }
 /* the small one keeps the proportions: a 24 by 14 track, a 10 px key */
 .fg-sw-sm {
@@ -554,12 +545,12 @@
    of the whole never moves. */
 .fg-seg {
   display: inline-flex;
-  position: relative;
-  isolation: isolate;
-  padding-bottom: 2px;
-  margin-bottom: -2px;
-  border-radius: var(--r2);
-  background: var(--rim);
+  box-sizing: border-box;
+  gap: 2px;
+  height: var(--h-control);
+  padding: 2px;
+  border-radius: var(--r-field);
+  background: var(--track);
 }
 .fg-seg-block {
   display: flex;
@@ -568,16 +559,16 @@
   display: inline-flex;
   position: relative;
   box-sizing: border-box;
+  flex: 1 0 auto;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 32px;
-  margin: 0 0 0 -1px;
+  height: 100%;
+  margin: 0;
   padding: 0 12px;
-  border: 1px solid var(--rim);
-  border-radius: 0;
-  background: var(--surface);
-  box-shadow: var(--elev-foot);
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: none;
   color: var(--ink-2);
   font: 500 14px/1 var(--ui);
   white-space: nowrap;
@@ -585,50 +576,23 @@
   transition:
     color var(--steps-fill),
     background-color var(--steps-fill),
-    box-shadow var(--steps-press),
-    transform var(--steps-press);
-  flex: 1 0 auto;
-}
-.fg-seg-item:first-child {
-  margin-left: 0;
-  border-radius: var(--r2) 0 0 var(--r2);
-}
-.fg-seg-item:last-child {
-  border-radius: 0 var(--r2) var(--r2) 0;
-}
-.fg-seg-item:only-child {
-  border-radius: var(--r2);
+    box-shadow var(--steps-fill);
 }
 .fg-seg-icons .fg-seg-item {
-  width: 34px;
-  padding: 0;
   flex: none;
-}
-.fg-seg-block .fg-seg-item {
-  flex: 1 0 auto;
+  width: 32px;
+  padding: 0;
 }
 .fg-seg-item:hover:not([data-pressed]) {
-  z-index: 1;
-  background: var(--fill-1);
   color: var(--ink);
-}
-.fg-seg-item:active:not([data-pressed]) {
-  transform: translateY(2px);
-  box-shadow: var(--elev-press);
 }
 .fg-seg-item[data-pressed] {
-  z-index: 0;
-  background: var(--fill-2);
-  box-shadow: var(--elev-press);
-  color: var(--ink);
-  transform: translateY(2px);
   border-color: var(--rim);
-  border-top-color: transparent;
-  background-clip: padding-box;
-  font-weight: 600;
+  background: var(--key-chosen);
+  box-shadow: var(--elev-key);
+  color: var(--ink);
 }
 .fg-seg-item:focus-visible {
-  z-index: 2;
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
@@ -637,38 +601,16 @@
   cursor: default;
 }
 /* the small one, next to small buttons */
-.fg-seg-sm .fg-seg-item {
+.fg-seg-sm {
   height: var(--h-compact);
+}
+.fg-seg-sm .fg-seg-item {
   padding: 0 8px;
   font-size: 13px;
-  border-color: var(--line-2);
-  box-shadow: none;
 }
 .fg-seg-sm.fg-seg-icons .fg-seg-item {
-  width: 26px;
+  width: 28px;
   padding: 0;
-}
-.fg-seg-sm {
-  padding-bottom: 1px;
-  margin-bottom: -1px;
-  border-radius: 5px;
-  background: var(--line-2);
-}
-.fg-seg-sm .fg-seg-item:first-child {
-  border-radius: 5px 0 0 5px;
-}
-.fg-seg-sm .fg-seg-item:last-child {
-  border-radius: 0 5px 5px 0;
-}
-.fg-seg-sm .fg-seg-item[data-pressed] {
-  transform: translateY(1px);
-  border-color: var(--line-2);
-  border-top-color: transparent;
-  box-shadow: inset 0 1px 1px rgba(21, 21, 21, 0.1);
-  font-weight: 500;
-}
-.fg-seg-sm .fg-seg-item:active:not([data-pressed]) {
-  transform: translateY(1px);
 }
 
 /* ───────── calendar: .cal .cal-h .cal-g ───────── */
@@ -757,10 +699,8 @@
 }
 .fg-cal-on,
 .fg-cal-on:hover {
-  border-color: var(--ink-rim);
-  background: var(--ink-face);
-  box-shadow: var(--elev-key-ink);
-  color: var(--inv);
+  background: var(--action);
+  color: var(--action-ink);
   font-weight: 600;
 }
 .fg-cal-day:disabled {
@@ -799,4 +739,10 @@
   padding: 4px;
   border-top: 1px solid var(--line);
   border-bottom: 0;
+}
+
+/* a radio is rounder than a tick box, so the two are told apart */
+.fg-radio > input + span,
+.fg-radio-item {
+  border-radius: 7px;
 }

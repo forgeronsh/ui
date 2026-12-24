@@ -70,7 +70,7 @@
   width: calc((var(--e) - var(--s)) * 1% * var(--fg-z));
   border: 1px solid var(--rim);
   border-radius: var(--r1);
-  box-shadow: 0 2px 0 var(--rim);
+  box-shadow: none;
   background:
     linear-gradient(var(--ink), var(--ink)) 0 0 / var(--p) 100% no-repeat,
     conic-gradient(var(--ink-3) 25%, transparent 0 50%, var(--ink-3) 0 75%, transparent 0) 0 0 / 2px

@@ -19,6 +19,8 @@ extend-exclude = [
   "LICENSE",
   "bun.lock",
   "Cargo.lock",
+  # Pixel drawings: each row is a run of colour codes, not words.
+  "apps/ui-gallery/src/lib/stamps.json",
   # Fixtures that keep the action names of the source (`equipments.get`).
   "packages/ui/src/architecture",
   # The Trame kit and its sites, kept as delivered: their interface text is in French.
