@@ -1,7 +1,22 @@
 ---
-import { Button, Logo } from "@forgeron/ui";
+import {
+  ArrowDown01Icon,
+  BoxIcon,
+  Home01Icon,
+  InboxIcon,
+  LayerIcon,
+  Logout01Icon,
+  Search01Icon,
+  Settings01Icon,
+  SquarePenIcon,
+  Sun01Icon,
+  UserCircleIcon,
+  ZapIcon,
+} from "@forgeron/icons";
+import { Badge, Button, Icon, Logo, SiteBrand } from "@forgeron/ui";
 import Layout from "../components/Layout.astro";
 import { colors, scales } from "../lib/identity";
+import { families } from "../lib/stamps";
 
 const swatches: Array<[string, string]> = [
   ["bg", "Page"],
@@ -26,7 +41,30 @@ const valueOf = (name: string) => {
   if (!c) return keys[name] ?? "";
   return c.value.dark.startsWith("var") ? c.value.dark : `${c.value.dark} · ${c.value.light}`;
 };
-const shapes = ["radius-1", "radius-2", "radius-3"] as const;
+const radii = [
+  ["Key", "var(--radius-2)"],
+  ["Field", "var(--r-field)"],
+  ["Card, menu", "var(--radius-3)"],
+  ["Window", "var(--r-window)"],
+] as const;
+const icons = [
+  Home01Icon,
+  InboxIcon,
+  UserCircleIcon,
+  Search01Icon,
+  SquarePenIcon,
+  Sun01Icon,
+  ZapIcon,
+  BoxIcon,
+  LayerIcon,
+  Settings01Icon,
+  ArrowDown01Icon,
+  Logout01Icon,
+];
+const motions = [
+  ["Paper", "light"],
+  ["Ink", "dark"],
+] as const;
 const reliefs = [
   ["Key", "background:var(--key-bg);border-color:var(--rim);box-shadow:var(--elev-key)"],
   ["Pressed", "background:var(--key-bg);border-color:var(--rim);box-shadow:var(--elev-press)"],
@@ -47,14 +85,59 @@ const files = [
 
 <Layout
   title="Foundations: Forgeron UI"
-  description="Colour, type, shape and the grid of Forgeron products."
+  description="Logo, motion, colour, type, icons and shape of Forgeron products."
   page="foundations"
 >
   <div class="g">
     <section class="g-row g-intro">
       <div class="g-cell g-c7"><h1 class="ex-name">Foundations</h1></div>
-      <div class="g-cell g-c5"><p class="u-lead">Colour, type and shape. The same tokens in light and dark.</p></div>
+      <div class="g-cell g-c5"><p class="u-lead">Logo, colour, type, icons and shape. The same tokens in light and dark.</p></div>
     </section>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t" id="logo">Logo</h2></div></section>
+    <section class="g-logos g-row">
+      <div><Logo size={40} /></div>
+      <div class="inv"><Logo size={40} /></div>
+      <div><Logo variant="symbol" size={56} /></div>
+      <div class="inv"><Logo variant="symbol" size={56} /></div>
+    </section>
+    <section class="g-row">
+      <div class="g-cell g-c12 g-shapes">
+        <figure><SiteBrand site="ui" size={28} href="#logo" /><span class="u-meta">Site lockup</span></figure>
+        <figure><SiteBrand site="icons" size={28} href="#logo" /><span class="u-meta">Anvil, slash, name</span></figure>
+      </div>
+    </section>
+    <ul class="g-files g-row">
+      {
+        files.map(([name, href]) => (
+          <li><span>{name}</span><a class="fg-btn fg-btn-sm" href={href} download>SVG</a></li>
+        ))
+      }
+    </ul>
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Logo motion</h2></div></section>
+    <div class="g-lines g-motion">
+      {
+        motions.map(([name, theme]) => (
+          <figure>
+            <video
+              src={`/brand/motion/forgeron-logo-${theme}.mp4`}
+              poster={`/brand/motion/forgeron-logo-${theme}.jpg`}
+              aria-label={`The Forgeron logo, animated, on ${name}`}
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              data-motion
+            />
+            <figcaption class="u-meta">
+              {name}
+              <a class="fg-btn fg-btn-sm" href={`/brand/motion/forgeron-logo-${theme}.mp4`} download>MP4</a>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
 
     <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Colour</h2></div></section>
     <div class="g-lines g-sw">
@@ -84,6 +167,43 @@ const files = [
       </div>
     </div>
 
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Icons</h2></div></section>
+    <section class="g-row g-intro">
+      <div class="g-cell g-c7 g-icons">
+        {icons.map((icon) => <Icon icon={icon} size={14} variant="mono" />)}
+        {icons.map((icon) => <Icon icon={icon} size={24} />)}
+      </div>
+      <div class="g-cell g-c5 g-note">
+        <p>Icons say what to do: buttons, menus, rows. One colour, 12px in a key, 14px in the menu.</p>
+        <p><a class="fg-btn fg-btn-sm" href="https://icons.forgeron.sh">All the icons</a></p>
+      </div>
+    </section>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Stamps</h2></div></section>
+    <section class="g-row g-intro">
+      <div class="g-cell g-c7"><p class="u-lead">A hundred icons in colour. A Stamp says what a thing is: an app, a building block, a trade, a moment.</p></div>
+      <div class="g-cell g-c5 g-note"><span class="u-meta">48px or more, with its name beside it. Never in a button, a menu or a list row.</span></div>
+    </section>
+    {
+      families.map((family) => (
+        <section class="g-row">
+          <div class="g-cell g-c12">
+            <h3 class="u-meta">{family.name}</h3>
+            <ul class="g-stamps">
+              {family.stamps.map((stamp) => (
+                <li>
+                  <svg viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                    {stamp.paths.map(([fill, d]) => <path fill={fill} d={d} />)}
+                  </svg>
+                  <span>{stamp.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+
     <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Grid</h2></div></section>
     <div class="g-lines g-cols12" aria-label="The twelve columns">
       {Array.from({ length: 12 }, (_, i) => <span>{i + 1}</span>)}
@@ -97,11 +217,8 @@ const files = [
 
     <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Shape</h2></div></section>
     <section class="g-row">
-      <div class="g-cell g-c7 g-shapes">
-        {shapes.map((r) => <figure><i style={`border-radius:var(--${r})`}></i><span class="u-meta">{r}</span></figure>)}
-      </div>
-      <div class="g-cell g-c5">
-        <div class="u-row"><Button variant="primary">Deploy</Button><Button>Preview</Button><Button variant="ink">Publish</Button></div>
+      <div class="g-cell g-c12 g-shapes">
+        {radii.map(([name, r]) => <figure><i style={`border-radius:${r}`}></i><span class="u-meta">{name}</span></figure>)}
       </div>
     </section>
 
@@ -109,6 +226,23 @@ const files = [
     <section class="g-row">
       <div class="g-cell g-c12 g-shapes">
         {reliefs.map(([name, css]) => <figure><i class="g-relief" style={css}></i><span class="u-meta">{name}</span></figure>)}
+      </div>
+    </section>
+
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Variants</h2></div></section>
+    <section class="g-row g-intro">
+      <div class="g-cell g-c7">
+        <h3 class="u-meta">Buttons</h3>
+        <div class="u-row">
+          <Button variant="primary">Primary</Button><Button>Secondary</Button><Button variant="ghost">Ghost</Button><Button variant="danger">Delete</Button>
+        </div>
+        <div class="u-row">
+          <Button size="sm">Small</Button><Button>Medium</Button><Button size="lg">Large</Button>
+        </div>
+      </div>
+      <div class="g-cell g-c5">
+        <h3 class="u-meta">Badges</h3>
+        <div class="u-row"><Badge>Tag</Badge><Badge variant="outline">Outline</Badge><Badge variant="plain">Plain</Badge></div>
       </div>
     </section>
 
@@ -131,23 +265,17 @@ const files = [
       }
     </section>
 
-    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Logo</h2></div></section>
-    <section class="g-logos g-row">
-      <div><Logo size={40} /></div>
-      <div class="inv"><Logo size={40} /></div>
-      <div><Logo variant="symbol" size={56} /></div>
-      <div class="inv"><Logo variant="symbol" size={56} /></div>
-    </section>
-    <ul class="g-files g-row">
-      {
-        files.map(([name, href]) => (
-          <li><span>{name}</span><a class="fg-btn fg-btn-sm" href={href} download>SVG</a></li>
-        ))
-      }
-    </ul>
   </div>
 
   <script>
+    // The logo plays by itself, unless the reader asked for less motion.
+    document.addEventListener("astro:page-load", () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      for (const video of document.querySelectorAll<HTMLVideoElement>("[data-motion]")) {
+        void video.play().catch(() => {});
+      }
+    });
+
     // The two sample lines follow what is typed in the first one.
     document.addEventListener("astro:page-load", () => {
       const lines = document.querySelectorAll<HTMLElement>("[data-type]");
