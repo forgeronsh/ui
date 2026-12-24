@@ -240,7 +240,6 @@
 }
 .fg-legend-key:active {
   box-shadow: var(--elev-press);
-  transform: translateY(2px);
 }
 .fg-legend-key[aria-pressed="false"] {
   color: var(--ink-3);

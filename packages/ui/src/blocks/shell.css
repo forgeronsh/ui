@@ -40,10 +40,10 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  height: 28px;
+  height: 30px;
   padding: 0 8px;
   border: 1px solid transparent;
-  border-radius: var(--r2);
+  border-radius: 9px;
   background: none;
   color: var(--ink-2);
   font: inherit;
@@ -64,7 +64,6 @@
 .fg-nav-i:active:not(.fg-on) {
   box-shadow: var(--elev-press);
   background: var(--fill-2);
-  transform: translateY(1px);
 }
 .fg-nav-i > .fg-count {
   margin-left: auto;
@@ -72,9 +71,7 @@
 .fg-nav-i.fg-on,
 .fg-nav-i[aria-current="page"],
 .fg-nav-i[aria-current="page"]:hover {
-  background: var(--surface);
-  border-color: var(--line-2);
-  box-shadow: var(--elev-part);
+  background: var(--sel);
   color: var(--ink);
   font-weight: 600;
 }

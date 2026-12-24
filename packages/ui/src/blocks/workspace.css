@@ -25,6 +25,8 @@
 }
 .fg-ws-row {
   gap: 4px;
+  height: auto;
+  padding: 0;
 }
 .fg-ws-side-scroll {
   flex: 1;
@@ -105,35 +107,43 @@
 /* ---- the switcher ---- */
 .fg-ws-launch {
   position: relative;
+  flex: 1;
   min-width: 0;
 }
 .fg-ws-switch {
   display: flex;
+  box-sizing: border-box;
   align-items: center;
   gap: 8px;
+  width: 100%;
   min-width: 0;
-  padding: 3px 6px 3px 3px;
-  border: 1px solid transparent;
-  border-radius: var(--r2);
-  background: none;
+  height: 40px;
+  padding: 0 11px 0 5px;
+  border: 1px solid var(--rim);
+  border-radius: 10px;
+  background: var(--key-bg);
+  box-shadow: var(--elev-key);
   font: inherit;
   color: var(--ink);
   cursor: pointer;
 }
 .fg-ws-switch:hover,
 .fg-ws-switch[aria-expanded="true"] {
-  border-color: transparent;
-  box-shadow: var(--elev-flat);
-  background: var(--fill-2);
+  background: var(--key-hover);
+}
+.fg-ws-switch:active {
+  box-shadow: var(--elev-press);
 }
 .fg-ws-switch:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px var(--ring);
 }
 .fg-ws-switch b {
+  flex: 1;
   overflow: hidden;
+  text-align: left;
   text-overflow: ellipsis;
-  font-weight: 600;
+  font: 700 16px/24px var(--px);
   white-space: nowrap;
 }
 .fg-ws-pop {
@@ -321,14 +331,11 @@
     transform var(--steps-press);
 }
 .fg-ws-app-tile:hover {
-  box-shadow:
-    0 3px 0 var(--rim),
-    var(--elev-cast);
+  box-shadow: var(--elev-drop);
   border-color: var(--rim);
 }
 .fg-ws-app-tile:active {
   box-shadow: var(--elev-press);
-  transform: translateY(3px);
 }
 .fg-ws-app-tile:focus-visible,
 .fg-ws-row-link:focus-visible {
@@ -495,9 +502,7 @@
   text-decoration: none;
 }
 a.fg-slab:hover {
-  box-shadow:
-    0 3px 0 var(--rim),
-    var(--elev-cast);
+  box-shadow: var(--elev-drop);
   border-color: var(--rim);
 }
 

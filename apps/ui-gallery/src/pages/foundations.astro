@@ -11,27 +11,29 @@ const swatches: Array<[string, string]> = [
   ["ink", "Ink"],
   ["ink-muted", "Ink, muted"],
   ["ink-dim", "Ink, dim"],
-  ["accent", "Accent"],
+  ["action", "Action"],
+  ["delete", "Delete"],
   ["success", "Success"],
   ["warning", "Warning"],
   ["danger", "Danger"],
   ["info", "Info"],
   ["violet", "Violet"],
 ];
+// Set in the kit's stylesheet, not in the tokens file.
+const keys: Record<string, string> = { action: "#2f6fe8 · #1659db", delete: "#c8202f" };
 const valueOf = (name: string) => {
   const c = colors.find((t) => t.name === name);
-  if (!c) return "";
+  if (!c) return keys[name] ?? "";
   return c.value.dark.startsWith("var") ? c.value.dark : `${c.value.dark} · ${c.value.light}`;
 };
 const shapes = ["radius-1", "radius-2", "radius-3"] as const;
 const reliefs = [
-  ["Field, 1 px", "border-color:var(--ctl);box-shadow:var(--elev-field)"],
-  ["Part, 1 px", "border-color:var(--line-2);box-shadow:var(--elev-part)"],
-  ["Key, 2 px", "box-shadow:var(--elev-key)"],
-  ["Pressed", "background:var(--fill-2);box-shadow:var(--elev-press);transform:translateY(2px)"],
-  ["Slab, 2 px", "border-color:var(--line-2);border-radius:var(--radius-3);box-shadow:var(--elev-slab)"],
-  ["Float, 2 px", "border-width:0;border-radius:var(--radius-3);box-shadow:var(--elev-float)"],
-  ["Overlay, 3 px", "border-width:0;border-radius:var(--radius-3);box-shadow:var(--elev-overlay)"],
+  ["Key", "background:var(--key-bg);border-color:var(--rim);box-shadow:var(--elev-key)"],
+  ["Pressed", "background:var(--key-bg);border-color:var(--rim);box-shadow:var(--elev-press)"],
+  ["Field, flat", "border-color:var(--ctl);border-radius:var(--r-field)"],
+  ["Card, flat", "border-color:var(--line-2);border-radius:var(--radius-3)"],
+  ["Menu, floats", "border-width:0;border-radius:var(--radius-3);box-shadow:var(--elev-float)"],
+  ["Window, floats", "border-width:0;border-radius:var(--r-window);box-shadow:var(--elev-overlay)"],
 ] as const;
 const files = [
   ["Logo, dark", "/brand/forgeron-logo-dark.svg"],
@@ -103,7 +105,7 @@ const files = [
       </div>
     </section>
 
-    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Relief</h2></div></section>
+    <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Relief: only on what you press</h2></div></section>
     <section class="g-row">
       <div class="g-cell g-c12 g-shapes">
         {reliefs.map(([name, css]) => <figure><i class="g-relief" style={css}></i><span class="u-meta">{name}</span></figure>)}

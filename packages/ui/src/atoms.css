@@ -58,7 +58,7 @@
   padding: 0 12px;
   border: 1px solid var(--rim);
   border-radius: var(--r2);
-  background: var(--surface);
+  background: var(--key-bg);
   color: var(--ink);
   font-family: var(--ui);
   font-weight: 500;
@@ -76,29 +76,28 @@
     box-shadow var(--steps-press);
 }
 .fg-btn:hover {
-  background: var(--fill-1);
+  background: var(--key-hover);
 }
 .fg-btn:active,
 .fg-btn[aria-pressed="true"] {
   background: var(--fill-2);
-  transform: translateY(2px);
   box-shadow: var(--elev-press);
 }
 .fg-btn-primary,
 .fg-btn-ink {
-  border-color: var(--ink-rim);
-  background: var(--ink-face);
-  color: var(--inv);
+  border-color: var(--action-rim);
+  background: var(--action);
+  color: var(--action-ink);
   box-shadow: var(--elev-key-ink);
 }
 .fg-btn-primary:hover,
 .fg-btn-ink:hover {
-  background: color-mix(in srgb, var(--ink-face) 88%, var(--surface));
+  background: color-mix(in srgb, var(--action) 90%, #000);
 }
 .fg-btn-primary:active,
 .fg-btn-ink:active {
-  background: var(--ink);
-  box-shadow: none;
+  background: color-mix(in srgb, var(--action) 84%, #000);
+  box-shadow: inset 0 1.5px 0 rgba(0, 0, 0, 0.22);
 }
 .fg-btn-ghost {
   border-color: transparent;
@@ -121,13 +120,13 @@
   box-shadow: var(--elev-press);
 }
 .fg-btn-danger {
-  color: var(--bad);
-  border-color: color-mix(in srgb, var(--bad) 70%, var(--surface));
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--bad) 70%, var(--surface));
+  border-color: color-mix(in srgb, var(--delete) 90%, #000);
+  background: var(--delete);
+  color: #ffffff;
+  box-shadow: var(--elev-key-ink);
 }
 .fg-btn-danger:hover {
-  border-color: var(--bad);
-  background: var(--bad-wash);
+  background: color-mix(in srgb, var(--delete) 90%, #000);
 }
 .fg-btn-link {
   height: auto;
@@ -150,8 +149,8 @@
 .fg-btn-sm {
   height: var(--h-compact);
   padding: 0 8px;
-  font-size: 13px;
-  border-radius: 5px;
+  font-size: 13.5px;
+  border-radius: var(--r2);
   box-shadow: var(--elev-key-sm);
   gap: 5px;
 }
@@ -170,11 +169,7 @@
 }
 .fg-btn-sm:active,
 .fg-btn-sm[aria-pressed="true"] {
-  transform: translateY(1px);
   box-shadow: var(--elev-press);
-}
-.fg-btn-danger.fg-btn-sm {
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--bad) 70%, var(--surface));
 }
 .fg-btn-lg.fg-btn-icon {
   width: 38px;
@@ -219,7 +214,7 @@
   padding: 0 4px;
   border: 1px solid var(--line-2);
   border-bottom-width: 1px;
-  border-radius: 4px;
+  border-radius: var(--r1);
   background: var(--surface);
   color: var(--ink-2);
   box-shadow: var(--elev-part);
@@ -306,9 +301,8 @@
 }
 .fg-chip-active {
   border-color: var(--rim);
+  background: var(--sel);
   box-shadow: var(--elev-press);
-  background: var(--fill-2);
-  transform: translateY(1px);
   font-weight: 600;
 }
 
@@ -340,7 +334,7 @@
 }
 .fg-env-channel {
   border-color: var(--ink);
-  box-shadow: 0 1px 0 var(--ink);
+  box-shadow: none;
   color: var(--ink);
 }
 .fg-env-preview .fg-env-mark,
@@ -407,7 +401,6 @@
 }
 .fg-cmd-copy:active {
   box-shadow: var(--elev-press);
-  transform: translateY(1px);
 }
 
 /* Icon */
@@ -1501,7 +1494,6 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   z-index: 1;
   background: var(--fill-2);
   box-shadow: var(--elev-press);
-  transform: translateY(2px);
 }
 .fg-stepper button:focus-visible {
   z-index: 2;
@@ -1642,7 +1634,7 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   height: 28px;
   padding: 0 10px;
   border: 1px solid transparent;
-  border-radius: var(--radius-2);
+  border-radius: var(--r2);
   background: none;
   color: var(--ink-muted);
   font: 500 14px/1 var(--font-sans);
@@ -1659,15 +1651,12 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   box-shadow: none;
 }
 .fg-pill.fg-on {
-  border-color: var(--line-2);
-  background: var(--surface);
+  background: var(--sel);
   color: var(--ink);
-  box-shadow: var(--elev-part);
-  font-weight: 600;
+  font-weight: 500;
 }
 .fg-pill:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: var(--elev-press);
+  background: var(--sel);
 }
 .fg-pill:focus-visible {
   outline: 2px solid var(--focus);
@@ -1678,11 +1667,7 @@ section:has(+ .fg-band) > :last-child > li:last-child {
   cursor: not-allowed;
 }
 .fg-pill.fg-on:hover:not(:disabled) {
-  background: var(--surface);
-  box-shadow: var(--elev-part);
-}
-.fg-pill.fg-on:active:not(:disabled) {
-  box-shadow: var(--elev-press);
+  background: var(--sel);
 }
 
 /* ProgressRing: Trame's `.ring` in pixels, a square frame of two-pixel cells lit clockwise. */

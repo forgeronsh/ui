@@ -36,8 +36,8 @@
 }
 .fg-toggle-outline {
   border-color: var(--rim);
-  background: var(--surface);
-  box-shadow: var(--shadow-key);
+  background: var(--key-bg);
+  box-shadow: var(--elev-key);
 }
 .fg-toggle-outline.fg-toggle-outline:hover:not([data-pressed]):not([data-disabled]) {
   background: var(--fill-1);
@@ -61,7 +61,6 @@
   box-shadow: none;
 }
 .fg-toggle:active {
-  transform: translateY(2px);
   background: var(--fill-2);
   border-color: var(--rim);
   box-shadow: var(--elev-press);
@@ -70,10 +69,9 @@
 }
 .fg-toggle[data-pressed] {
   border-color: var(--rim);
-  background: var(--fill-2);
+  background: var(--sel);
   box-shadow: var(--elev-press);
   color: var(--ink);
-  transform: translateY(2px);
   font-weight: 600;
 }
 .fg-toggle[data-disabled] {
@@ -98,21 +96,4 @@
 .fg-toggle-group > .fg-toggle-outline:not(:last-child) {
   border-top-right-radius: var(--radius-none);
   border-bottom-right-radius: var(--radius-none);
-}
-.fg-toggle-group:has(.fg-toggle-outline) {
-  padding-bottom: 2px;
-  margin-bottom: -2px;
-  border-radius: var(--r2);
-  background: var(--rim);
-}
-.fg-toggle-group > .fg-toggle-outline {
-  box-shadow: var(--elev-foot);
-}
-.fg-toggle-group > .fg-toggle-outline[data-pressed] {
-  border-top-color: transparent;
-  background-clip: padding-box;
-  box-shadow: var(--elev-press);
-}
-.fg-toggle-group > .fg-toggle-outline:hover:not([data-pressed]):not([data-disabled]) {
-  box-shadow: var(--elev-foot);
 }

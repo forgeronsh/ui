@@ -43,9 +43,7 @@
 }
 .fg-plan.fg-on {
   border-color: var(--ink);
-  box-shadow:
-    0 3px 0 var(--ink),
-    var(--elev-cast);
+  box-shadow: var(--elev-drop);
 }
 .fg-plan > .fg-btn {
   width: 100%;

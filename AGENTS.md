@@ -23,7 +23,8 @@ Run `./scripts/check` before every commit: the CI runs the same script, and the 
 Read "Levels of presence" and "One line, one height, one gap" in `docs/design-system.md` before drawing a block or a screen. In short:
 
 - Content first: pick the quietest level that does the job (`ghost` and `size="sm"` in a bar, `Badge variant="plain"` in a row, icons only for list or board). One primary button per screen.
-- One line, one height: 32px in a form or a page, 24px in a bar (`fg-bar`), 20px for every mark (`fg-mline`), 6px between them. Never two badges of different sizes side by side, never a height set by hand.
+- One line, one height: 32px in a form or a page, 28px in a bar (`fg-bar`), 20px for every mark (`fg-mline`), 6px between them. Never two badges of different sizes side by side, never a height set by hand.
+- Relief only on what you press; one blue action per screen.
 - No box in a box, no shadow outside the `--elev-*` scale.
 
 ## Fonts

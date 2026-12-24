@@ -74,13 +74,11 @@
 .fg-page:active:not(.fg-page-on) {
   background: var(--fill-2);
   box-shadow: var(--elev-press);
-  transform: translateY(1px);
 }
 .fg-page-on {
-  border-color: var(--ink-rim);
-  background: var(--ink-face);
-  box-shadow: var(--elev-key-ink);
-  color: var(--inv);
+  border-color: var(--rim);
+  background: var(--sel);
+  color: var(--ink);
   font-weight: 600;
 }
 .fg-pagination-ellipsis {

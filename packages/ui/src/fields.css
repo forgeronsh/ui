@@ -221,10 +221,10 @@
   box-sizing: border-box;
   width: 14px;
   height: 20px;
-  border: 1px solid var(--ink-rim);
-  border-radius: 4px;
-  background: var(--surface);
-  box-shadow: 0 2px 0 var(--ink-edge);
+  border: 1px solid var(--ctl-firm);
+  border-radius: var(--r1);
+  background: var(--key-bg);
+  box-shadow: var(--elev-key);
 }
 .fg-slider-thumb:has(input:focus-visible) {
   outline: var(--focus-width) solid var(--focus);
@@ -1055,7 +1055,6 @@
 .fg-tool:active:not([data-disabled], .fg-tool-on) {
   background: var(--fill-2);
   box-shadow: var(--elev-press);
-  transform: translateY(1px);
 }
 .fg-tool:focus-visible {
   outline: 2px solid var(--ink);
@@ -1070,7 +1069,6 @@
   background: var(--fill-2);
   box-shadow: var(--elev-press);
   color: var(--ink);
-  transform: translateY(1px);
   font-weight: 600;
 }
 .fg-tool-kbd {

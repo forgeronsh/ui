@@ -84,7 +84,6 @@
   color: var(--ink);
 }
 .fg-chat-s > button:active {
-  transform: translateY(1px);
   box-shadow: var(--elev-press);
 }
 .fg-chat > .fg-composer {

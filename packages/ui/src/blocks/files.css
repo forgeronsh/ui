@@ -148,7 +148,6 @@
     inset 0 0 0 1px var(--ink),
     var(--elev-press);
   background: var(--fill-1);
-  transform: translateY(3px);
 }
 .fg-fcard:focus-visible {
   outline: none;
@@ -386,7 +385,7 @@
   border: 1px solid var(--line-2);
   border-radius: var(--r3);
   background: var(--surface);
-  box-shadow: 0 2px 0 var(--line-2);
+  box-shadow: none;
   animation: fg-files-in var(--t2, 180ms) var(--ease) both;
 }
 .fg-att-card > .fg-b-col {
@@ -445,4 +444,12 @@
   .fg-store-bar > i {
     transition: none;
   }
+}
+
+/* beside the details panel, a narrow browser scrolls its list and wraps its bar instead of running under it */
+.fg-fbrowser > :first-child {
+  overflow-x: auto;
+}
+.fg-fbar {
+  flex-wrap: wrap;
 }

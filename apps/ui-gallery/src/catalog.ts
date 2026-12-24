@@ -18,14 +18,14 @@ export const primitives: ReadonlyArray<Spec> = [
     id: "p-buttons",
     title: "Buttons",
     summary:
-      "Ink carries the main action, one per screen. Every button is as thick as a key and goes down by the height of its edge when pressed.",
+      "Blue carries the action that validates, one per screen; red deletes. A button has a thin outline and a darker line inside its bottom edge, which turns over when pressed.",
     reference: "Ref. ElevenLabs, Linear",
     entries: ["button", "icon-button"],
   },
   {
     id: "p-fields",
     title: "Text fields",
-    summary: "A clean edge, a focus ring in washed ink. The error message says what to fix.",
+    summary: "A firm outline, a focus ring in washed ink. The error message says what to fix.",
     reference: "Ref. Attio, Linear",
     entries: ["input", "field", "input-group", "search-box"],
   },
@@ -48,7 +48,7 @@ export const primitives: ReadonlyArray<Spec> = [
     id: "p-tabs",
     title: "Tabs and segmented control",
     summary:
-      "Underlined tabs to change content, pills to filter a view, segments for an exclusive choice. The active key slides to its new place.",
+      "Tabs to change content, pills to filter a view, segments for an exclusive choice. What is chosen sits on a grey ground.",
     reference: "Ref. Attio, Linear, ElevenLabs",
     entries: ["tabs", "pills", "segmented", "toggle-group", "toggle"],
   },
@@ -64,7 +64,7 @@ export const primitives: ReadonlyArray<Spec> = [
     id: "p-labels",
     title: "Labels and counters",
     summary:
-      "A tinted label to sort, a bordered pill for ticket labels, a counter for volumes. All of them are keys: an edge, an underside and a line of light, in their own tint.",
+      "A tinted label to sort, a bordered pill for ticket labels, a counter for volumes. All of them are flat: a wash of their own tint, nothing to press.",
     reference: "Ref. Notion, Attio, Linear",
     entries: ["badge", "tag", "chip", "count"],
   },
@@ -111,7 +111,7 @@ export const primitives: ReadonlyArray<Spec> = [
     id: "p-avatars",
     title: "Avatars",
     summary:
-      "An avatar is a badge: the same height, the same type, the same relief. The colour goes into the initials. Solid ink marks the workspace or the person signed in.",
+      "An avatar is a badge: the same height, the same type, flat. The colour goes into the initials. Solid ink marks the workspace or the person signed in.",
     reference: "Ref. ElevenLabs, Attio",
     entries: ["avatar", "avatar-group"],
   },
@@ -157,7 +157,7 @@ export const primitives: ReadonlyArray<Spec> = [
     id: "p-notifications",
     title: "Notifications and alerts",
     summary:
-      "The toast confirms with the word of the action and offers to undo. The banner stays as long as the situation lasts. All of them are slabs: the floating toast keeps the same underside, with a darker edge and a drop shadow.",
+      "The toast confirms with the word of the action and offers to undo. The banner stays as long as the situation lasts. All of them are flat: only the floating toast has a soft drop.",
     reference: "Ref. Linear, Attio, ElevenLabs",
     entries: ["toast", "banner", "alert", "empty-state"],
   },
@@ -293,7 +293,7 @@ export const blocks: ReadonlyArray<Spec> = [
     id: "b-shell",
     title: "Application shell",
     summary:
-      "A navigation rail on a tinted ground, the content in a raised panel. Title bar, view bar, list grouped by status and the action bar of a selection.",
+      "A navigation rail on a tinted ground, the content on a sheet. Title bar, view bar, list grouped by status and the action bar of a selection.",
     reference: "Ref. Linear, Attio",
     entries: ["app-shell"],
   },
@@ -301,7 +301,7 @@ export const blocks: ReadonlyArray<Spec> = [
     id: "b-workspace",
     title: "Workspace shell",
     summary:
-      "The frame of every app of an organization: the app switcher on top of the rail, the app's places, the person at the bottom, the page in a raised panel.",
+      "The frame of every app of an organization: the app switcher on top of the rail, the app's places, the person at the bottom, the page on a sheet.",
     reference: "Ref. Forgeron workspace prototype, Linear",
     entries: ["workspace"],
   },
@@ -560,7 +560,7 @@ export const blocks: ReadonlyArray<Spec> = [
     id: "b-files",
     title: "Files",
     summary:
-      "A file browser with its details panel, an upload queue, storage by kind and attachments. Each file is a raised tile with its kind in pixel capitals.",
+      "A file browser with its details panel, an upload queue, storage by kind and attachments. Each file is a tile with its kind in pixel capitals.",
     reference: "Ref. Supabase, Dropbox, Linear",
     entries: ["files"],
   },

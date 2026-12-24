@@ -67,7 +67,6 @@
   border-color: var(--ink-3);
 }
 .fg-kb-card:active {
-  transform: translateY(1px);
   box-shadow: none;
 }
 .fg-kb-card-top {
@@ -95,9 +94,7 @@
   pointer-events: none;
   transform: rotate(-1.5deg);
   border-color: var(--ink);
-  box-shadow:
-    0 2px 0 var(--ink),
-    var(--elev-drop);
+  box-shadow: var(--elev-drop);
   cursor: grabbing;
 }
 /* The slot the card will land in: pressed in, dotted, a faint sheen passing over the dots. */
