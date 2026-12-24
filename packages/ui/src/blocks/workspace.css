@@ -25,7 +25,7 @@
 }
 .fg-ws-row {
   gap: 4px;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   height: auto;
   padding: 0;
 }
@@ -113,22 +113,24 @@
 }
 /* The head of the menu: the app, then its keys (the search glass) as tall as it. */
 .fg-ws-app .fg-ws-tools .fg-btn.fg-iconbtn {
-  width: 38px;
-  height: 38px;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
 }
 /* A ghost key: no box until you point at it or open it, as wide as the app's name. */
 .fg-ws-switch {
   display: flex;
   box-sizing: border-box;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   width: fit-content;
   max-width: 100%;
   min-width: 0;
-  height: 38px;
-  padding: 0 9px 0 4px;
+  height: 30px;
+  padding: 0 8px 0 4px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: 8px;
   background: none;
   font: inherit;
   color: var(--ink);
@@ -150,12 +152,19 @@
   font: 700 16px/24px var(--px);
   white-space: nowrap;
 }
-.fg-ws-switch > .fg-icon:last-child {
-  margin-left: 2px;
+/* The mark sits in a box of 22px: its middle on the line of the menu's icons, the app's name on
+   the line of the pages' labels. */
+.fg-ws-switch > :first-child {
+  flex: none;
+  margin: 0 2px;
+}
+.fg-ws-switch > img:first-child,
+.fg-ws-switch > .fg-ws-mark:first-child:has(img) {
+  margin: 0 1px;
 }
 .fg-ws-pop {
   position: absolute;
-  top: 42px;
+  top: 34px;
   left: 0;
   z-index: 40;
   width: 320px;
@@ -574,10 +583,16 @@ a.fg-slab:hover {
   }
   .fg-ws-switch,
   .fg-ws-app .fg-ws-tools .fg-btn.fg-iconbtn {
-    height: 42px;
+    height: 36px;
   }
   .fg-ws-app .fg-ws-tools .fg-btn.fg-iconbtn {
-    width: 42px;
+    width: 36px;
+  }
+  .fg-ws-pop {
+    top: 40px;
+  }
+  .fg-ws-app .fg-tb {
+    height: 48px;
   }
   .fg-ws-app .fg-nav-i > .fg-icon {
     width: 15px !important;
