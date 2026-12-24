@@ -711,6 +711,28 @@ body::before {
 .g-logos .inv .fg-logo {
   color: inherit;
 }
+.g-logos > div:nth-child(4n) {
+  border-right: 0;
+}
+/* Big formats on the brand: the anvil and the name all black or all white. */
+.g-logos .brand {
+  background: var(--brand);
+}
+.g-logos .brand .fg-logo {
+  color: var(--brand-ink);
+}
+.g-logos .brand.white .fg-logo {
+  color: #ffffff;
+}
+.g-brand .g-cell {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  background: var(--brand);
+}
+.g-brand .fg-logo {
+  color: var(--brand-ink);
+}
 .g-files {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

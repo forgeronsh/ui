@@ -64,16 +64,18 @@ export interface LogoProps extends Omit<ComponentProps<"span">, "className" | "c
   variant?: "symbol" | "horizontal";
   /** Height of the anvil in px; the wordmark is half as tall. */
   size?: number;
+  /** The anvil in the colour of the name instead of orange: for brand grounds. */
+  mono?: boolean;
   className?: string;
 }
 
-/** The pixel logo, in `currentColor` (`ink` by default): the anvil on a 12-pixel grid and the pixel wordmark. */
-export function Logo({ variant = "horizontal", size = 22, className, ...rest }: LogoProps) {
+/** The pixel logo: the orange anvil, the name in `currentColor` (`ink` by default). The anvil sits on a 12-pixel grid and the pixel wordmark. */
+export function Logo({ variant = "horizontal", size = 22, mono, className, ...rest }: LogoProps) {
   const word = Math.round(size * 0.5);
   return (
     <span
       data-slot="logo"
-      className={cx("fg-logo", className)}
+      className={cx("fg-logo", mono && "fg-logo-mono", className)}
       role="img"
       aria-label="Forgeron"
       {...rest}

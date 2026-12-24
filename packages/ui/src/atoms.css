@@ -425,6 +425,13 @@
 .fg-logo-word {
   display: block;
 }
+/* The anvil is orange; the name takes the ink. `mono` draws both in one colour, for brand grounds. */
+.fg-logo-mark {
+  color: var(--brand);
+}
+.fg-logo-mono .fg-logo-mark {
+  color: inherit;
+}
 .fg-logo svg {
   display: block;
   width: 100%;

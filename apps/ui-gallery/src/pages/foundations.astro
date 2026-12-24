@@ -19,6 +19,8 @@ import { colors, scales } from "../lib/identity";
 import { families } from "../lib/stamps";
 
 const swatches: Array<[string, string]> = [
+  ["brand", "Brand"],
+  ["brand-ink", "Ink on brand"],
   ["bg", "Page"],
   ["surface", "Surface"],
   ["fill-1", "Fill"],
@@ -100,6 +102,10 @@ const files = [
       <div class="inv"><Logo size={40} /></div>
       <div><Logo variant="symbol" size={56} /></div>
       <div class="inv"><Logo variant="symbol" size={56} /></div>
+      <div class="brand"><Logo size={40} mono /></div>
+      <div class="brand white"><Logo size={40} mono /></div>
+      <div class="brand"><Logo variant="symbol" size={56} mono /></div>
+      <div class="brand white"><Logo variant="symbol" size={56} mono /></div>
     </section>
     <section class="g-row">
       <div class="g-cell g-c12 g-shapes">
