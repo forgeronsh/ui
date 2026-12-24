@@ -1,6 +1,6 @@
 import data from "./stamps.json";
 
-// The Stamps: the colour icons, 24 by 24 pixels, one character of a row per pixel.
+// A sample of the Stamps: the colour icons, 24 by 24 pixels, one character of a row per pixel.
 const palette = data.palette as Record<string, string>;
 
 /** One path per colour, whole pixels only. */
@@ -18,9 +18,5 @@ function paths(rows: string[]): Array<[fill: string, d: string]> {
   return Object.entries(d).map(([c, path]) => [palette[c] ?? "currentColor", path]);
 }
 
-export const families = [...new Set(data.stamps.map((s) => s.group))].map((name) => ({
-  name,
-  stamps: data.stamps
-    .filter((s) => s.group === name)
-    .map((s) => ({ id: s.id, name: s.name, paths: paths(s.rows) })),
-}));
+/** A few of them: the whole set has its own site. */
+export const stamps = data.stamps.map((s) => ({ id: s.id, name: s.name, paths: paths(s.rows) }));

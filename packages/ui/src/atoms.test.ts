@@ -145,10 +145,12 @@ describe("Title and pixel text", () => {
 describe("Logo", () => {
   it("draws the anvil and the wordmark, named once", () => {
     const out = html(h(Logo, null));
-    expect(out).toMatch(/^<span class="fg-logo" role="img" aria-label="Forgeron">/);
+    expect(out).toMatch(
+      /^<span class="fg-logo" role="img" aria-label="Forgeron" style="gap:10px">/,
+    );
     expect(out).toContain('style="width:22px;height:22px"');
-    expect(out).toContain('style="height:11px;width:74px"');
-    expect(out).toContain(textSvg("forgeron").replace("/>", "></path>"));
+    expect(out).toContain('style="height:22px;width:173px"');
+    expect(out).toContain(textSvg("forgeron", { bold: true }).replace("/>", "></path>"));
   });
   it("leaves the wordmark out of the symbol", () => {
     expect(html(h(Logo, { variant: "symbol", size: 20 }))).not.toContain("fg-logo-word");

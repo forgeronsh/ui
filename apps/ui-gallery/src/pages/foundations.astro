@@ -16,7 +16,7 @@ import {
 import { Badge, Button, Icon, Logo, SiteBrand } from "@forgeron/ui";
 import Layout from "../components/Layout.astro";
 import { colors, scales } from "../lib/identity";
-import { families } from "../lib/stamps";
+import { stamps } from "../lib/stamps";
 
 const swatches: Array<[string, string]> = [
   ["brand", "Brand"],
@@ -98,12 +98,12 @@ const files = [
 
     <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t" id="logo">Logo</h2></div></section>
     <section class="g-logos g-row">
-      <div><Logo size={40} /></div>
-      <div class="inv"><Logo size={40} /></div>
+      <div><Logo size={24} /></div>
+      <div class="inv"><Logo size={24} /></div>
       <div><Logo variant="symbol" size={56} /></div>
       <div class="inv"><Logo variant="symbol" size={56} /></div>
-      <div class="brand"><Logo size={40} mono /></div>
-      <div class="brand white"><Logo size={40} mono /></div>
+      <div class="brand"><Logo size={24} mono /></div>
+      <div class="brand white"><Logo size={24} mono /></div>
       <div class="brand"><Logo variant="symbol" size={56} mono /></div>
       <div class="brand white"><Logo variant="symbol" size={56} mono /></div>
     </section>
@@ -187,28 +187,25 @@ const files = [
 
     <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Stamps</h2></div></section>
     <section class="g-row g-intro">
-      <div class="g-cell g-c7"><p class="u-lead">A hundred icons in colour. A Stamp says what a thing is: an app, a building block, a trade, a moment.</p></div>
-      <div class="g-cell g-c5 g-note"><span class="u-meta">48px or more, with its name beside it. Never in a button, a menu or a list row.</span></div>
+      <div class="g-cell g-c7">
+        <ul class="g-stamps">
+          {
+            stamps.map((stamp) => (
+              <li>
+                <svg viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                  {stamp.paths.map(([fill, d]) => <path fill={fill} d={d} />)}
+                </svg>
+                <span>{stamp.name}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="g-cell g-c5 g-note">
+        <p>Stamps are the icons in colour. They say what a thing is: an app, a building block, a moment. 48px or more, with its name beside it.</p>
+        <p class="u-meta">Their own site is coming.</p>
+      </div>
     </section>
-    {
-      families.map((family) => (
-        <section class="g-row">
-          <div class="g-cell g-c12">
-            <h3 class="u-meta">{family.name}</h3>
-            <ul class="g-stamps">
-              {family.stamps.map((stamp) => (
-                <li>
-                  <svg viewBox="0 0 24 24" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
-                    {stamp.paths.map(([fill, d]) => <path fill={fill} d={d} />)}
-                  </svg>
-                  <span>{stamp.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ))
-    }
 
     <section class="g-row g-band"><div class="g-cell g-c12 g-band-in"><h2 class="g-t">Grid</h2></div></section>
     <div class="g-lines g-cols12" aria-label="The twelve columns">

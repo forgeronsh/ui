@@ -724,15 +724,6 @@ body::before {
 .g-logos .brand.white .fg-logo {
   color: #ffffff;
 }
-.g-brand .g-cell {
-  display: grid;
-  place-items: center;
-  min-height: 280px;
-  background: var(--brand);
-}
-.g-brand .fg-logo {
-  color: var(--brand-ink);
-}
 .g-files {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
