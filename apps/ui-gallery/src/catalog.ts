@@ -303,7 +303,15 @@ export const blocks: ReadonlyArray<Spec> = [
     summary:
       "The frame of every app of an organization: the app switcher on top of the rail, the app's places, the person at the bottom, the page on a sheet.",
     reference: "Ref. Forgeron workspace prototype, Linear",
-    entries: ["workspace"],
+    entries: ["workspace", "app-tiles"],
+  },
+  {
+    id: "b-app-view",
+    title: "Page of an app",
+    summary:
+      "The inside of every app's page: views as pills in the bar, filters, display options, a list by groups or a board, and what a row holds in a panel beside the list.",
+    reference: "Ref. Forgeron Tasks prototype, Linear",
+    entries: ["app-view"],
   },
   {
     id: "b-table",
