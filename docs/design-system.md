@@ -81,6 +81,17 @@ A container that holds rounded pieces gets the class `fg-nest`, or declares `--r
 
 Examples: chips inside a multi-select, rows inside a menu or popover, keys inside a segmented control or a stepper's tray, a toolbar's buttons.
 
+### The page of an app
+
+Every app draws its pages the same way (`app-view`, `workspace`), so that a person who knows one knows them all.
+
+- One bar, without a line under it: the name of the page in Pixel, its views as pills, then Filter and Display as `ghost` and one primary button. The filters in use take a line of their own, only while there are some.
+- One line at most on the screen, vertical, between two regions that scroll apart (a list and its panel). Rows, groups and sections are told apart by space, never by a line.
+- A click on a row opens it in the side panel, beside the list; its own page holds the text and its properties. An inbox is a list and a reader.
+- A property changes in place. An action that can be undone says so in a toast, with Undo, instead of asking first.
+- What waits for the person (a number on the app's mark, the hub's list) and what happened (the bell) are two lists, never mixed.
+- On a phone, one region at a time: the panel covers the list, the views go under the name, menus come from the bottom.
+
 ## Tone and content
 
 - The interface is in English. Plain, direct tone. Short sentences, in the second person ("you").

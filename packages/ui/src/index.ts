@@ -660,6 +660,8 @@ export {
   AccountMenu,
   AppMark,
   AppSwitcher,
+  WaitingCount,
+  WorkspaceFoot,
   WorkspaceShell,
   WorkspaceTopBar,
 } from "./blocks/workspace";
@@ -671,6 +673,46 @@ export type {
   WorkspaceMenuLink,
   WorkspaceNavItem,
   WorkspaceNavSection,
+  WorkspaceOrganization,
   WorkspacePerson,
   WorkspaceShellProps,
+  WorkspaceTheme,
 } from "./blocks/workspace";
+export { WorkspacePanel } from "./blocks/workspace-panel";
+export type { WorkspacePanelProps } from "./blocks/workspace-panel";
+export { NotificationBell, NotificationList } from "./blocks/workspace-notifications";
+export type {
+  NotificationBellProps,
+  NotificationListProps,
+  WorkspaceNotification,
+} from "./blocks/workspace-notifications";
+export { AppTiles, tileColumns } from "./blocks/app-tiles";
+export type { AppTilesApp, AppTilesProps, AppTone } from "./blocks/app-tiles";
+export { Grain } from "./grain";
+export type { GrainProps } from "./grain";
+export {
+  DisplayButton,
+  EmptyView,
+  FilterButton,
+  FilterLine,
+  ListGroup,
+  ListRow,
+  NoteRow,
+  RowPick,
+  SidePanel,
+  toggleFilter,
+} from "./blocks/app-view";
+export type {
+  DisplayButtonProps,
+  DisplayValue,
+  EmptyViewProps,
+  FilterField,
+  FilterProps,
+  FilterValues,
+  ListGroupProps,
+  ListRowProps,
+  NoteRowProps,
+  SidePanelProps,
+} from "./blocks/app-view";
+export { Board } from "./blocks/board";
+export type { BoardColumn, BoardProps } from "./blocks/board";

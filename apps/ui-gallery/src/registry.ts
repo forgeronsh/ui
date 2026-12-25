@@ -3344,11 +3344,46 @@ const entries: ReadonlyArray<Atom> = [
     name: "Workspace shell",
     summary:
       "The frame an app of an organization fills the window with: the switcher lists the person's apps and leads back to the hub, the rail holds the app's places and the person's menu, the page sits in the raised panel.",
-    imports: ["AccountMenu", "AppMark", "AppSwitcher", "WorkspaceShell", "WorkspaceTopBar"],
+    imports: [
+      "AccountMenu",
+      "AppMark",
+      "AppSwitcher",
+      "NotificationBell",
+      "NotificationList",
+      "WorkspaceFoot",
+      "WorkspacePanel",
+      "WorkspaceShell",
+      "WorkspaceTopBar",
+    ],
     props: [
       { name: "switcher", type: "ReactNode", description: "The AppSwitcher on top of the rail." },
       { name: "nav", type: "WorkspaceNavSection[]", description: "The app's places, by section." },
-      { name: "account", type: "ReactNode", description: "The AccountMenu (wide) at the bottom." },
+      {
+        name: "account",
+        type: "ReactNode",
+        description: "The WorkspaceFoot at the bottom: the AccountMenu (wide), then the bell.",
+      },
+      {
+        name: "AppSwitcher place",
+        type: "{ name, icon }",
+        description: "A place that is not one of the apps: the person's account.",
+      },
+      {
+        name: "WorkspaceApp waiting",
+        type: "number",
+        description: "What waits for the person in the app, on its mark.",
+      },
+      {
+        name: "NotificationBell",
+        type: "notifications, unread, up",
+        description:
+          "What happened, six at most, and the number of unread ones. `up` at the foot of a menu.",
+      },
+      {
+        name: "AccountMenu theme, onThemeChange",
+        type: '"light" | "dark"',
+        description: "The choice of theme; none without onThemeChange.",
+      },
       { name: "title, actions", type: "ReactNode", description: "The title bar of the panel." },
       {
         name: "link",
@@ -3356,6 +3391,78 @@ const entries: ReadonlyArray<Atom> = [
         description: "Draws the places' links (a router's link).",
       },
       { name: ".fg-ws-framed", type: "class", description: "A framed window instead of the page." },
+    ],
+  },
+  {
+    slug: "app-tiles",
+    name: "App tiles",
+    summary:
+      "The person's apps on the hub's home: the mark of each on its grain, its name, the number of what waits. Up to six on a row, then rows of four, five or six; three on a phone.",
+    imports: ["AppTiles", "Grain"],
+    props: [
+      { name: "apps", type: "AppTilesApp[]", description: "Eleven at most are drawn." },
+      {
+        name: "tone",
+        type: '"grey" | "orange" | "green" | "blue" | "pink"',
+        description: "The colour of an app's grain.",
+      },
+      { name: "allHref", type: "string", description: "The page of every app: the last tile." },
+      { name: "loading", type: "boolean", description: "Grey tiles while the apps come." },
+    ],
+  },
+  {
+    slug: "app-view",
+    name: "Page of an app",
+    summary:
+      "A list with its filters, its board and its side panel. One line at most on the screen, between the list and the panel; rows, groups and bars are told apart by space.",
+    imports: [
+      "Board",
+      "DisplayButton",
+      "EmptyView",
+      "FilterButton",
+      "FilterLine",
+      "ListGroup",
+      "ListRow",
+      "NoteRow",
+      "RowPick",
+      "SidePanel",
+    ],
+    props: [
+      {
+        name: "ListRow",
+        type: "title, start, children, onOpen",
+        description: "Pickers before the title go in a RowPick; marks after it as children.",
+      },
+      {
+        name: "ListRow current, open, selected",
+        type: "boolean",
+        description: "Under the cursor, in the side panel, ticked.",
+      },
+      {
+        name: "FilterButton, FilterLine",
+        type: "fields, value, onChange",
+        description: "The menu in the bar, and the filters in use on their own line.",
+      },
+      {
+        name: "DisplayButton",
+        type: "value, groups, orders, marks, board",
+        description: "Layout, group, order and the marks of a row.",
+      },
+      {
+        name: "SidePanel",
+        type: "bar, foot, onClose",
+        description: "460px beside the list (in .fg-ap-main); the whole page on a phone.",
+      },
+      {
+        name: "Board",
+        type: "columns, card, onOpen, onMove",
+        description: "Cards dragged with the mouse; columns that slide on a phone.",
+      },
+      {
+        name: ".fg-ap-read, .fg-ap-page, .fg-ap-col",
+        type: "class",
+        description: "List and reader, text and properties, a page in one column.",
+      },
     ],
   },
   {
